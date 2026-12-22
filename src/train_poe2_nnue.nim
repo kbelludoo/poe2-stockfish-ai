@@ -819,6 +819,60 @@ proc buildIntentAndKb(repoRoot: string, seed: int64): tuple[texts: seq[string], 
     except CatchableError:
       discard
 
+  # 4b. Estudo causal das builds existentes (data/build_study.json)
+  let studyPath = repoRoot / "data" / "build_study.json"
+  if fileExists(studyPath):
+    try:
+      let st = parseJson(readFile(studyPath))
+      let sbs = st.getOrDefault("studiedBuilds")
+      if sbs != nil and sbs.kind == JArray:
+        for sb in sbs:
+          let cls = sb.getOrDefault("className").getStr("")
+          let asc = sb.getOrDefault("ascendClassName").getStr("")
+          let sk = sb.getOrDefault("mainSkill").getStr("")
+          let kind = sb.getOrDefault("primaryKind").getStr("")
+          let dps = sb.getOrDefault("effectiveDps").getFloat(0.0)
+          let ehp = sb.getOrDefault("totalEhp").getFloat(0.0)
+          let mhp = sb.getOrDefault("maxHitPhys").getFloat(0.0)
+          let cost = sb.getOrDefault("totalCostEx").getFloat(0.0)
+          var topSup = ""
+          var topGain = -999.0
+          let sAbl = sb.getOrDefault("supportAblations")
+          if sAbl != nil and sAbl.kind == JArray:
+            for sa in sAbl:
+              let g = sa.getOrDefault("dpsGainPct").getFloat(0.0)
+              if g > topGain:
+                topGain = g
+                topSup = sa.getOrDefault("name").getStr("")
+          var topSlot = ""
+          var topSlotLoss = 0.0
+          let slAbl = sb.getOrDefault("slotAblations")
+          if slAbl != nil and slAbl.kind == JArray:
+            for sl in slAbl:
+              let l = sl.getOrDefault("dpsLossPct").getFloat(0.0)
+              if l > topSlotLoss:
+                topSlotLoss = l
+                topSlot = sl.getOrDefault("slot").getStr("")
+          let bns = sb.getOrDefault("bottlenecks")
+          var bnStr = ""
+          if bns != nil and bns.kind == JArray and bns.len > 0:
+            bnStr = bns[0].getStr("")
+          var tx = fmt"{cls}/{asc} ({sk}, {kind}) | DPS={dps:.0f} EHP={ehp:.0f} MaxHitP={mhp:.0f} {cost:.0f}Ex"
+          if topSup.len > 0: tx.add(fmt" | TopSup={topSup}(+{topGain:.0f}%)")
+          if topSlot.len > 0: tx.add(fmt" | KeySlot={topSlot}(-{topSlotLoss:.0f}%)")
+          if bnStr.len > 0: tx.add(" | Gargalo=" & bnStr)
+          result.kb.add(KbRawEntry(source: "study:build", title: "Estudo: " & cls & "/" & asc & " (" & sk & ")", text: truncUtf8Chars(tx, 238), intent: 7))
+          result.texts.add("estudo build por que funciona " & asc & " " & sk & " " & topSup)
+          result.labels.add(7)
+          result.texts.add("prioridade suporte " & sk & " " & topSup)
+          result.labels.add(0)
+          result.texts.add("comparar " & sk & " vs " & asc)
+          result.labels.add(2)
+          result.texts.add("defesa max hit " & asc & " " & sk)
+          result.labels.add(3)
+    except CatchableError:
+      discard
+
   # 5. Campeoes reais gerados pelo Stockfish (para responder sobre as builds!)
   let champPath = repoRoot / "builds" / "champions_report.json"
   if fileExists(champPath):
@@ -865,7 +919,8 @@ proc buildIntentAndKb(repoRoot: string, seed: int64): tuple[texts: seq[string], 
       result.labels.add(l)
 
 proc augmentDatasetFromRealCatalog(ds: var ItemDataset, repoRoot: string, seed: int64) =
-  ## Mistura ~25% de amostras guiadas pelas faixas reais de craft/*.json e poe2_full_game_db.json.
+  ## Mistura ~25% de amostras guiadas pelas faixas reais de craft/*.json e poe2_full_game_db.json,
+  ## e ~15% derivadas dos itens reais das builds estudadas em data/build_study.json (com jitter leve).
   var rng = initRand(seed + 777)
   var maxLifeMod = 120.0'f32
   var maxResMod = 42.0'f32
@@ -888,10 +943,32 @@ proc augmentDatasetFromRealCatalog(ds: var ItemDataset, repoRoot: string, seed: 
           if rl > 0.0'f32: baseLevels.add(rl)
     except CatchableError:
       discard
-  if baseLevels.len == 0 and realBasesCount == 0:
+
+  var studiedFeats: seq[array[FeatDim, float32]] = @[]
+  let studyPath = repoRoot / "data" / "build_study.json"
+  if fileExists(studyPath):
+    try:
+      let st = parseJson(readFile(studyPath))
+      let sbs = st.getOrDefault("studiedBuilds")
+      if sbs != nil and sbs.kind == JArray:
+        for sb in sbs:
+          let pis = sb.getOrDefault("parsedItems")
+          if pis != nil and pis.kind == JArray:
+            for pi in pis:
+              let fa = pi.getOrDefault("feat32")
+              if fa != nil and fa.kind == JArray and fa.len == FeatDim:
+                var fv: array[FeatDim, float32]
+                for k in 0 ..< FeatDim:
+                  fv[k] = float32(clamp(fa[k].getFloat(0.0), 0.0, 1.0))
+                studiedFeats.add(fv)
+    except CatchableError:
+      discard
+
+  if baseLevels.len == 0 and realBasesCount == 0 and studiedFeats.len == 0:
     return
-  let startIdx = int(float(ds.n) * 0.75)
-  for i in startIdx ..< ds.n:
+  let catEnd = if studiedFeats.len > 0: int(float(ds.n) * 0.94) else: ds.n
+  let startIdx = int(float(ds.n) * 0.72)
+  for i in startIdx ..< catEnd:
     var x = ds.x[i]
     if baseLevels.len > 0:
       let realLvl = baseLevels[rng.rand(baseLevels.len - 1)]
@@ -902,7 +979,8 @@ proc augmentDatasetFromRealCatalog(ds: var ItemDataset, repoRoot: string, seed: 
     for rIdx in 5 .. 7:
       if x[rIdx] > 0.05'f32:
         x[rIdx] = clamp(float32(rng.rand(0.3..1.0)) * (maxResMod / 50.0'f32), 0.0'f32, 1.0'f32)
-    x[10] = clamp(x[5] * 0.333'f32 + x[6] * 0.333'f32 + x[7] * 0.333'f32 + x[9] * 0.5'f32, 0.0'f32, 1.0'f32)
+    let allR0 = x[9] * 25.0'f32
+    x[10] = clamp((x[5] * 50.0'f32 + x[6] * 50.0'f32 + x[7] * 50.0'f32 + 3.0'f32 * allR0) / 150.0'f32, 0.0'f32, 1.0'f32)
     if x[11] > 0.05'f32:
       x[11] = clamp(float32(rng.rand(0.3..1.0)) * (maxSpiritMod / 100.0'f32), 0.0'f32, 1.0'f32)
     let (sc, cls) = scoreItemOracle(x)
@@ -912,6 +990,24 @@ proc augmentDatasetFromRealCatalog(ds: var ItemDataset, repoRoot: string, seed: 
     ds.yCls[i] = cls
     ds.yLogEx[i] = lg / 6.0'f32
     ds.yTier[i] = tr
+
+  if studiedFeats.len > 0:
+    for i in catEnd ..< ds.n:
+      var x = studiedFeats[rng.rand(studiedFeats.len - 1)]
+      # Jitter leve +-10% apenas nos atributos numericos (mantem one-hot de slot [21..29] intacto)
+      for k in 0 .. 19:
+        if x[k] > 0.0'f32:
+          let mult = float32(rng.rand(0.55..1.15))
+          x[k] = clamp(x[k] * mult, 0.0'f32, 1.0'f32)
+      let allR = x[9] * 25.0'f32
+      x[10] = clamp((x[5] * 50.0'f32 + x[6] * 50.0'f32 + x[7] * 50.0'f32 + 3.0'f32 * allR) / 150.0'f32, 0.0'f32, 1.0'f32)
+      let (sc, cls) = scoreItemOracle(x)
+      let (lg, tr) = priceItemOracle(x)
+      ds.x[i] = x
+      ds.yScore[i] = sc / 100.0'f32
+      ds.yCls[i] = cls
+      ds.yLogEx[i] = lg / 6.0'f32
+      ds.yTier[i] = tr
 
 # ==============================================================================
 # Motor Neural Float32 + AdamW + Quantizacao Int8 (zero alocacao por batch)
@@ -1461,8 +1557,8 @@ proc parseArgs(): TrainerConfig =
   result.repoRoot = getCurrentDir()
   result.samples = 14000
   result.seed = 20261221
-  result.itemEpochs = 45
-  result.priceEpochs = 65
+  result.itemEpochs = 48
+  result.priceEpochs = 85
   result.intentEpochs = 36
 
   var pending = ""

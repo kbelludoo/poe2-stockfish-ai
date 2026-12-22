@@ -1,53 +1,72 @@
 # poe2-stockfish-ai
 
-Motor independente em **Nim 2.4+ puro** (`--mm:orc`, zero dependências externas, 0% GPU, zero Python) para avaliação de itens, busca de conhecimento e otimização de builds de **Path of Exile 2** usando o motor matemático real do **Path of Building Community (PoE2)** em modo headless.
+IA nativa em **Nim 2.4+** (`--mm:orc`, zero dependências externas, zero Python, 0% GPU, 0 chamadas GGG) para Path of Exile 2: **estuda builds existentes** via ablação causal real no **Path of Building Community (PoE2) `1.0` headless**, **treina a NNUE `P2NN v2`** (`281.096` bytes) sobre os itens/conhecimentos estudados e **recria 5 builds campeãs auditáveis** para cada categoria.
 
-## O que vem no repositório
-- **Treinador NNUE (`src/train_poe2_nnue.nim`):** treina 3 sub-redes (`ItemScorerNNUE`, `PriceEstimatorNNUE`, `IntentAndSemanticNNUE`) em 3 threads paralelas e exporta `data/poe2_nnue.poe2nn` (`281.096` B, quantizado `int8`) + `data/poe2_kb.json` (`1.127`+ entradas com embeddings 64D).
-- **Motor de inferência (`src/poe2_ai_advisor.nim`):** 100% `std/`, carrega `.poe2nn` e avalia itens/preços/intenções em CPU (< 2 ms).
-- **Otimizador Stockfish (`src/stockfish_builder.nim` + `lua/stockfish_pob_bridge.lua`):** lê os dados reais do PoB2 `1.0` instalado localmente (`5.422` nós da árvore, `586` skills, `657` suportes, `1.346` bases, `404` uniques), cruza com `data/anoints.json`, `data/augments.json`, `poe.ninja` (WinHTTP nativo, **0 chamadas GGG**) e `P2NN v2`, otimiza e gera **5 builds campeãs** auditadas no próprio `CalcOffence`/`CalcDefence` do PoB2.
-- **Banco unificado (`data/poe2_full_game_db.json`):** exportado automaticamente pelo otimizador.
-- **Builds campeãs prontas (`builds/`):** `.xml`, `.pob.txt` (export code base64url+zlib validado em round-trip), `champions_report.json` e `EXPLICACAO_BUILDS.md`.
+## Fluxo em 3 Estágios (Study → Train → Recreate)
+
+1. **Estudo Causal (`src/build_study.nim` → `build_study.exe`)**:
+   - Lê todas as builds `.xml` / `.pob.txt` de `corpus/` (ou gera o corpus de referência de 11 arquétipos PoE2 `1.0` com `--bootstrap`). Você pode colocar suas próprias builds em `corpus/` e rodar novamente!
+   - Executa **ablação causal real** no motor `CalcOffence/CalcDefence` do PoB2: desativa cada suporte (`enabled="false"`) e remove cada slot-chave (`Weapon 1`, `Weapon 2`, `Body Armour`, `Amulet`) para medir exatamente **por que** a build funciona, quais suportes multiplicam DPS, quais itens sustentam EHP/Max Hit/Spirit e onde estão os gargalos.
+   - Destila priors em `data/build_study.json` (incluindo vetores `32D` de todos os itens estudados) e gera o relatório completo em [builds/ESTUDO_BUILDS.md](builds/ESTUDO_BUILDS.md).
+2. **Treino NNUE `P2NN v2` (`src/train_poe2_nnue.nim` → `train_poe2_nnue.exe`)**:
+   - Treina em CPU (3 threads nativas, ~5–7 s, ~16 MB RAM) as 3 cabeças quantizadas int8 (`ItemScorer`, `PriceEstimator`, `Intent/KB`) misturando dados reais do catálogo PoE2 `1.0` + itens/descobertas causais de `data/build_study.json` + campeões gerados.
+   - **Não depende do PoB2** para rodar standalone.
+3. **Recriação Guiada (`src/stockfish_builder.nim` → `stockfish_builder.exe`)**:
+   - Carrega os priors de `data/build_study.json` + NNUE `P2NN v2` + preços públicos de economia do `poe.ninja` (auto-detectando a liga ativa indexada, 0 chamadas GGG; `winhttp.dll` é carregado dinamicamente em runtime, mantendo zero imports estáticos de rede no cabeçalho PE).
+   - Otimiza 11 arquétipos PoE2 `1.0` com árvore conectada, suportes taticamente validados e `5/5` ativos no PoB2 real, salvando `.xml`, `.pob.txt` (round-trip exato), `champions_report.json` (com comparação **Antes vs Depois**) e [builds/EXPLICACAO_BUILDS.md](builds/EXPLICACAO_BUILDS.md).
 
 ## Estrutura
-```
-src/      # Código Nim puro (0 deps externas, 0 Python, 0 OpenSSL)
-lua/      # Bootstrap headless do PoB2 (MIT) e bridge auxiliar
-data/     # poe2_nnue.poe2nn, poe2_kb.json, poe2_full_game_db.json, anoints, augments
-builds/   # 5 builds campeãs (.xml + .pob.txt + EXPLICACAO_BUILDS.md)
-tests/    # Suíte automatizada standalone
-```
 
-## Requisitos (Windows 10/11)
-- [Nim 2.4+](https://nim-lang.org/) (`nim` no `PATH`)
-- [Path of Building Community (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) instalado (somente para rodar `stockfish_builder.exe`; o treinador e a inferência não precisam dele).
+- `src/`: `build_study.nim`, `train_poe2_nnue.nim`, `stockfish_builder.nim`, `poe2_ai_advisor.nim`, `pob_lua_host.nim`, `pob_build_xml.nim`, `inflate_pure.nim`, `win32.nim`
+- `lua/`: `pob_headless_wrapper.lua`, `pob_simplegraphic.def.lua`, `stockfish_pob_bridge.lua`
+- `corpus/`: 11 builds de referência PoE2 `1.0` (`.xml` + `.pob.txt`)
+- `data/`: `poe2_full_game_db.json`, `build_study.json`, `poe2_nnue.poe2nn` (`281.096 B`), `poe2_kb.json`, `nnue_stats.json`, `anoints.json`, `augments.json`
+- `builds/`: `ESTUDO_BUILDS.md`, `EXPLICACAO_BUILDS.md`, `champions_report.json` e os 5 pares `.xml` / `.pob.txt`
+- `tests/`: `test_all.nim` (5 testes automatizados)
 
-## Compilar
+## Requisitos
+
+- Windows 10/11 x64 + Nim 2.4+
+- **Path of Building Community (PoE2) `1.0`** instalado localmente (necessário apenas para `build_study.exe` e `stockfish_builder.exe`; `train_poe2_nnue.exe` funciona sem PoB2)
+
+## Como compilar, rodar e testar (PowerShell)
+
 ```powershell
-nim c -d:release --opt:speed --mm:orc --passC:"-O3 -funroll-loops" -o:train_poe2_nnue.exe src\train_poe2_nnue.nim
-nim c -d:release --opt:speed --mm:orc -o:stockfish_builder.exe src\stockfish_builder.nim
-```
+# Compilar binários release (0 warnings / 0 errors)
+nim c -d:release --mm:orc -o:build_study.exe src/build_study.nim
+nim c -d:release --opt:speed --mm:orc --passC:"-O3 -funroll-loops" -o:train_poe2_nnue.exe src/train_poe2_nnue.nim
+nim c -d:release --mm:orc -o:stockfish_builder.exe src/stockfish_builder.nim
 
-## Executar
-```powershell
-# 1. Gerar banco completo + 5 builds campeãs (PoB2 real + poe.ninja)
-.\stockfish_builder.exe --repo-root . --out builds --export-db data\poe2_full_game_db.json --league "Standard" --budget-ex 50 --iters 25
+# 1. Estudar builds existentes em corpus/ (ou gerar corpus de referência com --bootstrap)
+.\build_study.exe --repo-root . --bootstrap
 
-# 2. Treinar / atualizar modelo NNUE P2NN v2 (~6 s, 0% GPU)
+# 2. Treinar NNUE P2NN v2 com os itens e descobertas causais do estudo
 .\train_poe2_nnue.exe --repo-root . --out data
 
-# 3. Rodar testes standalone
-nim c -r --mm:orc tests\test_all.nim
+# 3. Recriar os 5 campeões usando priors estudados + NNUE + poe.ninja (0 GGG)
+.\stockfish_builder.exe --repo-root . --study data/build_study.json --out builds
+
+# 4. Atualizar KB com os campeões recriados
+.\train_poe2_nnue.exe --repo-root . --out data
+
+# 5. Executar suíte standalone (5 testes)
+nim c -r --mm:orc tests/test_all.nim
 ```
 
-## 5 Builds Campeãs Incluídas (`builds/`)
-Veja detalhes completos, suportes ativos no PoB2, nótaveis, camadas defensivas, Anoint PT-BR (3 óleos) e runas em [`builds/EXPLICACAO_BUILDS.md`](builds/EXPLICACAO_BUILDS.md) e [`builds/champions_report.json`](builds/champions_report.json).
+## 5 Campeões Recriados (PoE2 `1.0`, `5/5` suportes ativos em todos)
 
-- `best_damage.{xml,pob.txt}` — Melhor base de dano
-- `best_defense.{xml,pob.txt}` — Melhor defesa
-- `easiest_play.{xml,pob.txt}` — Mais fácil de jogar
-- `best_budget.{xml,pob.txt}` — Melhor custo-benefício (`<= 50 Ex`)
-- `best_overall.{xml,pob.txt}` — Melhor geral
+| Categoria | Classe / Ascendência | Skill | DPS | EHP | MaxHit Fís | Res | Custo (Ex) | Vs baseline do corpus |
+| :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: | :--- |
+| `best_damage` | Warrior / Titan | Sunder | **59.229** | 7.839 | 3.327 | 75/75/75/75 | 269,2 | **+45.599 DPS**, -37,3 Ex |
+| `best_defense` | Witch / Lich | Essence Drain | 3.253 | **18.577** | **8.607** | 75/75/75/75 | 369,4 | **+5.354 EHP**, **+2.494 MaxHit Fís** |
+| `easiest_play` | Mercenary / Witchhunter | Explosive Grenade | 4.761 | 17.316 | 4.175 | 75/75/75/75 | 97,1 | **+688 EHP**, **-231,3 Ex** |
+| `best_budget` | Monk / Invoker | Ice Strike | 8.357 | 7.673 | 2.318 | 75/75/76/35 | **16,6** | **+3.509 DPS**, **-130,4 Ex** |
+| `best_overall` | Monk / Invoker | Ice Strike | 8.357 | 7.673 | 2.318 | 75/75/76/35 | **16,6** | **+3.509 DPS**, **-130,4 Ex** |
+
+- `P2NN v2`: `NNUE_BYTES=281.096`, `KB_ENTRIES=1.138`, `ITEM=95,10% / MAE=6,51`, `PRICE=86,43% / MAE_LOG=0,474`, `INTENT=97,06%` (`901` amostras).
+- Economia `poe.ninja`: liga ativa `Conquerors of Wraeclast` auto-detectada (`53` entradas, `gggEgress=0`).
+- Nota: `best_overall` convergiu com `best_budget` (`Monk/Invoker`) devido ao alto índice DPS×EHP por Exalted (`16,6 Ex`); `Shockwave Totem` reportou `0 DPS` no PoB2 `1.0` headless (limitação conhecida da árvore/cálculo local).
 
 ## Licença
-MIT (com avisos de terceiros em [`LICENSE`](LICENSE)). Não afiliado à Grinding Gear Games.
+
+MIT — veja [LICENSE](LICENSE).

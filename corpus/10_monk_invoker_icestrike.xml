@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Monk" ascendClassName="Invoker" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="CorpusRef" treeVersion="1_0" classId="10" ascendClassId="2" nodes="336,1420,2113,2361,4536,4806,5188,7054,7344,7576,8143,8734,9050,10364,11598,11604,12249,12761,12876,13419,15343,15775,15975,16100,17088,17366,17367,18314,18970,19156,20909,21336,23415,24062,24647,24958,25971,26556,26931,27671,27686,27910,29361,30634,32442,32664,32681,32683,33463,33866,34316,34541,36931,37250,37304,37514,37691,38215,38668,38676,40068,41877,42750,42857,44357,44516,44522,44891,46171,46442,47009,47831,48198,49356,49996,50635,52464,52533,52743,52980,53149,53938,53941,54351,55088,55835,56045,56453,58329,58593,58692,59657,60239,61196,61921,62841,62984,63064,63713,63762,64601,65173,65437" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemIceStrike" skillId="IceStrikePlayer" nameSpec="Ice Strike" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemVolcanicEruptionSupport" skillId="SupportVolcanicEruptionPlayer" nameSpec="Volcanic Eruption" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemDismemberSupportTwo" skillId="SupportDismemberPlayerTwo" nameSpec="Dismember II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemRageSupportThree" skillId="SupportRagePlayerThree" nameSpec="Rage III" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemImpalingBladeSupportThree" skillId="SupportImpalingBladePlayerThree" nameSpec="Impaling Blade III" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Ref Quarterstaff
+Quarterstaff
+Item Level: 82
+Quality: 20
+Implicits: 0
+115% increased Physical Damage
+Adds 28 to 52 Physical Damage
+18% increased Attack Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Ref Crown
+Freebooter Cap
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++34% to Fire Resistance
++34% to Cold Resistance
++26 to Strength
++18% to Chaos Resistance
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Ref Plate
+Slipstrike Vest
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++48 to Spirit
++34% to Fire Resistance
++34% to Lightning Resistance
+78% increased Evasion Rating
++18% to Chaos Resistance
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Ref Grips
+Polished Bracers
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++34% to Cold Resistance
++34% to Lightning Resistance
++26 to Dexterity
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Ref Striders
+Drakeskin Boots
+Item Level: 82
+Quality: 20
+Implicits: 0
+25% increased Movement Speed
++92 to maximum Life
++34% to Fire Resistance
++34% to Cold Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Ref Talisman
+Absent Amulet
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++48 to Spirit
++26 to all Attributes
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Ref Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++34% to Fire Resistance
++34% to Lightning Resistance
++26 to Intelligence
++18% to Chaos Resistance
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Ref Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++34% to Cold Resistance
++34% to Lightning Resistance
++26 to Strength
++18% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Ref Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++34% to Fire Resistance
++34% to Cold Resistance
++34% to Lightning Resistance
++18% to Chaos Resistance
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="4"/>
+			<Slot name="Boots" itemId="5"/>
+			<Slot name="Amulet" itemId="6"/>
+			<Slot name="Ring 1" itemId="7"/>
+			<Slot name="Ring 2" itemId="8"/>
+			<Slot name="Belt" itemId="9"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

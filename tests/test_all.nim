@@ -3,7 +3,64 @@ import std/[unittest, os, osproc, json, strutils]
 import ../src/[poe2_ai_advisor, pob_build_xml]
 
 suite "poe2-stockfish-ai Standalone Suite":
-  test "trains P2NN v2 binary (281096 B) and infers cleanly via poe2_ai_advisor":
+  test "parses PoB2 XML metadata, skills, tree and round-trips .pob.txt export code":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let xml = readFile(repoRoot / "builds" / "best_damage.xml")
+    let code = readFile(repoRoot / "builds" / "best_damage.pob.txt")
+    check isPobXml(xml)
+    let decoded = decodePobExportCode(code)
+    check decoded == xml
+    let meta = parseBuildMetaFromXml(xml)
+    check meta["className"].getStr("").len > 0
+    check meta["ascendClassName"].getStr("").len > 0
+    let data = parseBuildDataXml(xml)
+    check data["skillSets"].len >= 1
+    check data["treeSpecs"].len >= 1
+    check data["treeSpecs"][0]["nodes"].len > 20
+
+  test "runs causal build study ablation engine cleanly in fast offline mode":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let studyExe = repoRoot / "build_study.exe"
+    check fileExists(studyExe)
+
+    let tmpOut = getTempDir() / "poe2_sf_test_study"
+    if dirExists(tmpOut): removeDir(tmpOut)
+    createDir(tmpOut)
+    defer:
+      if dirExists(tmpOut): removeDir(tmpOut)
+
+    let outJson = tmpOut / "study.json"
+    let outMd = tmpOut / "study.md"
+    let cmd = quoteShell(studyExe) &
+              " --repo-root " & quoteShell(repoRoot) &
+              " --corpus " & quoteShell(repoRoot / "corpus") &
+              " --out-json " & quoteShell(outJson) &
+              " --out-md " & quoteShell(outMd) &
+              " --max-builds 3 --fast --offline"
+    let (output, rc) = execCmdEx(cmd)
+    if rc != 0: echo output
+    check rc == 0
+    check "STUDY_DONE" in output
+    check fileExists(outJson)
+    check fileExists(outMd)
+
+    let raw = readFile(outJson)
+    check ("C:" & "\\Users\\") notin raw
+    check ("d:" & "\\projetos\\") notin raw.toLowerAscii()
+    let j = parseJson(raw)
+    check j["gggEgress"].getInt(-1) == 0
+    check j["studiedCount"].getInt(0) == 3
+    check j["learnedPriors"].hasKey("supportEffectiveness")
+    check j["learnedPriors"].hasKey("archetypeBenchmarks")
+    let sb0 = j["studiedBuilds"][0]
+    check sb0["supportAblations"].len >= 1
+    check sb0["slotAblations"].len >= 1
+    check sb0["parsedItems"].len >= 1
+    check sb0["parsedItems"][0]["feat32"].len == AdvFeatDim
+    let md = readFile(outMd)
+    check md.len > 400 and "\\n" notin md
+
+  test "trains P2NN v2 binary (281096 B) using study data and infers cleanly":
     let repoRoot = currentSourcePath().parentDir().parentDir()
     let trainerExe = repoRoot / "train_poe2_nnue.exe"
     check fileExists(trainerExe)
@@ -35,7 +92,7 @@ suite "poe2-stockfish-ai Standalone Suite":
     let ir = evalIntentAndEmb(nnue, "qual o cap de resistencia elemental")
     check ir.intent == 3
 
-  test "generates 5 valid PoB2 champions with relative paths and round-trip export codes":
+  test "recreates 5 valid PoB2 champions using study priors with 5/5 active supports":
     let repoRoot = currentSourcePath().parentDir().parentDir()
     let builderExe = repoRoot / "stockfish_builder.exe"
     check fileExists(builderExe)
@@ -48,6 +105,7 @@ suite "poe2-stockfish-ai Standalone Suite":
 
     let cmd = quoteShell(builderExe) &
               " --repo-root " & quoteShell(repoRoot) &
+              " --study " & quoteShell(repoRoot / "data" / "build_study.json") &
               " --out " & quoteShell(tmpOut) &
               " --export-db " & quoteShell(tmpOut / "db.json") &
               " --offline --budget-ex 50 --iters 5"
@@ -56,14 +114,16 @@ suite "poe2-stockfish-ai Standalone Suite":
     check rc == 0
 
     let repRaw = readFile(tmpOut / "champions_report.json")
-    check "C:\\Users\\" notin repRaw
-    check "d:\\projetos\\" notin repRaw.toLowerAscii()
+    check ("C:" & "\\Users\\") notin repRaw
+    check ("d:" & "\\projetos\\") notin repRaw.toLowerAscii()
     let rep = parseJson(repRaw)
     check rep["gggEgress"].getInt(-1) == 0
+    check rep["studyLoaded"].getBool(false)
     check rep["champions"].len == 5
     for ch in rep["champions"]:
       check ch["valid"].getBool(false)
       check ch["treeConnected"].getBool(false)
+      check ch["activeSupportsPoB"].len == 5
       check ch["fireRes"].getFloat(0.0) >= 75.0
       check ch["coldRes"].getFloat(0.0) >= 75.0
       check ch["lightRes"].getFloat(0.0) >= 75.0
@@ -74,4 +134,21 @@ suite "poe2-stockfish-ai Standalone Suite":
       let xml = readFile(tmpOut / ch["xmlFile"].getStr(""))
       let code = readFile(tmpOut / ch["codeFile"].getStr(""))
       check isPobXml(xml)
-      check isPobXml(decodePobExportCode(code))
+      check decodePobExportCode(code) == xml
+
+  test "keeps published study and champion artifacts free of absolute paths or literal escapes":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    for rel in [
+      "data" / "build_study.json",
+      "builds" / "champions_report.json",
+      "builds" / "ESTUDO_BUILDS.md",
+      "builds" / "EXPLICACAO_BUILDS.md"
+    ]:
+      let txt = readFile(repoRoot / rel)
+      let low = txt.toLowerAscii()
+      check ("c:" & "\\users\\") notin low
+      check ("c:" & "/users/") notin low
+      check ("d:" & "\\projetos\\") notin low
+      check ("d:" & "/projetos/") notin low
+      if rel.endsWith(".md"):
+        check "\\n" notin txt

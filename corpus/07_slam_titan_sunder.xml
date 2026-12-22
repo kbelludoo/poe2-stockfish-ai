@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Warrior" ascendClassName="Titan" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="CorpusRef" treeVersion="1_0" classId="6" ascendClassId="1" nodes="1019,1913,2511,2843,3436,3936,4665,4948,5710,5920,6529,6626,7628,7721,9535,9736,10998,12000,13241,13715,14091,16168,17340,18186,19011,19223,19424,19802,20350,20645,20779,21274,21438,21755,21871,23993,24009,24807,24963,25213,25753,25990,27726,28542,28693,28722,28860,29323,31189,32354,32416,32555,32562,33556,33974,34433,36170,37872,38646,40097,41646,42169,42981,43164,43174,43431,43461,45037,45363,46325,46475,47006,48006,48670,49280,50239,51299,51690,51847,51850,51921,52574,52684,53443,53853,54232,54254,55473,55478,56978,58528,59372,59767,60634,61309,61318,61396,61534,62051,62785,64284,64399,64665" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSunder" skillId="SunderPlayer" nameSpec="Sunder" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConcussiveRunesSupport" skillId="SupportConcussiveRunesPlayer" nameSpec="Concussive Runes" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemDismemberSupportTwo" skillId="SupportDismemberPlayerTwo" nameSpec="Dismember II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemBrambleslamSupport" skillId="SupportBrambleslamPlayer" nameSpec="Brambleslam" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemFistOfKalguurSupport" skillId="SupportFistOfKalguurPlayer" nameSpec="Fist Of Kalguur" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemRageSupportThree" skillId="SupportRagePlayerThree" nameSpec="Rage III" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Ref Two Hand Mace
+Massive Greathammer
+Item Level: 82
+Quality: 20
+Implicits: 0
+155% increased Physical Damage
+Adds 40 to 74 Physical Damage
+21% increased Attack Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Ref Crown
+Imperial Greathelm
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++32 to Strength
++26% to Chaos Resistance
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Ref Plate
+Abyssal Cuirass
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++40% to Fire Resistance
++40% to Lightning Resistance
+92% increased Armour
++26% to Chaos Resistance
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Ref Grips
+Massive Mitts
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Dexterity
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Ref Striders
+Tasalian Greaves
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Ref Talisman
+Absent Amulet
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++32 to all Attributes
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Ref Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Lightning Resistance
++32 to Intelligence
++26% to Chaos Resistance
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Ref Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Strength
++26% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Ref Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++40% to Lightning Resistance
++26% to Chaos Resistance
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="4"/>
+			<Slot name="Boots" itemId="5"/>
+			<Slot name="Amulet" itemId="6"/>
+			<Slot name="Ring 1" itemId="7"/>
+			<Slot name="Ring 2" itemId="8"/>
+			<Slot name="Belt" itemId="9"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

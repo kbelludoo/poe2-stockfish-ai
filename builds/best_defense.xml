@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="90" targetVersion="0_1" className="Sorceress" ascendClassName="Stormweaver" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="7" ascendClassId="1" nodes="143,1755,3025,3472,3823,4456,4627,4739,4776,5314,5501,5936,7246,7432,8616,8821,8867,9426,10192,10398,11679,11736,11873,12882,13359,14363,14543,15618,15885,17044,18086,18651,18845,19125,21560,22290,22314,22439,22821,23907,24655,25618,25829,26682,26905,27785,28195,28256,28975,29009,29391,29502,32404,32427,33254,35387,36293,36302,36782,37279,38578,39204,41159,41573,41669,41965,41972,42127,42680,42818,44372,44405,44455,45522,45885,46819,48821,49512,50150,51184,53975,55104,55250,55572,55708,55909,56640,56649,57397,57626,57710,57791,59362,60230,60515,60878,61338,62677,62844,62914,63863,64789,65413" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="229,517,869,1433,1823,1878,2254,2606,2995,3025,3332,3414,3894,4061,4748,4931,6006,7424,7554,8382,8616,9642,10452,11679,13307,13359,13537,14328,14543,14575,14666,15194,15408,15782,15885,17973,18959,19006,21404,21606,22691,23039,25303,25363,25594,25893,26614,27491,27674,28431,29148,29432,29695,30346,31238,31943,32964,33141,33570,34006,34030,34531,34617,34840,36507,36696,36746,36994,38105,39037,39241,39461,40377,40691,42045,42825,43736,44082,44098,44213,44299,44344,44871,45885,46275,46318,46628,46819,47284,47441,49455,49512,51169,54453,54521,54632,56956,57710,58751,58789,58932,61042,61863" masteryEffects="">
 			<Sockets/>
 		</Spec>
 	</Tree>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
 		<SkillSet id="1" title="Main">
 			<Skill enabled="true" mainActiveSkill="1" label="Stockfish Main">
-				<Gem gemId="Metadata/Items/Gems/SkillGemSpark" skillId="SparkPlayer" nameSpec="Spark" level="20" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemEssenceDrain" skillId="EssenceDrainPlayer" nameSpec="Essence Drain" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemSpellEchoSupport" skillId="SupportSpellEchoPlayer" nameSpec="Spell Echo" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemEmpoweredSparksSupport" skillId="SupportEmpoweredSparksPlayer" nameSpec="Charged Sparks" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemSwiftAfflictionSupportTwo" skillId="SupportSwiftAfflictionPlayerTwo" nameSpec="Swift Affliction II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
@@ -27,8 +27,8 @@ Item Level: 82
 Quality: 20
 Implicits: 0
 +4 to Level of all Spell Skills
-112% increased Spell Damage
-28% increased Cast Speed
+114% increased Spell Damage
+30% increased Cast Speed
 		</Item>
 		<Item id="2">
 Rarity: RARE
@@ -37,7 +37,7 @@ Tasalian Focus
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Energy Shield
++144 to maximum Energy Shield
 +42% to Fire Resistance
 +42% to Cold Resistance
 +2 to Level of all Spell Skills
@@ -49,11 +49,11 @@ Ancestral Tiara
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++144 to maximum Life
 +42% to Fire Resistance
 +42% to Cold Resistance
 +34 to Strength
-+28% to Chaos Resistance
++36% to Chaos Resistance
 		</Item>
 		<Item id="4">
 Rarity: RARE
@@ -62,12 +62,13 @@ Feathered Raiment
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
-+58 to Spirit
++144 to maximum Life
++62 to Spirit
 +42% to Fire Resistance
 +42% to Lightning Resistance
-100% increased Energy Shield
-+28% to Chaos Resistance
+104% increased Energy Shield
++36% to Chaos Resistance
+Regenerate 25 Life per second
 		</Item>
 		<Item id="5">
 Rarity: RARE
@@ -76,7 +77,7 @@ Sirenscale Gloves
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++144 to maximum Life
 +42% to Cold Resistance
 +42% to Lightning Resistance
 +34 to Dexterity
@@ -89,7 +90,7 @@ Item Level: 82
 Quality: 20
 Implicits: 0
 30% increased Movement Speed
-+118 to maximum Life
++144 to maximum Life
 +42% to Fire Resistance
 +42% to Cold Resistance
 		</Item>
@@ -100,8 +101,8 @@ Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
-+58 to Spirit
++144 to maximum Life
++62 to Spirit
 +34 to all Attributes
 +3 to Level of all Spell Skills
 		</Item>
@@ -112,11 +113,11 @@ Biostatic Ring
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++144 to maximum Life
 +42% to Fire Resistance
 +42% to Lightning Resistance
 +34 to Intelligence
-+28% to Chaos Resistance
++36% to Chaos Resistance
 		</Item>
 		<Item id="9">
 Rarity: RARE
@@ -125,11 +126,11 @@ Biostatic Ring
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++144 to maximum Life
 +42% to Cold Resistance
 +42% to Lightning Resistance
 +34 to Strength
-+28% to Chaos Resistance
++36% to Chaos Resistance
 		</Item>
 		<Item id="10">
 Rarity: RARE
@@ -138,11 +139,12 @@ Fine Belt
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++144 to maximum Life
 +42% to Fire Resistance
 +42% to Cold Resistance
 +42% to Lightning Resistance
-+28% to Chaos Resistance
++36% to Chaos Resistance
+Regenerate 20 Life per second
 		</Item>
 		<ItemSet id="1">
 			<Slot name="Weapon 1" itemId="1"/>

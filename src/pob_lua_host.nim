@@ -289,7 +289,7 @@ proc bootPobLuaHost*(h: var PobLuaHost, pobDir, repoRoot: string): bool =
   h.fnOpenLibs(h.L)
   h.loaded = true
 
-  let luaDir = repoRoot / "lua"
+  let luaDir = absolutePath(repoRoot) / "lua"
   let wrapperPath = luaDir / "pob_headless_wrapper.lua"
   let defPath = luaDir / "pob_simplegraphic.def.lua"
   if not fileExists(wrapperPath) or not fileExists(defPath):
@@ -332,13 +332,14 @@ proc loadCustomLuaScript*(h: var PobLuaHost, scriptPath: string): bool =
   if not h.booted or h.L == nil:
     h.lastError = "POB2_MISSING"
     return false
-  if not fileExists(scriptPath):
-    h.lastError = "Script Lua nao encontrado: " & scriptPath
+  let absScript = absolutePath(scriptPath)
+  if not fileExists(absScript):
+    h.lastError = "Script Lua nao encontrado: " & absScript
     return false
   let prevCwd = getCurrentDir()
   try:
     setCurrentDir(h.programPath)
-    if not h.execFileInLua(scriptPath): return false
+    if not h.execFileInLua(absScript): return false
   finally:
     try: setCurrentDir(prevCwd) except CatchableError: discard
   true

@@ -2,7 +2,7 @@
 <PathOfBuilding2>
 	<Build level="90" targetVersion="0_1" className="Warrior" ascendClassName="Titan" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="1" nodes="1170,3859,3936,3949,3980,3988,4331,4882,5660,5710,5800,6153,6923,9417,9918,10362,10474,10671,12000,12418,13171,13839,14511,15247,16725,16845,17112,18073,18207,18505,19011,19424,19674,20645,21070,21387,22975,24438,24807,25823,26070,26092,26176,27296,27373,27418,29323,29573,30115,30123,30780,33556,34210,36027,38130,38172,39598,40292,40415,41010,41126,41493,43149,43164,43507,43650,44952,45075,45090,45363,46325,46748,48014,49642,50561,51206,51690,51903,52348,52392,53261,53386,53443,53719,54811,54999,55058,55473,57388,57703,58117,58528,59777,60568,60634,62216,63114,63790,64284,64443,64900,64939,65287" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="1" nodes="526,1200,2645,3936,3949,3980,3988,4331,5710,5800,6153,6544,6923,10362,10671,11275,11984,12000,12418,13893,14511,15247,16725,16845,17112,17138,17791,18073,18207,18353,18505,19011,19424,19674,20496,20645,21070,21387,22975,24807,26070,26092,26176,27296,27373,27418,27687,29323,30115,30123,30371,30780,33452,33556,34210,35048,36027,38130,39598,40292,41493,42390,42762,43149,43164,43507,43650,44952,45075,45090,45363,46325,48014,50561,51369,51690,51903,52298,52392,52796,53261,53308,53386,53443,53719,54811,54999,55058,55473,56061,57388,57703,58197,58528,59777,59785,60634,62216,63114,63790,64284,64900,64939" masteryEffects="">
 			<Sockets/>
 		</Spec>
 	</Tree>
@@ -12,9 +12,9 @@
 				<Gem gemId="Metadata/Items/Gems/SkillGemSunder" skillId="SunderPlayer" nameSpec="Sunder" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemBrambleslamSupport" skillId="SupportBrambleslamPlayer" nameSpec="Brambleslam" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemFistOfKalguurSupport" skillId="SupportFistOfKalguurPlayer" nameSpec="Fist Of Kalguur" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemRageSupportThree" skillId="SupportRagePlayerThree" nameSpec="Rage III" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemConcussiveRunesSupport" skillId="SupportConcussiveRunesPlayer" nameSpec="Concussive Runes" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemJaggedGroundSupport" skillId="SupportJaggedGroundPlayer" nameSpec="Jagged Ground" level="1" quality="20" enabled="true" count="1"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
@@ -26,9 +26,10 @@ Massive Greathammer
 Item Level: 82
 Quality: 20
 Implicits: 0
-165% increased Physical Damage
-Adds 42 to 78 Physical Damage
+172% increased Physical Damage
+Adds 44 to 82 Physical Damage
 24% increased Attack Speed
+44% increased Critical Hit Chance
 		</Item>
 		<Item id="2">
 Rarity: RARE
@@ -37,11 +38,11 @@ Imperial Greathelm
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++122 to maximum Life
 +42% to Fire Resistance
 +42% to Cold Resistance
 +34 to Strength
-+28% to Chaos Resistance
++30% to Chaos Resistance
 		</Item>
 		<Item id="3">
 Rarity: RARE
@@ -50,12 +51,12 @@ Abyssal Cuirass
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
-+58 to Spirit
++122 to maximum Life
++62 to Spirit
 +42% to Fire Resistance
 +42% to Lightning Resistance
-100% increased Armour
-+28% to Chaos Resistance
+112% increased Armour
++30% to Chaos Resistance
 		</Item>
 		<Item id="4">
 Rarity: RARE
@@ -64,10 +65,11 @@ Massive Mitts
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++122 to maximum Life
 +42% to Cold Resistance
 +42% to Lightning Resistance
 +34 to Dexterity
+12% increased Attack Speed
 		</Item>
 		<Item id="5">
 Rarity: RARE
@@ -77,7 +79,7 @@ Item Level: 82
 Quality: 20
 Implicits: 0
 30% increased Movement Speed
-+118 to maximum Life
++122 to maximum Life
 +42% to Fire Resistance
 +42% to Cold Resistance
 		</Item>
@@ -88,9 +90,10 @@ Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
-+58 to Spirit
++122 to maximum Life
++62 to Spirit
 +34 to all Attributes
+22% increased Critical Damage Bonus
 		</Item>
 		<Item id="7">
 Rarity: RARE
@@ -99,11 +102,11 @@ Biostatic Ring
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++122 to maximum Life
 +42% to Fire Resistance
 +42% to Lightning Resistance
 +34 to Intelligence
-+28% to Chaos Resistance
++30% to Chaos Resistance
 		</Item>
 		<Item id="8">
 Rarity: RARE
@@ -112,11 +115,11 @@ Biostatic Ring
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++122 to maximum Life
 +42% to Cold Resistance
 +42% to Lightning Resistance
 +34 to Strength
-+28% to Chaos Resistance
++30% to Chaos Resistance
 		</Item>
 		<Item id="9">
 Rarity: RARE
@@ -125,11 +128,11 @@ Fine Belt
 Item Level: 82
 Quality: 20
 Implicits: 0
-+118 to maximum Life
++122 to maximum Life
 +42% to Fire Resistance
 +42% to Cold Resistance
 +42% to Lightning Resistance
-+28% to Chaos Resistance
++30% to Chaos Resistance
 		</Item>
 		<ItemSet id="1">
 			<Slot name="Weapon 1" itemId="1"/>

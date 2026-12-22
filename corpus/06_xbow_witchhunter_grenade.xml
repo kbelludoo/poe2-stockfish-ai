@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Mercenary" ascendClassName="Witchhunter" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="CorpusRef" treeVersion="1_0" classId="9" ascendClassId="2" nodes="1019,2455,2511,2843,3436,3704,4525,4716,6626,6935,7628,8092,8789,9535,9736,10423,10998,11311,11916,13081,14205,14926,16744,17118,17340,18115,18923,19223,19802,20779,20830,21274,21438,21755,21871,24009,24367,24748,24963,25172,25213,25753,25990,28101,28370,28693,28722,28876,31189,32354,32555,32562,32932,33974,34061,34433,34501,36170,37078,37872,38057,38601,38779,38814,40097,40341,41210,41646,42169,43431,43461,43578,43867,44605,44836,45037,46475,47150,48588,48670,48856,49280,50239,50609,51299,51847,51850,52274,53853,54254,56910,56978,59028,59779,59915,61309,61318,61396,61897,62051,63182,64326,64665" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemExplosiveGrenade" skillId="ExplosiveGrenadePlayer" nameSpec="Explosive Grenade" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemForkSupport" skillId="SupportForkPlayer" nameSpec="Fork" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemDismemberSupportTwo" skillId="SupportDismemberPlayerTwo" nameSpec="Dismember II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemArmourExplosionSupport" skillId="SupportArmourExplosionPlayer" nameSpec="Armour Explosion" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemGougeSupport" skillId="SupportGougePlayer" nameSpec="Gouge" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Ref Crossbow
+Gemini Crossbow
+Item Level: 82
+Quality: 20
+Implicits: 0
+155% increased Physical Damage
+Adds 40 to 74 Physical Damage
+21% increased Attack Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Ref Crown
+Freebooter Cap
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++32 to Strength
++26% to Chaos Resistance
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Ref Plate
+Slipstrike Vest
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++40% to Fire Resistance
++40% to Lightning Resistance
+92% increased Evasion Rating
++26% to Chaos Resistance
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Ref Grips
+Polished Bracers
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Dexterity
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Ref Striders
+Drakeskin Boots
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Ref Talisman
+Absent Amulet
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++32 to all Attributes
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Ref Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Lightning Resistance
++32 to Intelligence
++26% to Chaos Resistance
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Ref Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Strength
++26% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Ref Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++40% to Lightning Resistance
++26% to Chaos Resistance
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="4"/>
+			<Slot name="Boots" itemId="5"/>
+			<Slot name="Amulet" itemId="6"/>
+			<Slot name="Ring 1" itemId="7"/>
+			<Slot name="Ring 2" itemId="8"/>
+			<Slot name="Belt" itemId="9"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

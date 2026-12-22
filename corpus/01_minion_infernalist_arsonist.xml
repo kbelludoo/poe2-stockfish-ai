@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="CorpusRef" treeVersion="1_0" classId="1" ascendClassId="1" nodes="517,2254,3203,3443,3472,4456,4748,4776,5501,7793,8397,8616,8854,8908,9642,10320,10398,10881,11838,13174,13711,14033,14363,14543,14548,14666,14739,15358,15408,15618,15885,17394,17672,17973,18086,18348,19482,22290,22691,22783,23880,24165,24655,25557,25594,25893,26682,28464,28573,29240,29502,29695,29763,30346,30562,31644,32404,32427,33112,34006,34030,34058,34553,35896,36286,36302,36450,36507,36564,36746,38732,39423,40691,40783,41130,41573,41905,42077,42127,43736,44255,44871,46644,46819,47155,47307,47441,47635,49088,49235,49512,51169,53207,54632,55180,55668,56914,56956,57710,59541,61338,62844,63545" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" skillId="SummonSkeletalArsonistsPlayer" nameSpec="Skeletal Arsonist" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemCrazedMinionsSupport" skillId="SupportCrazedMinionsPlayer" nameSpec="Crazed Minions" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemHulkingMinionsSupport" skillId="SupportHulkingMinionsPlayer" nameSpec="Hulking Minions" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionInstabilitySupport" skillId="SupportMinionInstabilityPlayer" nameSpec="Minion Instability" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" skillId="SupportFeedingFrenzyPlayerTwo" nameSpec="Feeding Frenzy II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMasterySupport" skillId="SupportMinionMasteryPlayer" nameSpec="Minion Mastery" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Ref Sceptre
+Hallowed Sceptre
+Item Level: 82
+Quality: 20
+Implicits: 0
++58 to Spirit
++4 to Level of all Minion Skills
+Allies in your Presence deal 76% increased Damage
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Ref Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Energy Shield
++40% to Fire Resistance
++40% to Cold Resistance
++58 to Spirit
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Ref Crown
+Ancestral Tiara
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++32 to Strength
++26% to Chaos Resistance
++2 to Level of all Minion Skills
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Ref Plate
+Feathered Raiment
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++40% to Fire Resistance
++40% to Lightning Resistance
+87% increased Energy Shield
++26% to Chaos Resistance
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Ref Grips
+Sirenscale Gloves
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Dexterity
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Ref Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Ref Talisman
+Absent Amulet
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++32 to all Attributes
++3 to Level of all Minion Skills
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Ref Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Lightning Resistance
++32 to Intelligence
++26% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Ref Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Strength
++26% to Chaos Resistance
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Ref Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++40% to Lightning Resistance
++26% to Chaos Resistance
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

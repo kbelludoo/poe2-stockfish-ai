@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="CorpusRef" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,1755,1823,2254,2516,2995,3472,3492,3823,3894,4456,4739,4748,4776,5501,7424,8382,8616,9642,10192,10398,11679,12367,13307,13359,13537,14363,14543,14666,15618,15885,17044,17973,18086,18845,19112,19125,21560,22290,22314,22691,22821,23907,24655,25829,25893,26614,26682,27491,28431,29502,29695,31943,32404,32427,33141,33254,33570,35387,36302,36358,36507,36696,36746,36994,39241,40691,41573,41965,42045,42127,42680,43736,44299,44344,44372,45522,45885,46275,46819,47307,48821,49455,49512,51169,51184,53975,54521,54632,55104,55909,56640,56956,57710,57791,58789,58932,60230,60878,61042,61338,61863,62844" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemEssenceDrain" skillId="EssenceDrainPlayer" nameSpec="Essence Drain" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemSwiftAfflictionSupportTwo" skillId="SupportSwiftAfflictionPlayerTwo" nameSpec="Swift Affliction II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Ref Wand
+Dueling Wand
+Item Level: 82
+Quality: 20
+Implicits: 0
++4 to Level of all Spell Skills
+93% increased Spell Damage
+23% increased Cast Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Ref Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Energy Shield
++40% to Fire Resistance
++40% to Cold Resistance
++2 to Level of all Spell Skills
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Ref Crown
+Ancestral Tiara
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++32 to Strength
++26% to Chaos Resistance
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Ref Plate
+Feathered Raiment
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++40% to Fire Resistance
++40% to Lightning Resistance
+87% increased Energy Shield
++26% to Chaos Resistance
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Ref Grips
+Sirenscale Gloves
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Dexterity
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Ref Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Ref Talisman
+Absent Amulet
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++58 to Spirit
++32 to all Attributes
++3 to Level of all Spell Skills
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Ref Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Lightning Resistance
++32 to Intelligence
++26% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Ref Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Strength
++26% to Chaos Resistance
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Ref Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Fire Resistance
++40% to Cold Resistance
++40% to Lightning Resistance
++26% to Chaos Resistance
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>
