@@ -1,0 +1,1151 @@
+{
+  "engine": "stockfish-poe2-nim",
+  "treeVersion": "1_0",
+  "league": "Standard",
+  "budgetEx": 50.0,
+  "offline": false,
+  "ninjaLoaded": true,
+  "ninjaEntries": 15,
+  "ninjaNote": "",
+  "nnueLoaded": true,
+  "gggEgress": 0,
+  "catalogCounts": {
+    "classes": 10,
+    "nodes": 5422,
+    "activeSkills": 586,
+    "supportGems": 657,
+    "bases": 1376,
+    "uniques": 404
+  },
+  "evalsTotal": 109,
+  "validCandidates": 105,
+  "elapsedS": 54.574,
+  "evalMeanMs": 359.97,
+  "evalP99Ms": 923.55,
+  "evalMaxMs": 991.51,
+  "champions": [
+    {
+      "key": "best_damage",
+      "label": "Melhor Base de Dano",
+      "archetype": "melee_warrior",
+      "className": "Warrior",
+      "ascendClassName": "Titan",
+      "level": 90,
+      "mainSkill": "Sunder",
+      "supports": [
+        "Close Combat II",
+        "Concentrated Area",
+        "Rage III",
+        "Concussive Runes",
+        "Jagged Ground"
+      ],
+      "activeSupportsPoB": [
+        "Close Combat II",
+        "Concentrated Area",
+        "Rage III",
+        "Concussive Runes",
+        "Jagged Ground"
+      ],
+      "treePoints": 103,
+      "treeConnected": true,
+      "gearTier": "endgame",
+      "effectiveDps": 43899.4,
+      "dpsSource": "player",
+      "playerDps": 43899.4,
+      "minionDps": 0.0,
+      "activeMinions": 0,
+      "averageDamage": 43899.4,
+      "speed": 0.7,
+      "critChance": 5.0,
+      "critMultiplier": 2.84,
+      "totalEhp": 7683.0,
+      "life": 2818.0,
+      "es": 0.0,
+      "armour": 5265.0,
+      "evasion": 7.0,
+      "physDmgReduction": 35.0,
+      "evadeChance": 0.0,
+      "lifeRegen": 16.2,
+      "esRecharge": 0.0,
+      "blockChance": 0.0,
+      "maxHitPhys": 3271.0,
+      "maxHitFire": 10064.0,
+      "maxHitCold": 10064.0,
+      "maxHitLight": 10064.0,
+      "maxHitChaos": 11272.0,
+      "fireRes": 75.0,
+      "coldRes": 75.0,
+      "lightRes": 75.0,
+      "chaosRes": 75.0,
+      "spirit": 216.0,
+      "spiritUnreserved": 216.0,
+      "easeScore": 67.6,
+      "totalCostEx": 401.0,
+      "valid": true,
+      "xmlFile": "best_damage.xml",
+      "codeFile": "best_damage.pob.txt",
+      "exportCodeLen": 2004,
+      "topNotables": [
+        {
+          "name": "Rongokurai's Grace",
+          "ascendancy": "",
+          "sd": [
+            "50% more Armour from Equipped Boots while you have a Totem",
+            "Hits against you have 50% reduced Critical Damage Bonus while you have a Totem",
+            "25% of Armour also applies to Elemental Damage while you have a Totem"
+          ]
+        },
+        {
+          "name": "Ngamahu's Scorching",
+          "ascendancy": "",
+          "sd": [
+            "Totems have 20% additional Physical Damage Reduction",
+            "50% reduced duration of Ignites inflicted on you while you have a Totem",
+            "Gain 10% of Damage as Extra Fire Damage while you have a Totem"
+          ]
+        },
+        {
+          "name": "Smash",
+          "ascendancy": "",
+          "sd": [
+            "20% increased Melee Damage",
+            "40% increased Melee Damage against Heavy Stunned enemies"
+          ]
+        },
+        {
+          "name": "Overwhelming Strike",
+          "ascendancy": "",
+          "sd": [
+            "25% increased Critical Damage Bonus for Attack Damage",
+            "30% more Stun Buildup with Critical Hits"
+          ]
+        },
+        {
+          "name": "Crushing Verdict",
+          "ascendancy": "",
+          "sd": [
+            "5% reduced Attack Speed",
+            "30% increased Stun Buildup",
+            "50% increased Attack Damage"
+          ]
+        },
+        {
+          "name": "Singular Purpose",
+          "ascendancy": "",
+          "sd": [
+            "5% reduced Attack Speed",
+            "20% increased Stun Buildup",
+            "40% increased Damage with Two Handed Weapons"
+          ]
+        }
+      ],
+      "recommendedAnoint": {
+        "notable": "Last Stand",
+        "sd": [
+          "25% increased Attack Damage if you have been Heavy Stunned Recently",
+          "25% increased Attack Damage while you have no Life Flask uses left",
+          "25% increased Attack Damage while Surrounded",
+          "25% increased Attack Damage while on Low Life"
+        ],
+        "oilsPt": [
+          "Paranoia Líquida",
+          "Medo Líquido Concentrado",
+          "Medo Líquido Concentrado"
+        ]
+      },
+      "recommendedAugments": [
+        {
+          "name": "Greater Iron Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+        },
+        {
+          "name": "Desert Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Fire Damage; [Wand/Staff] Gain #% of Damage as Extra Fire Damage; [Helmet/Body Armour/Boots] #% to Fire Resistance"
+        },
+        {
+          "name": "Glacial Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Cold Damage; [Wand/Staff] Gain #% of Damage as Extra Cold Damage; [Helmet/Body Armour/Boots] #% to Cold Resistance"
+        }
+      ],
+      "explanationPt": "### Melhor Base de Dano — Warrior / Titan (`Sunder`)\n\n- **Por que venceu:** Venceu em **Base de Dano** por atingir o maior DPS real validado no PoB2 (43899 DPS) mantendo piso de sobrevivência e resistências elementais travadas em 75%.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `43899` · Velocidade `0.70/s` · Crítico `5.0%` (`284%` multi) · **DPS efetivo `43899.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Concentrated Area, Rage III, Concussive Runes, Jagged Ground.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Rongokurai's Grace (50% more Armour from Equipped Boots while you have a Totem); Ngamahu's Scorching (Totems have 20% additional Physical Damage Reduction); Smash (20% increased Melee Damage); Overwhelming Strike (25% increased Critical Damage Bonus for Attack Damage); Crushing Verdict (5% reduced Attack Speed); Singular Purpose (5% reduced Attack Speed).\n- **Arquitetura Defensiva:** Vida `2818` · ES `0` · Armour `5265` (DR Fís. `35%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `16/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3271/10064/10064/10064/11272`.\n- **Anoint recomendado no Amuleto:** **Last Stand** (Paranoia Líquida + Medo Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`401.0 Ex`**.\n",
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "name": "Stockfish Two Hand Mace",
+          "base": "Massive Greathammer",
+          "isUnique": false,
+          "costEx": 110.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Helmet",
+          "name": "Stockfish Crown",
+          "base": "Imperial Greathelm",
+          "isUnique": false,
+          "costEx": 25.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Body Armour",
+          "name": "Stockfish Plate",
+          "base": "Abyssal Cuirass",
+          "isUnique": false,
+          "costEx": 31.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Gloves",
+          "name": "Stockfish Grips",
+          "base": "Massive Mitts",
+          "isUnique": false,
+          "costEx": 9.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Boots",
+          "name": "Stockfish Striders",
+          "base": "Tasalian Greaves",
+          "isUnique": false,
+          "costEx": 26.9,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Amulet",
+          "name": "Stockfish Talisman",
+          "base": "Absent Amulet",
+          "isUnique": false,
+          "costEx": 108.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 1",
+          "name": "Stockfish Band I",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 2",
+          "name": "Stockfish Band II",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Belt",
+          "name": "Stockfish Cord",
+          "base": "Fine Belt",
+          "isUnique": false,
+          "costEx": 26.0,
+          "costSource": "P2NN-v2"
+        }
+      ]
+    },
+    {
+      "key": "best_defense",
+      "label": "Melhor Defesa",
+      "archetype": "spell_sorc",
+      "className": "Sorceress",
+      "ascendClassName": "Stormweaver",
+      "level": 90,
+      "mainSkill": "Spark",
+      "supports": [
+        "Considered Casting",
+        "Controlled Destruction",
+        "Spell Echo",
+        "Living Lightning II",
+        "Charged Sparks"
+      ],
+      "activeSupportsPoB": [
+        "Considered Casting",
+        "Controlled Destruction",
+        "Living Lightning II"
+      ],
+      "treePoints": 103,
+      "treeConnected": true,
+      "gearTier": "endgame",
+      "effectiveDps": 7198.7,
+      "dpsSource": "player",
+      "playerDps": 7198.7,
+      "minionDps": 0.0,
+      "activeMinions": 0,
+      "averageDamage": 3817.5,
+      "speed": 1.89,
+      "critChance": 0.0,
+      "critMultiplier": 0.0,
+      "totalEhp": 8563.4,
+      "life": 2413.0,
+      "es": 914.0,
+      "armour": 0.0,
+      "evasion": 7.0,
+      "physDmgReduction": 0.0,
+      "evadeChance": 0.0,
+      "lifeRegen": 0.0,
+      "esRecharge": 114.3,
+      "blockChance": 0.0,
+      "maxHitPhys": 3930.0,
+      "maxHitFire": 14037.0,
+      "maxHitCold": 14037.0,
+      "maxHitLight": 14037.0,
+      "maxHitChaos": 13893.0,
+      "fireRes": 75.0,
+      "coldRes": 75.0,
+      "lightRes": 75.0,
+      "chaosRes": 75.0,
+      "spirit": 216.0,
+      "spiritUnreserved": 216.0,
+      "easeScore": 68.7,
+      "totalCostEx": 369.8,
+      "valid": true,
+      "xmlFile": "best_defense.xml",
+      "codeFile": "best_defense.pob.txt",
+      "exportCodeLen": 2056,
+      "topNotables": [
+        {
+          "name": "Glaciation",
+          "ascendancy": "",
+          "sd": [
+            "Gain 6% of Elemental Damage as Extra Cold Damage",
+            "Damage Penetrates 18% Cold Resistance"
+          ]
+        },
+        {
+          "name": "Electric Amplification",
+          "ascendancy": "",
+          "sd": [
+            "Gain 6% of Elemental Damage as Extra Lightning Damage",
+            "Damage Penetrates 18% Lightning Resistance"
+          ]
+        },
+        {
+          "name": "Breath of Ice",
+          "ascendancy": "",
+          "sd": [
+            "Damage Penetrates 15% Cold Resistance",
+            "+10 to Intelligence"
+          ]
+        },
+        {
+          "name": "Breath of Fire",
+          "ascendancy": "",
+          "sd": [
+            "Damage Penetrates 15% Fire Resistance",
+            "+10 to Strength"
+          ]
+        },
+        {
+          "name": "Breath of Lightning",
+          "ascendancy": "",
+          "sd": [
+            "Damage Penetrates 15% Lightning Resistance",
+            "+10 to Dexterity"
+          ]
+        },
+        {
+          "name": "Elemental Force",
+          "ascendancy": "",
+          "sd": [
+            "+3% to all Elemental Resistances",
+            "20% increased Elemental Damage"
+          ]
+        }
+      ],
+      "recommendedAnoint": {
+        "notable": "Tawhoa's Cultivation",
+        "sd": [
+          "Regenerate 1% of maximum Life per second while you have a Totem",
+          "+1% to Maximum Elemental Resistances while you have a Totem",
+          "+10% to Cold Resistance while you have a Totem",
+          "+10% to Fire Resistance while you have a Totem",
+          "+10% to Lightning Resistance while you have a Totem"
+        ],
+        "oilsPt": [
+          "Inveja Líquida",
+          "Medo Líquido Concentrado",
+          "Paranoia Líquida"
+        ]
+      },
+      "recommendedAugments": [
+        {
+          "name": "Body Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Leeches #% of Physical Damage as Life; [Wand/Staff] # to maximum Energy Shield; [Helmet/Body Armour/Boots] # to maximum Life"
+        },
+        {
+          "name": "Desert Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Fire Damage; [Wand/Staff] Gain #% of Damage as Extra Fire Damage; [Helmet/Body Armour/Boots] #% to Fire Resistance"
+        },
+        {
+          "name": "Glacial Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Cold Damage; [Wand/Staff] Gain #% of Damage as Extra Cold Damage; [Helmet/Body Armour/Boots] #% to Cold Resistance"
+        }
+      ],
+      "explanationPt": "### Melhor Defesa — Sorceress / Stormweaver (`Spark`)\n\n- **Por que venceu:** Venceu em **Defesa** por maximizar EHP (8563), Max Hit físico (3930) e elemental (14037) com resistências fechadas.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `3818` · Velocidade `1.89/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `7198.7`** (fonte: `player`).\n- **Suportes ativos (3/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Glaciation (Gain 6% of Elemental Damage as Extra Cold Damage); Electric Amplification (Gain 6% of Elemental Damage as Extra Lightning Damage); Breath of Ice (Damage Penetrates 15% Cold Resistance); Breath of Fire (Damage Penetrates 15% Fire Resistance); Breath of Lightning (Damage Penetrates 15% Lightning Resistance); Elemental Force (+3% to all Elemental Resistances).\n- **Arquitetura Defensiva:** Vida `2413` · ES `914` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3930/14037/14037/14037/13893`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`369.8 Ex`**.\n",
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "name": "Stockfish Wand",
+          "base": "Dueling Wand",
+          "isUnique": false,
+          "costEx": 15.3,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Weapon 2",
+          "name": "Stockfish Focus",
+          "base": "Tasalian Focus",
+          "isUnique": false,
+          "costEx": 32.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Helmet",
+          "name": "Stockfish Crown",
+          "base": "Ancestral Tiara",
+          "isUnique": false,
+          "costEx": 25.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Body Armour",
+          "name": "Stockfish Plate",
+          "base": "Feathered Raiment",
+          "isUnique": false,
+          "costEx": 31.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Gloves",
+          "name": "Stockfish Grips",
+          "base": "Sirenscale Gloves",
+          "isUnique": false,
+          "costEx": 9.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Boots",
+          "name": "Stockfish Striders",
+          "base": "Sekhema Sandals",
+          "isUnique": false,
+          "costEx": 26.9,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Amulet",
+          "name": "Stockfish Talisman",
+          "base": "Absent Amulet",
+          "isUnique": false,
+          "costEx": 140.0,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 1",
+          "name": "Stockfish Band I",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 2",
+          "name": "Stockfish Band II",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Belt",
+          "name": "Stockfish Cord",
+          "base": "Fine Belt",
+          "isUnique": false,
+          "costEx": 26.0,
+          "costSource": "P2NN-v2"
+        }
+      ]
+    },
+    {
+      "key": "easiest_play",
+      "label": "Mais Facil de Jogar",
+      "archetype": "bow_ranger",
+      "className": "Ranger",
+      "ascendClassName": "Deadeye",
+      "level": 90,
+      "mainSkill": "Lightning Arrow",
+      "supports": [
+        "Elemental Focus",
+        "Living Lightning II",
+        "Concentrated Area",
+        "Fork",
+        "Dismember II"
+      ],
+      "activeSupportsPoB": [
+        "Elemental Focus",
+        "Living Lightning II",
+        "Concentrated Area",
+        "Fork",
+        "Dismember II"
+      ],
+      "treePoints": 103,
+      "treeConnected": true,
+      "gearTier": "endgame",
+      "effectiveDps": 3434.8,
+      "dpsSource": "player",
+      "playerDps": 3434.8,
+      "minionDps": 0.0,
+      "activeMinions": 0,
+      "averageDamage": 2216.6,
+      "speed": 1.55,
+      "critChance": 5.0,
+      "critMultiplier": 2.0,
+      "totalEhp": 17601.1,
+      "life": 2516.0,
+      "es": 0.0,
+      "armour": 0.0,
+      "evasion": 12305.0,
+      "physDmgReduction": 0.0,
+      "evadeChance": 56.0,
+      "lifeRegen": 0.0,
+      "esRecharge": 0.0,
+      "blockChance": 0.0,
+      "maxHitPhys": 2516.0,
+      "maxHitFire": 8986.0,
+      "maxHitCold": 8986.0,
+      "maxHitLight": 8986.0,
+      "maxHitChaos": 10064.0,
+      "fireRes": 75.0,
+      "coldRes": 75.0,
+      "lightRes": 75.0,
+      "chaosRes": 75.0,
+      "spirit": 216.0,
+      "spiritUnreserved": 216.0,
+      "easeScore": 82.7,
+      "totalCostEx": 411.6,
+      "valid": true,
+      "xmlFile": "easiest_play.xml",
+      "codeFile": "easiest_play.pob.txt",
+      "exportCodeLen": 2067,
+      "topNotables": [
+        {
+          "name": "First Teachings of the Keeper",
+          "ascendancy": "",
+          "sd": [
+            "+5% to Fire Resistance",
+            "+5% to Chaos Resistance",
+            "Gain Deflection Rating equal to 8% of Evasion Rating",
+            "10% faster start of Energy Shield Recharge"
+          ]
+        },
+        {
+          "name": "Storm Swell",
+          "ascendancy": "",
+          "sd": [
+            "Damage Penetrates 15% Cold Resistance",
+            "Damage Penetrates 8% Lightning Resistance"
+          ]
+        },
+        {
+          "name": "Storm Surge",
+          "ascendancy": "",
+          "sd": [
+            "Damage Penetrates 8% Cold Resistance",
+            "Damage Penetrates 15% Lightning Resistance"
+          ]
+        },
+        {
+          "name": "First Principle of the Hollow",
+          "ascendancy": "",
+          "sd": [
+            "20% increased Evasion Rating",
+            "20% increased maximum Energy Shield",
+            "+5% to Cold Resistance",
+            "+5% to Lightning Resistance"
+          ]
+        },
+        {
+          "name": "Catlike Agility",
+          "ascendancy": "",
+          "sd": [
+            "25% increased Evasion Rating",
+            "40% increased Evasion Rating if you've Dodge Rolled Recently",
+            "3% reduced Movement Speed Penalty from using Skills while moving"
+          ]
+        },
+        {
+          "name": "Bond of the Cat",
+          "ascendancy": "",
+          "sd": [
+            "Companions have 20% increased Movement Speed",
+            "5% reduced Movement Speed Penalty from using Skills while moving"
+          ]
+        }
+      ],
+      "recommendedAnoint": {
+        "notable": "Tawhoa's Cultivation",
+        "sd": [
+          "Regenerate 1% of maximum Life per second while you have a Totem",
+          "+1% to Maximum Elemental Resistances while you have a Totem",
+          "+10% to Cold Resistance while you have a Totem",
+          "+10% to Fire Resistance while you have a Totem",
+          "+10% to Lightning Resistance while you have a Totem"
+        ],
+        "oilsPt": [
+          "Inveja Líquida",
+          "Medo Líquido Concentrado",
+          "Paranoia Líquida"
+        ]
+      },
+      "recommendedAugments": [
+        {
+          "name": "Greater Iron Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+        },
+        {
+          "name": "Desert Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Fire Damage; [Wand/Staff] Gain #% of Damage as Extra Fire Damage; [Helmet/Body Armour/Boots] #% to Fire Resistance"
+        },
+        {
+          "name": "Glacial Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Cold Damage; [Wand/Staff] Gain #% of Damage as Extra Cold Damage; [Helmet/Body Armour/Boots] #% to Cold Resistance"
+        }
+      ],
+      "explanationPt": "### Mais Facil de Jogar — Ranger / Deadeye (`Lightning Arrow`)\n\n- **Por que venceu:** Venceu em **Facilidade de Jogo** (Ease 82.7/100) combinando gameplay à distância/limpa, mobilidade, folga de mana/spirit e sobrevivência consistente.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2217` · Velocidade `1.55/s` · Crítico `5.0%` (`200%` multi) · **DPS efetivo `3434.8`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Elemental Focus, Living Lightning II, Concentrated Area, Fork, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** First Teachings of the Keeper (+5% to Fire Resistance); Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Principle of the Hollow (20% increased Evasion Rating); Catlike Agility (25% increased Evasion Rating); Bond of the Cat (Companions have 20% increased Movement Speed).\n- **Arquitetura Defensiva:** Vida `2516` · ES `0` · Armour `0` (DR Fís. `0%`) · Evasion `12305` (`56%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `2516/8986/8986/8986/10064`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** ataque à distância com boa mobilidade para kiting seguro. Custo estimado: **`411.6 Ex`**.\n",
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "name": "Stockfish Bow",
+          "base": "Warmonger Bow",
+          "isUnique": false,
+          "costEx": 110.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Weapon 2",
+          "name": "Stockfish Quiver",
+          "base": "Visceral Quiver",
+          "isUnique": false,
+          "costEx": 10.6,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Helmet",
+          "name": "Stockfish Crown",
+          "base": "Freebooter Cap",
+          "isUnique": false,
+          "costEx": 25.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Body Armour",
+          "name": "Stockfish Plate",
+          "base": "Slipstrike Vest",
+          "isUnique": false,
+          "costEx": 31.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Gloves",
+          "name": "Stockfish Grips",
+          "base": "Polished Bracers",
+          "isUnique": false,
+          "costEx": 9.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Boots",
+          "name": "Stockfish Striders",
+          "base": "Drakeskin Boots",
+          "isUnique": false,
+          "costEx": 26.9,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Amulet",
+          "name": "Stockfish Talisman",
+          "base": "Absent Amulet",
+          "isUnique": false,
+          "costEx": 108.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 1",
+          "name": "Stockfish Band I",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 2",
+          "name": "Stockfish Band II",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Belt",
+          "name": "Stockfish Cord",
+          "base": "Fine Belt",
+          "isUnique": false,
+          "costEx": 26.0,
+          "costSource": "P2NN-v2"
+        }
+      ]
+    },
+    {
+      "key": "best_budget",
+      "label": "Melhor Preco (Custo-Beneficio)",
+      "archetype": "monk_qstaff",
+      "className": "Monk",
+      "ascendClassName": "Invoker",
+      "level": 90,
+      "mainSkill": "Ice Strike",
+      "supports": [
+        "Elemental Focus",
+        "Rage III",
+        "Volcanic Eruption",
+        "Close Combat II",
+        "Concentrated Area"
+      ],
+      "activeSupportsPoB": [
+        "Elemental Focus",
+        "Rage III",
+        "Volcanic Eruption",
+        "Close Combat II",
+        "Concentrated Area"
+      ],
+      "treePoints": 103,
+      "treeConnected": true,
+      "gearTier": "budget",
+      "effectiveDps": 8498.3,
+      "dpsSource": "player",
+      "playerDps": 8498.3,
+      "minionDps": 0.0,
+      "activeMinions": 0,
+      "averageDamage": 2102.2,
+      "speed": 4.04,
+      "critChance": 4.5,
+      "critMultiplier": 2.2,
+      "totalEhp": 7858.6,
+      "life": 1867.0,
+      "es": 29.0,
+      "armour": 0.0,
+      "evasion": 5289.0,
+      "physDmgReduction": 35.0,
+      "evadeChance": 37.0,
+      "lifeRegen": 0.0,
+      "esRecharge": 4.4,
+      "blockChance": 0.0,
+      "maxHitPhys": 2326.0,
+      "maxHitFire": 6771.0,
+      "maxHitCold": 6771.0,
+      "maxHitLight": 7022.0,
+      "maxHitChaos": 2895.0,
+      "fireRes": 75.0,
+      "coldRes": 75.0,
+      "lightRes": 76.0,
+      "chaosRes": 35.0,
+      "spirit": 148.0,
+      "spiritUnreserved": 148.0,
+      "easeScore": 66.1,
+      "totalCostEx": 18.4,
+      "valid": true,
+      "xmlFile": "best_budget.xml",
+      "codeFile": "best_budget.pob.txt",
+      "exportCodeLen": 2010,
+      "topNotables": [
+        {
+          "name": "Storm Swell",
+          "ascendancy": "",
+          "sd": [
+            "Damage Penetrates 15% Cold Resistance",
+            "Damage Penetrates 8% Lightning Resistance"
+          ]
+        },
+        {
+          "name": "Storm Surge",
+          "ascendancy": "",
+          "sd": [
+            "Damage Penetrates 8% Cold Resistance",
+            "Damage Penetrates 15% Lightning Resistance"
+          ]
+        },
+        {
+          "name": "First Teachings of the Keeper",
+          "ascendancy": "",
+          "sd": [
+            "+5% to Fire Resistance",
+            "+5% to Chaos Resistance",
+            "Gain Deflection Rating equal to 8% of Evasion Rating",
+            "10% faster start of Energy Shield Recharge"
+          ]
+        },
+        {
+          "name": "Lead me through Grace...",
+          "ascendancy": "Invoker",
+          "sd": [
+            "+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour",
+            "+1 to Spirit for every 20 Evasion Rating on Equipped Body Armour",
+            "Cannot gain Spirit from Equipment"
+          ]
+        },
+        {
+          "name": "First Principle of the Hollow",
+          "ascendancy": "",
+          "sd": [
+            "20% increased Evasion Rating",
+            "20% increased maximum Energy Shield",
+            "+5% to Cold Resistance",
+            "+5% to Lightning Resistance"
+          ]
+        },
+        {
+          "name": "Immaterial",
+          "ascendancy": "",
+          "sd": [
+            "50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds",
+            "30% increased Evasion Rating while you have Energy Shield"
+          ]
+        }
+      ],
+      "recommendedAnoint": {
+        "notable": "Tawhoa's Cultivation",
+        "sd": [
+          "Regenerate 1% of maximum Life per second while you have a Totem",
+          "+1% to Maximum Elemental Resistances while you have a Totem",
+          "+10% to Cold Resistance while you have a Totem",
+          "+10% to Fire Resistance while you have a Totem",
+          "+10% to Lightning Resistance while you have a Totem"
+        ],
+        "oilsPt": [
+          "Inveja Líquida",
+          "Medo Líquido Concentrado",
+          "Paranoia Líquida"
+        ]
+      },
+      "recommendedAugments": [
+        {
+          "name": "Soul Core of Tacati",
+          "kind": "soulcore",
+          "summary": "[Bow/Claw/Crossbow] #% increased Magnitude of Poison you inflict; [Helmet/Body Armour/Boots] #% to Chaos Resistance"
+        },
+        {
+          "name": "Greater Iron Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+        },
+        {
+          "name": "Desert Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Fire Damage; [Wand/Staff] Gain #% of Damage as Extra Fire Damage; [Helmet/Body Armour/Boots] #% to Fire Resistance"
+        }
+      ],
+      "explanationPt": "### Melhor Preco (Custo-Beneficio) — Monk / Invoker (`Ice Strike`)\n\n- **Por que venceu:** Venceu em **Melhor Preço** entregando 8498 DPS e 7859 EHP por **18.4 Ex** (dentro do teto configurado).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2102` · Velocidade `4.04/s` · Crítico `4.5%` (`220%` multi) · **DPS efetivo `8498.3`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Elemental Focus, Rage III, Volcanic Eruption, Close Combat II, Concentrated Area.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Teachings of the Keeper (+5% to Fire Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Principle of the Hollow (20% increased Evasion Rating); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).\n- **Arquitetura Defensiva:** Vida `1867` · ES `29` · Armour `0` (DR Fís. `35%`) · Evasion `5289` (`37%` evade) · Block `0%` · Regen `0/s` · Res `75/75/76/35` · Max Hit P/F/C/L/Ch: `2326/6771/6771/7022/2895`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Soul Core of Tacati, Greater Iron Rune, Desert Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`18.4 Ex`**.\n",
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "name": "Stockfish Quarterstaff",
+          "base": "Quarterstaff",
+          "isUnique": false,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Helmet",
+          "name": "Stockfish Crown",
+          "base": "Freebooter Cap",
+          "isUnique": false,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Body Armour",
+          "name": "Stockfish Plate",
+          "base": "Slipstrike Vest",
+          "isUnique": false,
+          "costEx": 4.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Gloves",
+          "name": "Stockfish Grips",
+          "base": "Polished Bracers",
+          "isUnique": false,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Boots",
+          "name": "Stockfish Striders",
+          "base": "Drakeskin Boots",
+          "isUnique": false,
+          "costEx": 3.4,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Amulet",
+          "name": "Stockfish Talisman",
+          "base": "Absent Amulet",
+          "isUnique": false,
+          "costEx": 4.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 1",
+          "name": "Stockfish Band I",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 2.0,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 2",
+          "name": "Stockfish Band II",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 2.0,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Belt",
+          "name": "Stockfish Cord",
+          "base": "Fine Belt",
+          "isUnique": false,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2"
+        }
+      ]
+    },
+    {
+      "key": "best_overall",
+      "label": "Melhor Geral",
+      "archetype": "melee_warrior",
+      "className": "Warrior",
+      "ascendClassName": "Titan",
+      "level": 90,
+      "mainSkill": "Sunder",
+      "supports": [
+        "Close Combat II",
+        "Concentrated Area",
+        "Rage III",
+        "Concussive Runes",
+        "Jagged Ground"
+      ],
+      "activeSupportsPoB": [
+        "Close Combat II",
+        "Concentrated Area",
+        "Rage III",
+        "Concussive Runes",
+        "Jagged Ground"
+      ],
+      "treePoints": 103,
+      "treeConnected": true,
+      "gearTier": "endgame",
+      "effectiveDps": 43899.4,
+      "dpsSource": "player",
+      "playerDps": 43899.4,
+      "minionDps": 0.0,
+      "activeMinions": 0,
+      "averageDamage": 43899.4,
+      "speed": 0.7,
+      "critChance": 5.0,
+      "critMultiplier": 2.84,
+      "totalEhp": 7683.0,
+      "life": 2818.0,
+      "es": 0.0,
+      "armour": 5265.0,
+      "evasion": 7.0,
+      "physDmgReduction": 35.0,
+      "evadeChance": 0.0,
+      "lifeRegen": 16.2,
+      "esRecharge": 0.0,
+      "blockChance": 0.0,
+      "maxHitPhys": 3271.0,
+      "maxHitFire": 10064.0,
+      "maxHitCold": 10064.0,
+      "maxHitLight": 10064.0,
+      "maxHitChaos": 11272.0,
+      "fireRes": 75.0,
+      "coldRes": 75.0,
+      "lightRes": 75.0,
+      "chaosRes": 75.0,
+      "spirit": 216.0,
+      "spiritUnreserved": 216.0,
+      "easeScore": 67.6,
+      "totalCostEx": 401.0,
+      "valid": true,
+      "xmlFile": "best_overall.xml",
+      "codeFile": "best_overall.pob.txt",
+      "exportCodeLen": 2004,
+      "topNotables": [
+        {
+          "name": "Rongokurai's Grace",
+          "ascendancy": "",
+          "sd": [
+            "50% more Armour from Equipped Boots while you have a Totem",
+            "Hits against you have 50% reduced Critical Damage Bonus while you have a Totem",
+            "25% of Armour also applies to Elemental Damage while you have a Totem"
+          ]
+        },
+        {
+          "name": "Ngamahu's Scorching",
+          "ascendancy": "",
+          "sd": [
+            "Totems have 20% additional Physical Damage Reduction",
+            "50% reduced duration of Ignites inflicted on you while you have a Totem",
+            "Gain 10% of Damage as Extra Fire Damage while you have a Totem"
+          ]
+        },
+        {
+          "name": "Smash",
+          "ascendancy": "",
+          "sd": [
+            "20% increased Melee Damage",
+            "40% increased Melee Damage against Heavy Stunned enemies"
+          ]
+        },
+        {
+          "name": "Overwhelming Strike",
+          "ascendancy": "",
+          "sd": [
+            "25% increased Critical Damage Bonus for Attack Damage",
+            "30% more Stun Buildup with Critical Hits"
+          ]
+        },
+        {
+          "name": "Made to Last",
+          "ascendancy": "",
+          "sd": [
+            "30% increased Armour",
+            "5% of Physical Damage prevented Recouped as Life"
+          ]
+        },
+        {
+          "name": "Honourless",
+          "ascendancy": "",
+          "sd": [
+            "25% increased Armour if you've Hit an Enemy with a Melee Attack Recently",
+            "50% increased Melee Damage against Immobilised Enemies"
+          ]
+        }
+      ],
+      "recommendedAnoint": {
+        "notable": "Last Stand",
+        "sd": [
+          "25% increased Attack Damage if you have been Heavy Stunned Recently",
+          "25% increased Attack Damage while you have no Life Flask uses left",
+          "25% increased Attack Damage while Surrounded",
+          "25% increased Attack Damage while on Low Life"
+        ],
+        "oilsPt": [
+          "Paranoia Líquida",
+          "Medo Líquido Concentrado",
+          "Medo Líquido Concentrado"
+        ]
+      },
+      "recommendedAugments": [
+        {
+          "name": "Greater Iron Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+        },
+        {
+          "name": "Desert Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Fire Damage; [Wand/Staff] Gain #% of Damage as Extra Fire Damage; [Helmet/Body Armour/Boots] #% to Fire Resistance"
+        },
+        {
+          "name": "Glacial Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Cold Damage; [Wand/Staff] Gain #% of Damage as Extra Cold Damage; [Helmet/Body Armour/Boots] #% to Cold Resistance"
+        }
+      ],
+      "explanationPt": "### Melhor Geral — Warrior / Titan (`Sunder`)\n\n- **Por que venceu:** Venceu em **Melhor Geral** pelo melhor equilíbrio normalizado entre DPS (43899), EHP (7683), facilidade (67.6) e eficiência por Exalted.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `43899` · Velocidade `0.70/s` · Crítico `5.0%` (`284%` multi) · **DPS efetivo `43899.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Concentrated Area, Rage III, Concussive Runes, Jagged Ground.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Rongokurai's Grace (50% more Armour from Equipped Boots while you have a Totem); Ngamahu's Scorching (Totems have 20% additional Physical Damage Reduction); Smash (20% increased Melee Damage); Overwhelming Strike (25% increased Critical Damage Bonus for Attack Damage); Made to Last (30% increased Armour); Honourless (25% increased Armour if you've Hit an Enemy with a Melee Attack Recently).\n- **Arquitetura Defensiva:** Vida `2818` · ES `0` · Armour `5265` (DR Fís. `35%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `16/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3271/10064/10064/10064/11272`.\n- **Anoint recomendado no Amuleto:** **Last Stand** (Paranoia Líquida + Medo Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`401.0 Ex`**.\n",
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "name": "Stockfish Two Hand Mace",
+          "base": "Massive Greathammer",
+          "isUnique": false,
+          "costEx": 110.5,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Helmet",
+          "name": "Stockfish Crown",
+          "base": "Imperial Greathelm",
+          "isUnique": false,
+          "costEx": 25.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Body Armour",
+          "name": "Stockfish Plate",
+          "base": "Abyssal Cuirass",
+          "isUnique": false,
+          "costEx": 31.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Gloves",
+          "name": "Stockfish Grips",
+          "base": "Massive Mitts",
+          "isUnique": false,
+          "costEx": 9.7,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Boots",
+          "name": "Stockfish Striders",
+          "base": "Tasalian Greaves",
+          "isUnique": false,
+          "costEx": 26.9,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Amulet",
+          "name": "Stockfish Talisman",
+          "base": "Absent Amulet",
+          "isUnique": false,
+          "costEx": 108.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 1",
+          "name": "Stockfish Band I",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 2",
+          "name": "Stockfish Band II",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 30.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Belt",
+          "name": "Stockfish Cord",
+          "base": "Fine Belt",
+          "isUnique": false,
+          "costEx": 26.0,
+          "costSource": "P2NN-v2"
+        }
+      ]
+    }
+  ]
+}

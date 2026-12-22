@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Sorceress" ascendClassName="Stormweaver" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="7" ascendClassId="1" nodes="143,1755,3025,3472,3823,4456,4627,4739,4776,5314,5501,5936,7246,7432,8616,8821,8867,9426,10192,10398,11679,11736,11873,12882,13359,14363,14543,15618,15885,17044,18086,18651,18845,19125,21560,22290,22314,22439,22821,23907,24655,25618,25829,26682,26905,27785,28195,28256,28975,29009,29391,29502,32404,32427,33254,35387,36293,36302,36782,37279,38578,39204,41159,41573,41669,41965,41972,42127,42680,42818,44372,44405,44455,45522,45885,46819,48821,49512,50150,51184,53975,55104,55250,55572,55708,55909,56640,56649,57397,57626,57710,57791,59362,60230,60515,60878,61338,62677,62844,62914,63863,64789,65413" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSpark" skillId="SparkPlayer" nameSpec="Spark" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemSpellEchoSupport" skillId="SupportSpellEchoPlayer" nameSpec="Spell Echo" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemEmpoweredSparksSupport" skillId="SupportEmpoweredSparksPlayer" nameSpec="Charged Sparks" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Stockfish Wand
+Dueling Wand
+Item Level: 82
+Quality: 20
+Implicits: 0
++4 to Level of all Spell Skills
+112% increased Spell Damage
+28% increased Cast Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Stockfish Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Energy Shield
++42% to Fire Resistance
++42% to Cold Resistance
++2 to Level of all Spell Skills
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Stockfish Crown
+Ancestral Tiara
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
++34 to Strength
++28% to Chaos Resistance
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Stockfish Plate
+Feathered Raiment
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Life
++58 to Spirit
++42% to Fire Resistance
++42% to Lightning Resistance
+100% increased Energy Shield
++28% to Chaos Resistance
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Stockfish Grips
+Sirenscale Gloves
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Life
++42% to Cold Resistance
++42% to Lightning Resistance
++34 to Dexterity
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Stockfish Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++118 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Stockfish Talisman
+Absent Amulet
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Life
++58 to Spirit
++34 to all Attributes
++3 to Level of all Spell Skills
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Stockfish Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Life
++42% to Fire Resistance
++42% to Lightning Resistance
++34 to Intelligence
++28% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Stockfish Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Life
++42% to Cold Resistance
++42% to Lightning Resistance
++34 to Strength
++28% to Chaos Resistance
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Stockfish Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++118 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
++42% to Lightning Resistance
++28% to Chaos Resistance
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>
