@@ -542,6 +542,20 @@ local function eval_build(params)
 		end
 	end
 
+	local passive_used, asc_used, ws1_used, ws2_used = 0, 0, 0, 0
+	if build.spec and type(build.spec.CountAllocNodes) == "function" then
+		local ok_cn, u, au, _sau, _sock, w1, w2 = pcall(function()
+			return build.spec:CountAllocNodes()
+		end)
+		if ok_cn then
+			passive_used = safe_num(u)
+			asc_used = safe_num(au)
+			ws1_used = safe_num(w1)
+			ws2_used = safe_num(w2)
+		end
+	end
+	local eff_passive = passive_used - math.min(ws1_used, ws2_used)
+
 	return {
 		ok = true,
 		effectiveDps = eff_dps,
@@ -580,6 +594,11 @@ local function eval_build(params)
 		evadeChance = safe_num(out.EvadeChance),
 		lifeRegen = safe_num(out.LifeRegenRecovery or out.LifeRegen),
 		esRecharge = safe_num(out.EnergyShieldRecharge),
+		passivePointsUsed = passive_used,
+		ascPointsUsed = asc_used,
+		weaponSet1Used = ws1_used,
+		weaponSet2Used = ws2_used,
+		effectivePassivePoints = eff_passive,
 		activeSupports = active_supports,
 		exportCode = export_code,
 	}

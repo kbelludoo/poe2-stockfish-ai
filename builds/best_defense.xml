@@ -2,7 +2,9 @@
 <PathOfBuilding2>
 	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="229,344,517,1823,2254,2606,2995,3025,3332,3414,3894,4061,4748,4931,6006,7424,7554,8382,8616,9642,10742,11679,13307,13359,13537,14543,14575,14666,15194,15408,15885,17378,17973,19006,21404,21606,22691,23039,25303,25363,25594,25893,26614,27491,27674,28431,29123,29148,29432,29695,30346,31943,32964,33141,33570,34006,34030,34531,34617,34840,36507,36696,36746,36994,38105,39037,39241,39461,40377,40691,40894,41991,42045,42825,43736,44082,44098,44299,44344,44733,44871,45885,46275,46318,46628,46819,47284,47441,49455,49512,51169,54453,54521,54632,56956,57710,58751,58789,58932,61026,61042,61863,64770" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="229,344,517,1218,1823,2254,2606,2995,3025,3332,3414,3894,4061,4345,4748,4931,6006,7424,7554,8382,8616,9642,10742,11679,13307,13359,13537,13634,14543,14575,14598,14666,14945,15194,15408,15782,15885,17378,17973,19006,21404,21606,22691,23039,25303,25363,25594,25893,26614,27491,27674,28431,29123,29148,29432,29695,30346,31943,32964,33141,33570,34006,34030,34531,34617,34840,36302,36507,36696,36746,36994,38105,39037,39241,39461,40377,40691,40894,41991,42045,42614,42825,43736,43979,44082,44098,44299,44344,44372,44733,44871,45885,46275,46318,46628,46819,47284,47307,47441,49455,49512,50837,51169,53675,54453,54521,54632,54814,56703,56956,57710,58751,58789,58932,59498,61026,61042,61863,64770" masteryEffects="">
+			<WeaponSet1 nodes="3332,3414,4931,6006,14575,15194,21404,25303,27674,34840,36507,38105,42045,42825,44082,44299"/>
+			<WeaponSet2 nodes="1218,4345,13634,14598,14945,15782,36302,42614,43979,44372,47307,50837,53675,54814,56703,59498"/>
 			<Sockets>
 				<Socket nodeId="344" itemId="11"/>
 				<Socket nodeId="29123" itemId="12"/>
@@ -11,7 +13,7 @@
 	</Tree>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
 		<SkillSet id="1" title="Main">
-			<Skill enabled="true" mainActiveSkill="1" label="Stockfish Main">
+			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
 				<Gem gemId="Metadata/Items/Gems/SkillGemEssenceDrain" skillId="EssenceDrainPlayer" nameSpec="Essence Drain" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
@@ -19,19 +21,19 @@
 				<Gem gemId="Metadata/Items/Gems/SkillGemSwiftAfflictionSupportTwo" skillId="SupportSwiftAfflictionPlayerTwo" nameSpec="Swift Affliction II" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Curse">
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Curse">
 				<Gem gemId="Metadata/Items/Gems/SkillGemDespair" skillId="DespairPlayer" nameSpec="Despair" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
 				<Gem gemId="Metadata/Items/Gems/SkillGemWitheringPresence" skillId="WitheringPresencePlayer" nameSpec="Withering Presence" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
 				<Gem gemId="Metadata/Items/Gems/SkillGemGrimFeast" skillId="GrimFeastPlayer" nameSpec="Grim Feast" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
 				<Gem gemId="Metadata/Items/Gems/SkillGemGhostDance" skillId="GhostDancePlayer" nameSpec="Ghost Dance" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
 				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
 		</SkillSet>
@@ -128,7 +130,7 @@ Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 1
-Allocates Tawhoa&apos;s Cultivation
+Allocates Fleshcrafting
 +144 to maximum Life
 +62 to Spirit
 +34 to all Attributes
@@ -236,6 +238,28 @@ Implicits: 0
 Used when you take Chaos Damage
 +25% to Chaos Resistance
 		</Item>
+		<Item id="18">
+Rarity: RARE
+Stockfish Swap Wand
+Dueling Wand
+Item Level: 82
+Quality: 20
+Implicits: 0
++4 to Level of all Spell Skills
+24% increased Cast Speed
+34% increased Skill Effect Duration
+		</Item>
+		<Item id="19">
+Rarity: RARE
+Stockfish Swap Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++60 to maximum Energy Shield
+20% increased Area of Effect
+34% increased Skill Effect Duration
+		</Item>
 		<ItemSet id="1">
 			<Slot name="Weapon 1" itemId="1"/>
 			<Slot name="Weapon 2" itemId="2"/>
@@ -254,7 +278,13 @@ Used when you take Chaos Damage
 			<Slot name="Charm 1" itemId="15"/>
 			<Slot name="Charm 2" itemId="16"/>
 			<Slot name="Charm 3" itemId="17"/>
+			<Slot name="Weapon 1 Swap" itemId="18"/>
+			<Slot name="Weapon 2 Swap" itemId="19"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="multiplierWitheredStackCount" number="10"/>
+		</ConfigSet>
+	</Config>
 </PathOfBuilding2>

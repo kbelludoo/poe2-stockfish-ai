@@ -181,8 +181,6 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueStr(p.uniqueNames, blockDmgShield)
     addUniqueStr(p.uniqueNames, sprintBlockBoots)
     addUniqueStr(p.uniqueNames, sprintEvBody)
-    addEarnedCfg(p.earnedConfigs, "conditionBlockedRecently", "bool", "true", "Block Shield+Boots")
-    addEarnedCfg(p.earnedConfigs, "conditionSprinting", "bool", "true", "Boots/Body Sprint mods")
     result.add(p)
 
   # Pacote 2: Giant's Blood + 2H Mace + Shield Block Slam (Warrior / Titan / Smith)
@@ -207,7 +205,6 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueStr(p.uniqueNames, noAttrHelm)
     addUniqueStr(p.uniqueNames, blockDmgShield)
     addUniqueStr(p.uniqueNames, sprintBlockBoots)
-    addEarnedCfg(p.earnedConfigs, "conditionBlockedRecently", "bool", "true", "Block Shield+Boots")
     result.add(p)
 
   # Pacote 3: Sub-skill oculta de Totem (ex.: Shockwave Totem #2)
@@ -271,25 +268,44 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueId(p.forcedNodeIds, mysticAttunementId)
     result.add(p)
 
-proc collectEarnedConfigs*(itemRawTexts: seq[string], activeSupports: seq[string], blockChance: float, baseCfgs: seq[EarnedConfig]): seq[EarnedConfig] =
+proc collectEarnedConfigs*(
+  itemRawTexts: seq[string],
+  activeSupports: seq[string],
+  blockChance: float,
+  baseCfgs: seq[EarnedConfig],
+  utilitySkillNames: seq[string] = @[]
+): seq[EarnedConfig] =
   result = baseCfgs
   var hasSprint = false
   var hasBlind = false
+  var hasBlockedRecent = false
   for raw in itemRawTexts:
     let low = raw.toLowerAscii()
     if "while sprinting" in low: hasSprint = true
-    if "blinded" in low: hasBlind = true
+    if "blinded" in low or "smoke cloud" in low: hasBlind = true
+    if "blocked recently" in low: hasBlockedRecent = true
   var hasRage = false
+  var hasShock = false
   for s in activeSupports:
-    if "rage" in s.toLowerAscii(): hasRage = true
+    let sl = s.toLowerAscii()
+    if "rage" in sl: hasRage = true
+    if "static shocks" in sl or "overcharge" in sl or "conduction" in sl: hasShock = true
+  var hasWither = false
+  for u in utilitySkillNames:
+    let ul = u.toLowerAscii()
+    if "withering presence" in ul: hasWither = true
   if hasRage:
     addEarnedCfg(result, "multiplierRage", "number", "25", "Suporte Rage ativo")
+  if hasWither:
+    addEarnedCfg(result, "multiplierWitheredStackCount", "number", "10", "Withering Presence ativo")
+  if hasShock:
+    addEarnedCfg(result, "conditionEnemyShocked", "bool", "true", "Suporte de Shock ativo")
+  if hasBlind:
+    addEarnedCfg(result, "conditionEnemyBlinded", "bool", "true", "Item cega inimigos na Presence / Smoke Cloud")
   if hasSprint:
     addEarnedCfg(result, "conditionSprinting", "bool", "true", "Item com modificador while Sprinting")
-  if hasBlind:
-    addEarnedCfg(result, "conditionEnemyBlinded", "bool", "true", "Item cega inimigos na Presence")
-  if blockChance >= 20.0:
-    addEarnedCfg(result, "conditionBlockedRecently", "bool", "true", "Block >= 20%")
+  if hasBlockedRecent and blockChance >= 20.0:
+    addEarnedCfg(result, "conditionBlockedRecently", "bool", "true", "Mod blocked recently + Block >= 20%")
 
 proc earnedConfigsToJsonStr*(cfgs: seq[EarnedConfig]): string =
   var parts: seq[string] = @[]

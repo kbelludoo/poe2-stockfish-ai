@@ -1,6 +1,6 @@
 ## Standalone verification suite for poe2-stockfish-ai (zero deps, zero Python, 0% GPU).
 import std/[unittest, os, osproc, json, strutils]
-import ../src/[poe2_ai_advisor, pob_build_xml, synergy_graph]
+import ../src/[poe2_ai_advisor, pob_build_xml, synergy_graph, pob_lua_host]
 
 suite "poe2-stockfish-ai Standalone Suite":
   test "parses PoB2 XML metadata, skills, tree and round-trips .pob.txt export code":
@@ -131,6 +131,13 @@ suite "poe2-stockfish-ai Standalone Suite":
       check ch["utilityGroupsCount"].getInt(0) >= 1
       check ch["flasksCharmsCount"].getInt(0) >= 2
       check ch["spiritUnreserved"].getFloat(-1.0) >= 0.0
+      check ch["runesCount"].getInt(0) >= 2
+      check ch["appliedAnoint"].getStr("").len > 0
+      check ch["appliedAnoint"].getStr("") == ch["recommendedAnoint"]["notable"].getStr("")
+      check ch["weaponSet1NodesCount"].getInt(0) >= 1
+      check ch["weaponSet2NodesCount"].getInt(0) >= 1
+      check ch["pobWeaponSet1Used"].getInt(0) >= 1 and ch["pobWeaponSet1Used"].getInt(99) <= 24
+      check ch["pobWeaponSet2Used"].getInt(0) >= 1 and ch["pobWeaponSet2Used"].getInt(99) <= 24
       check ch["fireRes"].getFloat(0.0) >= 75.0
       check ch["coldRes"].getFloat(0.0) >= 75.0
       check ch["lightRes"].getFloat(0.0) >= 75.0
@@ -141,6 +148,9 @@ suite "poe2-stockfish-ai Standalone Suite":
       let xml = readFile(tmpOut / ch["xmlFile"].getStr(""))
       let code = readFile(tmpOut / ch["codeFile"].getStr(""))
       check isPobXml(xml)
+      check "<WeaponSet1 " in xml
+      check "<WeaponSet2 " in xml
+      check "Weapon 1 Swap" in xml
       check decodePobExportCode(code) == xml
 
   test "keeps published study and champion artifacts free of absolute paths or literal escapes":
@@ -199,3 +209,29 @@ suite "poe2-stockfish-ai Standalone Suite":
     # Ensures weaponTypes filter prevents Crossbow-only skills from being paired with Two Hand Mace
     for p in pkgs:
       check p.mainSkillName != "Plasma Blast"
+
+  test "proves ConfigSet earned flags measurably alter PoB2 DPS vs noCfg":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let pobInfo = findPob2Installation()
+    check pobInfo.installed
+    check bootPobLuaHost(gPobLuaHost, pobInfo.pobDir, repoRoot)
+    defer: shutdownPobLuaHost(gPobLuaHost)
+    check loadCustomLuaScript(gPobLuaHost, repoRoot / "lua" / "stockfish_pob_bridge.lua")
+
+    let baseXml = readFile(repoRoot / "builds" / "best_budget.xml")
+    var noCfgXml = baseXml
+    let cStart = noCfgXml.find("<Config ")
+    let cEnd = noCfgXml.find("</Config>")
+    if cStart >= 0 and cEnd > cStart:
+      noCfgXml = noCfgXml[0 ..< cStart] & "<Config activeConfigSet=\"1\"><ConfigSet id=\"1\" title=\"Default\"/></Config>" & noCfgXml[cEnd + 9 .. ^1]
+    let withRageXml = noCfgXml.replace(
+      "<Config activeConfigSet=\"1\"><ConfigSet id=\"1\" title=\"Default\"/></Config>",
+      "<Config activeConfigSet=\"1\"><ConfigSet id=\"1\" title=\"Default\"><Input name=\"multiplierRage\" number=\"25\"/></ConfigSet></Config>"
+    )
+    let rNo = gPobLuaHost.dispatchCustomLuaRpc("sf_dispatch", "sf_eval_build", $(%*{"xml": noCfgXml, "name": "test_nocfg"}))
+    let rRa = gPobLuaHost.dispatchCustomLuaRpc("sf_dispatch", "sf_eval_build", $(%*{"xml": withRageXml, "name": "test_rage"}))
+    check rNo.ok and rRa.ok
+    let dpsNo = parseJson(rNo.rawJson)["effectiveDps"].getFloat(0.0)
+    let dpsRa = parseJson(rRa.rawJson)["effectiveDps"].getFloat(0.0)
+    check dpsNo > 0.0
+    check dpsRa > dpsNo * 1.15

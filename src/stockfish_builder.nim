@@ -24,6 +24,7 @@ type
     maxTreePoints: int
     iters: int
     offline: bool
+    deep: bool
     seed: int64
     showHelp: bool
 
@@ -133,9 +134,21 @@ type
     utilityGroups: seq[UtilitySkillGroup]
     jewels: seq[SocketedJewel]
     flasksCharms: seq[ItemSpec]
+    swapItems: seq[ItemSpec]
+    weaponSet1Nodes: seq[int]
+    weaponSet2Nodes: seq[int]
+    appliedRunes: seq[string]
     appliedAnoint: string
+    anointCostEx: float
+    pobPassivePointsUsed: int
+    pobAscPointsUsed: int
+    pobWeaponSet1Used: int
+    pobWeaponSet2Used: int
+    pobEffectivePassivePoints: int
     staticDpsNoConfig: float
     staticEhpNoConfig: float
+    configDeltaDpsPct: float
+    configDeltaEhpPct: float
     # Metricas reais medidas no PoB2
     evaluated: bool
     effectiveDps: float
@@ -225,6 +238,7 @@ type
 var
   gNnue: AdvisorNnue
   gNinjaPrices: Table[string, float]
+  gExPerDivine = 100.0
   gNinjaLoaded = false
   gNinjaErr = ""
   gBench: EvalBench
@@ -323,12 +337,11 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
       discard
   if activeLeague.len == 0:
     activeLeague = "Standard"
-  let paths = [
-    "/poe2/api/economy/exchange/current/overview?league=" & encodeCompUrl(activeLeague) & "&type=Currency",
-    "/poe2/api/economy/stash/current/item/overview?league=" & encodeCompUrl(activeLeague) & "&type=UniqueArmour"
-  ]
+  let exTypes = ["Currency", "Delirium", "Runes", "SoulCores", "Essences", "Fragments", "UncutGems"]
   var anyOk = false
-  for path in paths:
+  var exPerDiv = 0.0
+  for et in exTypes:
+    let path = "/poe2/api/economy/exchange/current/overview?league=" & encodeCompUrl(activeLeague) & "&type=" & et
     try:
       let resp = httpRequest("GET", "poe.ninja", path, "Accept: application/json\r\n", "", 2500)
       if resp.error.len == 0 and resp.statusCode == 200 and resp.body.len > 2:
@@ -339,22 +352,27 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
             let id = it.getOrDefault("id").getStr("")
             let nm = it.getOrDefault("name").getStr(id)
             if id.len > 0: names[id] = nm
+          let corePrimary = j.getOrDefault("core").getOrDefault("primary").getStr("divine").toLowerAscii()
+          if et == "Currency" and corePrimary == "divine":
+            for ln in j["lines"]:
+              if ln.getOrDefault("id").getStr("").toLowerAscii() == "exalted":
+                let p = ln.getOrDefault("primaryValue").getFloat(0.0)
+                if p > 0.0: exPerDiv = 1.0 / p
+                break
+          let mult = if corePrimary == "divine" and exPerDiv > 0.0: exPerDiv else: 1.0
           for ln in j["lines"]:
             let id = ln.getOrDefault("id").getStr("")
             let nm = names.getOrDefault(id, ln.getOrDefault("name").getStr(id))
             let val = ln.getOrDefault("primaryValue").getFloat(0.0)
-            if nm.len > 0 and val > 0.0:
-              gNinjaPrices[nm.toLowerAscii()] = val
-              anyOk = true
-        elif j.hasKey("lines") and j["lines"].kind == JArray:
-          for ln in j["lines"]:
-            let nm = ln.getOrDefault("name").getStr("")
-            let val = ln.getOrDefault("exaltedValue").getFloat(ln.getOrDefault("chaosValue").getFloat(0.0))
-            if nm.len > 0 and val > 0.0:
-              gNinjaPrices[nm.toLowerAscii()] = val
+            if val > 0.0:
+              let valEx = val * mult
+              if nm.len > 0: gNinjaPrices[nm.toLowerAscii()] = valEx
+              if id.len > 0: gNinjaPrices[id.toLowerAscii()] = valEx
               anyOk = true
     except CatchableError:
       discard
+  if exPerDiv > 0.0:
+    gExPerDivine = exPerDiv
   gNinjaLoaded = anyOk
   if not anyOk:
     gNinjaErr = "poe.ninja indisponivel; usando precos estimados NNUE/fallback"
@@ -751,6 +769,152 @@ proc verifyTreeConnected*(cat: Catalog, cls: ClassInfo, asc: AscendInfo, nodes: 
       return false
   true
 
+proc scoreSwapUtilityNode(tn: TreeNode): float =
+  if tn.nodeType in ["ClassStart", "AscendClassStart", "Mastery", "OnlyImage"]: return -1.0
+  if tn.ascendancyName.len > 0 or tn.isJewelSocket or tn.isKeystone: return -1.0
+  var sc = 0.2
+  for raw in tn.sd:
+    let s = raw.toLowerAscii()
+    if "curse" in s: sc += 9.0
+    if "warcry" in s: sc += 9.0
+    if "offering" in s: sc += 8.0
+    if "exposure" in s: sc += 8.0
+    if "skill effect duration" in s: sc += 7.0
+    if "area of effect" in s: sc += 6.5
+    if "cast speed" in s: sc += 5.5
+    if "cooldown recovery" in s: sc += 6.0
+    if "presence" in s: sc += 5.5
+    if "shock" in s or "wither" in s or "ailment" in s: sc += 4.5
+    if "movement speed" in s: sc += 4.0
+    if "mana regeneration" in s or "reduced mana cost" in s: sc += 2.5
+  if tn.isNotable: sc *= 1.4
+  sc
+
+proc buildWeaponSetSwapTree(
+  cat: Catalog,
+  cls: ClassInfo,
+  asc: AscendInfo,
+  mainNodes: seq[int],
+  protectedIds: HashSet[int],
+  maxSwapPts = 12
+): tuple[ok: bool, merged: seq[int], ws1: seq[int], ws2: seq[int]] =
+  let kMax = min(24, max(4, maxSwapPts))
+  var shared = initHashSet[int]()
+  var mainSet = initHashSet[int]()
+  for nid in mainNodes:
+    shared.incl(nid)
+    mainSet.incl(nid)
+
+  # 1. Podar iterativamente ate kMax folhas nao-protegidas para WeaponSet1 (sem desconectar o nucleo!)
+  var ws1: seq[int] = @[]
+  for _ in 0 ..< kMax:
+    var bestLeaf = 0
+    var found = false
+    for nid in mainNodes:
+      if nid notin shared: continue
+      if nid in protectedIds: continue
+      if not cat.nodesById.hasKey(nid): continue
+      let tn = cat.nodesById[nid]
+      if tn.ascendancyName.len > 0 or tn.isJewelSocket or tn.isKeystone: continue
+      if tn.nodeType in ["ClassStart", "AscendClassStart", "Mastery", "OnlyImage"]: continue
+      var deg = 0
+      for nb in tn.linked:
+        if nb in shared: inc deg
+      if deg == 1:
+        bestLeaf = nid
+        found = true
+        break
+    if not found: break
+    # Verificar se remover bestLeaf mantem shared conectado
+    shared.excl(bestLeaf)
+    var rem: seq[int] = @[]
+    for id in shared: rem.add(id)
+    if verifyTreeConnected(cat, cls, asc, rem):
+      ws1.add(bestLeaf)
+    else:
+      shared.incl(bestLeaf)
+      break
+
+  if ws1.len == 0:
+    return (false, mainNodes, @[], @[])
+
+  # 2. Crescer ate ws1.len nos NOVOS em WeaponSet2 (foco em Curse/Warcry/Duration/AoE/CastSpeed)
+  var ws2: seq[int] = @[]
+  var ws2Set = initHashSet[int]()
+  let targetK = min(24, ws1.len)
+  while ws2.len < targetK:
+    var parent = initTable[int, int](256)
+    var dist = initTable[int, int](256)
+    var q = initDeque[int]()
+    for nid in shared:
+      dist[nid] = 0
+      q.addLast(nid)
+    for nid in ws2:
+      dist[nid] = 0
+      q.addLast(nid)
+    var cands: seq[tuple[nid: int, ratio: float]] = @[]
+    while q.len > 0:
+      let cur = q.popFirst()
+      let cd = dist[cur]
+      if cd >= 5: continue
+      let tn = cat.nodesById.getOrDefault(cur)
+      for nb in tn.linked:
+        if nb in shared or nb in ws2Set or nb in mainSet or nb in dist: continue
+        if not cat.nodesById.hasKey(nb): continue
+        let nt = cat.nodesById[nb]
+        let sc = scoreSwapUtilityNode(nt)
+        if sc < 0.0: continue
+        dist[nb] = cd + 1
+        parent[nb] = cur
+        q.addLast(nb)
+        if cd + 1 <= (targetK - ws2.len):
+          cands.add((nb, sc / float(cd + 1)))
+    if cands.len == 0: break
+    cands.sort(proc(a, b: tuple[nid: int, ratio: float]): int = cmp(b.ratio, a.ratio))
+    let pick = cands[0].nid
+    var path: seq[int] = @[]
+    var t = pick
+    while t > 0 and t notin shared and t notin ws2Set:
+      path.add(t)
+      t = parent.getOrDefault(t, -1)
+    if path.len == 0: break
+    for p in path:
+      if ws2.len >= targetK: break
+      ws2.add(p)
+      ws2Set.incl(p)
+
+  if ws2.len == 0:
+    return (false, mainNodes, @[], @[])
+
+  # Garantir ws1.len == ws2.len (nunca desperdicando ponto nem passando do limite!)
+  if ws2.len < ws1.len:
+    # Devolver folhas excedentes para shared (de tras para frente para manter conectividade)
+    while ws1.len > ws2.len:
+      let back = ws1.pop()
+      shared.incl(back)
+
+  var set1Nodes: seq[int] = @[]
+  var set2Nodes: seq[int] = @[]
+  var merged: seq[int] = @[]
+  for id in shared:
+    set1Nodes.add(id)
+    set2Nodes.add(id)
+    merged.add(id)
+  for id in ws1:
+    set1Nodes.add(id)
+    merged.add(id)
+  for id in ws2:
+    set2Nodes.add(id)
+    merged.add(id)
+  ws1.sort()
+  ws2.sort()
+  merged.sort()
+  let ok1 = verifyTreeConnected(cat, cls, asc, set1Nodes)
+  let ok2 = verifyTreeConnected(cat, cls, asc, set2Nodes)
+  if ok1 and ok2:
+    return (true, merged, ws1, ws2)
+  (false, mainNodes, @[], @[])
+
 # ==============================================================================
 # Selecao de Arquétipos, Suportes e Equipamentos Reais
 # ==============================================================================
@@ -1075,11 +1239,9 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
       wepMods.add("Leeches 6% of Physical Damage as Mana")
   let wCost = min(capPrice, priceRareWithNnue("weapon", wepBase, 0, 0, 0, 0, 0, 0, 0, 0, wSp, 0, wMLvl, wSLvl, wDps, 0))
   var wepItem = makeRareItem("Weapon 1", "Stockfish " & arch.weaponType, wepBase, wepMods, wCost)
-  if tier == "endgame":
-    if arch.primaryKind in ["spell", "minion"]:
-      wepItem.rawText = appendRunesToRareRaw(wepItem.rawText, @["Gain 5% of Damage as Extra Lightning Damage", "Gain 5% of Damage as Extra Cold Damage"])
-    else:
-      wepItem.rawText = appendRunesToRareRaw(wepItem.rawText, @["20% increased Physical Damage", "20% increased Physical Damage"])
+  let wRunes = pickRunesForSlot("Weapon 1", arch.primaryKind, tier)
+  if wRunes.mods.len > 0:
+    wepItem.rawText = appendRunesToRareRaw(wepItem.rawText, wRunes.mods)
   result.add(wepItem)
 
   if arch.offhandType.len > 0:
@@ -1165,8 +1327,9 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
   if defChaos > 0: bodyMods.add("+" & $defChaos & "% to Chaos Resistance")
   if profile == "defense": bodyMods.add("Regenerate 25 Life per second")
   var bodyItem = makeRareItem("Body Armour", "Stockfish Plate", bodyBase, bodyMods, min(capPrice, priceRareWithNnue("body", bodyBase, float(defLife), 150, 220, 200, float(resV), 0, float(resV), float(defChaos), float(spV), 0, 0, 0, 0, 0)))
-  if tier == "endgame":
-    bodyItem.rawText = appendRunesToRareRaw(bodyItem.rawText, @["+7% to Chaos Resistance", "+25 to maximum Life"])
+  let bRunes = pickRunesForSlot("Body Armour", arch.primaryKind, tier)
+  if bRunes.mods.len > 0:
+    bodyItem.rawText = appendRunesToRareRaw(bodyItem.rawText, bRunes.mods)
   result.add(bodyItem)
 
   let gloveBase = pickBestBase(cat, "Gloves", arch.prefAttr, maxLvl)
@@ -1272,10 +1435,42 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
       if not placed:
         result.add(ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uPrice, costSource: uSrc))
 
+proc lookupRunePriceEx(runeName: string, fallback: float): float =
+  let low = runeName.toLowerAscii().strip()
+  if gNinjaPrices.hasKey(low):
+    return round(min(25.0, max(0.1, gNinjaPrices[low])), 2)
+  let anc = "ancient " & low
+  if gNinjaPrices.hasKey(anc):
+    return round(min(25.0, max(0.1, gNinjaPrices[anc])), 2)
+  fallback
+
+proc lookupAnointCostEx(anoints: AnointDb, notableName: string, tier: string): tuple[costEx: float, src: string] =
+  let rKey = "allocates " & notableName.toLowerAscii().strip()
+  if not anoints.recipes.hasKey(rKey):
+    return (0.0, "none")
+  var total = 0.0
+  var found = 0
+  for oi in anoints.recipes[rKey]:
+    if oi >= 0 and oi < anoints.oils.len:
+      let o = anoints.oils[oi]
+      let p1 = gNinjaPrices.getOrDefault(o.id.toLowerAscii(), 0.0)
+      let p2 = gNinjaPrices.getOrDefault(o.en.toLowerAscii(), 0.0)
+      let p3 = gNinjaPrices.getOrDefault("ancient-" & o.id.toLowerAscii(), 0.0)
+      let p = if p1 > 0.0: p1 elif p2 > 0.0: p2 else: p3
+      if p > 0.0:
+        total += p
+        inc found
+      else:
+        total += (if tier == "budget": 0.3 elif tier == "mid": 1.0 else: 2.5)
+  let src = if found == 3: "poe.ninja" elif found > 0: "mixed" else: "fallback"
+  (round(min(80.0, max(0.2, total)), 2), src)
+
 proc sumFullCost(c: BuildCandidate): float =
   for it in c.items: result += it.costEx
   for j in c.jewels: result += j.costEx
   for fc in c.flasksCharms: result += fc.costEx
+  for sw in c.swapItems: result += sw.costEx
+  result += c.anointCostEx
   round(result, 1)
 
 proc lookupUniquePrice(u: UniqueInfo): tuple[cost: float, src: string] =
@@ -1298,6 +1493,14 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
   xml.add("\t<Build level=\"" & $c.level & "\" targetVersion=\"0_1\" className=\"" & escXml(c.className) & "\" ascendClassName=\"" & escXml(c.ascName) & "\" mainSocketGroup=\"1\" viewMode=\"TREE\"/>\n")
   xml.add("\t<Tree activeSpec=\"1\">\n")
   xml.add("\t\t<Spec title=\"Stockfish\" treeVersion=\"" & escXml(treeVersion) & "\" classId=\"" & $c.classId & "\" ascendClassId=\"" & $c.ascId & "\" nodes=\"" & nodeStrs.join(",") & "\" masteryEffects=\"\">\n")
+  if c.weaponSet1Nodes.len > 0:
+    var w1s: seq[string] = @[]
+    for id in c.weaponSet1Nodes: w1s.add($id)
+    xml.add("\t\t\t<WeaponSet1 nodes=\"" & w1s.join(",") & "\"/>\n")
+  if c.weaponSet2Nodes.len > 0:
+    var w2s: seq[string] = @[]
+    for id in c.weaponSet2Nodes: w2s.add($id)
+    xml.add("\t\t\t<WeaponSet2 nodes=\"" & w2s.join(",") & "\"/>\n")
   if c.jewels.len > 0:
     xml.add("\t\t\t<Sockets>\n")
     let jStartId = c.items.len + 1
@@ -1310,7 +1513,7 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
   xml.add("\t</Tree>\n")
   xml.add("\t<Skills activeSkillSet=\"1\" defaultGemLevel=\"normalMaximum\" showLegacyGems=\"false\" sortGemsByDPS=\"true\">\n")
   xml.add("\t\t<SkillSet id=\"1\" title=\"Main\">\n")
-  xml.add("\t\t\t<Skill enabled=\"true\" mainActiveSkill=\"" & $max(1, c.mainActiveSkillIdx) & "\" label=\"Stockfish Main\">\n")
+  xml.add("\t\t\t<Skill enabled=\"true\" set1=\"true\" set2=\"" & (if c.swapItems.len > 0: "false" else: "true") & "\" mainActiveSkill=\"" & $max(1, c.mainActiveSkillIdx) & "\" label=\"Stockfish Main\">\n")
   let ml = min(20, c.mainSkill.maxLevel)
   xml.add("\t\t\t\t<Gem gemId=\"" & escXml(c.mainSkill.gemId) & "\" skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
   for sup in c.supports:
@@ -1318,7 +1521,9 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
     xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sup.gemId) & "\" skillId=\"" & escXml(sup.skillId) & "\" nameSpec=\"" & escXml(sup.name) & "\" level=\"" & $sl & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
   xml.add("\t\t\t</Skill>\n")
   for ug in c.utilityGroups:
-    xml.add("\t\t\t<Skill enabled=\"true\" mainActiveSkill=\"1\" label=\"" & escXml(ug.label) & "\">\n")
+    let s1 = if ug.useWeaponSet2 and c.swapItems.len > 0: "false" else: "true"
+    let s2 = "true"
+    xml.add("\t\t\t<Skill enabled=\"true\" set1=\"" & s1 & "\" set2=\"" & s2 & "\" mainActiveSkill=\"1\" label=\"" & escXml(ug.label) & "\">\n")
     xml.add("\t\t\t\t<Gem gemId=\"" & escXml(ug.gemId) & "\" skillId=\"" & escXml(ug.skillId) & "\" nameSpec=\"" & escXml(ug.name) & "\" level=\"" & $ug.level & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
     xml.add("\t\t\t</Skill>\n")
   xml.add("\t\t</SkillSet>\n")
@@ -1337,6 +1542,10 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
   for fc in c.flasksCharms:
     xml.add("\t\t<Item id=\"" & $nextId & "\">\n" & escXml(fc.rawText) & "\n\t\t</Item>\n")
     slotPairs.add((fc.slot, nextId))
+    inc nextId
+  for sw in c.swapItems:
+    xml.add("\t\t<Item id=\"" & $nextId & "\">\n" & escXml(sw.rawText) & "\n\t\t</Item>\n")
+    slotPairs.add((sw.slot, nextId))
     inc nextId
   xml.add("\t\t<ItemSet id=\"1\">\n")
   for sp in slotPairs:
@@ -1371,7 +1580,19 @@ proc computeEaseScore(c: BuildCandidate): float =
 
 proc evaluateInPob(host: var PobLuaHost, cat: Catalog, c: var BuildCandidate, cls: ClassInfo, asc: AscendInfo) =
   c.totalCostEx = sumFullCost(c)
-  c.treeConnected = verifyTreeConnected(cat, cls, asc, c.nodes)
+  if c.weaponSet1Nodes.len > 0 or c.weaponSet2Nodes.len > 0:
+    var w1Set = initHashSet[int]()
+    var w2Set = initHashSet[int]()
+    for id in c.weaponSet1Nodes: w1Set.incl(id)
+    for id in c.weaponSet2Nodes: w2Set.incl(id)
+    var s1: seq[int] = @[]
+    var s2: seq[int] = @[]
+    for id in c.nodes:
+      if id notin w2Set: s1.add(id)
+      if id notin w1Set: s2.add(id)
+    c.treeConnected = verifyTreeConnected(cat, cls, asc, s1) and verifyTreeConnected(cat, cls, asc, s2)
+  else:
+    c.treeConnected = verifyTreeConnected(cat, cls, asc, c.nodes)
   c.xml = buildPobXml(c, cat.treeVersion)
   let t0 = epochTime()
   let req = $(%*{"xml": c.xml, "name": c.id})
@@ -1428,6 +1649,11 @@ proc evaluateInPob(host: var PobLuaHost, cat: Catalog, c: var BuildCandidate, cl
   c.evadeChance = j.getOrDefault("evadeChance").getFloat(0.0)
   c.lifeRegen = j.getOrDefault("lifeRegen").getFloat(0.0)
   c.esRecharge = j.getOrDefault("esRecharge").getFloat(0.0)
+  c.pobPassivePointsUsed = int(j.getOrDefault("passivePointsUsed").getFloat(0.0))
+  c.pobAscPointsUsed = int(j.getOrDefault("ascPointsUsed").getFloat(0.0))
+  c.pobWeaponSet1Used = int(j.getOrDefault("weaponSet1Used").getFloat(0.0))
+  c.pobWeaponSet2Used = int(j.getOrDefault("weaponSet2Used").getFloat(0.0))
+  c.pobEffectivePassivePoints = int(j.getOrDefault("effectivePassivePoints").getFloat(0.0))
   c.exportCode = j.getOrDefault("exportCode").getStr("")
   c.activeSupports.setLen(0)
   let asArr = j.getOrDefault("activeSupports")
@@ -1721,7 +1947,9 @@ proc refineCandidate(
       for it in trial.items: rawTs.add(it.rawText)
       var supNs: seq[string] = @[]
       for sg in trial.supports: supNs.add(sg.name)
-      trial.earnedConfigs = collectEarnedConfigs(rawTs, supNs, trial.blockChance, trial.earnedConfigs)
+      var utilNs: seq[string] = @[]
+      for ug in trial.utilityGroups: utilNs.add(ug.name)
+      trial.earnedConfigs = collectEarnedConfigs(rawTs, supNs, trial.blockChance, @[], utilNs)
       evaluateInPob(host, cat, trial, cls, asc)
       inc evals
       result.add(trial)
@@ -1926,10 +2154,10 @@ proc pickRecommendedAnoint(cat: Catalog, anoints: AnointDb, arch: ArchetypeDef, 
   var allocSet = initHashSet[int]()
   for id in allocNodes: allocSet.incl(id)
   let prof = case profileKey
-    of "best_damage": "damage"
-    of "best_defense": "defense"
-    of "easiest_play": "easy"
-    of "best_budget": "budget"
+    of "best_damage", "damage": "damage"
+    of "best_defense", "defense": "defense"
+    of "easiest_play", "easy": "easy"
+    of "best_budget", "budget": "budget"
     else: "overall"
   var bestScore = -1e9
   var bestNode: TreeNode
@@ -1953,6 +2181,79 @@ proc pickRecommendedAnoint(cat: Catalog, anoints: AnointDb, arch: ArchetypeDef, 
   var oilsArr = newJArray()
   for o in bestOils: oilsArr.add(%o)
   %*{"notable": bestNode.name, "sd": sdArr, "oilsPt": oilsArr}
+
+proc buildAnointJsonForName(cat: Catalog, anoints: AnointDb, notableName: string): JsonNode =
+  if notableName.len == 0: return newJNull()
+  let low = notableName.toLowerAscii().strip()
+  for _, tn in cat.nodesById:
+    if tn.isNotable and tn.ascendancyName.len == 0 and tn.name.toLowerAscii().strip() == low:
+      var sdArr = newJArray()
+      for s in tn.sd: sdArr.add(%s)
+      var oilsArr = newJArray()
+      let rKey = "allocates " & low
+      if anoints.recipes.hasKey(rKey):
+        for oi in anoints.recipes[rKey]:
+          if oi >= 0 and oi < anoints.oils.len:
+            oilsArr.add(%anoints.oils[oi].pt)
+      return %*{"notable": tn.name, "sd": sdArr, "oilsPt": oilsArr}
+  newJNull()
+
+proc topAnointCandidates(
+  cat: Catalog,
+  anoints: AnointDb,
+  arch: ArchetypeDef,
+  profileKey, tier: string,
+  allocNodes: seq[int],
+  maxCostEx: float,
+  limit = 6
+): seq[tuple[name: string, costEx: float, sc: float]] =
+  var allocSet = initHashSet[int]()
+  for id in allocNodes: allocSet.incl(id)
+  let prof = case profileKey
+    of "best_damage", "damage": "damage"
+    of "best_defense", "defense": "defense"
+    of "easiest_play", "easy": "easy"
+    of "best_budget", "budget": "budget"
+    else: "overall"
+  var seen = initHashSet[string]()
+  for _, tn in cat.nodesById:
+    if not tn.isNotable or tn.ascendancyName.len > 0 or tn.id in allocSet: continue
+    let low = tn.name.toLowerAscii().strip()
+    if low in seen: continue
+    let rKey = "allocates " & low
+    if not anoints.recipes.hasKey(rKey): continue
+    let (aCost, _) = lookupAnointCostEx(anoints, tn.name, tier)
+    if aCost > maxCostEx: continue
+    seen.incl(low)
+    result.add((tn.name, aCost, scorePassiveNode(tn, arch, prof)))
+  result.sort(proc(a, b: tuple[name: string, costEx: float, sc: float]): int = cmp(b.sc, a.sc))
+  if result.len > limit:
+    result.setLen(limit)
+
+proc collectAppliedRunes(c: BuildCandidate): seq[string] =
+  for it in c.items:
+    for ln in it.rawText.splitLines():
+      let st = ln.strip()
+      if st.startsWith("{rune}"):
+        result.add(st[6 .. ^1].strip())
+
+proc ensureRunesOnItems(c: var BuildCandidate, primaryKind: string) =
+  var existing = collectAppliedRunes(c)
+  if existing.len >= 2:
+    c.appliedRunes = existing
+    return
+  for slotName in ["Boots", "Gloves", "Helmet"]:
+    for i in 0 ..< c.items.len:
+      if c.items[i].slot == slotName and not c.items[i].isUnique:
+        let rn = pickRunesForSlot(slotName, primaryKind, c.gearTier)
+        if rn.mods.len > 0:
+          c.items[i].rawText = appendRunesToRareRaw(c.items[i].rawText, rn.mods)
+          c.items[i].costEx = round(c.items[i].costEx + lookupRunePriceEx(rn.names[0], rn.fallbackCostEx * 0.5), 1)
+          existing = collectAppliedRunes(c)
+          if existing.len >= 2:
+            c.appliedRunes = existing
+            return
+  c.appliedRunes = existing
 
 proc pickRecommendedAugments(augs: seq[AugmentRec], c: BuildCandidate, arch: ArchetypeDef): JsonNode =
   result = newJArray()
@@ -2070,6 +2371,7 @@ proc parseArgs(): BuilderConfig =
       case k
       of "help", "h": result.showHelp = true
       of "offline": result.offline = true
+      of "deep": result.deep = true
       of "out": (if p.val.len > 0: result.outDir = p.val else: pending = "out")
       of "repo-root": (if p.val.len > 0: result.repoRoot = p.val else: pending = "repo-root")
       of "export-db": (if p.val.len > 0: result.exportDbPath = p.val else: pending = "export-db")
@@ -2104,9 +2406,12 @@ proc main() =
 Uso:
   stockfish_builder.exe [--repo-root DIR] [--out DIR] [--league NAME]
                         [--budget-ex 50] [--level 90] [--points 95]
-                        [--iters 25] [--offline] [--seed S]"""
+                        [--iters 25] [--deep] [--offline] [--seed S]"""
     quit(0)
 
+  var effectiveIters = cfg.iters
+  if cfg.deep and effectiveIters < 60:
+    effectiveIters = 60
   let tStart = epochTime()
   createDir(cfg.outDir)
 
@@ -2145,7 +2450,7 @@ Uso:
   let tCat = epochTime() - tCat0
   let dbBytes = if cfg.exportDbPath.len > 0 and fileExists(cfg.exportDbPath): getFileSize(cfg.exportDbPath) else: 0'i64
   echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
-  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} nnue_loaded={gNnue.loaded} ggg_egress=0"
+  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} ggg_egress=0"
 
   # 4. Fase 1: Torneio de arquétipos x perfis
   let tP1_0 = epochTime()
@@ -2188,16 +2493,23 @@ Uso:
     c.flasksCharms.setLen(0)
     for fc in buildFlasksAndCharms(c.gearTier):
       c.flasksCharms.add(ItemSpec(slot: fc.slot, name: fc.name, base: fc.base, isUnique: false, rawText: fc.rawText, costEx: fc.costEx, costSource: "crafted"))
-    if c.gearTier != "budget":
-      let an = pickRecommendedAnoint(cat, anoints, arch, profile, c.nodes)
-      if an != nil and an.kind == JObject:
-        let anName = an.getOrDefault("notable").getStr("")
-        if anName.len > 0:
-          for i in 0 ..< c.items.len:
-            if c.items[i].slot == "Amulet" and not c.items[i].isUnique:
-              c.items[i].rawText = applyAnointToAmuletRaw(c.items[i].rawText, anName)
-              c.appliedAnoint = anName
-              break
+    ensureRunesOnItems(c, arch.primaryKind)
+    let maxACost = if c.gearTier == "budget": 5.0 elif c.gearTier == "mid": 20.0 else: 80.0
+    let aCands = topAnointCandidates(cat, anoints, arch, profile, c.gearTier, c.nodes, maxACost, 1)
+    if aCands.len > 0:
+      for i in 0 ..< c.items.len:
+        if c.items[i].slot == "Amulet" and not c.items[i].isUnique:
+          c.items[i].rawText = setAnointOnAmuletRaw(c.items[i].rawText, aCands[0].name)
+          c.appliedAnoint = aCands[0].name
+          c.anointCostEx = aCands[0].costEx
+          break
+    var rawTs: seq[string] = @[]
+    for it in c.items: rawTs.add(it.rawText)
+    var supNs: seq[string] = @[]
+    for sg in c.supports: supNs.add(sg.name)
+    var utilNs: seq[string] = @[]
+    for ug in c.utilityGroups: utilNs.add(ug.name)
+    c.earnedConfigs = collectEarnedConfigs(rawTs, supNs, c.blockChance, @[], utilNs)
 
   for ai, arch in archs:
     let (cok, cls, asc) = findClassAndAsc(cat, arch)
@@ -2331,7 +2643,7 @@ Uso:
   for c in allCands:
     if c.valid and c.effectiveDps > maxDpsNow: maxDpsNow = c.effectiveDps
   let dpsFloor = 2500.0
-  let mutPerChamp = max(2, cfg.iters div 5)
+  let mutPerChamp = max(2, effectiveIters div 5)
 
   for ch in initChamps:
     if archMap.hasKey(ch.c.archetype):
@@ -2339,7 +2651,15 @@ Uso:
       let extra = refineCandidate(gPobLuaHost, cat, info.arch, info.cls, info.asc, ch.c, ch.key, cfg.budgetEx, dpsFloor, mutPerChamp)
       for ex in extra:
         allCands.add(ex)
-  # Garante 5/5 tambem se best_overall mudou para um candidato distinto com < 5 suportes
+      if cfg.deep:
+        for sIdx in 1 .. 2:
+          let altNodes = buildConnectedTree(cat, info.cls, info.asc, cfg.maxTreePoints, info.arch, ch.c.profile, cfg.seed + int64(9000 + sIdx * 37 + info.cls.id))
+          if altNodes.len > 0:
+            var altC = ch.c
+            altC.id = ch.key & "_dseed_" & $sIdx
+            altC.nodes = altNodes
+            evaluateInPob(gPobLuaHost, cat, altC, info.cls, info.asc)
+            allCands.add(altC)
   let midChamps = pickChampions(allCands, cfg.budgetEx)
   for mc in midChamps:
     if mc.c.activeSupports.len < 5 and archMap.hasKey(mc.c.archetype):
@@ -2350,24 +2670,108 @@ Uso:
   let tP2 = epochTime() - tP2_0
   echo fmt"PHASES_OK t_catalog={tCat:.2f}s t_phase1={tP1:.2f}s t_phase2={tP2:.2f}s"
 
-  # 6. Selecao final dos 5 campeoes + auditoria XML + gravacao
+  # 6. Fase 3: Polish final (Anoint PoB2-medido unificado + Runes em todos os tiers + Weapon Set 2 + Config/noCfg delta)
+  let tP3_0 = epochTime()
   let finals = pickChampions(allCands, cfg.budgetEx)
   var champsJson = newJArray()
   var explMd = "# Explicação Técnica das 5 Builds Campeãs — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 (Nim puro + PoB2 headless)** usando dados reais da árvore `" & cat.treeVersion & "`, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` uniques, `" & $anoints.recipes.len & "` receitas de anoint e `" & $augs.len & "` runas/soul cores.\n\n")
+  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v4 (Nim puro + PoB2 headless)** usando dados reais da árvore `" & cat.treeVersion & "`, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` uniques, `" & $anoints.recipes.len & "` receitas de anoint e `" & $augs.len & "` runas/soul cores.\n\n")
 
   for ch in finals:
     var c = ch.c
+    let info = archMap[c.archetype]
+    let archDef = info.arch
+
+    # 6a. Garantir >= 2 {rune} reais aplicados em TODOS os tiers (inclusive mid/budget/uniques)
+    ensureRunesOnItems(c, archDef.primaryKind)
+
+    # 6b. Anoint PoB2-medido (unifica appliedAnoint == recommendedAnoint.notable em 5/5 campeoes)
+    let anointLimit = if cfg.deep: 10 else: 6
+    let curNoAnointCost = c.totalCostEx - c.anointCostEx
+    let maxAnointEx = if ch.key == "best_budget": max(1.0, cfg.budgetEx - curNoAnointCost - 2.0) else: 80.0
+    let aCands = topAnointCandidates(cat, anoints, archDef, ch.key, c.gearTier, c.nodes, maxAnointEx, anointLimit)
+    var amuIdx = -1
+    for i in 0 ..< c.items.len:
+      if c.items[i].slot == "Amulet" and not c.items[i].isUnique:
+        amuIdx = i
+        break
+    if amuIdx >= 0 and aCands.len > 0:
+      var bestA = c
+      var bestAScore = -1e18
+      var pickedA = false
+      for ac in aCands:
+        var tr = c
+        tr.id = ch.key & "_an_" & ac.name.replace(" ", "_")
+        tr.items[amuIdx].rawText = setAnointOnAmuletRaw(tr.items[amuIdx].rawText, ac.name)
+        tr.appliedAnoint = ac.name
+        tr.anointCostEx = ac.costEx
+        evaluateInPob(gPobLuaHost, cat, tr, info.cls, info.asc)
+        if not tr.valid: continue
+        if ch.key == "best_budget" and tr.totalCostEx > cfg.budgetEx: continue
+        let sc = case ch.key
+          of "best_damage": scoreDamage(tr)
+          of "best_defense": scoreDefense(tr, dpsFloor)
+          of "easiest_play": scoreEasy(tr)
+          of "best_budget": scoreBudget(tr, cfg.budgetEx)
+          else: 0.55 * ln(1.0 + tr.effectiveDps) + 0.45 * ln(1.0 + tr.totalEhp)
+        if (not pickedA) or sc > bestAScore:
+          bestAScore = sc
+          bestA = tr
+          pickedA = true
+      if pickedA:
+        c = bestA
+
+    # 6c. Weapon Set 2 real (<= 24 pts de troca + armas de swap no XML)
+    var protIds = initHashSet[int]()
+    for jw in c.jewels: protIds.incl(jw.nodeId)
+    for sp in synPkgs:
+      if sp.id == c.synergyId:
+        for fid in sp.forcedNodeIds: protIds.incl(fid)
+    let swapMaxPts = if cfg.deep: 16 else: 12
+    let swapRes = buildWeaponSetSwapTree(cat, info.cls, info.asc, c.nodes, protIds, swapMaxPts)
+    let swapGearRaw = buildWeaponSet2SwapGear(archDef.primaryKind, c.gearTier)
+    if swapRes.ok and swapGearRaw.len > 0:
+      var tr = c
+      tr.id = ch.key & "_ws2"
+      tr.nodes = swapRes.merged
+      tr.weaponSet1Nodes = swapRes.ws1
+      tr.weaponSet2Nodes = swapRes.ws2
+      tr.swapItems = @[]
+      for sg in swapGearRaw:
+        tr.swapItems.add(ItemSpec(slot: sg.slot, name: sg.name, base: sg.base, isUnique: false, rawText: sg.rawText, costEx: sg.costEx, costSource: "crafted"))
+      evaluateInPob(gPobLuaHost, cat, tr, info.cls, info.asc)
+      let budgetOk = (ch.key != "best_budget") or (tr.totalCostEx <= cfg.budgetEx)
+      if tr.valid and tr.treeConnected and tr.pobWeaponSet1Used == swapRes.ws1.len and tr.pobWeaponSet2Used == swapRes.ws2.len and budgetOk:
+        c = tr
+      else:
+        stderr.writeLine(fmt"WS2_SKIP {ch.key}: valid={tr.valid} conn={tr.treeConnected} pobWs1={tr.pobWeaponSet1Used}/{swapRes.ws1.len} pobWs2={tr.pobWeaponSet2Used}/{swapRes.ws2.len} cost={tr.totalCostEx:.1f}")
+
+    # 6d. Sincronizar earnedConfigs mecanicamente ativos + auditoria independente noCfg
+    var rawItemTs: seq[string] = @[]
+    for it in c.items: rawItemTs.add(it.rawText)
+    var utilNames: seq[string] = @[]
+    for ug in c.utilityGroups: utilNames.add(ug.name)
+    c.earnedConfigs = collectEarnedConfigs(rawItemTs, c.activeSupports, c.blockChance, @[], utilNames)
+    evaluateInPob(gPobLuaHost, cat, c, info.cls, info.asc)
+    c.appliedRunes = collectAppliedRunes(c)
+
     c.staticDpsNoConfig = c.effectiveDps
     c.staticEhpNoConfig = c.totalEhp
-    if c.earnedConfigs.len > 0 and archMap.hasKey(c.archetype):
-      let info = archMap[c.archetype]
+    c.configDeltaDpsPct = 0.0
+    c.configDeltaEhpPct = 0.0
+    if c.earnedConfigs.len > 0:
       var rawC = c
+      rawC.id = ch.key & "_nocfg"
       rawC.earnedConfigs = @[]
       evaluateInPob(gPobLuaHost, cat, rawC, info.cls, info.asc)
       if rawC.evaluated:
         c.staticDpsNoConfig = rawC.effectiveDps
         c.staticEhpNoConfig = rawC.totalEhp
+        if rawC.effectiveDps > 0.0:
+          c.configDeltaDpsPct = round(((c.effectiveDps - rawC.effectiveDps) / rawC.effectiveDps) * 100.0, 2)
+        if rawC.totalEhp > 0.0:
+          c.configDeltaEhpPct = round(((c.totalEhp - rawC.totalEhp) / rawC.totalEhp) * 100.0, 2)
+
     let xmlPath = cfg.outDir / (ch.key & ".xml")
     let codePath = cfg.outDir / (ch.key & ".pob.txt")
     writeFile(xmlPath, c.xml)
@@ -2385,9 +2789,10 @@ Uso:
       stderr.writeLine("FALHA auditoria XML/Code em " & ch.key & " xmlOk=" & $auditOk & " codeLen=" & $c.exportCode.len & " codeOk=" & $codeOk)
       quit(1)
 
-    let archDef = archMap[c.archetype].arch
     let topNotables = topAllocatedNotables(cat, archDef, ch.key, c.nodes)
-    let recAnoint = pickRecommendedAnoint(cat, anoints, archDef, ch.key, c.nodes)
+    var recAnoint = if c.appliedAnoint.len > 0: buildAnointJsonForName(cat, anoints, c.appliedAnoint) else: newJNull()
+    if recAnoint == nil or recAnoint.kind == JNull:
+      recAnoint = pickRecommendedAnoint(cat, anoints, archDef, ch.key, c.nodes)
     let recAugs = pickRecommendedAugments(augs, c, archDef)
     var baseCmpJson = newJNull()
     var cmpNote = ""
@@ -2420,14 +2825,16 @@ Uso:
                   else: ""
     let cfgLine = if c.earnedConfigs.len > 0:
                     "- **Configs condicionais merecidas (PoB2):** `" & earnedConfigsToJsonStr(c.earnedConfigs) &
-                    "` (sem configs: `" & $int(round(c.staticDpsNoConfig)) & "` DPS / `" & $int(round(c.staticEhpNoConfig)) & "` EHP).\n"
+                    "` (sem configs: `" & $int(round(c.staticDpsNoConfig)) & "` DPS / `" & $int(round(c.staticEhpNoConfig)) &
+                    "` EHP · delta `" & fmt"{c.configDeltaDpsPct:+.1f}%" & "` DPS / `" & fmt"{c.configDeltaEhpPct:+.1f}%" & "` EHP).\n"
                   else: ""
-    var utilNames: seq[string] = @[]
-    for ug in c.utilityGroups: utilNames.add(ug.name)
-    let loadLine = "- **Loadout completo no XML:** `" & $c.utilityGroups.len & "` skills auxiliares (" &
+    let loadLine = "- **Loadout completo no XML (v4):** `" & $c.utilityGroups.len & "` skills auxiliares (" &
                    (if utilNames.len > 0: utilNames.join(", ") else: "nenhuma") &
-                   ") · `" & $c.jewels.len & "` jewels encaixadas · `" & $c.flasksCharms.len & "` flasks/charms" &
-                   (if c.appliedAnoint.len > 0: " · Anoint aplicado: **" & c.appliedAnoint & "**" else: "") & ".\n"
+                   ") · `" & $c.jewels.len & "` jewels encaixadas · `" & $c.flasksCharms.len & "` flasks/charms · `" &
+                   $c.appliedRunes.len & "` `{rune}` aplicados · Anoint aplicado/recomendado: **" &
+                   (if c.appliedAnoint.len > 0: c.appliedAnoint & " (" & fmt"{c.anointCostEx:.2f} Ex" & ")" else: "nenhum") &
+                   "** · Weapon Set 2: `" & $c.weaponSet1Nodes.len & "/" & $c.weaponSet2Nodes.len & "` pts de troca (`" &
+                   $c.swapItems.len & "` armas swap) · `valid=" & $c.valid & "` `treeConnected=" & $c.treeConnected & "`.\n"
     let explPt = explainChampionPt(ch.label, ch.key, c, archDef, topNotables, recAnoint, recAugs) & cmpNote & synLine & cfgLine & loadLine
     explMd.add(explPt & "\n---\n\n")
 
@@ -2445,6 +2852,8 @@ Uso:
     for sg in c.supports: supNames.add(%sg.name)
     var actSupNames = newJArray()
     for s in c.activeSupports: actSupNames.add(%s)
+    var appliedRunesJson = newJArray()
+    for rn in c.appliedRunes: appliedRunesJson.add(%rn)
 
     champsJson.add(%*{
       "key": ch.key,
@@ -2461,10 +2870,23 @@ Uso:
       "earnedConfigs": earnedConfigsToJsonStr(c.earnedConfigs),
       "staticDpsNoConfig": round(c.staticDpsNoConfig, 1),
       "staticEhpNoConfig": round(c.staticEhpNoConfig, 1),
+      "configDeltaDpsPct": c.configDeltaDpsPct,
+      "configDeltaEhpPct": c.configDeltaEhpPct,
       "utilityGroupsCount": c.utilityGroups.len,
       "jewelsCount": c.jewels.len,
       "flasksCharmsCount": c.flasksCharms.len,
+      "runesCount": c.appliedRunes.len,
+      "appliedRunes": appliedRunesJson,
       "appliedAnoint": c.appliedAnoint,
+      "anointCostEx": round(c.anointCostEx, 2),
+      "weaponSet1NodesCount": c.weaponSet1Nodes.len,
+      "weaponSet2NodesCount": c.weaponSet2Nodes.len,
+      "swapItemsCount": c.swapItems.len,
+      "pobPassivePointsUsed": c.pobPassivePointsUsed,
+      "pobAscPointsUsed": c.pobAscPointsUsed,
+      "pobWeaponSet1Used": c.pobWeaponSet1Used,
+      "pobWeaponSet2Used": c.pobWeaponSet2Used,
+      "pobEffectivePassivePoints": c.pobEffectivePassivePoints,
       "supports": supNames,
       "activeSupportsPoB": actSupNames,
       "treePoints": c.nodes.len,
@@ -2516,6 +2938,7 @@ Uso:
     echo fmt"CHAMPION {ch.key}: {c.className}/{c.ascName} | {c.mainSkill.name} | DPS={c.effectiveDps:.0f} ({c.dpsSource}) | EHP={c.totalEhp:.0f} | MaxHitP={c.maxHitPhys:.0f} | Res={c.fireRes:.0f}/{c.coldRes:.0f}/{c.lightRes:.0f}/{c.chaosRes:.0f} | Ease={c.easeScore:.1f} | Cost={c.totalCostEx:.1f}Ex | Tree={c.nodes.len}(conn={c.treeConnected}) | Valid={c.valid}"
   writeFile(cfg.outDir / "EXPLICACAO_BUILDS.md", explMd)
 
+  echo fmt"PHASE3_OK t_phase3={epochTime() - tP3_0:.2f}s"
   let elapsedS = epochTime() - tStart
   var sortedMs = gBench.timesMs
   sortedMs.sort()
@@ -2539,6 +2962,8 @@ Uso:
     "synergyPackagesDiscovered": synPkgs.len,
     "ninjaLoaded": gNinjaLoaded,
     "ninjaEntries": gNinjaPrices.len,
+    "exPerDivine": round(gExPerDivine, 2),
+    "deepMode": cfg.deep,
     "ninjaNote": gNinjaErr,
     "nnueLoaded": gNnue.loaded,
     "gggEgress": 0,

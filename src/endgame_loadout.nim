@@ -22,6 +22,7 @@ type
     skillId*: string
     level*: int
     isPersistentSpirit*: bool
+    useWeaponSet2*: bool
     estSpirit*: float
 
   SocketedJewel* = object
@@ -59,6 +60,7 @@ proc addUtilSkill(dst: var seq[UtilitySkillGroup], skills: seq[LoadoutSkillRef],
     skillId: sk.skillId,
     level: min(20, max(1, sk.maxLevel)),
     isPersistentSpirit: isPersistent,
+    useWeaponSet2: (not isPersistent),
     estSpirit: estSpirit
   ))
 
@@ -220,27 +222,76 @@ proc buildEndgameJewels*(
       costEx: if tier == "mid": 2.5 else: cost
     ))
 
-proc applyAnointToAmuletRaw*(rawText, notableName: string): string =
+proc setAnointOnAmuletRaw*(rawText, notableName: string): string =
   if notableName.len == 0: return rawText
-  if "allocates " in rawText.toLowerAscii(): return rawText
   let lines = rawText.splitLines()
   var outLines: seq[string] = @[]
-  var inserted = false
-  for ln in lines:
-    if (not inserted) and ln.strip().toLowerAscii().startsWith("implicits:"):
+  var replaced = false
+  var i = 0
+  while i < lines.len:
+    let ln = lines[i]
+    let low = ln.strip().toLowerAscii()
+    if low.startsWith("allocates "):
+      if not replaced:
+        outLines.add("Allocates " & notableName)
+        replaced = true
+      inc i
+      continue
+    if (not replaced) and low.startsWith("implicits:"):
       outLines.add("Implicits: 1")
       outLines.add("Allocates " & notableName)
-      inserted = true
-    else:
-      outLines.add(ln)
-  if not inserted:
+      replaced = true
+      # Pular eventual linha antiga de Allocates imediatamente apos Implicits
+      if i + 1 < lines.len and lines[i + 1].strip().toLowerAscii().startsWith("allocates "):
+        inc i
+      inc i
+      continue
+    outLines.add(ln)
+    inc i
+  if not replaced:
     outLines.add("Implicits: 1")
     outLines.add("Allocates " & notableName)
   outLines.join("\n")
 
+proc applyAnointToAmuletRaw*(rawText, notableName: string): string =
+  setAnointOnAmuletRaw(rawText, notableName)
+
+proc pickRunesForSlot*(slot, primaryKind, tier: string): tuple[mods: seq[string], names: seq[string], fallbackCostEx: float] =
+  case slot
+  of "Weapon 1":
+    if primaryKind in ["spell", "minion"]:
+      if tier == "endgame":
+        (@["Gain 5% of Damage as Extra Lightning Damage", "Gain 5% of Damage as Extra Cold Damage"],
+         @["Storm Rune", "Glacial Rune"], 2.0)
+      else:
+        (@["Gain 5% of Damage as Extra Cold Damage", "+15 to maximum Mana"],
+         @["Glacial Rune", "Mind Rune"], 0.5)
+    else:
+      if tier == "endgame":
+        (@["20% increased Physical Damage", "20% increased Physical Damage"],
+         @["Greater Iron Rune", "Greater Iron Rune"], 2.0)
+      else:
+        (@["15% increased Physical Damage", "15% increased Physical Damage"],
+         @["Iron Rune", "Iron Rune"], 0.4)
+  of "Body Armour":
+    if tier == "budget":
+      (@["+25 to maximum Life", "+12% to Fire Resistance"],
+       @["Body Rune", "Desert Rune"], 0.4)
+    else:
+      (@["+7% to Chaos Resistance", "+25 to maximum Life"],
+       @["Soul Core of Tacati", "Body Rune"], (if tier == "endgame": 2.5 else: 1.0))
+  of "Boots", "Gloves", "Helmet":
+    (@["+25 to maximum Life", "+12% to Cold Resistance"],
+     @["Body Rune", "Glacial Rune"], 0.4)
+  else:
+    (@[], @[], 0.0)
+
 proc appendRunesToRareRaw*(rawText: string, runes: seq[string]): string =
   if runes.len == 0: return rawText
-  var outLines = rawText.splitLines()
+  var outLines: seq[string] = @[]
+  for ln in rawText.splitLines():
+    if not ln.strip().startsWith("{rune}"):
+      outLines.add(ln)
   var hasSockets = false
   for ln in outLines:
     if ln.strip().toLowerAscii().startsWith("sockets:"):
@@ -259,6 +310,71 @@ proc appendRunesToRareRaw*(rawText: string, runes: seq[string]): string =
   for r in runes:
     outLines.add("{rune}" & r)
   outLines.join("\n")
+
+proc buildWeaponSet2SwapGear*(primaryKind, tier: string): seq[LoadoutItem] =
+  let (lvl, dur, cs, costMain, costOff) = case tier
+    of "budget": (2, 18, 12, 1.0, 0.5)
+    of "mid": (3, 25, 18, 3.5, 1.5)
+    else: (4, 34, 24, 8.0, 4.0)
+  let focusLabel = case primaryKind
+    of "totem", "melee", "melee_shield", "monk": "Warcry/Curse"
+    of "minion": "Offering/Curse"
+    else: "Curse/Exposure"
+  let staffRaw = [
+    "Rarity: RARE",
+    "Stockfish Swap " & focusLabel,
+    "Chiming Staff",
+    "Item Level: 82",
+    "Quality: 20",
+    "Implicits: 0",
+    "+" & $lvl & " to Level of all Spell Skills",
+    $cs & "% increased Cast Speed",
+    $dur & "% increased Skill Effect Duration",
+    "20% increased Area of Effect"
+  ].join("\n")
+  if primaryKind in ["spell", "minion"]:
+    result.add(LoadoutItem(
+      slot: "Weapon 1 Swap",
+      name: "Stockfish Swap Wand",
+      base: "Dueling Wand",
+      rawText: [
+        "Rarity: RARE",
+        "Stockfish Swap Wand",
+        "Dueling Wand",
+        "Item Level: 82",
+        "Quality: 20",
+        "Implicits: 0",
+        "+" & $lvl & " to Level of all Spell Skills",
+        $cs & "% increased Cast Speed",
+        $dur & "% increased Skill Effect Duration"
+      ].join("\n"),
+      costEx: costMain
+    ))
+    result.add(LoadoutItem(
+      slot: "Weapon 2 Swap",
+      name: "Stockfish Swap Focus",
+      base: "Tasalian Focus",
+      rawText: [
+        "Rarity: RARE",
+        "Stockfish Swap Focus",
+        "Tasalian Focus",
+        "Item Level: 82",
+        "Quality: 20",
+        "Implicits: 0",
+        "+60 to maximum Energy Shield",
+        "20% increased Area of Effect",
+        $dur & "% increased Skill Effect Duration"
+      ].join("\n"),
+      costEx: costOff
+    ))
+  else:
+    result.add(LoadoutItem(
+      slot: "Weapon 1 Swap",
+      name: "Stockfish Swap Chiming Staff",
+      base: "Chiming Staff",
+      rawText: staffRaw,
+      costEx: costMain
+    ))
 
 proc buildFlasksAndCharms*(tier: string): seq[LoadoutItem] =
   let lifeRaw = if tier == "budget":

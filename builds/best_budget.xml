@@ -2,30 +2,32 @@
 <PathOfBuilding2>
 	<Build level="90" targetVersion="0_1" className="Monk" ascendClassName="Invoker" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="10" ascendClassId="2" nodes="336,722,1420,2113,4536,4806,7054,7344,7576,7809,8143,8734,9050,10364,11598,11604,12249,12761,12876,15343,15356,15775,15975,16100,17088,17366,17367,17420,18314,18717,18815,18970,19156,20909,21336,23415,24062,24647,24958,25565,25971,26556,26931,27686,27910,29361,30634,32123,32683,33463,33866,34541,36540,36931,37250,37304,37514,37691,38215,38676,40068,40990,41877,42750,42857,44357,44516,44522,44891,46442,47009,47831,48198,49356,49996,50635,52464,52533,52743,52980,53149,53938,53941,54351,54678,55835,56045,56453,56988,58593,58692,59657,60239,60483,61921,62841,62984,63064,63713,63762,64601,65173,65437" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="10" ascendClassId="2" nodes="336,722,1420,2113,4536,4806,7054,7344,7576,7809,8143,8734,9050,10364,11598,11604,12249,12761,12876,15343,15356,15775,15975,16100,17088,17366,17367,17420,18314,18717,18815,18970,19156,20909,21142,21336,23415,24062,24647,24958,25565,25971,26556,26931,27686,27875,27910,29361,30634,32123,32683,33463,33866,34541,36540,36931,37250,37304,37514,37691,38215,38676,40068,40990,41877,42078,42750,42857,44357,44516,44522,44891,46442,47009,47831,48198,49356,49652,49996,50635,52464,52533,52743,52980,53149,53938,53941,54351,54678,55377,55835,56045,56453,56988,58593,58692,59657,60239,60483,61921,62841,62984,63064,63713,63762,64543,64601,65173,65437" masteryEffects="">
+			<WeaponSet1 nodes="336,1420,2113,4806,7344,7809"/>
+			<WeaponSet2 nodes="21142,27875,42078,49652,55377,64543"/>
 			<Sockets/>
 		</Spec>
 	</Tree>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
 		<SkillSet id="1" title="Main">
-			<Skill enabled="true" mainActiveSkill="1" label="Stockfish Main">
+			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
 				<Gem gemId="Metadata/Items/Gems/SkillGemIceStrike" skillId="IceStrikePlayer" nameSpec="Ice Strike" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemRageSupportThree" skillId="SupportRagePlayerThree" nameSpec="Rage III" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemDismemberSupportTwo" skillId="SupportDismemberPlayerTwo" nameSpec="Dismember II" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemImpalingBladeSupportThree" skillId="SupportImpalingBladePlayerThree" nameSpec="Impaling Blade III" level="1" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Curse">
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Curse">
 				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Mark">
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Mark">
 				<Gem gemId="Metadata/Items/Gems/SkillGemFreezingMark" skillId="FreezingMarkPlayer" nameSpec="Freezing Mark" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Herald">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
 				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfIce" skillId="HeraldOfIcePlayer" nameSpec="Herald of Ice" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
 				<Gem gemId="Metadata/Items/Gems/SkillGemWindDancer" skillId="WindDancerPlayer" nameSpec="Wind Dancer" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
 		</SkillSet>
@@ -37,10 +39,13 @@ Stockfish Quarterstaff
 Quarterstaff
 Item Level: 82
 Quality: 20
+Sockets: S S
 Implicits: 0
 70% increased Physical Damage
 Adds 18 to 32 Physical Damage
 15% increased Attack Speed
+{rune}15% increased Physical Damage
+{rune}15% increased Physical Damage
 		</Item>
 		<Item id="2">
 Rarity: RARE
@@ -60,12 +65,15 @@ Stockfish Plate
 Slipstrike Vest
 Item Level: 82
 Quality: 20
+Sockets: S S
 Implicits: 0
 +68 to maximum Life
 +32 to Spirit
 +25% to Fire Resistance
 +25% to Lightning Resistance
 59% increased Evasion Rating
+{rune}+25 to maximum Life
+{rune}+12% to Fire Resistance
 		</Item>
 		<Item id="4">
 Rarity: RARE
@@ -97,7 +105,8 @@ Stockfish Talisman
 Absent Amulet
 Item Level: 82
 Quality: 20
-Implicits: 0
+Implicits: 1
+Allocates Insulated Treads
 +68 to maximum Life
 +32 to Spirit
 +18 to all Attributes
@@ -170,6 +179,18 @@ Staunching Charm
 Implicits: 0
 Used when you start Bleeding
 		</Item>
+		<Item id="14">
+Rarity: RARE
+Stockfish Swap Warcry/Curse
+Chiming Staff
+Item Level: 82
+Quality: 20
+Implicits: 0
++2 to Level of all Spell Skills
+12% increased Cast Speed
+18% increased Skill Effect Duration
+20% increased Area of Effect
+		</Item>
 		<ItemSet id="1">
 			<Slot name="Weapon 1" itemId="1"/>
 			<Slot name="Helmet" itemId="2"/>
@@ -184,7 +205,12 @@ Used when you start Bleeding
 			<Slot name="Flask 2" itemId="11"/>
 			<Slot name="Charm 1" itemId="12"/>
 			<Slot name="Charm 2" itemId="13"/>
+			<Slot name="Weapon 1 Swap" itemId="14"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="multiplierRage" number="25"/>
+		</ConfigSet>
+	</Config>
 </PathOfBuilding2>
