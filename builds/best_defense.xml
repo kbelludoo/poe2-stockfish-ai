@@ -2,8 +2,11 @@
 <PathOfBuilding2>
 	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="229,517,869,1433,1823,1878,2254,2606,2995,3025,3332,3414,3894,4061,4748,4931,6006,7424,7554,8382,8616,9642,10452,11679,13307,13359,13537,14328,14543,14575,14666,15194,15408,15782,15885,17973,18959,19006,21404,21606,22691,23039,25303,25363,25594,25893,26614,27491,27674,28431,29148,29432,29695,30346,31238,31943,32964,33141,33570,34006,34030,34531,34617,34840,36507,36696,36746,36994,38105,39037,39241,39461,40377,40691,42045,42825,43736,44082,44098,44213,44299,44344,44871,45885,46275,46318,46628,46819,47284,47441,49455,49512,51169,54453,54521,54632,56956,57710,58751,58789,58932,61042,61863" masteryEffects="">
-			<Sockets/>
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="229,344,517,1823,2254,2606,2995,3025,3332,3414,3894,4061,4748,4931,6006,7424,7554,8382,8616,9642,10742,11679,13307,13359,13537,14543,14575,14666,15194,15408,15885,17378,17973,19006,21404,21606,22691,23039,25303,25363,25594,25893,26614,27491,27674,28431,29123,29148,29432,29695,30346,31943,32964,33141,33570,34006,34030,34531,34617,34840,36507,36696,36746,36994,38105,39037,39241,39461,40377,40691,40894,41991,42045,42825,43736,44082,44098,44299,44344,44733,44871,45885,46275,46318,46628,46819,47284,47441,49455,49512,51169,54453,54521,54632,56956,57710,58751,58789,58932,61026,61042,61863,64770" masteryEffects="">
+			<Sockets>
+				<Socket nodeId="344" itemId="11"/>
+				<Socket nodeId="29123" itemId="12"/>
+			</Sockets>
 		</Spec>
 	</Tree>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
@@ -16,6 +19,21 @@
 				<Gem gemId="Metadata/Items/Gems/SkillGemSwiftAfflictionSupportTwo" skillId="SupportSwiftAfflictionPlayerTwo" nameSpec="Swift Affliction II" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
 			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Curse">
+				<Gem gemId="Metadata/Items/Gems/SkillGemDespair" skillId="DespairPlayer" nameSpec="Despair" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemWitheringPresence" skillId="WitheringPresencePlayer" nameSpec="Withering Presence" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemGrimFeast" skillId="GrimFeastPlayer" nameSpec="Grim Feast" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemGhostDance" skillId="GhostDancePlayer" nameSpec="Ghost Dance" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
 		</SkillSet>
 	</Skills>
 	<Items activeItemSet="1">
@@ -25,10 +43,15 @@ Stockfish Wand
 Dueling Wand
 Item Level: 82
 Quality: 20
+Sockets: S S
 Implicits: 0
 +4 to Level of all Spell Skills
 114% increased Spell Damage
 30% increased Cast Speed
+Gain 14% of Damage as Extra Lightning Damage
++95 to maximum Mana
+{rune}Gain 5% of Damage as Extra Lightning Damage
+{rune}Gain 5% of Damage as Extra Cold Damage
 		</Item>
 		<Item id="2">
 Rarity: RARE
@@ -61,6 +84,7 @@ Stockfish Plate
 Feathered Raiment
 Item Level: 82
 Quality: 20
+Sockets: S S
 Implicits: 0
 +144 to maximum Life
 +62 to Spirit
@@ -69,6 +93,8 @@ Implicits: 0
 104% increased Energy Shield
 +36% to Chaos Resistance
 Regenerate 25 Life per second
+{rune}+7% to Chaos Resistance
+{rune}+25 to maximum Life
 		</Item>
 		<Item id="5">
 Rarity: RARE
@@ -81,6 +107,7 @@ Implicits: 0
 +42% to Cold Resistance
 +42% to Lightning Resistance
 +34 to Dexterity
+14% increased Cast Speed
 		</Item>
 		<Item id="6">
 Rarity: RARE
@@ -100,11 +127,13 @@ Stockfish Talisman
 Absent Amulet
 Item Level: 82
 Quality: 20
-Implicits: 0
+Implicits: 1
+Allocates Tawhoa&apos;s Cultivation
 +144 to maximum Life
 +62 to Spirit
 +34 to all Attributes
 +3 to Level of all Spell Skills
++28% to Chaos Resistance
 		</Item>
 		<Item id="8">
 Rarity: RARE
@@ -146,6 +175,67 @@ Implicits: 0
 +36% to Chaos Resistance
 Regenerate 20 Life per second
 		</Item>
+		<Item id="11">
+Rarity: RARE
+Stockfish Jewel 1
+Sapphire
+Item Level: 82
+Implicits: 0
+14% increased Spell Damage
+14% increased Elemental Damage
+12% increased maximum Energy Shield
+8% increased Cast Speed
+		</Item>
+		<Item id="12">
+Rarity: RARE
+Stockfish Jewel 2
+Sapphire
+Item Level: 82
+Implicits: 0
+14% increased Spell Damage
+14% increased Elemental Damage
+12% increased maximum Energy Shield
+8% increased Cast Speed
+		</Item>
+		<Item id="13">
+Rarity: MAGIC
+Seething Ultimate Life Flask of Recovery
+Ultimate Life Flask
+Quality: 20
+Implicits: 0
+50% increased Amount Recovered
+Instant Recovery
+		</Item>
+		<Item id="14">
+Rarity: MAGIC
+Ample Ultimate Mana Flask
+Ultimate Mana Flask
+Quality: 20
+Implicits: 0
+40% increased Charges
+		</Item>
+		<Item id="15">
+Rarity: MAGIC
+Thawing Charm
+Thawing Charm
+Implicits: 0
+Used when you become Frozen
+		</Item>
+		<Item id="16">
+Rarity: MAGIC
+Staunching Charm
+Staunching Charm
+Implicits: 0
+Used when you start Bleeding
+		</Item>
+		<Item id="17">
+Rarity: MAGIC
+Amethyst Charm
+Amethyst Charm
+Implicits: 0
+Used when you take Chaos Damage
++25% to Chaos Resistance
+		</Item>
 		<ItemSet id="1">
 			<Slot name="Weapon 1" itemId="1"/>
 			<Slot name="Weapon 2" itemId="2"/>
@@ -157,6 +247,13 @@ Regenerate 20 Life per second
 			<Slot name="Ring 1" itemId="8"/>
 			<Slot name="Ring 2" itemId="9"/>
 			<Slot name="Belt" itemId="10"/>
+			<Slot name="Jewel 344" itemId="11"/>
+			<Slot name="Jewel 29123" itemId="12"/>
+			<Slot name="Flask 1" itemId="13"/>
+			<Slot name="Flask 2" itemId="14"/>
+			<Slot name="Charm 1" itemId="15"/>
+			<Slot name="Charm 2" itemId="16"/>
+			<Slot name="Charm 3" itemId="17"/>
 		</ItemSet>
 	</Items>
 	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>

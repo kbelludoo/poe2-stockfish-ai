@@ -128,6 +128,9 @@ suite "poe2-stockfish-ai Standalone Suite":
         check ch["activeSupportsPoB"].len >= 2
       else:
         check ch["activeSupportsPoB"].len == 5
+      check ch["utilityGroupsCount"].getInt(0) >= 1
+      check ch["flasksCharmsCount"].getInt(0) >= 2
+      check ch["spiritUnreserved"].getFloat(-1.0) >= 0.0
       check ch["fireRes"].getFloat(0.0) >= 75.0
       check ch["coldRes"].getFloat(0.0) >= 75.0
       check ch["lightRes"].getFloat(0.0) >= 75.0
