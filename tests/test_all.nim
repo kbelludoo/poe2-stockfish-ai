@@ -119,8 +119,14 @@ suite "poe2-stockfish-ai Standalone Suite":
     let rep = parseJson(repRaw)
     check rep["gggEgress"].getInt(-1) == 0
     check rep["studyLoaded"].getBool(false)
-    check rep["synergyPackagesDiscovered"].getInt(0) >= 3
-    check rep["champions"].len == 5
+    check rep["synergyPackagesDiscovered"].getInt(0) >= 6
+    let cc = rep["catalogCounts"]
+    check cc["itemModsTotal"].getInt(0) > 1000
+    check cc["uniqueJewels"].getInt(0) >= 4
+    check cc["uniqueFlasksCharms"].getInt(0) >= 8
+    check cc["bases"].getInt(0) > 1400
+    check cc["uniques"].getInt(0) > 410
+    check rep["champions"].len == 6
     for ch in rep["champions"]:
       check ch["valid"].getBool(false)
       check ch["treeConnected"].getBool(false)
@@ -140,6 +146,10 @@ suite "poe2-stockfish-ai Standalone Suite":
       check ch["pobWeaponSet2Used"].getInt(0) >= 4 and ch["pobWeaponSet2Used"].getInt(99) <= 24
       if ch["earnedConfigs"].getStr("").len > 0:
         check abs(ch["configDeltaDpsPct"].getFloat(0.0)) >= 0.05 or abs(ch["configDeltaEhpPct"].getFloat(0.0)) >= 0.05
+      if ch["key"].getStr("") == "immortal_dps":
+        check ch["chaosRes"].getFloat(0.0) >= 75.0
+        check ch["effectiveDps"].getFloat(0.0) >= 20000.0
+        check ch["totalEhp"].getFloat(0.0) >= 22000.0 or ch["blockChance"].getFloat(0.0) >= 65.0 or ch["chaosRes"].getFloat(0.0) >= 100.0
       check ch["fireRes"].getFloat(0.0) >= 75.0
       check ch["coldRes"].getFloat(0.0) >= 75.0
       check ch["lightRes"].getFloat(0.0) >= 75.0
@@ -161,7 +171,8 @@ suite "poe2-stockfish-ai Standalone Suite":
       "data" / "build_study.json",
       "builds" / "champions_report.json",
       "builds" / "ESTUDO_BUILDS.md",
-      "builds" / "EXPLICACAO_BUILDS.md"
+      "builds" / "EXPLICACAO_BUILDS.md",
+      "builds" / "BUILD_INVULNERAVEL_DANO_MAXIMO.md"
     ]:
       let txt = readFile(repoRoot / rel)
       let low = txt.toLowerAscii()

@@ -360,19 +360,12 @@ local function dump_catalog()
 	table.sort(active_skills, function(a, b) return a.name < b.name end)
 	table.sort(support_gems, function(a, b) return a.name < b.name end)
 
-	-- Bases de item endgame reais por tipo
+	-- 100% das bases de item nao-ocultas do PoB2 1.0 (incluindo Jewel, Flask, Charm, Talisman, Sword, Axe, Claw, Dagger, Flail, etc.)
 	local bases_out = {}
 	local bases_tbl = data and data.itemBases or {}
-	local allowed_types = {
-		["Sceptre"] = true, ["Wand"] = true, ["Staff"] = true, ["Bow"] = true,
-		["Crossbow"] = true, ["Quarterstaff"] = true, ["Two Hand Mace"] = true,
-		["One Hand Mace"] = true, ["Spear"] = true, ["Shield"] = true, ["Focus"] = true,
-		["Buckler"] = true, ["Quiver"] = true, ["Helmet"] = true, ["Body Armour"] = true,
-		["Gloves"] = true, ["Boots"] = true, ["Amulet"] = true, ["Ring"] = true, ["Belt"] = true,
-	}
 	for bkey, b in pairs(bases_tbl) do
 		local display_name = (type(b) == "table" and b.name) and tostring(b.name) or tostring(bkey)
-		if type(b) == "table" and allowed_types[b.type] and not b.hidden and not display_name:find("^Metadata/") then
+		if type(b) == "table" and b.type and not b.hidden and not display_name:find("^Metadata/") then
 			local req = b.req or {}
 			local arm = b.armour or {}
 			local wep = b.weapon or {}
@@ -403,25 +396,27 @@ local function dump_catalog()
 		return a.reqLevel > b.reqLevel
 	end)
 
-	-- Uniques reais do PoB2
+	-- 100% dos Uniques reais do PoB2 1.0 (incluindo Unique Jewels, Unique Flasks, Unique Charms e Talismans!)
 	local uniques_out = {}
 	local slot_map = {
 		["Helmet"] = "Helmet", ["Body Armour"] = "Body Armour", ["Gloves"] = "Gloves",
 		["Boots"] = "Boots", ["Amulet"] = "Amulet", ["Ring"] = "Ring 1", ["Belt"] = "Belt",
 		["Shield"] = "Weapon 2", ["Focus"] = "Weapon 2", ["Buckler"] = "Weapon 2", ["Quiver"] = "Weapon 2",
-		["Sceptre"] = "Weapon 1", ["Wand"] = "Weapon 1", ["Staff"] = "Weapon 1",
+		["Sceptre"] = "Weapon 1", ["Wand"] = "Weapon 1", ["Staff"] = "Weapon 1", ["Talisman"] = "Weapon 1",
 		["Bow"] = "Weapon 1", ["Crossbow"] = "Weapon 1", ["Quarterstaff"] = "Weapon 1",
 		["Two Hand Mace"] = "Weapon 1", ["One Hand Mace"] = "Weapon 1", ["Spear"] = "Weapon 1",
 		["Two Hand Sword"] = "Weapon 1", ["One Hand Sword"] = "Weapon 1",
 		["Two Hand Axe"] = "Weapon 1", ["One Hand Axe"] = "Weapon 1",
 		["Dagger"] = "Weapon 1", ["Claw"] = "Weapon 1", ["Flail"] = "Weapon 1",
+		["Jewel"] = "Jewel", ["Flask"] = "Flask 1", ["Charm"] = "Charm 1",
 	}
-	local uni_err_shown = false
 	local uni_cats = 0
 	local uni_raw_count = 0
+	local uni_jewels_count = 0
+	local uni_flasks_charms_count = 0
 	if type(data and data.uniques) == "table" then
 		for cat, list in pairs(data.uniques) do
-			if type(list) == "table" and cat ~= "jewel" and cat ~= "flask" and cat ~= "coin" and cat ~= "fishing" then
+			if type(list) == "table" and cat ~= "fishing" then
 				uni_cats = uni_cats + 1
 				for _, raw in ipairs(list) do
 					if type(raw) == "string" and #raw > 10 then
@@ -433,13 +428,20 @@ local function dump_catalog()
 							return obj
 						end)
 						if ok_it and it and it.name and it.baseName then
-							if slot_map[it.type] then
-								if #uniques_out < 2000 then
+							local mappedSlot = slot_map[it.type]
+							if mappedSlot == "Flask 1" then
+								local bnLow = tostring(it.baseName):lower()
+								if bnLow:find("mana") then mappedSlot = "Flask 2" end
+							end
+							if mappedSlot then
+								if #uniques_out < 5000 then
+									if mappedSlot == "Jewel" then uni_jewels_count = uni_jewels_count + 1 end
+									if mappedSlot:find("^Flask") or mappedSlot:find("^Charm") then uni_flasks_charms_count = uni_flasks_charms_count + 1 end
 									uniques_out[#uniques_out + 1] = {
 										name = tostring(it.name),
 										base = tostring(it.baseName),
 										itemType = tostring(it.type),
-										slot = slot_map[it.type],
+										slot = mappedSlot,
 										reqLevel = safe_num(it.requirements and it.requirements.level),
 										raw = full_raw,
 									}
@@ -456,6 +458,93 @@ local function dump_catalog()
 	end
 	table.sort(uniques_out, function(a, b) return a.name < b.name end)
 
+	-- Contagem completa e top-tiers reais de TODAS as tabelas data.itemMods / essences / emotions / bosses / mapMods
+	local function count_tbl(t)
+		if type(t) ~= "table" then return 0 end
+		local c = 0
+		for _ in pairs(t) do c = c + 1 end
+		return c
+	end
+	local function extract_top_mod_groups(mod_tbl, max_groups)
+		local by_group = {}
+		if type(mod_tbl) ~= "table" then return {}, 0 end
+		local total = 0
+		for _, m in pairs(mod_tbl) do
+			if type(m) == "table" and m[1] and (m.type == "Prefix" or m.type == "Suffix") then
+				total = total + 1
+				local grp = tostring(m.group or m[1])
+				local lvl = safe_num(m.level)
+				local prev = by_group[grp]
+				if (not prev) or lvl > prev.level then
+					local wks = {}
+					if type(m.weightKey) == "table" and type(m.weightVal) == "table" then
+						for wi, wk in ipairs(m.weightKey) do
+							if safe_num(m.weightVal[wi]) > 0 then
+								wks[#wks + 1] = tostring(wk)
+							end
+						end
+					end
+					by_group[grp] = {
+						group = grp,
+						type = tostring(m.type),
+						affix = tostring(m.affix or ""),
+						level = lvl,
+						stat = tostring(m[1]),
+						weightKeys = wks,
+					}
+				end
+			end
+		end
+		local list = {}
+		for _, v in pairs(by_group) do list[#list + 1] = v end
+		table.sort(list, function(a, b) return a.group < b.group end)
+		if max_groups and #list > max_groups then
+			local trimmed = {}
+			for i = 1, max_groups do trimmed[i] = list[i] end
+			return trimmed, #list
+		end
+		return list, #list
+	end
+
+	local im = (data and type(data.itemMods) == "table") and data.itemMods or {}
+	local item_mods_count = count_tbl(im.Item)
+	local jewel_mods_count = count_tbl(im.Jewel)
+	local flask_mods_count = count_tbl(im.Flask)
+	local charm_mods_count = count_tbl(im.Charm)
+	local rune_mods_count = count_tbl(im.Runes)
+	local corr_mods_count = count_tbl(im.Corruption)
+	local desc_mods_count = count_tbl(im.Desecrated)
+	local excl_mods_count = count_tbl(im.Exclusive)
+	local coin_mods_count = count_tbl(im["Prospero's Coin"])
+	local limb_mods_count = count_tbl(im.IncursionLimb)
+	local mods_total = item_mods_count + jewel_mods_count + flask_mods_count + charm_mods_count +
+	                   rune_mods_count + corr_mods_count + desc_mods_count + excl_mods_count +
+	                   coin_mods_count + limb_mods_count
+	local item_top_tiers, item_mod_groups = extract_top_mod_groups(im.Item, 600)
+	local jewel_top_tiers, jewel_mod_groups = extract_top_mod_groups(im.Jewel, 300)
+
+	local full_stats = {
+		itemModsTotal = mods_total,
+		itemMods = item_mods_count,
+		itemModGroups = item_mod_groups,
+		jewelMods = jewel_mods_count,
+		jewelModGroups = jewel_mod_groups,
+		flaskMods = flask_mods_count,
+		charmMods = charm_mods_count,
+		runeMods = rune_mods_count,
+		corruptionMods = corr_mods_count,
+		desecratedMods = desc_mods_count,
+		exclusiveMods = excl_mods_count,
+		coinMods = coin_mods_count,
+		incursionLimbMods = limb_mods_count,
+		essencesCount = count_tbl(data and data.essences),
+		emotionsCount = count_tbl(data and data.emotions),
+		bossesCount = count_tbl(data and data.bosses),
+		mapModsCount = count_tbl(data and data.mapMods),
+		uniqueJewelsCount = uni_jewels_count,
+		uniqueFlasksCharmsCount = uni_flasks_charms_count,
+	}
+
 	return {
 		ok = true,
 		treeVersion = tostring(tv),
@@ -465,6 +554,9 @@ local function dump_catalog()
 		supportGems = support_gems,
 		bases = bases_out,
 		uniques = uniques_out,
+		fullCatalogStats = full_stats,
+		itemModTopTiers = item_top_tiers,
+		jewelModTopTiers = jewel_top_tiers,
 	}
 end
 

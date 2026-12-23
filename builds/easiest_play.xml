@@ -16,7 +16,7 @@
 			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
 				<Gem gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" skillId="SummonSkeletalArsonistsPlayer" nameSpec="Skeletal Arsonist" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" skillId="SupportFeedingFrenzyPlayerTwo" nameSpec="Feeding Frenzy II" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemRapidAttacksSupportTwo" skillId="SupportRapidAttacksPlayerTwo" nameSpec="Rapid Attacks II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemHulkingMinionsSupport" skillId="SupportHulkingMinionsPlayer" nameSpec="Hulking Minions" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMasterySupport" skillId="SupportMinionMasteryPlayer" nameSpec="Minion Mastery" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemCrazedMinionsSupport" skillId="SupportCrazedMinionsPlayer" nameSpec="Crazed Minions" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemMinionInstabilitySupport" skillId="SupportMinionInstabilityPlayer" nameSpec="Minion Instability" level="1" quality="20" enabled="true" count="1"/>

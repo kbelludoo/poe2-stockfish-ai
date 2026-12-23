@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="90" targetVersion="0_1" className="Huntress" ascendClassName="Ritualist" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="90" targetVersion="0_1" className="Warrior" ascendClassName="Warbringer" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="8" ascendClassId="3" nodes="976,1140,1169,2397,2511,3223,3339,3436,3446,3608,4377,4846,5324,6229,6689,7068,7628,8171,8493,9164,9750,10048,10909,11753,11776,12751,13828,14091,14205,14865,14997,15507,16111,16489,17058,17686,17999,18221,18489,19598,19802,21762,22661,23036,23643,23993,24801,24912,25513,25753,25990,27240,27435,28175,28304,28370,28492,28556,28722,29997,30233,30636,31545,31903,32314,32349,32561,32562,34291,34785,35265,37046,37084,37258,40097,41512,41646,42026,42981,43461,43575,44707,45162,45599,46092,46268,46931,47363,47856,48401,48670,49657,50040,50273,51299,51561,51735,51825,52684,53996,54099,54254,54417,54437,57292,57619,58109,58815,58827,59208,59881,61308,62498,63267,63526,63813,63979,64471,65424" masteryEffects="">
-			<WeaponSet1 nodes="976,3339,4377,6689,18221,23643,32314,34291,40097,44707,50273,51735,53996,57619,63267,65424"/>
-			<WeaponSet2 nodes="1169,4846,8171,9750,14865,17999,24801,31545,42026,45162,46092,47363,50040,61308,63813,63979"/>
+		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="2" nodes="976,1169,1207,2397,3339,3446,3936,3988,4331,5324,5410,5710,6229,6689,6923,8171,8493,9750,10048,10072,10671,12418,12751,13397,14511,16111,16725,16845,17112,17999,18073,18207,18221,18489,18505,19011,19674,20645,21070,21387,21762,22928,23005,23036,23643,24801,24912,25935,26070,26092,26176,27082,27373,27435,28175,28304,28492,29997,30123,30636,30780,31545,32314,32349,33556,34210,34291,35876,36027,36659,37084,37258,38130,38323,38769,41493,42026,43164,43650,45090,45162,45363,45599,46268,46325,46931,49380,50561,51561,51735,52068,52392,53194,53261,53386,53443,53719,54099,54437,54811,54999,55190,55473,57292,57388,57703,58528,58704,58815,59208,62216,62498,63114,63813,63979,64284,64471,64900,64939" masteryEffects="">
+			<WeaponSet1 nodes="976,3339,3988,6689,6923,10671,12418,18221,19674,20645,23643,32314,34291,41493,50561,51735"/>
+			<WeaponSet2 nodes="1169,5410,8171,9750,17999,24801,26070,31545,35876,38130,42026,45162,53194,62216,63813,63979"/>
 			<Sockets>
-				<Socket nodeId="11753" itemId="12"/>
-				<Socket nodeId="19598" itemId="13"/>
-				<Socket nodeId="24912" itemId="14"/>
+				<Socket nodeId="24912" itemId="11"/>
+				<Socket nodeId="55190" itemId="12"/>
 			</Sockets>
 		</Spec>
 	</Tree>
@@ -185,19 +184,6 @@ Implicits: 0
 		</Item>
 		<Item id="10">
 Rarity: RARE
-Stockfish Band III
-Biostatic Ring
-Item Level: 82
-Quality: 20
-Implicits: 0
-+122 to maximum Life
-+42% to Fire Resistance
-+42% to Cold Resistance
-+34 to all Attributes
-+30% to Chaos Resistance
-		</Item>
-		<Item id="11">
-Rarity: RARE
 Stockfish Cord
 Fine Belt
 Item Level: 82
@@ -209,40 +195,29 @@ Implicits: 0
 +42% to Lightning Resistance
 +30% to Chaos Resistance
 		</Item>
+		<Item id="11">
+Rarity: RARE
+Stockfish Fortress Jewel 1
+Ruby
+Item Level: 82
+Implicits: 0
+12% increased Block Chance
++2% to Maximum Fire Resistance
+14% increased Attack Damage
+15% increased Critical Damage Bonus
+		</Item>
 		<Item id="12">
 Rarity: RARE
-Stockfish Jewel 1
+Stockfish Fortress Jewel 2
 Ruby
 Item Level: 82
 Implicits: 0
-12% increased Physical Damage
+12% increased Block Chance
++2% to Maximum Fire Resistance
 14% increased Attack Damage
 15% increased Critical Damage Bonus
-10% increased Block Chance
 		</Item>
 		<Item id="13">
-Rarity: RARE
-Stockfish Jewel 2
-Ruby
-Item Level: 82
-Implicits: 0
-12% increased Physical Damage
-14% increased Attack Damage
-15% increased Critical Damage Bonus
-10% increased Block Chance
-		</Item>
-		<Item id="14">
-Rarity: RARE
-Stockfish Jewel 3
-Ruby
-Item Level: 82
-Implicits: 0
-12% increased Physical Damage
-14% increased Attack Damage
-15% increased Critical Damage Bonus
-10% increased Block Chance
-		</Item>
-		<Item id="15">
 Rarity: MAGIC
 Seething Ultimate Life Flask of Recovery
 Ultimate Life Flask
@@ -251,7 +226,7 @@ Implicits: 0
 50% increased Amount Recovered
 Instant Recovery
 		</Item>
-		<Item id="16">
+		<Item id="14">
 Rarity: MAGIC
 Ample Ultimate Mana Flask
 Ultimate Mana Flask
@@ -259,21 +234,21 @@ Quality: 20
 Implicits: 0
 40% increased Charges
 		</Item>
-		<Item id="17">
+		<Item id="15">
 Rarity: MAGIC
 Thawing Charm
 Thawing Charm
 Implicits: 0
 Used when you become Frozen
 		</Item>
-		<Item id="18">
+		<Item id="16">
 Rarity: MAGIC
 Staunching Charm
 Staunching Charm
 Implicits: 0
 Used when you start Bleeding
 		</Item>
-		<Item id="19">
+		<Item id="17">
 Rarity: MAGIC
 Amethyst Charm
 Amethyst Charm
@@ -281,7 +256,7 @@ Implicits: 0
 Used when you take Chaos Damage
 +25% to Chaos Resistance
 		</Item>
-		<Item id="20">
+		<Item id="18">
 Rarity: RARE
 Stockfish Swap Warcry/Curse
 Chiming Staff
@@ -303,25 +278,20 @@ Implicits: 0
 			<Slot name="Amulet" itemId="7"/>
 			<Slot name="Ring 1" itemId="8"/>
 			<Slot name="Ring 2" itemId="9"/>
-			<Slot name="Ring 3" itemId="10"/>
-			<Slot name="Belt" itemId="11"/>
-			<Slot name="Jewel 11753" itemId="12"/>
-			<Slot name="Jewel 19598" itemId="13"/>
-			<Slot name="Jewel 24912" itemId="14"/>
-			<Slot name="Flask 1" itemId="15"/>
-			<Slot name="Flask 2" itemId="16"/>
-			<Slot name="Charm 1" itemId="17"/>
-			<Slot name="Charm 2" itemId="18"/>
-			<Slot name="Charm 3" itemId="19"/>
-			<Slot name="Weapon 1 Swap" itemId="20"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Jewel 24912" itemId="11"/>
+			<Slot name="Jewel 55190" itemId="12"/>
+			<Slot name="Flask 1" itemId="13"/>
+			<Slot name="Flask 2" itemId="14"/>
+			<Slot name="Charm 1" itemId="15"/>
+			<Slot name="Charm 2" itemId="16"/>
+			<Slot name="Charm 3" itemId="17"/>
+			<Slot name="Weapon 1 Swap" itemId="18"/>
 		</ItemSet>
 	</Items>
 	<Config activeConfigSet="1">
 		<ConfigSet id="1" title="Default">
-			<Input name="multiplierRage" number="25"/>
-			<Input name="usePowerCharges" boolean="true"/>
 			<Input name="conditionEnemyShocked" boolean="true"/>
-			<Input name="conditionEnemyBlinded" boolean="true"/>
 			<Input name="conditionSprinting" boolean="true"/>
 		</ConfigSet>
 	</Config>

@@ -56,6 +56,8 @@ type
     mainActiveSkillIdx*: int
     weaponType*: string
     offhandType*: string
+    gearMode*: string
+    immortalCandidate*: bool
     enableRing3*: bool
     forcedNodeIds*: seq[int]
     uniqueNames*: seq[string]
@@ -85,23 +87,63 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
   var unfurledFingerId = 0
   var mysticAttunementId = 0
   var ritualistAsc = ""
+  # Defensive / Immortal mechanics discovered from real PoB2 1.0 node text (zero hardcoded IDs)
+  var chaosInocId = 0
+  var turtleCharmId = 0
+  var renlyTrainingId = 0
+  var implodingImpactsId = 0
+  var smithMasterworkId = 0
+  var forgedInFlameId = 0
+  var coalStokerId = 0
+  var internalLayerId = 0
+  var moltenSymbolId = 0
+  var heatproofingId = 0
+  var dedicationKitavaId = 0
+  var flowingMetalId = 0
+  var chayulaGiftId = 0
+  var sacredRitualsId = 0
+  var fourthTeachingId = 0
+  var unnaturalResId = 0
 
   for n in nodes:
     let tx = joinedSd(n)
+    let an = n.ascendancyName.toLowerAscii()
     if n.isKeystone:
       if "two-handed" in tx and "one hand" in tx and "triple attribute" in tx:
         giantsBloodId = n.id
       elif "converts all evasion rating to armour" in tx:
         ironReflexesId = n.id
+      elif "maximum life is 1" in tx and "immune to chaos" in tx:
+        chaosInocId = n.id
     elif n.isNotable and n.ascendancyName.len == 0:
       if "damage per 1% chance to block" in tx or ("increased damage" in tx and "chance to block" in tx and "lay siege" in n.name.toLowerAscii()):
         laySiegeId = n.id
+      elif "+2% to maximum fire resistance" in tx:
+        unnaturalResId = n.id
     elif n.ascendancyName.len > 0:
       if "+1 ring slot" in tx or "additional ring" in tx:
         unfurledFingerId = n.id
         ritualistAsc = n.ascendancyName
       elif "equipped rings" in tx and "25%" in tx:
         mysticAttunementId = n.id
+      elif "warbringer" in an:
+        if "maximum block chance is 75%" in tx: turtleCharmId = n.id
+        elif "35% base chance to block" in tx: renlyTrainingId = n.id
+        elif "break enemy armour to below 0" in tx: implodingImpactsId = n.id
+      elif "smith of kitava" in an:
+        if "can only use a normal body armour" in tx: smithMasterworkId = n.id
+        elif "maximum fire resistance also grant maximum cold and lightning" in tx: forgedInFlameId = n.id
+        elif "modifiers to fire resistance also grant cold and lightning" in tx: coalStokerId = n.id
+        elif "100% reduced critical damage bonus" in tx: internalLayerId = n.id
+        elif "25% of physical damage from hits taken as fire" in tx: moltenSymbolId = n.id
+        elif "unaffected by damaging ailments" in tx: heatproofingId = n.id
+        elif "100% of armour also applies to chaos" in tx: dedicationKitavaId = n.id
+        elif "50% of armour also applies to elemental" in tx: flowingMetalId = n.id
+      elif "acolyte of chayula" in an:
+        if "20% of physical damage taken as chaos" in tx: chayulaGiftId = n.id
+      elif "disciple of varashta" in an:
+        if "60% of your current energy shield is added to your armour" in tx: sacredRitualsId = n.id
+        elif "-1 second to base energy shield recharge delay" in tx: fourthTeachingId = n.id
 
   # Fallback sem nome de unique especifico: busca por propriedade mecanica
   var noAttrHelm = ""
@@ -270,6 +312,149 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     )
     addUniqueId(p.forcedNodeIds, unfurledFingerId)
     addUniqueId(p.forcedNodeIds, mysticAttunementId)
+    result.add(p)
+
+  # Pacotes Imortais + Dano Maximo (v6 — descobertos automaticamente por texto real do PoB2 1.0)
+  if turtleCharmId > 0 and renlyTrainingId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0 and bestHiddenAttack.name.len > 0:
+    var p = SynergyPackage(
+      id: "imm_warbringer_75block_shadow",
+      title: "Warbringer 75% Block Fortress + Shadow Illusion#3",
+      reasonPt: "Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + " & bestHiddenAttack.name & " #" & $bestHiddenAttack.bestSubSkillIdx & ".",
+      archetypeKey: "imm_wb_block_shadow",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Warbringer"],
+      mainSkillName: bestHiddenAttack.name,
+      mainActiveSkillIdx: bestHiddenAttack.bestSubSkillIdx,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "max_block",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, turtleCharmId)
+    addUniqueId(p.forcedNodeIds, renlyTrainingId)
+    addUniqueId(p.forcedNodeIds, implodingImpactsId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, ironReflexesId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintEvBody)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  if smithMasterworkId > 0 and forgedInFlameId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0 and bestHiddenAttack.name.len > 0:
+    var p = SynergyPackage(
+      id: "imm_smith_maxres_shadow",
+      title: "Smith of Kitava Max-Res + Crit Immune + Shadow Illusion#3",
+      reasonPt: "Smith's Masterwork (Normal Body Armour) + Internal Layer (Crit Immune) + Molten Symbol (25% Phys->Fire) + Forged in Flame (Max Fire->All) + Dedication to Kitava/Flowing Metal + Giant's Blood/The Vertex + Chernobog + " & bestHiddenAttack.name & " #" & $bestHiddenAttack.bestSubSkillIdx & ".",
+      archetypeKey: "imm_smith_shadow",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Smith of Kitava"],
+      mainSkillName: bestHiddenAttack.name,
+      mainActiveSkillIdx: bestHiddenAttack.bestSubSkillIdx,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "smith_normal_body",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, smithMasterworkId)
+    addUniqueId(p.forcedNodeIds, forgedInFlameId)
+    addUniqueId(p.forcedNodeIds, coalStokerId)
+    addUniqueId(p.forcedNodeIds, internalLayerId)
+    addUniqueId(p.forcedNodeIds, moltenSymbolId)
+    addUniqueId(p.forcedNodeIds, heatproofingId)
+    addUniqueId(p.forcedNodeIds, dedicationKitavaId)
+    addUniqueId(p.forcedNodeIds, flowingMetalId)
+    addUniqueId(p.forcedNodeIds, unnaturalResId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  if chaosInocId > 0 and chayulaGiftId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0 and bestHiddenAttack.name.len > 0:
+    var p = SynergyPackage(
+      id: "imm_chayula_ci_shadow",
+      title: "Acolyte of Chayula CI (100% Chaos+Bleed Immune + 20% Phys->0) + Shadow Illusion#3",
+      reasonPt: "Chaos Inoculation (Life=1, imune a Chaos e Bleed) + Chayula's Gift (20% Phys taken as Chaos -> ANULADO!) + Pure ES + Giant's Blood/The Vertex + Chernobog + " & bestHiddenAttack.name & " #" & $bestHiddenAttack.bestSubSkillIdx & ".",
+      archetypeKey: "imm_chayula_ci_shadow",
+      primaryKind: "melee_shield",
+      prefAttr: "int",
+      prefAscs: @["Acolyte of Chayula"],
+      mainSkillName: bestHiddenAttack.name,
+      mainActiveSkillIdx: bestHiddenAttack.bestSubSkillIdx,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "ci_es",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, chaosInocId)
+    addUniqueId(p.forcedNodeIds, chayulaGiftId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  if chaosInocId > 0 and sacredRitualsId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0 and bestHiddenAttack.name.len > 0:
+    var p = SynergyPackage(
+      id: "imm_varashta_ci_shadow",
+      title: "Disciple of Varashta CI (60% ES->Armour) + Shadow Illusion#3",
+      reasonPt: "Chaos Inoculation (imune a Chaos e Bleed) + Sacred Rituals (60% do ES vira Armour!) + The Fourth Teaching + Pure ES + Giant's Blood/The Vertex + Chernobog + " & bestHiddenAttack.name & " #" & $bestHiddenAttack.bestSubSkillIdx & ".",
+      archetypeKey: "imm_varashta_ci_shadow",
+      primaryKind: "melee_shield",
+      prefAttr: "int",
+      prefAscs: @["Disciple of Varashta"],
+      mainSkillName: bestHiddenAttack.name,
+      mainActiveSkillIdx: bestHiddenAttack.bestSubSkillIdx,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "ci_es",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, chaosInocId)
+    addUniqueId(p.forcedNodeIds, sacredRitualsId)
+    addUniqueId(p.forcedNodeIds, fourthTeachingId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  if turtleCharmId > 0 and renlyTrainingId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0:
+    var p = SynergyPackage(
+      id: "imm_warbringer_75block_sunder",
+      title: "Warbringer 75% Block Fortress + Sunder",
+      reasonPt: "Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + Sunder.",
+      archetypeKey: "imm_wb_block_sunder",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Warbringer"],
+      mainSkillName: "Sunder",
+      mainActiveSkillIdx: 1,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "max_block",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, turtleCharmId)
+    addUniqueId(p.forcedNodeIds, renlyTrainingId)
+    addUniqueId(p.forcedNodeIds, implodingImpactsId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
     result.add(p)
 
 proc collectEarnedConfigs*(

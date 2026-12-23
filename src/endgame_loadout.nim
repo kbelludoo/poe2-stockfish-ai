@@ -387,7 +387,63 @@ proc buildWeaponSet2SwapGear*(primaryKind, tier: string): seq[LoadoutItem] =
       costEx: costMain
     ))
 
-proc buildFlasksAndCharms*(tier: string): seq[LoadoutItem] =
+proc buildCiEsJewels*(
+  socketNodeIds: seq[int],
+  primaryKind, tier: string,
+  maxJewels = 4
+): seq[SocketedJewel] =
+  if socketNodeIds.len == 0: return
+  let dmgMod = if primaryKind in ["spell", "minion"]: "14% increased Spell Damage" else: "14% increased Attack Damage"
+  let mods = @[
+    "15% increased maximum Energy Shield",
+    "12% faster start of Energy Shield Recharge",
+    dmgMod,
+    "10% increased Block Chance"
+  ]
+  let count = min(maxJewels, socketNodeIds.len)
+  for i in 0 ..< count:
+    let nid = socketNodeIds[i]
+    let jName = "Stockfish CI Jewel " & $(i + 1)
+    var lines = @["Rarity: RARE", jName, "Sapphire", "Item Level: 82", "Implicits: 0"]
+    for m in mods: lines.add(m)
+    result.add(SocketedJewel(
+      nodeId: nid,
+      slotName: "Jewel " & $nid,
+      name: jName,
+      base: "Sapphire",
+      rawText: lines.join("\n"),
+      costEx: if tier == "mid": 3.5 else: 8.5
+    ))
+
+proc buildMaxBlockJewels*(
+  socketNodeIds: seq[int],
+  primaryKind, tier: string,
+  maxJewels = 4
+): seq[SocketedJewel] =
+  if socketNodeIds.len == 0: return
+  let dmgMod = if primaryKind in ["spell", "minion"]: "14% increased Spell Damage" else: "14% increased Attack Damage"
+  let mods = @[
+    "12% increased Block Chance",
+    "+2% to Maximum Fire Resistance",
+    dmgMod,
+    "15% increased Critical Damage Bonus"
+  ]
+  let count = min(maxJewels, socketNodeIds.len)
+  for i in 0 ..< count:
+    let nid = socketNodeIds[i]
+    let jName = "Stockfish Fortress Jewel " & $(i + 1)
+    var lines = @["Rarity: RARE", jName, "Ruby", "Item Level: 82", "Implicits: 0"]
+    for m in mods: lines.add(m)
+    result.add(SocketedJewel(
+      nodeId: nid,
+      slotName: "Jewel " & $nid,
+      name: jName,
+      base: "Ruby",
+      rawText: lines.join("\n"),
+      costEx: if tier == "mid": 4.0 else: 9.5
+    ))
+
+proc buildFlasksAndCharms*(tier: string, gearMode = ""): seq[LoadoutItem] =
   let lifeRaw = if tier == "budget":
     "Rarity: MAGIC\nGreater Life Flask\nUltimate Life Flask\nQuality: 20\nImplicits: 0\n30% increased Amount Recovered"
   else:
@@ -408,8 +464,15 @@ proc buildFlasksAndCharms*(tier: string): seq[LoadoutItem] =
     costEx: 0.5
   ))
   if tier != "budget":
-    result.add(LoadoutItem(
-      slot: "Charm 3", name: "Amethyst Charm", base: "Amethyst Charm",
-      rawText: "Rarity: MAGIC\nAmethyst Charm\nAmethyst Charm\nImplicits: 0\nUsed when you take Chaos Damage\n+25% to Chaos Resistance",
-      costEx: 1.0
-    ))
+    if gearMode == "ci_es":
+      result.add(LoadoutItem(
+        slot: "Charm 3", name: "Stone Charm", base: "Stone Charm",
+        rawText: "Rarity: MAGIC\nStone Charm\nStone Charm\nImplicits: 0\nUsed when you become Stunned\n+25% to Stun Threshold",
+        costEx: 1.0
+      ))
+    else:
+      result.add(LoadoutItem(
+        slot: "Charm 3", name: "Amethyst Charm", base: "Amethyst Charm",
+        rawText: "Rarity: MAGIC\nAmethyst Charm\nAmethyst Charm\nImplicits: 0\nUsed when you take Chaos Damage\n+25% to Chaos Resistance",
+        costEx: 1.0
+      ))

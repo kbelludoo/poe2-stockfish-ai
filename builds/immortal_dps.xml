@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Warrior" ascendClassName="Warbringer" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="2" nodes="372,675,1169,1207,1913,3446,3859,3936,4015,4128,4547,4665,4948,6689,7716,7721,8171,8600,9187,10072,10362,11786,12817,13397,13489,14655,16725,16784,16845,17999,18157,18419,18629,20350,21291,21387,22928,22967,22975,23005,23192,23797,24801,24912,25823,25935,26324,27082,27296,27373,27439,27726,27950,28542,29447,29573,30390,31370,31545,31650,32349,32416,32448,32836,32885,33452,33978,34090,35876,36163,36629,36659,37226,38130,38323,38646,38769,39517,41147,41363,41414,41442,42026,42578,43174,44707,45162,45599,47006,47429,49023,49198,49380,51561,51735,51921,52068,53194,53373,53719,54283,54785,54811,57471,57703,58088,58704,59777,59785,61490,61534,62498,62518,62785,63114,63813,64324,64327,64870" masteryEffects="">
+			<WeaponSet1 nodes="372,1207,3936,10362,13397,14655,22928,27373,27726,32416,34090,38323,41442,58088,64324,64870"/>
+			<WeaponSet2 nodes="1169,4015,8171,9187,17999,24801,31545,35876,37226,38130,42026,45162,47429,51561,53194,63813"/>
+			<Sockets>
+				<Socket nodeId="24912" itemId="11"/>
+			</Sockets>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSunder" skillId="SunderPlayer" nameSpec="Sunder" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemRageSupportThree" skillId="SupportRagePlayerThree" nameSpec="Rage III" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemAddedColdDamageSupport" skillId="SupportAddedColdDamagePlayer" nameSpec="Cold Attunement" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemDismemberSupportTwo" skillId="SupportDismemberPlayerTwo" nameSpec="Dismember II" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Curse">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Warcry">
+				<Gem gemId="Metadata/Items/Gems/SkillGemInfernallCry" skillId="InfernalCryPlayer" nameSpec="Infernal Cry" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
+				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfIce" skillId="HeraldOfIcePlayer" nameSpec="Herald of Ice" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
+				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfAsh" skillId="HeraldOfAshPlayer" nameSpec="Herald of Ash" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemScavengedPlating" skillId="ScavengedPlatingPlayer" nameSpec="Scavenged Plating" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemAttrition" skillId="AttritionPlayer" nameSpec="Attrition" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Stockfish Two Hand Mace
+Massive Greathammer
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
+172% increased Physical Damage
+Adds 44 to 82 Physical Damage
+24% increased Attack Speed
+44% increased Critical Hit Chance
++4 to Level of all Attack Skills
+Leeches 6% of Physical Damage as Mana
+{rune}20% increased Physical Damage
+{rune}20% increased Physical Damage
+		</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Chernobog&apos;s Pillar
+Blacksteel Tower Shield
+Item Level: 82
+Quality: 20
+Implicits: 1
++18% to Lightning Resistance
+Grants Skill: Raise Shield
+125% increased Armour
+Gain 1% of damage as Fire damage per 1% Chance to Block
++35% to Fire Resistance
++26% to Chaos Resistance
++175 to Stun Threshold
+		</Item>
+		<Item id="3">
+Rarity: UNIQUE
+The Vertex
+Tribal Mask
+Variant: Pre 0.4.0
+Variant: Equipment
+Variant: Skill Gems
+Has no Attribute Requirements
+(100-150)% increased Evasion and Energy Shield
+(20-30)% increased Critical Hit Chance
++(13-17)% to Chaos Resistance
+{variant:2}Equipment has no Attribute Requirements
+{variant:3}Skill Gems have no Attribute Requirements
+{variant:1}Equipment and Skill Gems have 50% reduced Attribute Requirements
+
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Stockfish Plate
+Abyssal Cuirass
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
++144 to maximum Life
++62 to Spirit
++42% to Fire Resistance
++42% to Lightning Resistance
+112% increased Armour
++36% to Chaos Resistance
+Regenerate 25 Life per second
+{rune}+7% to Chaos Resistance
+{rune}+25 to maximum Life
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Stockfish Grips
+Massive Mitts
+Item Level: 82
+Quality: 20
+Implicits: 0
++144 to maximum Life
++42% to Cold Resistance
++42% to Lightning Resistance
++34 to Dexterity
+14% increased Attack Speed
+Adds 12 to 24 Physical Damage to Attacks
+		</Item>
+		<Item id="6">
+Rarity: UNIQUE
+Legionstride
+Rough Greaves
+Item Level: 82
+Quality: 20
+Implicits: 0
+Your speed is unaffected by Slows while Sprinting
+5% increased Movement Speed
+8% increased Movement Speed while Sprinting
++60 to Armour
++60 to Stun Threshold
++10% to Block chance
+-10 Physical damage taken from Projectile Attacks
+100% increased Block chance while Sprinting
+20% increased Movement Speed while Sprinting
+		</Item>
+		<Item id="7">
+Rarity: UNIQUE
+Fellflight
+Stellar Amulet
+Item Level: 82
+Implicits: 1
+Allocates Spiked Shield
++6 to all Attributes
+Grants Skill: Level 11 Rend
+Adds 6 to 13 Fire damage to Attacks
+Adds 1 to 19 Lightning damage to Attacks
+35% increased Flammability Magnitude
+25% increased chance to Shock
+Gain a Power Charge every 3 seconds while Sprinting
+Gain 2 Rage per second while Sprinting
+Feral
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Stockfish Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++144 to maximum Life
++42% to Fire Resistance
++42% to Lightning Resistance
++34 to Intelligence
++36% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Stockfish Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++144 to maximum Life
++42% to Cold Resistance
++42% to Lightning Resistance
++34 to Strength
++36% to Chaos Resistance
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Stockfish Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++144 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
++42% to Lightning Resistance
++36% to Chaos Resistance
+Regenerate 20 Life per second
+		</Item>
+		<Item id="11">
+Rarity: RARE
+Stockfish Fortress Jewel 1
+Ruby
+Item Level: 82
+Implicits: 0
+12% increased Block Chance
++2% to Maximum Fire Resistance
+14% increased Attack Damage
+15% increased Critical Damage Bonus
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Seething Ultimate Life Flask of Recovery
+Ultimate Life Flask
+Quality: 20
+Implicits: 0
+50% increased Amount Recovered
+Instant Recovery
+		</Item>
+		<Item id="13">
+Rarity: MAGIC
+Ample Ultimate Mana Flask
+Ultimate Mana Flask
+Quality: 20
+Implicits: 0
+40% increased Charges
+		</Item>
+		<Item id="14">
+Rarity: MAGIC
+Thawing Charm
+Thawing Charm
+Implicits: 0
+Used when you become Frozen
+		</Item>
+		<Item id="15">
+Rarity: MAGIC
+Staunching Charm
+Staunching Charm
+Implicits: 0
+Used when you start Bleeding
+		</Item>
+		<Item id="16">
+Rarity: MAGIC
+Amethyst Charm
+Amethyst Charm
+Implicits: 0
+Used when you take Chaos Damage
++25% to Chaos Resistance
+		</Item>
+		<Item id="17">
+Rarity: RARE
+Stockfish Swap Warcry/Curse
+Chiming Staff
+Item Level: 82
+Quality: 20
+Implicits: 0
++4 to Level of all Spell Skills
+24% increased Cast Speed
+34% increased Skill Effect Duration
+20% increased Area of Effect
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Jewel 24912" itemId="11"/>
+			<Slot name="Flask 1" itemId="12"/>
+			<Slot name="Flask 2" itemId="13"/>
+			<Slot name="Charm 1" itemId="14"/>
+			<Slot name="Charm 2" itemId="15"/>
+			<Slot name="Charm 3" itemId="16"/>
+			<Slot name="Weapon 1 Swap" itemId="17"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="multiplierRage" number="25"/>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding2>
