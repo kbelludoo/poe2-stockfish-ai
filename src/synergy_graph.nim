@@ -108,6 +108,7 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
   var blockDmgShield = ""
   var sprintBlockBoots = ""
   var sprintEvBody = ""
+  var sprintRageAmulet = ""
   var highEvBody = ""
   var highEvScore = 0
 
@@ -123,6 +124,8 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     elif sl == "Body Armour" and ("while sprinting" in r or "smoke cloud" in r or "blinded" in r) and "evasion" in r:
       if sprintEvBody.len == 0 or "gloomform" in u.name.toLowerAscii():
         sprintEvBody = u.name
+    elif sl == "Amulet" and "while sprinting" in r and ("rage" in r or "power charge" in r):
+      sprintRageAmulet = u.name
     if sl == "Body Armour" and "evasion" in r:
       if "queen of the forest" in u.name.toLowerAscii():
         highEvBody = u.name
@@ -181,6 +184,7 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueStr(p.uniqueNames, blockDmgShield)
     addUniqueStr(p.uniqueNames, sprintBlockBoots)
     addUniqueStr(p.uniqueNames, sprintEvBody)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
     result.add(p)
 
   # Pacote 2: Giant's Blood + 2H Mace + Shield Block Slam (Warrior / Titan / Smith)
@@ -279,11 +283,15 @@ proc collectEarnedConfigs*(
   var hasSprint = false
   var hasBlind = false
   var hasBlockedRecent = false
+  var hasItemRage = false
+  var hasItemPowerCharge = false
   for raw in itemRawTexts:
     let low = raw.toLowerAscii()
     if "while sprinting" in low: hasSprint = true
     if "blinded" in low or "smoke cloud" in low: hasBlind = true
     if "blocked recently" in low: hasBlockedRecent = true
+    if "gain" in low and "rage" in low: hasItemRage = true
+    if "gain a power charge" in low: hasItemPowerCharge = true
   var hasRage = false
   var hasShock = false
   for s in activeSupports:
@@ -294,8 +302,10 @@ proc collectEarnedConfigs*(
   for u in utilitySkillNames:
     let ul = u.toLowerAscii()
     if "withering presence" in ul: hasWither = true
-  if hasRage:
-    addEarnedCfg(result, "multiplierRage", "number", "25", "Suporte Rage ativo")
+  if hasRage or hasItemRage:
+    addEarnedCfg(result, "multiplierRage", "number", "25", (if hasRage: "Suporte Rage ativo" else: "Item gera Rage"))
+  if hasItemPowerCharge:
+    addEarnedCfg(result, "usePowerCharges", "bool", "true", "Item gera Power Charges")
   if hasWither:
     addEarnedCfg(result, "multiplierWitheredStackCount", "number", "10", "Withering Presence ativo")
   if hasShock:

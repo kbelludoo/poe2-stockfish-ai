@@ -134,10 +134,12 @@ suite "poe2-stockfish-ai Standalone Suite":
       check ch["runesCount"].getInt(0) >= 2
       check ch["appliedAnoint"].getStr("").len > 0
       check ch["appliedAnoint"].getStr("") == ch["recommendedAnoint"]["notable"].getStr("")
-      check ch["weaponSet1NodesCount"].getInt(0) >= 1
-      check ch["weaponSet2NodesCount"].getInt(0) >= 1
-      check ch["pobWeaponSet1Used"].getInt(0) >= 1 and ch["pobWeaponSet1Used"].getInt(99) <= 24
-      check ch["pobWeaponSet2Used"].getInt(0) >= 1 and ch["pobWeaponSet2Used"].getInt(99) <= 24
+      check ch["weaponSet1NodesCount"].getInt(0) >= 4
+      check ch["weaponSet2NodesCount"].getInt(0) >= 4
+      check ch["pobWeaponSet1Used"].getInt(0) >= 4 and ch["pobWeaponSet1Used"].getInt(99) <= 24
+      check ch["pobWeaponSet2Used"].getInt(0) >= 4 and ch["pobWeaponSet2Used"].getInt(99) <= 24
+      if ch["earnedConfigs"].getStr("").len > 0:
+        check abs(ch["configDeltaDpsPct"].getFloat(0.0)) >= 0.05 or abs(ch["configDeltaEhpPct"].getFloat(0.0)) >= 0.05
       check ch["fireRes"].getFloat(0.0) >= 75.0
       check ch["coldRes"].getFloat(0.0) >= 75.0
       check ch["lightRes"].getFloat(0.0) >= 75.0
@@ -169,6 +171,9 @@ suite "poe2-stockfish-ai Standalone Suite":
       check ("d:" & "/projetos/") notin low
       if rel.endsWith(".md"):
         check "\\n" notin txt
+    for sub in ["src", "tests", "lua", "data", "builds", "corpus"]:
+      for fp in walkDirRec(repoRoot / sub):
+        check not fp.toLowerAscii().endsWith(".py")
 
   test "discovers multi-piece synergy packages and hidden sub-skills without hardcoded IDs":
     let nodes = @[

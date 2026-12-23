@@ -2,9 +2,9 @@
 <PathOfBuilding2>
 	<Build level="90" targetVersion="0_1" className="Warrior" ascendClassName="Titan" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="1" nodes="372,1207,1214,3446,3936,4128,4527,4547,4665,5686,6689,7716,7721,8600,11786,12000,12817,13397,13482,14655,15892,16725,16784,16845,18157,18419,18629,19424,19820,21387,21684,22626,22928,22967,22975,23797,24807,24912,25315,25591,26324,26437,26479,27082,27373,27418,27439,27950,29323,29447,30115,30390,31370,31609,31650,32349,32448,32885,33978,34090,34626,36163,36629,38130,38323,38365,38646,39517,41147,41363,41414,41442,42111,44707,45196,45227,45599,45751,46499,49023,49198,51129,51690,51735,52298,53373,53719,53823,54283,54785,54811,57703,58088,59945,60634,61142,61490,61534,62498,62518,63114,64324,64327,64870" masteryEffects="">
-			<WeaponSet1 nodes="372"/>
-			<WeaponSet2 nodes="38130"/>
+		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="1" nodes="372,1169,1207,1214,3446,3936,4015,4128,4527,4547,4665,5686,6689,7716,7721,8171,8600,9187,11786,12000,12817,13397,13482,14655,15892,16725,16784,16845,17999,18157,18419,18629,19424,19820,21387,21684,22626,22928,22967,22975,23797,24801,24807,24912,25315,25591,26324,26437,26479,27082,27373,27418,27439,27950,29323,29447,30115,30390,31370,31545,31609,31650,32349,32448,32885,33978,34090,34626,35876,36163,36629,37226,38130,38323,38365,38646,39517,41147,41363,41414,41442,42026,42111,44707,45162,45196,45227,45599,45751,46499,47429,49023,49198,51129,51561,51690,51735,52298,53194,53373,53719,53823,54283,54785,54811,57703,58088,59945,60634,61142,61490,61534,62498,62518,63114,63813,64324,64327,64870" masteryEffects="">
+			<WeaponSet1 nodes="372,4665,5686,13482,14655,15892,19820,22626,25315,25591,34090,45227,46499,53823,61534,64870"/>
+			<WeaponSet2 nodes="1169,4015,8171,9187,17999,24801,31545,35876,37226,38130,42026,45162,47429,51561,53194,63813"/>
 			<Sockets>
 				<Socket nodeId="24912" itemId="11"/>
 				<Socket nodeId="45196" itemId="12"/>
@@ -66,15 +66,16 @@ Leeches 6% of Physical Damage as Mana
 Rarity: UNIQUE
 Chernobog&apos;s Pillar
 Blacksteel Tower Shield
-League: Dawn of the Hunt
+Item Level: 82
+Quality: 20
 Implicits: 1
++18% to Lightning Resistance
 Grants Skill: Raise Shield
-(100-150)% increased Armour
+125% increased Armour
 Gain 1% of damage as Fire damage per 1% Chance to Block
-+(30-40)% to Fire Resistance
-+(23-29)% to Chaos Resistance
-+(150-200) to Stun Threshold
-
++35% to Fire Resistance
++26% to Chaos Resistance
++175 to Stun Threshold
 		</Item>
 		<Item id="3">
 Rarity: UNIQUE
@@ -125,16 +126,21 @@ Implicits: 0
 Adds 12 to 24 Physical Damage to Attacks
 		</Item>
 		<Item id="6">
-Rarity: RARE
-Stockfish Striders
-Tasalian Greaves
+Rarity: UNIQUE
+Legionstride
+Rough Greaves
 Item Level: 82
 Quality: 20
 Implicits: 0
-30% increased Movement Speed
-+144 to maximum Life
-+42% to Fire Resistance
-+42% to Cold Resistance
+Your speed is unaffected by Slows while Sprinting
+5% increased Movement Speed
+8% increased Movement Speed while Sprinting
++60 to Armour
++60 to Stun Threshold
++10% to Block chance
+-10 Physical damage taken from Projectile Attacks
+100% increased Block chance while Sprinting
+20% increased Movement Speed while Sprinting
 		</Item>
 		<Item id="7">
 Rarity: RARE
@@ -143,7 +149,7 @@ Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 1
-Allocates Voll&apos;s Protection
+Allocates Spiked Shield
 +144 to maximum Life
 +62 to Spirit
 +34 to all Attributes

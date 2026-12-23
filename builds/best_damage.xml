@@ -2,9 +2,9 @@
 <PathOfBuilding2>
 	<Build level="90" targetVersion="0_1" className="Huntress" ascendClassName="Ritualist" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="8" ascendClassId="3" nodes="976,1140,1169,2397,2511,3223,3339,3436,3446,3608,4377,5324,6229,6689,7068,7628,8493,9164,10048,10909,11753,11776,12751,13828,14091,14205,14997,15507,16111,16489,17058,17686,17999,18221,18489,19598,19802,21762,22661,23036,23643,23993,24912,25513,25753,25990,27240,27435,28175,28304,28370,28492,28556,28722,29997,30233,30636,31903,32314,32349,32561,32562,34291,34785,35265,37046,37084,37258,40097,41512,41646,42026,42981,43461,43575,44707,45599,46268,46931,47856,48401,48670,49657,50273,51299,51561,51735,51825,52684,53996,54099,54254,54417,54437,57292,57619,58109,58815,58827,59208,59881,62498,63267,63526,63813,63979,64471,65424" masteryEffects="">
-			<WeaponSet1 nodes="976,2511,3339,4377,6229"/>
-			<WeaponSet2 nodes="1169,17999,42026,63813,63979"/>
+		<Spec title="Stockfish" treeVersion="1_0" classId="8" ascendClassId="3" nodes="976,1140,1169,2397,2511,3223,3339,3436,3446,3608,4377,4846,5324,6229,6689,7068,7628,8171,8493,9164,9750,10048,10909,11753,11776,12751,13828,14091,14205,14865,14997,15507,16111,16489,17058,17686,17999,18221,18489,19598,19802,21762,22661,23036,23643,23993,24801,24912,25513,25753,25990,27240,27435,28175,28304,28370,28492,28556,28722,29997,30233,30636,31545,31903,32314,32349,32561,32562,34291,34785,35265,37046,37084,37258,40097,41512,41646,42026,42981,43461,43575,44707,45162,45599,46092,46268,46931,47363,47856,48401,48670,49657,50040,50273,51299,51561,51735,51825,52684,53996,54099,54254,54417,54437,57292,57619,58109,58815,58827,59208,59881,61308,62498,63267,63526,63813,63979,64471,65424" masteryEffects="">
+			<WeaponSet1 nodes="976,3339,4377,6689,18221,23643,32314,34291,40097,44707,50273,51735,53996,57619,63267,65424"/>
+			<WeaponSet2 nodes="1169,4846,8171,9750,14865,17999,24801,31545,42026,45162,46092,47363,50040,61308,63813,63979"/>
 			<Sockets>
 				<Socket nodeId="11753" itemId="12"/>
 				<Socket nodeId="19598" itemId="13"/>
@@ -40,12 +40,6 @@
 			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
 				<Gem gemId="Metadata/Items/Gems/SkillGemScavengedPlating" skillId="ScavengedPlatingPlayer" nameSpec="Scavenged Plating" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
-				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="20" quality="20" enabled="true" count="1"/>
-			</Skill>
-			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
-				<Gem gemId="Metadata/Items/Gems/SkillGemAttrition" skillId="AttritionPlayer" nameSpec="Attrition" level="20" quality="20" enabled="true" count="1"/>
-			</Skill>
 		</SkillSet>
 	</Skills>
 	<Items activeItemSet="1">
@@ -70,15 +64,16 @@ Leeches 6% of Physical Damage as Mana
 Rarity: UNIQUE
 Chernobog&apos;s Pillar
 Blacksteel Tower Shield
-League: Dawn of the Hunt
+Item Level: 82
+Quality: 20
 Implicits: 1
++18% to Lightning Resistance
 Grants Skill: Raise Shield
-(100-150)% increased Armour
+125% increased Armour
 Gain 1% of damage as Fire damage per 1% Chance to Block
-+(30-40)% to Fire Resistance
-+(23-29)% to Chaos Resistance
-+(150-200) to Stun Threshold
-
++35% to Fire Resistance
++26% to Chaos Resistance
++175 to Stun Threshold
 		</Item>
 		<Item id="3">
 Rarity: UNIQUE
@@ -100,14 +95,19 @@ Has no Attribute Requirements
 Rarity: UNIQUE
 Gloomform
 Waxed Jacket
-Variant: Pre 0.1.1
-Variant: Current
-(100-150)% increased Evasion and Energy Shield
-+(10-20) to Dexterity
-{variant:2}+(10-20)% to Fire Resistance
+Item Level: 82
+Quality: 20
+Implicits: 0
+50% reduced effect of Curses on you
+Hits against you have 50% reduced Critical Damage Bonus
++75 to maximum Life
+Grants Skill: Level 4 Shadow Illusion
+125% increased Evasion and Energy Shield
++15 to Dexterity
++15% to Fire Resistance
 20% reduced Light Radius
-You have a Smoke Cloud around you while stationary
-
+Enemies in your Presence are Blinded
+Evasion Rating is doubled while Sprinting
 		</Item>
 		<Item id="5">
 Rarity: RARE
@@ -124,30 +124,38 @@ Implicits: 0
 Adds 12 to 24 Physical Damage to Attacks
 		</Item>
 		<Item id="6">
-Rarity: RARE
-Stockfish Striders
-Tasalian Greaves
+Rarity: UNIQUE
+Legionstride
+Rough Greaves
 Item Level: 82
 Quality: 20
 Implicits: 0
-30% increased Movement Speed
-+122 to maximum Life
-+42% to Fire Resistance
-+42% to Cold Resistance
+Your speed is unaffected by Slows while Sprinting
+5% increased Movement Speed
+8% increased Movement Speed while Sprinting
++60 to Armour
++60 to Stun Threshold
++10% to Block chance
+-10 Physical damage taken from Projectile Attacks
+100% increased Block chance while Sprinting
+20% increased Movement Speed while Sprinting
 		</Item>
 		<Item id="7">
-Rarity: RARE
-Stockfish Talisman
-Absent Amulet
+Rarity: UNIQUE
+Fellflight
+Stellar Amulet
 Item Level: 82
-Quality: 20
 Implicits: 1
 Allocates Chakra of Elements
-+122 to maximum Life
-+62 to Spirit
-+34 to all Attributes
-26% increased Critical Damage Bonus
-+28% to Chaos Resistance
++6 to all Attributes
+Grants Skill: Level 11 Rend
+Adds 6 to 13 Fire damage to Attacks
+Adds 1 to 19 Lightning damage to Attacks
+35% increased Flammability Magnitude
+25% increased chance to Shock
+Gain a Power Charge every 3 seconds while Sprinting
+Gain 2 Rage per second while Sprinting
+Feral
 		</Item>
 		<Item id="8">
 Rarity: RARE
@@ -310,8 +318,11 @@ Implicits: 0
 	</Items>
 	<Config activeConfigSet="1">
 		<ConfigSet id="1" title="Default">
+			<Input name="multiplierRage" number="25"/>
+			<Input name="usePowerCharges" boolean="true"/>
 			<Input name="conditionEnemyShocked" boolean="true"/>
 			<Input name="conditionEnemyBlinded" boolean="true"/>
+			<Input name="conditionSprinting" boolean="true"/>
 		</ConfigSet>
 	</Config>
 </PathOfBuilding2>

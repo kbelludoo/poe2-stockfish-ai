@@ -1,6 +1,6 @@
 # poe2-stockfish-ai
 
-IA nativa em **Nim 2.4+** (`--mm:orc`, zero dependências externas, zero Python, 0% GPU, 0 chamadas GGG) para Path of Exile 2: **estuda builds existentes** via ablação causal real no **Path of Building Community (PoE2) `1.0` headless**, **treina a NNUE `P2NN v2`** (`281.096` bytes), **descobre combos multi-peça automaticamente** via grafo de sinergias (`src/synergy_graph.nim`), monta o **loadout completo v4** (`src/endgame_loadout.nim`: multi-skill + **Weapon Set 2**, jewels, **anoint PoB2-medido**, **`{rune}` em todos os tiers**, flasks/charms, 6-mod gear) com **economia `poe.ninja` multi-categoria ao vivo** e **recria 5 builds campeãs distintas, `5/5` suportes ativos e auditáveis**.
+IA nativa em **Nim 2.4+** (`--mm:orc`, zero dependências externas, zero Python, 0% GPU, 0 chamadas GGG) para Path of Exile 2: **estuda builds existentes** via ablação causal real no **Path of Building Community (PoE2) `1.0` headless**, **treina a NNUE `P2NN v2`** (`281.096` bytes), **descobre combos multi-peça automaticamente** via grafo de sinergias (`src/synergy_graph.nim`), monta o **loadout completo v5** (`src/endgame_loadout.nim`: multi-skill + **Weapon Set 2 `16/16`**, jewels, **anoint PoB2-medido em raros e únicos**, **`{rune}` em todos os tiers**, flasks/charms, 6-mod gear), aplica **overlay de únicos Patch `1.0` do `corpus/`** (`Fellflight`, `Gloomform`, `Legionstride`) com **economia `poe.ninja` ao vivo em 12 endpoints** (`2.096` entradas, `754` únicos!) e **recria 5 builds campeãs distintas, `5/5` suportes ativos e auditáveis**.
 
 ## Fluxo em 3 Estágios + Grafo de Sinergias + Loadout v4 (`--deep`)
 
@@ -15,8 +15,10 @@ IA nativa em **Nim 2.4+** (`--mm:orc`, zero dependências externas, zero Python,
    - **Grafo de sinergias sem IDs fixos** (`synergy_graph.nim`): minera pares restrição↔solução (`Giant's Blood` ↔ `The Vertex`), escalamento de Block (`Chernobog's Pillar` + `Legionstride` + `Lay Siege`), conversão `Iron Reflexes` e **`Ring 3`** (`Unfurled Finger` + `Mystic Attunement`), filtrando por `weaponTypes` reais do PoB2.
    - **Loadout completo v4** (`endgame_loadout.nim`): grupos auxiliares de combate com binding `set1`/`set2` (Spirit Auras/Heralds nos dois sets, Curses/Marks/Warcries/Offerings no **Weapon Set 2**), legalizador automático `spiritUnreserved >= 0`, **Weapon Set 1/2 real** (`<WeaponSet1>`/`<WeaponSet2>` `<= 24` pts + `Weapon 1/2 Swap`), **Jewels raras 4-mod** encaixadas em Jewel Sockets conectados (`<Sockets>`), **Anoint real otimizado no PoB2** (unificado `appliedAnoint == recommendedAnoint.notable` nos 5 campeões!), **`{rune}` aplicado em todos os tiers** (inclusive `mid`/`budget` e fallback em botas/luvas quando arma+peito são Uniques), **Flasks & Charms** e **crafting raro 6-mod**.
    - **Configs condicionais estritamente ativas** (`multiplierRage`, `multiplierWitheredStackCount`, `conditionEnemyShocked`, `conditionEnemyBlinded`, `conditionSprinting`, `conditionBlockedRecently` somente com mecânica real presente) + **auditoria independente `staticDpsNoConfig` / `staticEhpNoConfig` com delta real medido** (`+24,5%` em `best_damage`, `+25,9%` em `best_budget`).
-   - **Economia pública `poe.ninja` multi-categoria** (`Currency`, `Delirium`, `Runes`, `SoulCores`, `Essences`, `Fragments`, `UncutGems` — `859` entradas convertidas de Divine → Exalted a `306,4 Ex/Div`, `0` chamadas GGG; `winhttp.dll` carregado dinamicamente em runtime, zero imports estáticos de rede no cabeçalho PE).
-   - **Modo `--deep`**: busca ampliada (`iters >= 60`, sementes extras de árvore, até `10` candidatos de anoint e até `16` pts de troca Weapon Set 2).
+   - **Economia pública `poe.ninja` ao vivo (12 endpoints, `0` chamadas GGG):** 7 endpoints Exchange (`Currency`, `Delirium`, `Runes`, `SoulCores`, `Essences`, `Fragments`, `UncutGems`) + **5 endpoints plurais de Uniques** (`UniqueWeapons`, `UniqueArmours`, `UniqueAccessories`, `UniqueFlasks`, `UniqueJewels`) — **`2.096` entradas** (`754` únicos, `ex_per_div=308,26`), convertidas de Divine → Exalted com **`10/10` únicos equipados** e **`5/5` anoints** precificados ao vivo (`poe.ninja`), sem teto artificial em óleos raros.
+   - **Overlay de únicos Patch `1.0` (`mergeCorpusUniques`):** importa/atualiza automaticamente únicos mais recentes de `corpus/*.xml` (ex.: `Fellflight`, `Gloomform 1.0`, `Legionstride 1.0`), elevando o catálogo para `405` únicos e `3` pacotes atômicos descobertos automaticamente.
+   - **Zero `<ConfigSet>` inerte:** flags sem impacto mensurável em DPS nem EHP são removidas automaticamente após reavaliação independente `noCfg`.
+   - **Modo `--deep`**: busca ampliada (`iters >= 60`, sementes extras de árvore, até `10` candidatos de anoint e até `16` pts de troca Weapon Set 2 `16/16` em todos os 5 campeões).
 
 ## Estrutura
 
@@ -59,21 +61,21 @@ nim c -d:release --mm:orc -o:stockfish_builder.exe src/stockfish_builder.nim
 nim c -r --mm:orc tests/test_all.nim
 ```
 
-## 5 Campeões Distintos Descobertos (v4 `--deep`, PoE2 `1.0`)
+## 5 Campeões Distintos Descobertos (v5 `--deep`, PoE2 `1.0`)
 
-| Categoria | Classe / Ascendência | Skill | Sup | DPS (`noCfg` / Δ%) | EHP / MHP Fís | Res (F/C/L/Ch) | WS1/WS2 (`pobEff`) | `{rune}` | Anoint (unificado) | Custo (Ex) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- | ---: |
-| `best_damage` | Huntress / Ritualist | `Shadow Illusion#3` | **5/5** | **`228.130`** (`183.221` / **`+24,5%`**) | `8.719` / `2.604` | **75/75/75/75** | `5/5` (`95`) | `2` | `Chakra of Elements` | `346,5` |
-| `best_defense` | Witch / Lich | `Essence Drain#1` | **5/5** | `6.703` (`6.703` / `0,0%`) | `19.055` / **`8.919`** | **75/75/75/75** | `16/16` (`95`) | `4` | `Fleshcrafting` | `398,7` |
-| `easiest_play` | Witch / Infernalist | `Skeletal Arsonist#1` (`mid`) | **5/5** | `3.986`* (`3.986` / `0,0%`) | `13.674` / `6.792` (`Ease 99,2`) | **75/75/75/75** | `16/16` (`95`) | `4` | `Among the Hordes` | `216,5` |
-| `best_budget` | Monk / Invoker | `Ice Strike#1` (`budget`) | **5/5** | **`11.075`** (`8.795` / **`+25,9%`**) | `8.150` / `2.370` | `75/75/76/35` | `6/6` (`95`) | `4` | `Insulated Treads` (`1,66 Ex`) | **`15,7`** |
-| `best_overall` | Warrior / Titan | `Sunder#1` | **5/5** | **`38.593`** (`38.593` / `0,0%`) | **`34.587`** / `3.902` (`Block 52%`) | **75/75/75/75** | `1/1` (`95`) | `4` | `Voll's Protection` | `367,6` |
+| Categoria | Classe / Ascendência | Skill | Sup | DPS (`noCfg` / Δ%) | EHP (ΔEHP) / MHP Fís | Res (F/C/L/Ch) | WS1/WS2 (`pobEff`) | `{rune}` | Anoint (`poe.ninja`) | Únicos ao vivo | Custo (Ex) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: | ---: |
+| `best_damage` | Huntress / Ritualist | `Shadow Illusion#3` | **5/5** | **`252.336`** (`199.198` / **`+26,68%`**) | `10.488` (`+6,14%`) / `2.359` | **75/75/75/75** | **`16/16`** (`95`) | `2` | `Chakra of Elements` (`589,80 Ex`) | `5/5` | `3.967,8` |
+| `best_defense` | Witch / Lich | `Essence Drain#1` | **5/5** | `6.703` (`6.703` / `cfg=[]`) | `19.055` / **`8.919`** | **75/75/75/75** | **`16/16`** (`95`) | `4` | `Fleshcrafting` (`2.111,98 Ex`) | `0/0` | `2.430,7` |
+| `easiest_play` | Witch / Infernalist | `Skeletal Arsonist#1` (`mid`) | **5/5** | `3.361`* (`Ease 100,0`) | `20.965` (**`+27,78%`**) / `5.078` | **75/75/75/75** | **`16/16`** (`95`) | `4` | `Immaterial` (`26,75 Ex`) | `2/2` | `215,4` |
+| `best_budget` | Monk / Invoker | `Ice Strike#1` (`budget`) | **5/5** | **`11.075`** (`8.795` / **`+25,93%`**) | `8.584` / `2.370` | `75/75/76/57` | **`16/16`** (`95`) | `4` | `Insulated Treads` (`1,60 Ex`) | `0/0` | **`15,6`** |
+| `best_overall` | Warrior / Titan | `Sunder#1` | **5/5** | **`43.953`** (`43.953` / `cfg=[]`) | **`30.489`** / `3.701` | **75/75/75/75** | **`16/16`** (`95`) | `4` | `Spiked Shield` (`989,27 Ex`) | `3/3` | `4.385,8` |
 
-- `P2NN v2`: `NNUE_BYTES=281.096`, `KB_ENTRIES=1.139`, `KB_BYTES=410.042`, `ITEM=95,62% / MAE=6,47`, `PRICE=86,14% / MAE_LOG=0,681`, `INTENT=96,32%` (`904` amostras, `7,401 s` CPU).
-- Economia `poe.ninja` ao vivo: `Conquerors of Wraeclast` (`859` entradas em 7 categorias, `ex_per_div=306,37`, `gggEgress=0`).
-- `\*` `Skeletal Arsonist#1` reporta DPS de minion (`dpsSource="minion"`, `playerDps=0`). Todos os 5 campeões têm `valid=true`, `treeConnected=true`, `pobEffectivePassivePoints=95`, `appliedAnoint == recommendedAnoint.notable`, `runesCount >= 2` e `spiritUnreserved >= 27`.
-- Salto v3 → v4 `--deep` (PoB2 `1.0`): `best_damage` `180.516 → 228.130 DPS (+26,4%)`, `easiest_play` `2.690 → 3.986 DPS (+48,2%, Ease 97,9 → 99,2)`, `best_defense` `MHP 8.515 → 8.919`, `best_budget` `10.886 → 11.075 DPS` (`15,7 Ex` com runas + anoint + swap!), `best_overall` `36.101 → 38.593 DPS` (`EHP 32.829 → 34.587`).
-- **Limites conhecidos (externos / fonte de dados):** `Fellflight` ausente no `Data/Uniques/` do PoB2 `1.0` local e `Gloomform` com texto pré-1.0; `poe.ninja` PoE2 não serve endpoint de `stash/Unique*` (únicos e raros usam `P2NN-v2`/fallback; óleos raros de anoint batem no teto conservador `80,0 Ex` sob `306,4 Ex/Div`).
+- `P2NN v2`: `NNUE_BYTES=281.096`, `KB_ENTRIES=1.139`, `KB_BYTES=410.046`, `ITEM=95,62% / MAE=6,47`, `PRICE=86,14% / MAE_LOG=0,681`, `INTENT=96,32%` (`904` amostras, `7,452 s` CPU).
+- Economia `poe.ninja` ao vivo: `Conquerors of Wraeclast` (`2.096` entradas em 12 endpoints, `754` únicos, `ex_per_div=308,26`, `gggEgress=0`). **10/10 únicos equipados** e **5/5 anoints** com preço real ao vivo (`poe.ninja`): `The Vertex` (`3.082,6 Ex`), `Chernobog's Pillar` (`78,5 Ex`), `Fellflight` (`11,2 Ex`), `Legionstride` (`2,1 Ex`), `Gloomform` (`1,0 Ex`).
+- `\*` `Skeletal Arsonist#1` reporta DPS de minion (`dpsSource="minion"`, `playerDps=0`). Todos os 5 campeões têm `valid=true`, `treeConnected=true`, `pobEffectivePassivePoints=95`, `ws=16/16`, `appliedAnoint == recommendedAnoint.notable`, `runesCount >= 2`, `spiritUnreserved >= 27` e zero `<ConfigSet>` inerte.
+- Salto v4 → v5 `--deep` (PoB2 `1.0`): `best_damage` `228.130 → 252.336 DPS` (`+10,6%`, `+280%` vs Mobalytics `66.316`), `best_overall` `38.593 → 43.953 DPS` (`+13,9%`), `easiest_play` `EHP 13.674 → 20.965` (`Ease 99,2 → 100,0`), `best_budget` `Chaos Res 35% → 57%` (`15,6 Ex`).
+- **Nota sobre dados raros:** equipamentos **raros** (não-únicos) continuam estimados por `P2NN-v2` (a `poe.ninja` não publica preço de itens raros aleatórios); todos os únicos, moedas, runas, soul cores e óleos de anoint são cotados ao vivo (`0` chamadas GGG).
 
 ## Licença
 

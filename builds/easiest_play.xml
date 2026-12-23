@@ -3,7 +3,7 @@
 	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
 		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="1" nodes="116,229,517,1218,1447,1823,2254,3025,3215,3443,3894,4061,4748,6715,7424,7793,8483,8854,9642,10320,10742,11672,11679,13174,13307,13537,13634,14543,14548,14666,14945,15358,15408,15809,15885,17378,17394,17501,17672,17711,17754,17973,18160,18348,19006,22393,22691,22783,23880,25363,25594,25829,26614,26945,27491,28458,28544,28573,29123,29432,29695,30346,30720,31175,33180,34006,34030,34531,35896,36302,36507,37991,38732,39037,39461,39470,40345,40783,40894,41372,41905,41991,42290,42614,43736,44098,44255,44299,44344,44372,44733,44871,46275,46365,46644,46989,47155,47307,47441,48030,49088,49455,49512,52254,53266,54036,54453,54521,54632,55180,56956,58789,59541,60269,61026,61027,61042,62436,63545" masteryEffects="">
-			<WeaponSet1 nodes="116,1218,1447,3215,6715,14945,17378,22393,27491,28458,30720,31175,36507,40894,41372,41905"/>
+			<WeaponSet1 nodes="116,1218,1447,3215,6715,14945,17378,17394,22393,28458,31175,40894,41372,46365,49088,62436"/>
 			<WeaponSet2 nodes="8483,13634,17711,25829,33180,36302,37991,40345,42290,42614,44372,46989,47307,52254,53266,60269"/>
 			<Sockets>
 				<Socket nodeId="28544" itemId="11"/>
@@ -16,7 +16,7 @@
 			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
 				<Gem gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" skillId="SummonSkeletalArsonistsPlayer" nameSpec="Skeletal Arsonist" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" skillId="SupportFeedingFrenzyPlayerTwo" nameSpec="Feeding Frenzy II" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemRapidAttacksSupportTwo" skillId="SupportRapidAttacksPlayerTwo" nameSpec="Rapid Attacks II" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMasterySupport" skillId="SupportMinionMasteryPlayer" nameSpec="Minion Mastery" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemCrazedMinionsSupport" skillId="SupportCrazedMinionsPlayer" nameSpec="Crazed Minions" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemMinionInstabilitySupport" skillId="SupportMinionInstabilityPlayer" nameSpec="Minion Instability" level="1" quality="20" enabled="true" count="1"/>
@@ -51,16 +51,19 @@ Allies in your Presence deal 58% increased Damage
 {rune}+15 to maximum Mana
 		</Item>
 		<Item id="2">
-Rarity: RARE
-Stockfish Focus
-Tasalian Focus
+Rarity: UNIQUE
+Chernobog&apos;s Pillar
+Blacksteel Tower Shield
 Item Level: 82
 Quality: 20
-Implicits: 0
-+96 to maximum Energy Shield
+Implicits: 1
++18% to Lightning Resistance
+Grants Skill: Raise Shield
+125% increased Armour
+Gain 1% of damage as Fire damage per 1% Chance to Block
 +35% to Fire Resistance
-+35% to Cold Resistance
-+36 to Spirit
++26% to Chaos Resistance
++175 to Stun Threshold
 		</Item>
 		<Item id="3">
 Rarity: RARE
@@ -106,16 +109,21 @@ Implicits: 0
 +26 to Dexterity
 		</Item>
 		<Item id="6">
-Rarity: RARE
-Stockfish Striders
-Sekhema Sandals
+Rarity: UNIQUE
+Legionstride
+Rough Greaves
 Item Level: 82
 Quality: 20
 Implicits: 0
-25% increased Movement Speed
-+96 to maximum Life
-+35% to Fire Resistance
-+35% to Cold Resistance
+Your speed is unaffected by Slows while Sprinting
+5% increased Movement Speed
+8% increased Movement Speed while Sprinting
++60 to Armour
++60 to Stun Threshold
++10% to Block chance
+-10 Physical damage taken from Projectile Attacks
+100% increased Block chance while Sprinting
+20% increased Movement Speed while Sprinting
 		</Item>
 		<Item id="7">
 Rarity: RARE
@@ -124,7 +132,7 @@ Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 1
-Allocates Among the Hordes
+Allocates Immaterial
 +96 to maximum Life
 +48 to Spirit
 +26 to all Attributes
@@ -274,5 +282,9 @@ Implicits: 0
 			<Slot name="Weapon 2 Swap" itemId="19"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionSprinting" boolean="true"/>
+		</ConfigSet>
+	</Config>
 </PathOfBuilding2>

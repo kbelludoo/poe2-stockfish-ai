@@ -140,6 +140,7 @@ type
     appliedRunes: seq[string]
     appliedAnoint: string
     anointCostEx: float
+    anointCostSrc: string
     pobPassivePointsUsed: int
     pobAscPointsUsed: int
     pobWeaponSet1Used: int
@@ -238,6 +239,7 @@ type
 var
   gNnue: AdvisorNnue
   gNinjaPrices: Table[string, float]
+  gNinjaUniqueEntries = 0
   gExPerDivine = 100.0
   gNinjaLoaded = false
   gNinjaErr = ""
@@ -319,6 +321,7 @@ proc loadStudyPriors(path: string): StudyPriors =
 
 proc fetchNinjaPrices(league: string, offline: bool): string =
   gNinjaPrices = initTable[string, float]()
+  gNinjaUniqueEntries = 0
   if offline:
     gNinjaErr = "offline mode"
     return "offline"
@@ -373,6 +376,46 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
       discard
   if exPerDiv > 0.0:
     gExPerDivine = exPerDiv
+
+  # 5 endpoints plurais oficiais de Uniques no poe.ninja PoE2 (0 chamadas GGG)
+  let uniqueTypes = ["UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueJewels"]
+  var uniBest = initTable[string, tuple[cost: float, corrupted: bool, runemastered: bool]]()
+  for ut in uniqueTypes:
+    let path = "/poe2/api/economy/stash/current/item/overview?league=" & encodeCompUrl(activeLeague) & "&type=" & ut
+    try:
+      let resp = httpRequest("GET", "poe.ninja", path, "Accept: application/json\r\n", "", 4500)
+      if resp.error.len == 0 and resp.statusCode == 200 and resp.body.len > 2:
+        let j = parseJson(resp.body)
+        if j.hasKey("lines") and j["lines"].kind == JArray:
+          let corePrimary = j.getOrDefault("core").getOrDefault("primary").getStr("divine").toLowerAscii()
+          let mult = if corePrimary == "divine" and gExPerDivine > 0.0: gExPerDivine else: 1.0
+          for ln in j["lines"]:
+            let nm = ln.getOrDefault("name").getStr("").strip()
+            let bt = ln.getOrDefault("baseType").getStr("").strip()
+            let val = ln.getOrDefault("primaryValue").getFloat(0.0)
+            let isCorr = ln.getOrDefault("corrupted").getBool(false)
+            let isRm = bt.toLowerAscii().startsWith("runemastered ")
+            if nm.len == 0 or val <= 0.0: continue
+            let valEx = val * mult
+            inc gNinjaUniqueEntries
+            anyOk = true
+            for k in [nm.toLowerAscii(), (nm & ", " & bt).toLowerAscii()]:
+              if k.len == 0: continue
+              if not uniBest.hasKey(k):
+                uniBest[k] = (valEx, isCorr, isRm)
+              else:
+                let prev = uniBest[k]
+                let better =
+                  (not isRm and prev.runemastered) or
+                  (isRm == prev.runemastered and not isCorr and prev.corrupted) or
+                  (isRm == prev.runemastered and isCorr == prev.corrupted and valEx < prev.cost)
+                if better:
+                  uniBest[k] = (valEx, isCorr, isRm)
+    except CatchableError:
+      discard
+  for k, v in uniBest:
+    gNinjaPrices[k] = v.cost
+
   gNinjaLoaded = anyOk
   if not anyOk:
     gNinjaErr = "poe.ninja indisponivel; usando precos estimados NNUE/fallback"
@@ -794,6 +837,8 @@ proc buildWeaponSetSwapTree(
   cat: Catalog,
   cls: ClassInfo,
   asc: AscendInfo,
+  arch: ArchetypeDef,
+  profile: string,
   mainNodes: seq[int],
   protectedIds: HashSet[int],
   maxSwapPts = 12
@@ -805,14 +850,12 @@ proc buildWeaponSetSwapTree(
     shared.incl(nid)
     mainSet.incl(nid)
 
-  # 1. Podar iterativamente ate kMax folhas nao-protegidas para WeaponSet1 (sem desconectar o nucleo!)
+  # 1. Podar iterativamente ate kMax nos nao-protegidos para WeaponSet1 (folhas primeiro, depois nos de ciclo de menor score!)
   var ws1: seq[int] = @[]
   for _ in 0 ..< kMax:
-    var bestLeaf = 0
-    var found = false
+    var cands: seq[tuple[nid: int, isLeaf: int, sc: float]] = @[]
     for nid in mainNodes:
-      if nid notin shared: continue
-      if nid in protectedIds: continue
+      if nid notin shared or nid in protectedIds: continue
       if not cat.nodesById.hasKey(nid): continue
       let tn = cat.nodesById[nid]
       if tn.ascendancyName.len > 0 or tn.isJewelSocket or tn.isKeystone: continue
@@ -820,20 +863,24 @@ proc buildWeaponSetSwapTree(
       var deg = 0
       for nb in tn.linked:
         if nb in shared: inc deg
-      if deg == 1:
-        bestLeaf = nid
-        found = true
+      let isLeaf = if deg == 1: 0 else: 1
+      cands.add((nid, isLeaf, scorePassiveNode(tn, arch, profile)))
+    if cands.len == 0: break
+    cands.sort(proc(a, b: tuple[nid: int, isLeaf: int, sc: float]): int =
+      let lc = cmp(a.isLeaf, b.isLeaf)
+      if lc != 0: lc else: cmp(a.sc, b.sc))
+    var picked = false
+    for cd in cands:
+      shared.excl(cd.nid)
+      var rem: seq[int] = @[]
+      for id in shared: rem.add(id)
+      if verifyTreeConnected(cat, cls, asc, rem):
+        ws1.add(cd.nid)
+        picked = true
         break
-    if not found: break
-    # Verificar se remover bestLeaf mantem shared conectado
-    shared.excl(bestLeaf)
-    var rem: seq[int] = @[]
-    for id in shared: rem.add(id)
-    if verifyTreeConnected(cat, cls, asc, rem):
-      ws1.add(bestLeaf)
-    else:
-      shared.incl(bestLeaf)
-      break
+      else:
+        shared.incl(cd.nid)
+    if not picked: break
 
   if ws1.len == 0:
     return (false, mainNodes, @[], @[])
@@ -1185,6 +1232,8 @@ proc makeRareItem(slot, itemName, baseName: string, mods: seq[string], costEx: f
     costSource: if gNnue.loaded: "P2NN-v2" else: "fallback"
   )
 
+proc lookupUniquePrice*(u: UniqueInfo): tuple[cost: float, src: string]
+
 proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLvl: int, enableRing3 = false, forcedUniques: seq[UniqueInfo] = @[]): seq[ItemSpec] =
   # Escalas realistas por faixa economica
   let (lifeV, resV, chaosV, msV, spV, lvlBonus, physPct, fMin, fMax, attrV, capPrice) =
@@ -1395,6 +1444,7 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
     r2Mods.add("+" & $defChaos & "% to Chaos Resistance")
   elif tier == "budget":
     r1Mods.add("+15% to Chaos Resistance")
+    r2Mods.add("+15% to Chaos Resistance")
   let rCost = min(capPrice, priceRareWithNnue("ring", ringBase, float(defLife), 0, 0, 0, float(resV), 0, float(resV), float(defChaos), 0, 0, 0, 0, 0, float(attrV)))
   result.add(makeRareItem("Ring 1", "Stockfish Band I", ringBase, r1Mods, rCost))
   result.add(makeRareItem("Ring 2", "Stockfish Band II", ringBase, r2Mods, rCost))
@@ -1424,16 +1474,14 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
   if forcedUniques.len > 0:
     for u in forcedUniques:
       var placed = false
-      let uPrice = if gNinjaPrices.hasKey(u.name.toLowerAscii()): round(gNinjaPrices[u.name.toLowerAscii()], 1)
-                   elif u.reqLevel >= 65: 45.0 elif u.reqLevel >= 40: 15.0 else: 6.0
-      let uSrc = if gNinjaPrices.hasKey(u.name.toLowerAscii()): "poe.ninja" else: "fallback"
+      let (uCost, uSrc) = lookupUniquePrice(u)
       for i in 0 ..< result.len:
         if result[i].slot == u.slot:
-          result[i] = ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uPrice, costSource: uSrc)
+          result[i] = ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uCost, costSource: uSrc)
           placed = true
           break
       if not placed:
-        result.add(ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uPrice, costSource: uSrc))
+        result.add(ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uCost, costSource: uSrc))
 
 proc lookupRunePriceEx(runeName: string, fallback: float): float =
   let low = runeName.toLowerAscii().strip()
@@ -1463,7 +1511,7 @@ proc lookupAnointCostEx(anoints: AnointDb, notableName: string, tier: string): t
       else:
         total += (if tier == "budget": 0.3 elif tier == "mid": 1.0 else: 2.5)
   let src = if found == 3: "poe.ninja" elif found > 0: "mixed" else: "fallback"
-  (round(min(80.0, max(0.2, total)), 2), src)
+  (round(min(5000.0, max(0.2, total)), 2), src)
 
 proc sumFullCost(c: BuildCandidate): float =
   for it in c.items: result += it.costEx
@@ -1473,13 +1521,84 @@ proc sumFullCost(c: BuildCandidate): float =
   result += c.anointCostEx
   round(result, 1)
 
-proc lookupUniquePrice(u: UniqueInfo): tuple[cost: float, src: string] =
-  let p = gNinjaPrices.getOrDefault(u.name.toLowerAscii(), 0.0)
-  if p > 0.0:
-    return (round(p, 1), "poe.ninja")
+proc lookupUniquePrice*(u: UniqueInfo): tuple[cost: float, src: string] =
+  let shortNm = u.name.split(',')[0].strip().toLowerAscii()
+  let fullNm = u.name.toLowerAscii().strip()
+  let withBase = (shortNm & ", " & u.base.toLowerAscii().strip())
+  for k in [fullNm, withBase, shortNm]:
+    if k.len > 0 and gNinjaPrices.hasKey(k):
+      return (round(gNinjaPrices[k], 1), "poe.ninja")
   # Fallback conservador baseado no nivel minimo (nao infla nem subestima demais)
   let est = if u.reqLevel >= 65: 45.0 elif u.reqLevel >= 40: 15.0 else: 6.0
   (est, "fallback")
+
+proc unescapeXmlBasic(s: string): string =
+  s.replace("&apos;", "'").replace("&quot;", "\"").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+
+proc slotForItemType(itemType: string): string =
+  case itemType
+  of "Helmet": "Helmet"
+  of "Body Armour": "Body Armour"
+  of "Gloves": "Gloves"
+  of "Boots": "Boots"
+  of "Amulet": "Amulet"
+  of "Ring": "Ring 1"
+  of "Belt": "Belt"
+  of "Shield", "Focus", "Buckler", "Quiver": "Weapon 2"
+  of "Sceptre", "Wand", "Staff", "Bow", "Crossbow", "Quarterstaff",
+     "Two Hand Mace", "One Hand Mace", "Spear", "Two Hand Sword", "One Hand Sword",
+     "Two Hand Axe", "One Hand Axe", "Dagger", "Claw", "Flail": "Weapon 1"
+  else: ""
+
+proc mergeCorpusUniques(cat: var Catalog, corpusDir: string): int =
+  if not dirExists(corpusDir): return 0
+  var baseToType = initTable[string, string]()
+  for b in cat.bases:
+    baseToType[b.name.toLowerAscii().strip()] = b.itemType
+  var idxByName = initTable[string, int]()
+  for i, u in cat.uniques:
+    idxByName[u.name.split(',')[0].strip().toLowerAscii()] = i
+  for kind, path in walkDir(corpusDir):
+    if kind != pcFile or not path.endsWith(".xml"): continue
+    var xml = ""
+    try: xml = readFile(path)
+    except CatchableError: continue
+    var pos = 0
+    while true:
+      let s = xml.find("<Item ", pos)
+      if s < 0: break
+      let gt = xml.find(">", s)
+      if gt < 0: break
+      let e = xml.find("</Item>", gt)
+      if e < 0: break
+      pos = e + 7
+      let raw = unescapeXmlBasic(xml[gt + 1 ..< e]).strip()
+      if not raw.startsWith("Rarity: UNIQUE"): continue
+      let lines = raw.splitLines()
+      if lines.len < 4: continue
+      let uName = lines[1].strip()
+      let uBase = lines[2].strip()
+      if uName.len == 0 or uBase.len == 0: continue
+      let itemType = baseToType.getOrDefault(uBase.toLowerAscii(), "")
+      let slot = slotForItemType(itemType)
+      if slot.len == 0: continue
+      let key = uName.toLowerAscii()
+      if idxByName.hasKey(key):
+        let idx = idxByName[key]
+        if lines.len > cat.uniques[idx].raw.splitLines().len:
+          cat.uniques[idx].raw = raw
+          inc result
+      else:
+        idxByName[key] = cat.uniques.len
+        cat.uniques.add(UniqueInfo(
+          name: uName & ", " & uBase,
+          base: uBase,
+          itemType: itemType,
+          slot: slot,
+          reqLevel: 65,
+          raw: raw
+        ))
+        inc result
 
 # ==============================================================================
 # Geracao de XML PoB2 + Avaliacao Headless Real
@@ -2206,7 +2325,7 @@ proc topAnointCandidates(
   allocNodes: seq[int],
   maxCostEx: float,
   limit = 6
-): seq[tuple[name: string, costEx: float, sc: float]] =
+): seq[tuple[name: string, costEx: float, costSrc: string, sc: float]] =
   var allocSet = initHashSet[int]()
   for id in allocNodes: allocSet.incl(id)
   let prof = case profileKey
@@ -2222,11 +2341,11 @@ proc topAnointCandidates(
     if low in seen: continue
     let rKey = "allocates " & low
     if not anoints.recipes.hasKey(rKey): continue
-    let (aCost, _) = lookupAnointCostEx(anoints, tn.name, tier)
+    let (aCost, aSrc) = lookupAnointCostEx(anoints, tn.name, tier)
     if aCost > maxCostEx: continue
     seen.incl(low)
-    result.add((tn.name, aCost, scorePassiveNode(tn, arch, prof)))
-  result.sort(proc(a, b: tuple[name: string, costEx: float, sc: float]): int = cmp(b.sc, a.sc))
+    result.add((tn.name, aCost, aSrc, scorePassiveNode(tn, arch, prof)))
+  result.sort(proc(a, b: tuple[name: string, costEx: float, costSrc: string, sc: float]): int = cmp(b.sc, a.sc))
   if result.len > limit:
     result.setLen(limit)
 
@@ -2442,15 +2561,16 @@ Uso:
     quit(1)
 
   let tCat0 = epochTime()
-  let cat = loadCatalog(gPobLuaHost)
+  var cat = loadCatalog(gPobLuaHost)
+  let corpusUniquesMerged = mergeCorpusUniques(cat, cfg.repoRoot / "corpus")
   let anoints = loadAnointDb(cfg.repoRoot)
   let augs = loadAugmentsDb(cfg.repoRoot)
   if cfg.exportDbPath.len > 0:
     exportFullGameDb(cat, anoints, augs, cfg.repoRoot, cfg.exportDbPath)
   let tCat = epochTime() - tCat0
   let dbBytes = if cfg.exportDbPath.len > 0 and fileExists(cfg.exportDbPath): getFileSize(cfg.exportDbPath) else: 0'i64
-  echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
-  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} ggg_egress=0"
+  echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} corpus_uniques_merged={corpusUniquesMerged} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
+  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ninja_unique_entries={gNinjaUniqueEntries} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} ggg_egress=0"
 
   # 4. Fase 1: Torneio de arquétipos x perfis
   let tP1_0 = epochTime()
@@ -2494,14 +2614,15 @@ Uso:
     for fc in buildFlasksAndCharms(c.gearTier):
       c.flasksCharms.add(ItemSpec(slot: fc.slot, name: fc.name, base: fc.base, isUnique: false, rawText: fc.rawText, costEx: fc.costEx, costSource: "crafted"))
     ensureRunesOnItems(c, arch.primaryKind)
-    let maxACost = if c.gearTier == "budget": 5.0 elif c.gearTier == "mid": 20.0 else: 80.0
+    let maxACost = if c.gearTier == "budget": 5.0 elif c.gearTier == "mid": 80.0 else: 5000.0
     let aCands = topAnointCandidates(cat, anoints, arch, profile, c.gearTier, c.nodes, maxACost, 1)
     if aCands.len > 0:
       for i in 0 ..< c.items.len:
-        if c.items[i].slot == "Amulet" and not c.items[i].isUnique:
+        if c.items[i].slot == "Amulet":
           c.items[i].rawText = setAnointOnAmuletRaw(c.items[i].rawText, aCands[0].name)
           c.appliedAnoint = aCands[0].name
           c.anointCostEx = aCands[0].costEx
+          c.anointCostSrc = aCands[0].costSrc
           break
     var rawTs: seq[string] = @[]
     for it in c.items: rawTs.add(it.rawText)
@@ -2685,14 +2806,18 @@ Uso:
     # 6a. Garantir >= 2 {rune} reais aplicados em TODOS os tiers (inclusive mid/budget/uniques)
     ensureRunesOnItems(c, archDef.primaryKind)
 
-    # 6b. Anoint PoB2-medido (unifica appliedAnoint == recommendedAnoint.notable em 5/5 campeoes)
+    # 6b. Anoint PoB2-medido (unifica appliedAnoint == recommendedAnoint.notable em 5/5 campeoes, raro OU unico!)
     let anointLimit = if cfg.deep: 10 else: 6
     let curNoAnointCost = c.totalCostEx - c.anointCostEx
-    let maxAnointEx = if ch.key == "best_budget": max(1.0, cfg.budgetEx - curNoAnointCost - 2.0) else: 80.0
-    let aCands = topAnointCandidates(cat, anoints, archDef, ch.key, c.gearTier, c.nodes, maxAnointEx, anointLimit)
+    let maxAnointEx = if ch.key == "best_budget": max(1.0, cfg.budgetEx - curNoAnointCost - 2.0)
+                      elif c.gearTier == "mid": 120.0
+                      else: 5000.0
+    var aCands = topAnointCandidates(cat, anoints, archDef, ch.key, c.gearTier, c.nodes, maxAnointEx, anointLimit)
+    if aCands.len == 0:
+      aCands = topAnointCandidates(cat, anoints, archDef, ch.key, c.gearTier, c.nodes, 5000.0, 3)
     var amuIdx = -1
     for i in 0 ..< c.items.len:
-      if c.items[i].slot == "Amulet" and not c.items[i].isUnique:
+      if c.items[i].slot == "Amulet":
         amuIdx = i
         break
     if amuIdx >= 0 and aCands.len > 0:
@@ -2705,6 +2830,7 @@ Uso:
         tr.items[amuIdx].rawText = setAnointOnAmuletRaw(tr.items[amuIdx].rawText, ac.name)
         tr.appliedAnoint = ac.name
         tr.anointCostEx = ac.costEx
+        tr.anointCostSrc = ac.costSrc
         evaluateInPob(gPobLuaHost, cat, tr, info.cls, info.asc)
         if not tr.valid: continue
         if ch.key == "best_budget" and tr.totalCostEx > cfg.budgetEx: continue
@@ -2728,7 +2854,7 @@ Uso:
       if sp.id == c.synergyId:
         for fid in sp.forcedNodeIds: protIds.incl(fid)
     let swapMaxPts = if cfg.deep: 16 else: 12
-    let swapRes = buildWeaponSetSwapTree(cat, info.cls, info.asc, c.nodes, protIds, swapMaxPts)
+    let swapRes = buildWeaponSetSwapTree(cat, info.cls, info.asc, archDef, ch.c.profile, c.nodes, protIds, swapMaxPts)
     let swapGearRaw = buildWeaponSet2SwapGear(archDef.primaryKind, c.gearTier)
     if swapRes.ok and swapGearRaw.len > 0:
       var tr = c
@@ -2771,6 +2897,14 @@ Uso:
           c.configDeltaDpsPct = round(((c.effectiveDps - rawC.effectiveDps) / rawC.effectiveDps) * 100.0, 2)
         if rawC.totalEhp > 0.0:
           c.configDeltaEhpPct = round(((c.totalEhp - rawC.totalEhp) / rawC.totalEhp) * 100.0, 2)
+      # Remover configs inertes (sem impacto mensuravel em DPS nem EHP neste build)
+      if abs(c.configDeltaDpsPct) < 0.05 and abs(c.configDeltaEhpPct) < 0.05:
+        c.earnedConfigs = @[]
+        evaluateInPob(gPobLuaHost, cat, c, info.cls, info.asc)
+        c.staticDpsNoConfig = c.effectiveDps
+        c.staticEhpNoConfig = c.totalEhp
+        c.configDeltaDpsPct = 0.0
+        c.configDeltaEhpPct = 0.0
 
     let xmlPath = cfg.outDir / (ch.key & ".xml")
     let codePath = cfg.outDir / (ch.key & ".pob.txt")
@@ -2832,14 +2966,19 @@ Uso:
                    (if utilNames.len > 0: utilNames.join(", ") else: "nenhuma") &
                    ") · `" & $c.jewels.len & "` jewels encaixadas · `" & $c.flasksCharms.len & "` flasks/charms · `" &
                    $c.appliedRunes.len & "` `{rune}` aplicados · Anoint aplicado/recomendado: **" &
-                   (if c.appliedAnoint.len > 0: c.appliedAnoint & " (" & fmt"{c.anointCostEx:.2f} Ex" & ")" else: "nenhum") &
+                   (if c.appliedAnoint.len > 0: c.appliedAnoint & " (" & fmt"{c.anointCostEx:.2f} Ex, " & c.anointCostSrc & ")" else: "nenhum") &
                    "** · Weapon Set 2: `" & $c.weaponSet1Nodes.len & "/" & $c.weaponSet2Nodes.len & "` pts de troca (`" &
                    $c.swapItems.len & "` armas swap) · `valid=" & $c.valid & "` `treeConnected=" & $c.treeConnected & "`.\n"
     let explPt = explainChampionPt(ch.label, ch.key, c, archDef, topNotables, recAnoint, recAugs) & cmpNote & synLine & cfgLine & loadLine
     explMd.add(explPt & "\n---\n\n")
 
     var itemArr = newJArray()
+    var liveUniCnt = 0
+    var totalUniCnt = 0
     for it in c.items:
+      if it.isUnique:
+        inc totalUniCnt
+        if it.costSource == "poe.ninja": inc liveUniCnt
       itemArr.add(%*{
         "slot": it.slot,
         "name": it.name,
@@ -2879,6 +3018,9 @@ Uso:
       "appliedRunes": appliedRunesJson,
       "appliedAnoint": c.appliedAnoint,
       "anointCostEx": round(c.anointCostEx, 2),
+      "anointCostSrc": c.anointCostSrc,
+      "liveUniquePricedCount": liveUniCnt,
+      "totalUniquesCount": totalUniCnt,
       "weaponSet1NodesCount": c.weaponSet1Nodes.len,
       "weaponSet2NodesCount": c.weaponSet2Nodes.len,
       "swapItemsCount": c.swapItems.len,
@@ -2962,6 +3104,8 @@ Uso:
     "synergyPackagesDiscovered": synPkgs.len,
     "ninjaLoaded": gNinjaLoaded,
     "ninjaEntries": gNinjaPrices.len,
+    "ninjaUniqueEntries": gNinjaUniqueEntries,
+    "corpusUniquesMerged": corpusUniquesMerged,
     "exPerDivine": round(gExPerDivine, 2),
     "deepMode": cfg.deep,
     "ninjaNote": gNinjaErr,

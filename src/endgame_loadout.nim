@@ -225,30 +225,41 @@ proc buildEndgameJewels*(
 proc setAnointOnAmuletRaw*(rawText, notableName: string): string =
   if notableName.len == 0: return rawText
   let lines = rawText.splitLines()
-  var outLines: seq[string] = @[]
-  var replaced = false
-  var i = 0
-  while i < lines.len:
-    let ln = lines[i]
-    let low = ln.strip().toLowerAscii()
-    if low.startsWith("allocates "):
-      if not replaced:
+  var hasAlloc = false
+  for ln in lines:
+    if ln.strip().toLowerAscii().startsWith("allocates "):
+      hasAlloc = true
+      break
+  if hasAlloc:
+    var outLines: seq[string] = @[]
+    var replaced = false
+    for ln in lines:
+      if (not replaced) and ln.strip().toLowerAscii().startsWith("allocates "):
         outLines.add("Allocates " & notableName)
         replaced = true
-      inc i
-      continue
-    if (not replaced) and low.startsWith("implicits:"):
-      outLines.add("Implicits: 1")
+      elif ln.strip().toLowerAscii().startsWith("allocates "):
+        continue
+      else:
+        outLines.add(ln)
+    return outLines.join("\n")
+
+  var outLines: seq[string] = @[]
+  var inserted = false
+  for ln in lines:
+    let st = ln.strip()
+    let low = st.toLowerAscii()
+    if (not inserted) and low.startsWith("implicits:"):
+      var curImp = 0
+      let colon = st.find(':')
+      if colon >= 0 and colon + 1 < st.len:
+        try: curImp = parseInt(st[colon + 1 .. ^1].strip())
+        except ValueError: curImp = 0
+      outLines.add("Implicits: " & $(curImp + 1))
       outLines.add("Allocates " & notableName)
-      replaced = true
-      # Pular eventual linha antiga de Allocates imediatamente apos Implicits
-      if i + 1 < lines.len and lines[i + 1].strip().toLowerAscii().startsWith("allocates "):
-        inc i
-      inc i
-      continue
-    outLines.add(ln)
-    inc i
-  if not replaced:
+      inserted = true
+    else:
+      outLines.add(ln)
+  if not inserted:
     outLines.add("Implicits: 1")
     outLines.add("Allocates " & notableName)
   outLines.join("\n")
@@ -275,8 +286,8 @@ proc pickRunesForSlot*(slot, primaryKind, tier: string): tuple[mods: seq[string]
          @["Iron Rune", "Iron Rune"], 0.4)
   of "Body Armour":
     if tier == "budget":
-      (@["+25 to maximum Life", "+12% to Fire Resistance"],
-       @["Body Rune", "Desert Rune"], 0.4)
+      (@["+7% to Chaos Resistance", "+25 to maximum Life"],
+       @["Soul Core of Tacati", "Body Rune"], 0.8)
     else:
       (@["+7% to Chaos Resistance", "+25 to maximum Life"],
        @["Soul Core of Tacati", "Body Rune"], (if tier == "endgame": 2.5 else: 1.0))
