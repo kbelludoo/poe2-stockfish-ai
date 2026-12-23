@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "treeVersion": "1_0",
-  "studiedCount": 11,
-  "ablationEvalsTotal": 106,
-  "elapsedS": 33.503,
+  "studiedCount": 12,
+  "ablationEvalsTotal": 184,
+  "elapsedS": 64.029,
   "gggEgress": 0,
   "studiedBuilds": [
     {
@@ -46,7 +46,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 534.0,
-      "totalCostEx": 466.4,
+      "totalCostEx": 226.5,
       "easeScore": 100.0,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -147,7 +147,7 @@
           "name": "Ref Sceptre",
           "base": "Hallowed Sceptre",
           "isUnique": false,
-          "costEx": 128.1,
+          "costEx": 53.9,
           "costSource": "P2NN-v2",
           "mods": [
             "+58 to Spirit",
@@ -194,7 +194,7 @@
           "name": "Ref Focus",
           "base": "Tasalian Focus",
           "isUnique": false,
-          "costEx": 1.8,
+          "costEx": 0.5,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Energy Shield",
@@ -242,7 +242,7 @@
           "name": "Ref Crown",
           "base": "Ancestral Tiara",
           "isUnique": false,
-          "costEx": 47.9,
+          "costEx": 13.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -292,7 +292,7 @@
           "name": "Ref Plate",
           "base": "Feathered Raiment",
           "isUnique": false,
-          "costEx": 45.9,
+          "costEx": 30.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -342,7 +342,7 @@
           "name": "Ref Grips",
           "base": "Sirenscale Gloves",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -390,7 +390,7 @@
           "name": "Ref Striders",
           "base": "Sekhema Sandals",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -438,7 +438,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 101.7,
+          "costEx": 32.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -486,7 +486,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -535,7 +535,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -584,7 +584,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -631,11 +631,10 @@
       ],
       "bottlenecks": [
         "dps_baixo(1239)",
-        "custo_alto(466.4Ex)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Witch / Infernalist** (`Skeletal Arsonist`, tipo `minion`) atinge **1239. DPS** (`minion`), **7440. EHP** e Max Hit Fís/Elem/Caos `3744/11929/8414` por **`466.4 Ex`**. O principal multiplicador causal medido é **Feeding Frenzy II** (`+29.9% DPS`). Remover **Weapon 1** reduz `57.5%` do DPS; remover **Weapon 2** reduz `26.9%` do EHP. Árvore com `103` nós (`32.%` dano / `48.%` defesa / `20.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: dps_baixo(1239), custo_alto(466.4Ex), sem_mitigacao_fisica_armour_ou_block."
+      "whyItWorksPt": "Build **Witch / Infernalist** (`Skeletal Arsonist`, tipo `minion`) atinge **1239. DPS** (`minion`), **7440. EHP** e Max Hit Fís/Elem/Caos `3744/11929/8414` por **`226.5 Ex`**. O principal multiplicador causal medido é **Feeding Frenzy II** (`+29.9% DPS`). Remover **Weapon 1** reduz `57.5%` do DPS; remover **Weapon 2** reduz `26.9%` do EHP. Árvore com `103` nós (`32.%` dano / `48.%` defesa / `20.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: dps_baixo(1239), sem_mitigacao_fisica_armour_ou_block."
     },
     {
       "corpusFile": "02_minion_spiritwalker_frostmage.xml",
@@ -677,7 +676,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 0.0,
-      "totalCostEx": 466.4,
+      "totalCostEx": 226.5,
       "easeScore": 100.0,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -778,7 +777,7 @@
           "name": "Ref Sceptre",
           "base": "Hallowed Sceptre",
           "isUnique": false,
-          "costEx": 128.1,
+          "costEx": 53.9,
           "costSource": "P2NN-v2",
           "mods": [
             "+58 to Spirit",
@@ -825,7 +824,7 @@
           "name": "Ref Focus",
           "base": "Tasalian Focus",
           "isUnique": false,
-          "costEx": 1.8,
+          "costEx": 0.5,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Energy Shield",
@@ -873,7 +872,7 @@
           "name": "Ref Crown",
           "base": "Ancestral Tiara",
           "isUnique": false,
-          "costEx": 47.9,
+          "costEx": 13.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -923,7 +922,7 @@
           "name": "Ref Plate",
           "base": "Feathered Raiment",
           "isUnique": false,
-          "costEx": 45.9,
+          "costEx": 30.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -973,7 +972,7 @@
           "name": "Ref Grips",
           "base": "Sirenscale Gloves",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1021,7 +1020,7 @@
           "name": "Ref Striders",
           "base": "Sekhema Sandals",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -1069,7 +1068,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 101.7,
+          "costEx": 32.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1117,7 +1116,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1166,7 +1165,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1215,7 +1214,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1262,11 +1261,10 @@
       ],
       "bottlenecks": [
         "dps_baixo(900)",
-        "custo_alto(466.4Ex)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Huntress / Spirit Walker** (`Skeletal Frost Mage`, tipo `minion`) atinge **900. DPS** (`minion`), **7249. EHP** e Max Hit Fís/Elem/Caos `3309/11818/11276` por **`466.4 Ex`**. O principal multiplicador causal medido é **Feeding Frenzy II** (`+25.8% DPS`). Remover **Weapon 1** reduz `62.1%` do DPS; remover **Body Armour** reduz `15.5%` do EHP. Árvore com `103` nós (`19.%` dano / `41.%` defesa / `41.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: dps_baixo(900), custo_alto(466.4Ex), sem_mitigacao_fisica_armour_ou_block."
+      "whyItWorksPt": "Build **Huntress / Spirit Walker** (`Skeletal Frost Mage`, tipo `minion`) atinge **900. DPS** (`minion`), **7249. EHP** e Max Hit Fís/Elem/Caos `3309/11818/11276` por **`226.5 Ex`**. O principal multiplicador causal medido é **Feeding Frenzy II** (`+25.8% DPS`). Remover **Weapon 1** reduz `62.1%` do DPS; remover **Body Armour** reduz `15.5%` do EHP. Árvore com `103` nós (`19.%` dano / `41.%` defesa / `41.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: dps_baixo(900), sem_mitigacao_fisica_armour_ou_block."
     },
     {
       "corpusFile": "03_spell_stormweaver_spark.xml",
@@ -1278,19 +1276,19 @@
       "mainSkill": "Spark",
       "supports": [
         "Living Lightning II",
-        "Elemental Discharge",
-        "Static Shocks",
         "Swift Affliction II",
+        "Considered Casting",
+        "Controlled Destruction",
         "Coursing Current"
       ],
       "activeSupportsPoB": [
         "Living Lightning II",
-        "Elemental Discharge",
-        "Static Shocks",
         "Swift Affliction II",
+        "Considered Casting",
+        "Controlled Destruction",
         "Coursing Current"
       ],
-      "effectiveDps": 2617.8,
+      "effectiveDps": 3261.3,
       "dpsSource": "player",
       "totalEhp": 9545.0,
       "life": 2296.0,
@@ -1308,7 +1306,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 216.0,
-      "totalCostEx": 353.4,
+      "totalCostEx": 200.6,
       "easeScore": 81.7,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -1332,35 +1330,35 @@
         {
           "name": "Living Lightning II",
           "wasActive": true,
-          "ablatedDps": 2617.8,
-          "dpsGainPct": 0.0,
-          "role": "utility_or_no_sheet_delta"
-        },
-        {
-          "name": "Elemental Discharge",
-          "wasActive": true,
-          "ablatedDps": 2617.8,
-          "dpsGainPct": 0.0,
-          "role": "utility_or_no_sheet_delta"
-        },
-        {
-          "name": "Static Shocks",
-          "wasActive": true,
-          "ablatedDps": 2617.8,
+          "ablatedDps": 3261.3,
           "dpsGainPct": 0.0,
           "role": "utility_or_no_sheet_delta"
         },
         {
           "name": "Swift Affliction II",
           "wasActive": true,
-          "ablatedDps": 2617.8,
+          "ablatedDps": 3261.3,
           "dpsGainPct": 0.0,
           "role": "utility_or_no_sheet_delta"
         },
         {
+          "name": "Considered Casting",
+          "wasActive": true,
+          "ablatedDps": 2840.9,
+          "dpsGainPct": 12.89,
+          "role": "measured_dps_gain"
+        },
+        {
+          "name": "Controlled Destruction",
+          "wasActive": true,
+          "ablatedDps": 2996.5,
+          "dpsGainPct": 8.12,
+          "role": "measured_dps_gain"
+        },
+        {
           "name": "Coursing Current",
           "wasActive": true,
-          "ablatedDps": 2617.8,
+          "ablatedDps": 3261.3,
           "dpsGainPct": 0.0,
           "role": "utility_or_no_sheet_delta"
         }
@@ -1369,7 +1367,7 @@
         {
           "slot": "Weapon 1",
           "itemName": "Ref Wand",
-          "dpsLossPct": 57.42,
+          "dpsLossPct": 57.21,
           "ehpLossPct": 0.0,
           "maxHitPhysLossPct": 0.0,
           "spiritLoss": 0.0,
@@ -1378,7 +1376,7 @@
         {
           "slot": "Weapon 2",
           "itemName": "Ref Focus",
-          "dpsLossPct": 19.49,
+          "dpsLossPct": 19.51,
           "ehpLossPct": 10.57,
           "maxHitPhysLossPct": 11.86,
           "spiritLoss": 0.0,
@@ -1409,7 +1407,7 @@
           "name": "Ref Wand",
           "base": "Dueling Wand",
           "isUnique": false,
-          "costEx": 73.8,
+          "costEx": 37.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+4 to Level of all Spell Skills",
@@ -1456,7 +1454,7 @@
           "name": "Ref Focus",
           "base": "Tasalian Focus",
           "isUnique": false,
-          "costEx": 2.4,
+          "costEx": 1.6,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Energy Shield",
@@ -1504,7 +1502,7 @@
           "name": "Ref Crown",
           "base": "Ancestral Tiara",
           "isUnique": false,
-          "costEx": 22.3,
+          "costEx": 8.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1553,7 +1551,7 @@
           "name": "Ref Plate",
           "base": "Feathered Raiment",
           "isUnique": false,
-          "costEx": 45.9,
+          "costEx": 30.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1603,7 +1601,7 @@
           "name": "Ref Grips",
           "base": "Sirenscale Gloves",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1651,7 +1649,7 @@
           "name": "Ref Striders",
           "base": "Sekhema Sandals",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -1699,7 +1697,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 68.0,
+          "costEx": 27.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1747,7 +1745,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1796,7 +1794,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1845,7 +1843,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -1891,12 +1889,11 @@
         }
       ],
       "bottlenecks": [
-        "dps_baixo(2618)",
-        "custo_alto(353.4Ex)",
+        "dps_baixo(3261)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Sorceress / Stormweaver** (`Spark`, tipo `spell`) atinge **2618. DPS** (`player`), **9545. EHP** e Max Hit Fís/Elem/Caos `4445/15875/13482` por **`353.4 Ex`**. O principal multiplicador causal medido é **Living Lightning II** (`+0.0% DPS`). Remover **Weapon 1** reduz `57.4%` do DPS; remover **Body Armour** reduz `18.6%` do EHP. Árvore com `103` nós (`51.%` dano / `33.%` defesa / `16.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: dps_baixo(2618), custo_alto(353.4Ex), sem_mitigacao_fisica_armour_ou_block."
+      "whyItWorksPt": "Build **Sorceress / Stormweaver** (`Spark`, tipo `spell`) atinge **3261. DPS** (`player`), **9545. EHP** e Max Hit Fís/Elem/Caos `4445/15875/13482` por **`200.6 Ex`**. O principal multiplicador causal medido é **Considered Casting** (`+12.9% DPS`). Remover **Weapon 1** reduz `57.2%` do DPS; remover **Body Armour** reduz `18.6%` do EHP. Árvore com `103` nós (`51.%` dano / `33.%` defesa / `16.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: dps_baixo(3261), sem_mitigacao_fisica_armour_ou_block."
     },
     {
       "corpusFile": "04_chaos_lich_essencedrain.xml",
@@ -1938,7 +1935,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 216.0,
-      "totalCostEx": 353.4,
+      "totalCostEx": 200.6,
       "easeScore": 81.7,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -2039,7 +2036,7 @@
           "name": "Ref Wand",
           "base": "Dueling Wand",
           "isUnique": false,
-          "costEx": 73.8,
+          "costEx": 37.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+4 to Level of all Spell Skills",
@@ -2086,7 +2083,7 @@
           "name": "Ref Focus",
           "base": "Tasalian Focus",
           "isUnique": false,
-          "costEx": 2.4,
+          "costEx": 1.6,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Energy Shield",
@@ -2134,7 +2131,7 @@
           "name": "Ref Crown",
           "base": "Ancestral Tiara",
           "isUnique": false,
-          "costEx": 22.3,
+          "costEx": 8.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2183,7 +2180,7 @@
           "name": "Ref Plate",
           "base": "Feathered Raiment",
           "isUnique": false,
-          "costEx": 45.9,
+          "costEx": 30.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2233,7 +2230,7 @@
           "name": "Ref Grips",
           "base": "Sirenscale Gloves",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2281,7 +2278,7 @@
           "name": "Ref Striders",
           "base": "Sekhema Sandals",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -2329,7 +2326,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 68.0,
+          "costEx": 27.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2377,7 +2374,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2426,7 +2423,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2475,7 +2472,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2521,11 +2518,10 @@
         }
       ],
       "bottlenecks": [
-        "custo_alto(353.4Ex)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Witch / Lich** (`Essence Drain`, tipo `spell`) atinge **6842. DPS** (`player`), **13223. EHP** e Max Hit Fís/Elem/Caos `6113/21834/17075` por **`353.4 Ex`**. O principal multiplicador causal medido é **Controlled Destruction** (`+13.7% DPS`). Remover **Weapon 1** reduz `60.6%` do DPS; remover **Body Armour** reduz `23.3%` do EHP. Árvore com `103` nós (`45.%` dano / `40.%` defesa / `15.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: custo_alto(353.4Ex), sem_mitigacao_fisica_armour_ou_block."
+      "whyItWorksPt": "Build **Witch / Lich** (`Essence Drain`, tipo `spell`) atinge **6842. DPS** (`player`), **13223. EHP** e Max Hit Fís/Elem/Caos `6113/21834/17075` por **`200.6 Ex`**. O principal multiplicador causal medido é **Controlled Destruction** (`+13.7% DPS`). Remover **Weapon 1** reduz `60.6%` do DPS; remover **Body Armour** reduz `23.3%` do EHP. Árvore com `103` nós (`45.%` dano / `40.%` defesa / `15.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: sem_mitigacao_fisica_armour_ou_block."
     },
     {
       "corpusFile": "05_bow_deadeye_lightningarrow.xml",
@@ -2567,7 +2563,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 216.0,
-      "totalCostEx": 329.0,
+      "totalCostEx": 205.6,
       "easeScore": 83.0,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -2668,7 +2664,7 @@
           "name": "Ref Bow",
           "base": "Warmonger Bow",
           "isUnique": false,
-          "costEx": 63.0,
+          "costEx": 52.3,
           "costSource": "P2NN-v2",
           "mods": [
             "155% increased Physical Damage",
@@ -2715,7 +2711,7 @@
           "name": "Ref Quiver",
           "base": "Visceral Quiver",
           "isUnique": false,
-          "costEx": 0.6,
+          "costEx": 0.5,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2762,7 +2758,7 @@
           "name": "Ref Crown",
           "base": "Freebooter Cap",
           "isUnique": false,
-          "costEx": 22.3,
+          "costEx": 8.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2811,7 +2807,7 @@
           "name": "Ref Plate",
           "base": "Slipstrike Vest",
           "isUnique": false,
-          "costEx": 84.5,
+          "costEx": 41.6,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2861,7 +2857,7 @@
           "name": "Ref Grips",
           "base": "Polished Bracers",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -2909,7 +2905,7 @@
           "name": "Ref Striders",
           "base": "Drakeskin Boots",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -2957,7 +2953,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 17.6,
+          "costEx": 7.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3004,7 +3000,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3053,7 +3049,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3102,7 +3098,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3149,11 +3145,10 @@
       ],
       "bottlenecks": [
         "max_hit_fisico_baixo(2538)",
-        "custo_alto(329.0Ex)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Ranger / Deadeye** (`Lightning Arrow`, tipo `bow`) atinge **7295. DPS** (`player`), **10153. EHP** e Max Hit Fís/Elem/Caos `2538/8739/9788` por **`329.0 Ex`**. O principal multiplicador causal medido é **Dismember II** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `29.3%` do EHP. Árvore com `103` nós (`46.%` dano / `28.%` defesa / `26.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: max_hit_fisico_baixo(2538), custo_alto(329.0Ex), sem_mitigacao_fisica_armour_ou_block."
+      "whyItWorksPt": "Build **Ranger / Deadeye** (`Lightning Arrow`, tipo `bow`) atinge **7295. DPS** (`player`), **10153. EHP** e Max Hit Fís/Elem/Caos `2538/8739/9788` por **`205.6 Ex`**. O principal multiplicador causal medido é **Dismember II** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `29.3%` do EHP. Árvore com `103` nós (`46.%` dano / `28.%` defesa / `26.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: max_hit_fisico_baixo(2538), sem_mitigacao_fisica_armour_ou_block."
     },
     {
       "corpusFile": "06_xbow_witchhunter_grenade.xml",
@@ -3195,7 +3190,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 216.0,
-      "totalCostEx": 328.4,
+      "totalCostEx": 205.1,
       "easeScore": 80.1,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -3287,7 +3282,7 @@
           "name": "Ref Crossbow",
           "base": "Gemini Crossbow",
           "isUnique": false,
-          "costEx": 63.0,
+          "costEx": 52.3,
           "costSource": "P2NN-v2",
           "mods": [
             "155% increased Physical Damage",
@@ -3334,7 +3329,7 @@
           "name": "Ref Crown",
           "base": "Freebooter Cap",
           "isUnique": false,
-          "costEx": 22.3,
+          "costEx": 8.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3383,7 +3378,7 @@
           "name": "Ref Plate",
           "base": "Slipstrike Vest",
           "isUnique": false,
-          "costEx": 84.5,
+          "costEx": 41.6,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3433,7 +3428,7 @@
           "name": "Ref Grips",
           "base": "Polished Bracers",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3481,7 +3476,7 @@
           "name": "Ref Striders",
           "base": "Drakeskin Boots",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -3529,7 +3524,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 17.6,
+          "costEx": 7.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3576,7 +3571,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3625,7 +3620,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3674,7 +3669,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3720,11 +3715,10 @@
         }
       ],
       "bottlenecks": [
-        "custo_alto(328.4Ex)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Mercenary / Witchhunter** (`Explosive Grenade`, tipo `crossbow`) atinge **14190. DPS** (`player`), **16628. EHP** e Max Hit Fís/Elem/Caos `4164/14855/16637` por **`328.4 Ex`**. O principal multiplicador causal medido é **Concentrated Area** (`+23.8% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `45.3%` do EHP. Árvore com `103` nós (`40.%` dano / `44.%` defesa / `15.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: custo_alto(328.4Ex), sem_mitigacao_fisica_armour_ou_block."
+      "whyItWorksPt": "Build **Mercenary / Witchhunter** (`Explosive Grenade`, tipo `crossbow`) atinge **14190. DPS** (`player`), **16628. EHP** e Max Hit Fís/Elem/Caos `4164/14855/16637` por **`205.1 Ex`**. O principal multiplicador causal medido é **Concentrated Area** (`+23.8% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `45.3%` do EHP. Árvore com `103` nós (`40.%` dano / `44.%` defesa / `15.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: sem_mitigacao_fisica_armour_ou_block."
     },
     {
       "corpusFile": "07_slam_titan_sunder.xml",
@@ -3766,7 +3760,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 216.0,
-      "totalCostEx": 306.5,
+      "totalCostEx": 217.3,
       "easeScore": 67.9,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -3858,7 +3852,7 @@
           "name": "Ref Two Hand Mace",
           "base": "Massive Greathammer",
           "isUnique": false,
-          "costEx": 63.0,
+          "costEx": 52.3,
           "costSource": "P2NN-v2",
           "mods": [
             "155% increased Physical Damage",
@@ -3905,7 +3899,7 @@
           "name": "Ref Crown",
           "base": "Imperial Greathelm",
           "isUnique": false,
-          "costEx": 22.3,
+          "costEx": 8.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -3954,7 +3948,7 @@
           "name": "Ref Plate",
           "base": "Abyssal Cuirass",
           "isUnique": false,
-          "costEx": 62.6,
+          "costEx": 53.8,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4004,7 +3998,7 @@
           "name": "Ref Grips",
           "base": "Massive Mitts",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4052,7 +4046,7 @@
           "name": "Ref Striders",
           "base": "Tasalian Greaves",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -4100,7 +4094,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 17.6,
+          "costEx": 7.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4147,7 +4141,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4196,7 +4190,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4245,7 +4239,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4290,11 +4284,9 @@
           ]
         }
       ],
-      "bottlenecks": [
-        "custo_alto(306.5Ex)"
-      ],
-      "whyItWorksPt": "Build **Warrior / Titan** (`Sunder`, tipo `melee`) atinge **13631. DPS** (`player`), **11982. EHP** e Max Hit Fís/Elem/Caos `3877/10301/11338` por **`306.5 Ex`**. O principal multiplicador causal medido é **Concussive Runes** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `35.9%` do EHP. Árvore com `103` nós (`40.%` dano / `45.%` defesa / `14.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: custo_alto(306.5Ex)."
+      "bottlenecks": [],
+      "whyItWorksPt": "Build **Warrior / Titan** (`Sunder`, tipo `melee`) atinge **13631. DPS** (`player`), **11982. EHP** e Max Hit Fís/Elem/Caos `3877/10301/11338` por **`217.3 Ex`**. O principal multiplicador causal medido é **Concussive Runes** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `35.9%` do EHP. Árvore com `103` nós (`40.%` dano / `45.%` defesa / `14.%` utilidade).",
+      "bottlenecksPt": "Sem gargalos críticos detectados no baseline."
     },
     {
       "corpusFile": "08_tank_smith_shield_slam.xml",
@@ -4336,7 +4328,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 216.0,
-      "totalCostEx": 326.4,
+      "totalCostEx": 233.5,
       "easeScore": 70.8,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -4437,7 +4429,7 @@
           "name": "Ref One Hand Mace",
           "base": "Runeforged Kalguuran Forgehammer",
           "isUnique": false,
-          "costEx": 63.0,
+          "costEx": 52.3,
           "costSource": "P2NN-v2",
           "mods": [
             "155% increased Physical Damage",
@@ -4484,7 +4476,7 @@
           "name": "Ref Shield",
           "base": "Tawhoan Tower Shield",
           "isUnique": false,
-          "costEx": 19.9,
+          "costEx": 16.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4534,7 +4526,7 @@
           "name": "Ref Crown",
           "base": "Imperial Greathelm",
           "isUnique": false,
-          "costEx": 22.3,
+          "costEx": 8.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4583,7 +4575,7 @@
           "name": "Ref Plate",
           "base": "Abyssal Cuirass",
           "isUnique": false,
-          "costEx": 62.6,
+          "costEx": 53.8,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4633,7 +4625,7 @@
           "name": "Ref Grips",
           "base": "Massive Mitts",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4681,7 +4673,7 @@
           "name": "Ref Striders",
           "base": "Tasalian Greaves",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -4729,7 +4721,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 17.6,
+          "costEx": 7.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4776,7 +4768,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4825,7 +4817,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4874,7 +4866,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -4920,11 +4912,10 @@
         }
       ],
       "bottlenecks": [
-        "dps_baixo(1102)",
-        "custo_alto(326.4Ex)"
+        "dps_baixo(1102)"
       ],
-      "whyItWorksPt": "Build **Warrior / Smith of Kitava** (`Rolling Slam`, tipo `melee_shield`) atinge **1102. DPS** (`player`), **14943. EHP** e Max Hit Fís/Elem/Caos `3529/8946/10300` por **`326.4 Ex`**. O principal multiplicador causal medido é **Fist Of Kalguur** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Weapon 2** reduz `45.7%` do EHP. Árvore com `103` nós (`39.%` dano / `47.%` defesa / `14.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: dps_baixo(1102), custo_alto(326.4Ex)."
+      "whyItWorksPt": "Build **Warrior / Smith of Kitava** (`Rolling Slam`, tipo `melee_shield`) atinge **1102. DPS** (`player`), **14943. EHP** e Max Hit Fís/Elem/Caos `3529/8946/10300` por **`233.5 Ex`**. O principal multiplicador causal medido é **Fist Of Kalguur** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Weapon 2** reduz `45.7%` do EHP. Árvore com `103` nós (`39.%` dano / `47.%` defesa / `14.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: dps_baixo(1102)."
     },
     {
       "corpusFile": "09_totem_warbringer_shockwave.xml",
@@ -4935,17 +4926,20 @@
       "level": 90,
       "mainSkill": "Shockwave Totem",
       "supports": [
-        "Reprieve",
-        "Brambleslam",
-        "Fist Of Kalguur",
+        "Concussive Runes",
+        "Concentrated Area",
+        "Living Lightning II",
         "Rage III",
-        "Ancestral Call II"
+        "Quill Burst"
       ],
       "activeSupportsPoB": [
-        "Reprieve",
-        "Rage III"
+        "Concussive Runes",
+        "Concentrated Area",
+        "Living Lightning II",
+        "Rage III",
+        "Quill Burst"
       ],
-      "effectiveDps": 0.0,
+      "effectiveDps": 1347.6,
       "dpsSource": "player",
       "totalEhp": 9200.1,
       "life": 2388.0,
@@ -4963,7 +4957,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 216.0,
-      "totalCostEx": 306.5,
+      "totalCostEx": 217.3,
       "easeScore": 93.9,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -4985,46 +4979,46 @@
       },
       "supportAblations": [
         {
-          "name": "Reprieve",
+          "name": "Concussive Runes",
           "wasActive": true,
-          "ablatedDps": 0.0,
+          "ablatedDps": 1347.6,
           "dpsGainPct": 0.0,
           "role": "utility_or_no_sheet_delta"
         },
         {
-          "name": "Brambleslam",
-          "wasActive": false,
-          "ablatedDps": 0.0,
-          "dpsGainPct": 0.0,
-          "role": "inactive_in_pob"
+          "name": "Concentrated Area",
+          "wasActive": true,
+          "ablatedDps": 955.9,
+          "dpsGainPct": 29.07,
+          "role": "core_multiplier"
         },
         {
-          "name": "Fist Of Kalguur",
-          "wasActive": false,
-          "ablatedDps": 0.0,
+          "name": "Living Lightning II",
+          "wasActive": true,
+          "ablatedDps": 1347.6,
           "dpsGainPct": 0.0,
-          "role": "inactive_in_pob"
+          "role": "utility_or_no_sheet_delta"
         },
         {
           "name": "Rage III",
           "wasActive": true,
-          "ablatedDps": 0.0,
+          "ablatedDps": 1347.6,
           "dpsGainPct": 0.0,
           "role": "utility_or_no_sheet_delta"
         },
         {
-          "name": "Ancestral Call II",
-          "wasActive": false,
-          "ablatedDps": 0.0,
+          "name": "Quill Burst",
+          "wasActive": true,
+          "ablatedDps": 1347.6,
           "dpsGainPct": 0.0,
-          "role": "inactive_in_pob"
+          "role": "utility_or_no_sheet_delta"
         }
       ],
       "slotAblations": [
         {
           "slot": "Weapon 1",
           "itemName": "Ref Two Hand Mace",
-          "dpsLossPct": 0.0,
+          "dpsLossPct": 100.0,
           "ehpLossPct": 0.0,
           "maxHitPhysLossPct": 0.0,
           "spiritLoss": 0.0,
@@ -5042,7 +5036,7 @@
         {
           "slot": "Amulet",
           "itemName": "Ref Talisman",
-          "dpsLossPct": 0.0,
+          "dpsLossPct": 6.88,
           "ehpLossPct": 7.75,
           "maxHitPhysLossPct": 6.15,
           "spiritLoss": 58.0,
@@ -5055,7 +5049,7 @@
           "name": "Ref Two Hand Mace",
           "base": "Massive Greathammer",
           "isUnique": false,
-          "costEx": 63.0,
+          "costEx": 52.3,
           "costSource": "P2NN-v2",
           "mods": [
             "155% increased Physical Damage",
@@ -5102,7 +5096,7 @@
           "name": "Ref Crown",
           "base": "Imperial Greathelm",
           "isUnique": false,
-          "costEx": 22.3,
+          "costEx": 8.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -5151,7 +5145,7 @@
           "name": "Ref Plate",
           "base": "Abyssal Cuirass",
           "isUnique": false,
-          "costEx": 62.6,
+          "costEx": 53.8,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -5201,7 +5195,7 @@
           "name": "Ref Grips",
           "base": "Massive Mitts",
           "isUnique": false,
-          "costEx": 8.3,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -5249,7 +5243,7 @@
           "name": "Ref Striders",
           "base": "Tasalian Greaves",
           "isUnique": false,
-          "costEx": 26.5,
+          "costEx": 26.2,
           "costSource": "P2NN-v2",
           "mods": [
             "30% increased Movement Speed",
@@ -5297,7 +5291,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 17.6,
+          "costEx": 7.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -5344,7 +5338,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.8,
+          "costEx": 24.1,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -5393,7 +5387,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 40.4,
+          "costEx": 21.3,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -5442,7 +5436,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 25.0,
+          "costEx": 19.0,
           "costSource": "P2NN-v2",
           "mods": [
             "+112 to maximum Life",
@@ -5488,12 +5482,10 @@
         }
       ],
       "bottlenecks": [
-        "suportes_inativos(2/5)",
-        "dps_baixo(0)",
-        "custo_alto(306.5Ex)"
+        "dps_baixo(1348)"
       ],
-      "whyItWorksPt": "Build **Warrior / Warbringer** (`Shockwave Totem`, tipo `totem`) atinge **0. DPS** (`player`), **9200. EHP** e Max Hit Fís/Elem/Caos `3252/8868/9781` por **`306.5 Ex`**. O principal multiplicador causal medido é **Reprieve** (`+0.0% DPS`). remover **Body Armour** reduz `27.8%` do EHP. Árvore com `103` nós (`40.%` dano / `46.%` defesa / `14.%` utilidade).",
-      "bottlenecksPt": "Gargalos detectados: suportes_inativos(2/5), dps_baixo(0), custo_alto(306.5Ex) | Suportes mortos/inativos: Brambleslam, Fist Of Kalguur, Ancestral Call II."
+      "whyItWorksPt": "Build **Warrior / Warbringer** (`Shockwave Totem`, tipo `totem`) atinge **1348. DPS** (`player`), **9200. EHP** e Max Hit Fís/Elem/Caos `3252/8868/9781` por **`217.3 Ex`**. O principal multiplicador causal medido é **Concentrated Area** (`+29.1% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `27.8%` do EHP. Árvore com `103` nós (`40.%` dano / `46.%` defesa / `14.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: dps_baixo(1348)."
     },
     {
       "corpusFile": "10_monk_invoker_icestrike.xml",
@@ -5535,7 +5527,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 155.0,
-      "totalCostEx": 147.0,
+      "totalCostEx": 111.6,
       "easeScore": 67.3,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -5627,7 +5619,7 @@
           "name": "Ref Quarterstaff",
           "base": "Quarterstaff",
           "isUnique": false,
-          "costEx": 41.2,
+          "costEx": 48.1,
           "costSource": "P2NN-v2",
           "mods": [
             "115% increased Physical Damage",
@@ -5674,7 +5666,7 @@
           "name": "Ref Crown",
           "base": "Freebooter Cap",
           "isUnique": false,
-          "costEx": 7.9,
+          "costEx": 3.5,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -5723,7 +5715,7 @@
           "name": "Ref Plate",
           "base": "Slipstrike Vest",
           "isUnique": false,
-          "costEx": 28.4,
+          "costEx": 18.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -5773,7 +5765,7 @@
           "name": "Ref Grips",
           "base": "Polished Bracers",
           "isUnique": false,
-          "costEx": 2.8,
+          "costEx": 1.5,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -5821,7 +5813,7 @@
           "name": "Ref Striders",
           "base": "Drakeskin Boots",
           "isUnique": false,
-          "costEx": 11.5,
+          "costEx": 9.9,
           "costSource": "P2NN-v2",
           "mods": [
             "25% increased Movement Speed",
@@ -5869,7 +5861,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 17.1,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -5916,7 +5908,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 13.6,
+          "costEx": 9.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -5965,7 +5957,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 14.0,
+          "costEx": 9.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6014,7 +6006,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 10.5,
+          "costEx": 5.8,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6064,7 +6056,7 @@
         "dps_baixo(4848)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Monk / Invoker** (`Ice Strike`, tipo `monk`) atinge **4848. DPS** (`player`), **10508. EHP** e Max Hit Fís/Elem/Caos `2641/7761/8634` por **`147.0 Ex`**. O principal multiplicador causal medido é **Close Combat II** (`+15.4% DPS`). Remover **Body Armour** reduz `11.8%` do DPS; remover **Body Armour** reduz `34.1%` do EHP. Árvore com `103` nós (`32.%` dano / `52.%` defesa / `16.%` utilidade).",
+      "whyItWorksPt": "Build **Monk / Invoker** (`Ice Strike`, tipo `monk`) atinge **4848. DPS** (`player`), **10508. EHP** e Max Hit Fís/Elem/Caos `2641/7761/8634` por **`111.6 Ex`**. O principal multiplicador causal medido é **Close Combat II** (`+15.4% DPS`). Remover **Body Armour** reduz `11.8%` do DPS; remover **Body Armour** reduz `34.1%` do EHP. Árvore com `103` nós (`32.%` dano / `52.%` defesa / `16.%` utilidade).",
       "bottlenecksPt": "Gargalos detectados: max_hit_fisico_baixo(2641), dps_baixo(4848), sem_mitigacao_fisica_armour_ou_block."
     },
     {
@@ -6107,7 +6099,7 @@
       "lightRes": 75.0,
       "chaosRes": 75.0,
       "spirit": 196.0,
-      "totalCostEx": 156.0,
+      "totalCostEx": 117.0,
       "easeScore": 82.3,
       "treeBreakdown": {
         "totalNodes": 103,
@@ -6208,7 +6200,7 @@
           "name": "Ref Spear",
           "base": "Grand Spear",
           "isUnique": false,
-          "costEx": 41.2,
+          "costEx": 48.1,
           "costSource": "P2NN-v2",
           "mods": [
             "115% increased Physical Damage",
@@ -6255,7 +6247,7 @@
           "name": "Ref Buckler",
           "base": "Buckler",
           "isUnique": false,
-          "costEx": 9.0,
+          "costEx": 5.4,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6304,7 +6296,7 @@
           "name": "Ref Crown",
           "base": "Freebooter Cap",
           "isUnique": false,
-          "costEx": 7.9,
+          "costEx": 3.5,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6353,7 +6345,7 @@
           "name": "Ref Plate",
           "base": "Slipstrike Vest",
           "isUnique": false,
-          "costEx": 28.4,
+          "costEx": 18.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6403,7 +6395,7 @@
           "name": "Ref Grips",
           "base": "Polished Bracers",
           "isUnique": false,
-          "costEx": 2.8,
+          "costEx": 1.5,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6451,7 +6443,7 @@
           "name": "Ref Striders",
           "base": "Drakeskin Boots",
           "isUnique": false,
-          "costEx": 11.5,
+          "costEx": 9.9,
           "costSource": "P2NN-v2",
           "mods": [
             "25% increased Movement Speed",
@@ -6499,7 +6491,7 @@
           "name": "Ref Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 17.1,
+          "costEx": 5.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6546,7 +6538,7 @@
           "name": "Ref Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 13.6,
+          "costEx": 9.2,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6595,7 +6587,7 @@
           "name": "Ref Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 14.0,
+          "costEx": 9.7,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6644,7 +6636,7 @@
           "name": "Ref Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 10.5,
+          "costEx": 5.8,
           "costSource": "P2NN-v2",
           "mods": [
             "+92 to maximum Life",
@@ -6694,13 +6686,747 @@
         "dps_baixo(4124)",
         "sem_mitigacao_fisica_armour_ou_block"
       ],
-      "whyItWorksPt": "Build **Huntress / Amazon** (`Lightning Spear`, tipo `spear`) atinge **4124. DPS** (`player`), **8469. EHP** e Max Hit Fís/Elem/Caos `2225/7657/8576` por **`156.0 Ex`**. O principal multiplicador causal medido é **Dismember II** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `14.1%` do EHP. Árvore com `103` nós (`48.%` dano / `29.%` defesa / `23.%` utilidade).",
+      "whyItWorksPt": "Build **Huntress / Amazon** (`Lightning Spear`, tipo `spear`) atinge **4124. DPS** (`player`), **8469. EHP** e Max Hit Fís/Elem/Caos `2225/7657/8576` por **`117.0 Ex`**. O principal multiplicador causal medido é **Dismember II** (`+0.0% DPS`). Remover **Weapon 1** reduz `100.0%` do DPS; remover **Body Armour** reduz `14.1%` do EHP. Árvore com `103` nós (`48.%` dano / `29.%` defesa / `23.%` utilidade).",
       "bottlenecksPt": "Gargalos detectados: max_hit_fisico_baixo(2225), dps_baixo(4124), sem_mitigacao_fisica_armour_ou_block."
+    },
+    {
+      "corpusFile": "12_gloomswarm_ritualist.xml",
+      "archetype": "12_gloomswarm_ritualist",
+      "primaryKind": "melee_shield",
+      "className": "Huntress",
+      "ascendClassName": "Ritualist",
+      "level": 95,
+      "mainSkill": "Shadow Illusion",
+      "supports": [
+        "Vorana's Siege",
+        "Embitter",
+        "Cold Attunement",
+        "Elemental Armament II",
+        "Brittle Armour"
+      ],
+      "activeSupportsPoB": [
+        "Vorana's Siege",
+        "Embitter",
+        "Cold Attunement",
+        "Elemental Armament II",
+        "Brittle Armour"
+      ],
+      "effectiveDps": 66315.9,
+      "dpsSource": "player",
+      "totalEhp": 7814.5,
+      "life": 2162.0,
+      "es": 222.0,
+      "armour": 2647.0,
+      "evasion": 0.0,
+      "blockChance": 36.0,
+      "maxHitPhys": 2626.0,
+      "maxHitFire": 5298.0,
+      "maxHitCold": 5815.0,
+      "maxHitLight": 8514.0,
+      "maxHitChaos": 9092.0,
+      "fireRes": 58.0,
+      "coldRes": 62.0,
+      "lightRes": 75.0,
+      "chaosRes": 75.0,
+      "spirit": 100.0,
+      "totalCostEx": 101.4,
+      "easeScore": 65.6,
+      "treeBreakdown": {
+        "totalNodes": 144,
+        "damageNodes": 42,
+        "defenseNodes": 19,
+        "utilityNodes": 58,
+        "ascendancyNodes": 8,
+        "dmgPct": 35.3,
+        "defPct": 16.0,
+        "utilPct": 48.7,
+        "topNotables": [
+          "Shockwaves",
+          "Urgent Call",
+          "Skullcrusher",
+          "Attributes [Ritualist]",
+          "Behemoth",
+          "Brutal"
+        ]
+      },
+      "supportAblations": [
+        {
+          "name": "Vorana's Siege",
+          "wasActive": true,
+          "ablatedDps": 66315.9,
+          "dpsGainPct": 0.0,
+          "role": "utility_or_no_sheet_delta"
+        },
+        {
+          "name": "Embitter",
+          "wasActive": true,
+          "ablatedDps": 61029.4,
+          "dpsGainPct": 7.97,
+          "role": "measured_dps_gain"
+        },
+        {
+          "name": "Cold Attunement",
+          "wasActive": true,
+          "ablatedDps": 59092.4,
+          "dpsGainPct": 10.89,
+          "role": "measured_dps_gain"
+        },
+        {
+          "name": "Elemental Armament II",
+          "wasActive": true,
+          "ablatedDps": 62226.9,
+          "dpsGainPct": 6.17,
+          "role": "measured_dps_gain"
+        },
+        {
+          "name": "Brittle Armour",
+          "wasActive": true,
+          "ablatedDps": 66315.9,
+          "dpsGainPct": 0.0,
+          "role": "utility_or_no_sheet_delta"
+        }
+      ],
+      "slotAblations": [
+        {
+          "slot": "Weapon 1",
+          "itemName": "Gloomswarm Greathammer",
+          "dpsLossPct": 94.95,
+          "ehpLossPct": 0.0,
+          "maxHitPhysLossPct": 0.0,
+          "spiritLoss": 0.0,
+          "minEleResAfter": 58.0
+        },
+        {
+          "slot": "Weapon 2",
+          "itemName": "Chernobog's Pillar",
+          "dpsLossPct": 21.89,
+          "ehpLossPct": 46.69,
+          "maxHitPhysLossPct": 3.2,
+          "spiritLoss": 0.0,
+          "minEleResAfter": 23.0
+        },
+        {
+          "slot": "Body Armour",
+          "itemName": "Gloomform",
+          "dpsLossPct": 8.7,
+          "ehpLossPct": 14.31,
+          "maxHitPhysLossPct": 6.93,
+          "spiritLoss": 0.0,
+          "minEleResAfter": 43.0
+        },
+        {
+          "slot": "Amulet",
+          "itemName": "Fellflight",
+          "dpsLossPct": 2.93,
+          "ehpLossPct": 0.3,
+          "maxHitPhysLossPct": 0.27,
+          "spiritLoss": 0.0,
+          "minEleResAfter": 58.0
+        }
+      ],
+      "parsedItems": [
+        {
+          "slot": "Weapon 1",
+          "name": "Gloomswarm Greathammer",
+          "base": "Ironwood Greathammer",
+          "isUnique": false,
+          "costEx": 51.8,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "Causes 40% increased Stun Buildup",
+            "36% increased Physical Damage",
+            "135% increased Physical Damage",
+            "15% reduced Attack Speed",
+            "Adds 34 to 58 Physical Damage",
+            "17% increased Physical Damage",
+            "+18 to Accuracy Rating",
+            "+3 to Level of all Attack Skills",
+            "Gain 35 Life per enemy killed",
+            "Leeches 7.5% of Physical Damage as Mana"
+          ],
+          "feat32": [
+            0.82,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.66,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Weapon 2",
+          "name": "Chernobog's Pillar",
+          "base": "Blacksteel Tower Shield",
+          "isUnique": true,
+          "costEx": 3.2,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "+18% to Lightning Resistance",
+            "Grants Skill: Raise Shield",
+            "125% increased Armour",
+            "Gain 1% of damage as Fire damage per 1% Chance to Block",
+            "+35% to Fire Resistance",
+            "+26% to Chaos Resistance",
+            "+175 to Stun Threshold"
+          ],
+          "feat32": [
+            0.82,
+            0.0,
+            0.0,
+            0.75,
+            0.0,
+            0.7,
+            0.0,
+            0.36,
+            0.65,
+            0.0,
+            0.3533,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Helmet",
+          "name": "The Vertex",
+          "base": "Tribal Mask",
+          "isUnique": true,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "8% increased Cooldown Recovery Rate",
+            "8% increased Skill Effect Duration",
+            "125% increased Evasion and Energy Shield",
+            "25% increased Critical Hit Chance",
+            "+15% to Chaos Resistance",
+            "Equipment has no Attribute Requirements"
+          ],
+          "feat32": [
+            0.82,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.375,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Body Armour",
+          "name": "Gloomform",
+          "base": "Waxed Jacket",
+          "isUnique": true,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "50% reduced effect of Curses on you",
+            "Hits against you have 50% reduced Critical Damage Bonus",
+            "+75 to maximum Life",
+            "Grants Skill: Level 4 Shadow Illusion",
+            "125% increased Evasion and Energy Shield",
+            "+15 to Dexterity",
+            "+15% to Fire Resistance",
+            "20% reduced Light Radius",
+            "Enemies in your Presence are Blinded",
+            "Evasion Rating is doubled while Sprinting"
+          ],
+          "feat32": [
+            0.82,
+            0.5,
+            0.0,
+            0.0,
+            0.75,
+            0.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.15,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Gloves",
+          "name": "Nightscale",
+          "base": "Pauascale Gloves",
+          "isUnique": true,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "+18% to Cold Resistance",
+            "+18% to Fire Resistance",
+            "Grants Skill: Level 11 Siren's Scales",
+            "80% increased Energy Shield",
+            "35% increased Critical Hit Chance",
+            "+15 to Intelligence",
+            "+25% to Cold Resistance",
+            "100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"
+          ],
+          "feat32": [
+            0.82,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.36,
+            0.86,
+            0.0,
+            0.0,
+            0.0,
+            0.4067,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.15,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Boots",
+          "name": "Legionstride",
+          "base": "Rough Greaves",
+          "isUnique": true,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "Your speed is unaffected by Slows while Sprinting",
+            "5% increased Movement Speed",
+            "8% increased Movement Speed while Sprinting",
+            "+60 to Armour",
+            "+60 to Stun Threshold",
+            "+10% to Block chance",
+            "-10 Physical damage taken from Projectile Attacks",
+            "100% increased Block chance while Sprinting",
+            "20% increased Movement Speed while Sprinting"
+          ],
+          "feat32": [
+            0.82,
+            0.0,
+            0.0,
+            0.06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9429,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Amulet",
+          "name": "Fellflight",
+          "base": "Stellar Amulet",
+          "isUnique": true,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "Allocates Temporal Mastery",
+            "+6 to all Attributes",
+            "Grants Skill: Level 11 Rend",
+            "Adds 6 to 13 Fire damage to Attacks",
+            "Adds 1 to 19 Lightning damage to Attacks",
+            "35% increased Flammability Magnitude",
+            "25% increased chance to Shock",
+            "Gain a Power Charge every 3 seconds while Sprinting",
+            "Gain 2 Rage per second while Sprinting",
+            "Feral"
+          ],
+          "feat32": [
+            0.82,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.18,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Ring 1",
+          "name": "Gloomswarm Band I",
+          "base": "Prismatic Ring",
+          "isUnique": false,
+          "costEx": 1.8,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "+9% to all Elemental Resistances",
+            "Adds 12 to 22 Physical Damage to Attacks",
+            "+130 to maximum Life",
+            "+168 to maximum Mana",
+            "+15% to Fire and Chaos Resistances",
+            "+17% to Chaos Resistance",
+            "+35 to Strength"
+          ],
+          "feat32": [
+            0.82,
+            0.8667,
+            0.0,
+            0.0,
+            0.0,
+            0.18,
+            0.18,
+            0.18,
+            0.425,
+            0.36,
+            0.18,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.35,
+            0.0,
+            0.66,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Ring 2",
+          "name": "Gloomswarm Band II",
+          "base": "Ruby Ring",
+          "isUnique": false,
+          "costEx": 33.8,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "+25% to Fire Resistance",
+            "+125 to Evasion Rating",
+            "+130 to maximum Life",
+            "+72 to maximum Mana",
+            "10% increased Cooldown Recovery Rate",
+            "+38% to Cold Resistance",
+            "+33% to Lightning Resistance"
+          ],
+          "feat32": [
+            0.82,
+            0.8667,
+            0.0,
+            0.0,
+            0.125,
+            0.5,
+            0.76,
+            0.66,
+            0.0,
+            0.0,
+            0.64,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.66,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Ring 3",
+          "name": "Gloomswarm Band III",
+          "base": "Sapphire Ring",
+          "isUnique": false,
+          "costEx": 7.8,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "+25% to Cold Resistance",
+            "Adds 12 to 19 Cold damage to Attacks",
+            "20% increased Fire Damage",
+            "+130 to maximum Life",
+            "Leeches 7.5% of Physical Attack Damage as Life",
+            "+38% to Lightning Resistance",
+            "45% increased Mana Regeneration Rate"
+          ],
+          "feat32": [
+            0.82,
+            0.8667,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.76,
+            0.0,
+            0.0,
+            0.42,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.66,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        },
+        {
+          "slot": "Belt",
+          "name": "Gloomswarm Cord",
+          "base": "Plate Belt",
+          "isUnique": false,
+          "costEx": 0.5,
+          "costSource": "P2NN-v2",
+          "mods": [
+            "+160 to Armour",
+            "Has 3 Charm Slots",
+            "Flasks gain 0.32 charges per Second",
+            "+170 to maximum Life",
+            "+88 to maximum Mana",
+            "21% reduced Charm Charges used",
+            "20.5 Life Regeneration per second",
+            "+33% to Lightning Resistance"
+          ],
+          "feat32": [
+            0.82,
+            1.0,
+            0.0,
+            0.16,
+            0.0,
+            0.0,
+            0.0,
+            0.66,
+            0.0,
+            0.0,
+            0.22,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.66,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.95
+          ]
+        }
+      ],
+      "bottlenecks": [
+        "max_hit_fisico_baixo(2626)"
+      ],
+      "whyItWorksPt": "Build **Huntress / Ritualist** (`Shadow Illusion`, tipo `melee_shield`) atinge **66316. DPS** (`player`), **7815. EHP** e Max Hit Fís/Elem/Caos `2626/5298/9092` por **`101.4 Ex`**. O principal multiplicador causal medido é **Cold Attunement** (`+10.9% DPS`). Remover **Weapon 1** reduz `95.0%` do DPS; remover **Weapon 2** reduz `46.7%` do EHP. Árvore com `144` nós (`35.%` dano / `16.%` defesa / `49.%` utilidade).",
+      "bottlenecksPt": "Gargalos detectados: max_hit_fisico_baixo(2626)."
     }
   ],
   "learnedPriors": {
     "supportEffectiveness": {
       "melee_shield": [
+        {
+          "name": "Cold Attunement",
+          "meanDpsGainPct": 10.89,
+          "activeRate": 1.0,
+          "samples": 1
+        },
+        {
+          "name": "Embitter",
+          "meanDpsGainPct": 7.97,
+          "activeRate": 1.0,
+          "samples": 1
+        },
+        {
+          "name": "Elemental Armament II",
+          "meanDpsGainPct": 6.17,
+          "activeRate": 1.0,
+          "samples": 1
+        },
         {
           "name": "Concussive Runes",
           "meanDpsGainPct": 0.0,
@@ -6720,6 +7446,12 @@
           "samples": 1
         },
         {
+          "name": "Vorana's Siege",
+          "meanDpsGainPct": 0.0,
+          "activeRate": 1.0,
+          "samples": 1
+        },
+        {
           "name": "Fist Of Kalguur",
           "meanDpsGainPct": 0.0,
           "activeRate": 1.0,
@@ -6727,6 +7459,12 @@
         },
         {
           "name": "Brambleslam",
+          "meanDpsGainPct": 0.0,
+          "activeRate": 1.0,
+          "samples": 1
+        },
+        {
+          "name": "Brittle Armour",
           "meanDpsGainPct": 0.0,
           "activeRate": 1.0,
           "samples": 1
@@ -6766,16 +7504,16 @@
       ],
       "spell": [
         {
-          "name": "Controlled Destruction",
-          "meanDpsGainPct": 13.65,
+          "name": "Considered Casting",
+          "meanDpsGainPct": 12.89,
           "activeRate": 1.0,
-          "samples": 1
+          "samples": 2
         },
         {
-          "name": "Considered Casting",
-          "meanDpsGainPct": 12.88,
+          "name": "Controlled Destruction",
+          "meanDpsGainPct": 10.89,
           "activeRate": 1.0,
-          "samples": 1
+          "samples": 2
         },
         {
           "name": "Swift Affliction II",
@@ -6797,18 +7535,6 @@
         },
         {
           "name": "Elemental Focus",
-          "meanDpsGainPct": 0.0,
-          "activeRate": 1.0,
-          "samples": 1
-        },
-        {
-          "name": "Static Shocks",
-          "meanDpsGainPct": 0.0,
-          "activeRate": 1.0,
-          "samples": 1
-        },
-        {
-          "name": "Elemental Discharge",
           "meanDpsGainPct": 0.0,
           "activeRate": 1.0,
           "samples": 1
@@ -6912,9 +7638,21 @@
       ],
       "totem": [
         {
-          "name": "Ancestral Call II",
+          "name": "Concentrated Area",
+          "meanDpsGainPct": 29.07,
+          "activeRate": 1.0,
+          "samples": 1
+        },
+        {
+          "name": "Concussive Runes",
           "meanDpsGainPct": 0.0,
-          "activeRate": 0.0,
+          "activeRate": 1.0,
+          "samples": 1
+        },
+        {
+          "name": "Living Lightning II",
+          "meanDpsGainPct": 0.0,
+          "activeRate": 1.0,
           "samples": 1
         },
         {
@@ -6924,19 +7662,7 @@
           "samples": 1
         },
         {
-          "name": "Fist Of Kalguur",
-          "meanDpsGainPct": 0.0,
-          "activeRate": 0.0,
-          "samples": 1
-        },
-        {
-          "name": "Brambleslam",
-          "meanDpsGainPct": 0.0,
-          "activeRate": 0.0,
-          "samples": 1
-        },
-        {
-          "name": "Reprieve",
+          "name": "Quill Burst",
           "meanDpsGainPct": 0.0,
           "activeRate": 1.0,
           "samples": 1
@@ -7007,35 +7733,19 @@
         }
       ]
     },
-    "deadSupports": [
-      {
-        "primaryKind": "totem",
-        "name": "Brambleslam",
-        "reason": "inactive_in_pob"
-      },
-      {
-        "primaryKind": "totem",
-        "name": "Fist Of Kalguur",
-        "reason": "inactive_in_pob"
-      },
-      {
-        "primaryKind": "totem",
-        "name": "Ancestral Call II",
-        "reason": "inactive_in_pob"
-      }
-    ],
+    "deadSupports": [],
     "slotModPriorities": {
       "melee_shield": {
-        "armour": 942.0,
-        "block": 28.0,
-        "life": 1008.0,
-        "chaosRes": 156.0,
-        "spirit": 116.0,
+        "armour": 956.0,
+        "block": 69.0,
+        "life": 821.5,
+        "chaosRes": 107.0,
+        "spirit": 58.0,
         "spellLevel": 0.0,
         "minionLevel": 0.0,
         "es": 0.0,
-        "evasion": 0.0,
-        "physPct": 155.0
+        "evasion": 812.5,
+        "physPct": 171.5
       },
       "melee": {
         "armour": 552.0,
@@ -7139,8 +7849,8 @@
         "dmg": 1.15,
         "def": 0.9,
         "util": 0.95,
-        "topArchetype": "06_xbow_witchhunter_grenade",
-        "topSkill": "Explosive Grenade"
+        "topArchetype": "12_gloomswarm_ritualist",
+        "topSkill": "Shadow Illusion"
       },
       "defense": {
         "dmg": 0.9,
@@ -7177,7 +7887,7 @@
         "baselineDps": 1239.1,
         "baselineEhp": 7439.7,
         "baselineMaxHitPhys": 3744.0,
-        "baselineCostEx": 466.4,
+        "baselineCostEx": 226.5,
         "baselineEase": 100.0,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7189,7 +7899,7 @@
         "baselineDps": 899.9,
         "baselineEhp": 7248.8,
         "baselineMaxHitPhys": 3309.0,
-        "baselineCostEx": 466.4,
+        "baselineCostEx": 226.5,
         "baselineEase": 100.0,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7198,10 +7908,10 @@
         "corpusFile": "03_spell_stormweaver_spark.xml",
         "mainSkill": "Spark",
         "primaryKind": "spell",
-        "baselineDps": 2617.8,
+        "baselineDps": 3261.3,
         "baselineEhp": 9545.0,
         "baselineMaxHitPhys": 4445.0,
-        "baselineCostEx": 353.4,
+        "baselineCostEx": 200.6,
         "baselineEase": 81.7,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7213,7 +7923,7 @@
         "baselineDps": 6842.3,
         "baselineEhp": 13222.8,
         "baselineMaxHitPhys": 6113.0,
-        "baselineCostEx": 353.4,
+        "baselineCostEx": 200.6,
         "baselineEase": 81.7,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7225,7 +7935,7 @@
         "baselineDps": 7294.8,
         "baselineEhp": 10153.0,
         "baselineMaxHitPhys": 2538.0,
-        "baselineCostEx": 329.0,
+        "baselineCostEx": 205.6,
         "baselineEase": 83.0,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7237,7 +7947,7 @@
         "baselineDps": 14189.5,
         "baselineEhp": 16628.0,
         "baselineMaxHitPhys": 4164.0,
-        "baselineCostEx": 328.4,
+        "baselineCostEx": 205.1,
         "baselineEase": 80.1,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7249,7 +7959,7 @@
         "baselineDps": 13630.7,
         "baselineEhp": 11982.2,
         "baselineMaxHitPhys": 3877.0,
-        "baselineCostEx": 306.5,
+        "baselineCostEx": 217.3,
         "baselineEase": 67.9,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7261,7 +7971,7 @@
         "baselineDps": 1102.0,
         "baselineEhp": 14942.6,
         "baselineMaxHitPhys": 3529.0,
-        "baselineCostEx": 326.4,
+        "baselineCostEx": 233.5,
         "baselineEase": 70.8,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7270,12 +7980,12 @@
         "corpusFile": "09_totem_warbringer_shockwave.xml",
         "mainSkill": "Shockwave Totem",
         "primaryKind": "totem",
-        "baselineDps": 0.0,
+        "baselineDps": 1347.6,
         "baselineEhp": 9200.1,
         "baselineMaxHitPhys": 3252.0,
-        "baselineCostEx": 306.5,
+        "baselineCostEx": 217.3,
         "baselineEase": 93.9,
-        "baselineActiveSupports": 2,
+        "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
       },
       "10_monk_invoker_icestrike": {
@@ -7285,7 +7995,7 @@
         "baselineDps": 4848.4,
         "baselineEhp": 10507.6,
         "baselineMaxHitPhys": 2641.0,
-        "baselineCostEx": 147.0,
+        "baselineCostEx": 111.6,
         "baselineEase": 67.3,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
@@ -7297,8 +8007,20 @@
         "baselineDps": 4123.8,
         "baselineEhp": 8468.8,
         "baselineMaxHitPhys": 2225.0,
-        "baselineCostEx": 156.0,
+        "baselineCostEx": 117.0,
         "baselineEase": 82.3,
+        "baselineActiveSupports": 5,
+        "baselineTotalSupports": 5
+      },
+      "12_gloomswarm_ritualist": {
+        "corpusFile": "12_gloomswarm_ritualist.xml",
+        "mainSkill": "Shadow Illusion",
+        "primaryKind": "melee_shield",
+        "baselineDps": 66315.9,
+        "baselineEhp": 7814.5,
+        "baselineMaxHitPhys": 2626.0,
+        "baselineCostEx": 101.4,
+        "baselineEase": 65.6,
         "baselineActiveSupports": 5,
         "baselineTotalSupports": 5
       }

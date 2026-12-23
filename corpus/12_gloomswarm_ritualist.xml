@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="95" targetVersion="0_1" className="Huntress" ascendClassName="Ritualist" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Gloomswarm Ritualist Main" treeVersion="1_0" classId="8" ascendClassId="3" nodes="526,1087,1140,1169,2645,3223,3446,3949,3988,3999,4527,4577,5642,5710,6153,6529,6923,7068,7721,8493,9164,9638,10048,10247,10362,10474,10909,11037,12418,13708,13828,14572,14997,15247,15507,16168,16347,16489,16626,16725,16845,17058,17791,17999,18073,18505,19442,20397,21387,21762,22661,22928,23307,24912,25170,25374,25513,26092,26786,26798,27082,27296,27373,27726,28175,28304,28370,28492,28510,28556,28613,30100,30123,30233,30820,31373,31419,31805,32349,32416,32561,34210,34785,35739,35787,35987,36027,36522,37084,37258,37276,37665,38323,38813,39083,39598,42026,42813,44461,44605,44952,45090,45599,45969,46683,47363,47856,48006,48401,48568,49657,50561,51561,51825,52298,52373,52392,52556,53089,53405,53443,53719,53785,54099,54232,54811,54998,55478,57039,57405,57703,58815,59767,59777,59881,59945,62498,63114,63526,63813,64443,64471,64807,64939" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="3" label="Main Shadow Illusion">
+				<Gem gemId="Metadata/Items/Gems/SkillGemShadowIllusion" skillId="ShadowIllusionPlayer" nameSpec="Shadow Illusion" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemVoranasSiegeSupport" skillId="SupportVoranasSiege" nameSpec="Vorana&apos;s Siege" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemEmbitterSupport" skillId="SupportEmbitterPlayer" nameSpec="Embitter" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemAddedColdDamageSupport" skillId="SupportAddedColdDamagePlayer" nameSpec="Cold Attunement" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalArmamentSupportTwo" skillId="SupportElementalArmamentPlayerTwo" nameSpec="Elemental Armament II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemBrittleArmourSupport" skillId="SupportBrittleArmourPlayer" nameSpec="Brittle Armour" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Herald of Ice">
+				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfIce" skillId="HeraldOfIcePlayer" nameSpec="Herald of Ice" level="19" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMagnifiedAreaSupportTwo" skillId="SupportMagnifiedAreaPlayerTwo" nameSpec="Magnified Area II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalArmamentSupportTwo" skillId="SupportElementalArmamentPlayerTwo" nameSpec="Elemental Armament II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemAddedColdDamageSupport" skillId="SupportAddedColdDamagePlayer" nameSpec="Cold Attunement" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemEmbitterSupport" skillId="SupportEmbitterPlayer" nameSpec="Embitter" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Overwhelming Presence">
+				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="19" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Remnants of Kalguur">
+				<Gem gemId="Metadata/Items/Gems/SkillGemRemnantsOfKalguur" skillId="MetaRemnantsOfKalguurPlayer" nameSpec="Remnants of Kalguur" level="19" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkill="1" label="Siren&apos;s Scales">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSirensScales" skillId="SirensScalesPlayer" nameSpec="Siren&apos;s Scales" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Gloomswarm Greathammer
+Ironwood Greathammer
+Item Level: 81
+Quality: 20
+Implicits: 1
+Causes 40% increased Stun Buildup
+36% increased Physical Damage
+135% increased Physical Damage
+15% reduced Attack Speed
+Adds 34 to 58 Physical Damage
+17% increased Physical Damage
++18 to Accuracy Rating
++3 to Level of all Attack Skills
+Gain 35 Life per enemy killed
+Leeches 7.5% of Physical Damage as Mana
+		</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Chernobog&apos;s Pillar
+Blacksteel Tower Shield
+Item Level: 82
+Quality: 20
+Implicits: 1
++18% to Lightning Resistance
+Grants Skill: Raise Shield
+125% increased Armour
+Gain 1% of damage as Fire damage per 1% Chance to Block
++35% to Fire Resistance
++26% to Chaos Resistance
++175 to Stun Threshold
+		</Item>
+		<Item id="3">
+Rarity: UNIQUE
+The Vertex
+Tribal Mask
+Item Level: 82
+Quality: 20
+Implicits: 1
+8% increased Cooldown Recovery Rate
+8% increased Skill Effect Duration
+125% increased Evasion and Energy Shield
+25% increased Critical Hit Chance
++15% to Chaos Resistance
+Equipment has no Attribute Requirements
+		</Item>
+		<Item id="4">
+Rarity: UNIQUE
+Gloomform
+Waxed Jacket
+Item Level: 82
+Quality: 20
+Implicits: 0
+50% reduced effect of Curses on you
+Hits against you have 50% reduced Critical Damage Bonus
++75 to maximum Life
+Grants Skill: Level 4 Shadow Illusion
+125% increased Evasion and Energy Shield
++15 to Dexterity
++15% to Fire Resistance
+20% reduced Light Radius
+Enemies in your Presence are Blinded
+Evasion Rating is doubled while Sprinting
+		</Item>
+		<Item id="5">
+Rarity: UNIQUE
+Nightscale
+Pauascale Gloves
+Item Level: 82
+Quality: 20
+Implicits: 0
++18% to Cold Resistance
++18% to Fire Resistance
+Grants Skill: Level 11 Siren&apos;s Scales
+80% increased Energy Shield
+35% increased Critical Hit Chance
++15 to Intelligence
++25% to Cold Resistance
+100% increased Mana Regeneration Rate if you&apos;ve dealt a Critical Hit Recently
+		</Item>
+		<Item id="6">
+Rarity: UNIQUE
+Legionstride
+Rough Greaves
+Item Level: 82
+Quality: 20
+Implicits: 0
+Your speed is unaffected by Slows while Sprinting
+5% increased Movement Speed
+8% increased Movement Speed while Sprinting
++60 to Armour
++60 to Stun Threshold
++10% to Block chance
+-10 Physical damage taken from Projectile Attacks
+100% increased Block chance while Sprinting
+20% increased Movement Speed while Sprinting
+		</Item>
+		<Item id="7">
+Rarity: UNIQUE
+Fellflight
+Stellar Amulet
+Item Level: 82
+Implicits: 1
+Allocates Temporal Mastery
++6 to all Attributes
+Grants Skill: Level 11 Rend
+Adds 6 to 13 Fire damage to Attacks
+Adds 1 to 19 Lightning damage to Attacks
+35% increased Flammability Magnitude
+25% increased chance to Shock
+Gain a Power Charge every 3 seconds while Sprinting
+Gain 2 Rage per second while Sprinting
+Feral
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Gloomswarm Band I
+Prismatic Ring
+Item Level: 82
+Implicits: 1
++9% to all Elemental Resistances
+Adds 12 to 22 Physical Damage to Attacks
++130 to maximum Life
++168 to maximum Mana
++15% to Fire and Chaos Resistances
++17% to Chaos Resistance
++35 to Strength
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Gloomswarm Band II
+Ruby Ring
+Item Level: 82
+Implicits: 1
++25% to Fire Resistance
++125 to Evasion Rating
++130 to maximum Life
++72 to maximum Mana
+10% increased Cooldown Recovery Rate
++38% to Cold Resistance
++33% to Lightning Resistance
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Gloomswarm Band III
+Sapphire Ring
+Item Level: 82
+Implicits: 1
++25% to Cold Resistance
+Adds 12 to 19 Cold damage to Attacks
+20% increased Fire Damage
++130 to maximum Life
+Leeches 7.5% of Physical Attack Damage as Life
++38% to Lightning Resistance
+45% increased Mana Regeneration Rate
+		</Item>
+		<Item id="11">
+Rarity: RARE
+Gloomswarm Cord
+Plate Belt
+Item Level: 82
+Implicits: 2
++160 to Armour
+Has 3 Charm Slots
+Flasks gain 0.32 charges per Second
++170 to maximum Life
++88 to maximum Mana
+21% reduced Charm Charges used
+20.5 Life Regeneration per second
++33% to Lightning Resistance
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Ring 3" itemId="10"/>
+			<Slot name="Belt" itemId="11"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

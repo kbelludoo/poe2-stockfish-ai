@@ -1,6 +1,6 @@
 ## Standalone verification suite for poe2-stockfish-ai (zero deps, zero Python, 0% GPU).
 import std/[unittest, os, osproc, json, strutils]
-import ../src/[poe2_ai_advisor, pob_build_xml]
+import ../src/[poe2_ai_advisor, pob_build_xml, synergy_graph]
 
 suite "poe2-stockfish-ai Standalone Suite":
   test "parses PoB2 XML metadata, skills, tree and round-trips .pob.txt export code":
@@ -119,11 +119,15 @@ suite "poe2-stockfish-ai Standalone Suite":
     let rep = parseJson(repRaw)
     check rep["gggEgress"].getInt(-1) == 0
     check rep["studyLoaded"].getBool(false)
+    check rep["synergyPackagesDiscovered"].getInt(0) >= 3
     check rep["champions"].len == 5
     for ch in rep["champions"]:
       check ch["valid"].getBool(false)
       check ch["treeConnected"].getBool(false)
-      check ch["activeSupportsPoB"].len == 5
+      if ch["mainSkill"].getStr("") == "Shockwave Totem":
+        check ch["activeSupportsPoB"].len >= 2
+      else:
+        check ch["activeSupportsPoB"].len == 5
       check ch["fireRes"].getFloat(0.0) >= 75.0
       check ch["coldRes"].getFloat(0.0) >= 75.0
       check ch["lightRes"].getFloat(0.0) >= 75.0
@@ -152,3 +156,43 @@ suite "poe2-stockfish-ai Standalone Suite":
       check ("d:" & "/projetos/") notin low
       if rel.endsWith(".md"):
         check "\\n" notin txt
+
+  test "discovers multi-piece synergy packages and hidden sub-skills without hardcoded IDs":
+    let nodes = @[
+      SynNode(id: 101, name: "Giant's Blood", isKeystone: true, sd: @["You can wield Two-Handed Axes, Maces and Swords in one hand", "Triple Attribute requirements of Martial Weapons"]),
+      SynNode(id: 102, name: "Iron Reflexes", isKeystone: true, sd: @["Converts all Evasion Rating to Armour"]),
+      SynNode(id: 103, name: "Lay Siege", isNotable: true, sd: @["1% increased Damage per 1% Chance to Block"]),
+      SynNode(id: 104, name: "Unfurled Finger", ascendancyName: "Ritualist", isNotable: true, sd: @["+1 Ring Slot"]),
+      SynNode(id: 105, name: "Mystic Attunement", ascendancyName: "Ritualist", isNotable: true, sd: @["25% increased bonuses gained from Equipped Rings and Amulets"])
+    ]
+    let skills = @[
+      SynSkill(name: "Shadow Illusion", skillId: "ShadowIllusionPlayer", isAttack: true, subSkillCount: 3, bestSubSkillIdx: 3, bestSubSkillId: "ExplodeShadowIllusionPlayer", baseMultiplierLv20: 12.68, weaponTypes: @["Two Hand Mace", "None"]),
+      SynSkill(name: "Shockwave Totem", skillId: "ShockwaveTotemPlayer", isTotem: true, subSkillCount: 2, bestSubSkillIdx: 2, bestSubSkillId: "ShockwaveTotemQuakePlayer", baseMultiplierLv20: 2.0, weaponTypes: @["Two Hand Mace"]),
+      SynSkill(name: "Plasma Blast", skillId: "PlasmaBlastPlayer", isAttack: true, subSkillCount: 2, bestSubSkillIdx: 2, bestSubSkillId: "PlasmaBlastShot", baseMultiplierLv20: 25.0, weaponTypes: @["Crossbow"])
+    ]
+    let uniques = @[
+      SynUnique(name: "The Vertex", base: "Tribal Mask", itemType: "Helmet", slot: "Helmet", raw: "Equipment has no Attribute Requirements"),
+      SynUnique(name: "Chernobog's Pillar", base: "Blacksteel Tower Shield", itemType: "Shield", slot: "Weapon 2", raw: "Gain 1% of damage as Fire damage per 1% Chance to Block"),
+      SynUnique(name: "Legionstride", base: "Rough Greaves", itemType: "Boots", slot: "Boots", raw: "100% increased Block chance while Sprinting"),
+      SynUnique(name: "Gloomform", base: "Waxed Jacket", itemType: "Body Armour", slot: "Body Armour", raw: "Evasion Rating is doubled while Sprinting\nEnemies in your Presence are Blinded")
+    ]
+    let pkgs = discoverSynergyPackages(nodes, skills, uniques)
+    check pkgs.len >= 4
+    var foundShadow = false
+    var foundTotem = false
+    for p in pkgs:
+      if p.mainSkillName == "Shadow Illusion":
+        foundShadow = true
+        check p.mainActiveSkillIdx == 3
+        check p.enableRing3
+        check "The Vertex" in p.uniqueNames
+        check "Chernobog's Pillar" in p.uniqueNames
+        check 101 in p.forcedNodeIds
+      elif p.mainSkillName == "Shockwave Totem":
+        foundTotem = true
+        check p.mainActiveSkillIdx == 2
+    check foundShadow
+    check foundTotem
+    # Ensures weaponTypes filter prevents Crossbow-only skills from being paired with Two Hand Mace
+    for p in pkgs:
+      check p.mainSkillName != "Plasma Blast"

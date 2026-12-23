@@ -5,7 +5,8 @@
   "budgetEx": 50.0,
   "offline": false,
   "studyLoaded": true,
-  "studiedBuildsCount": 11,
+  "studiedBuildsCount": 12,
+  "synergyPackagesDiscovered": 5,
   "ninjaLoaded": true,
   "ninjaEntries": 53,
   "ninjaNote": "",
@@ -19,144 +20,149 @@
     "bases": 1376,
     "uniques": 404
   },
-  "evalsTotal": 129,
-  "validCandidates": 123,
-  "elapsedS": 56.352,
-  "evalMeanMs": 275.84,
-  "evalP99Ms": 776.24,
-  "evalMaxMs": 793.6,
+  "evalsTotal": 151,
+  "validCandidates": 149,
+  "elapsedS": 76.247,
+  "evalMeanMs": 317.07,
+  "evalP99Ms": 814.0,
+  "evalMaxMs": 888.38,
   "champions": [
     {
       "key": "best_damage",
       "label": "Melhor Base de Dano",
-      "archetype": "melee_warrior",
-      "className": "Warrior",
-      "ascendClassName": "Titan",
+      "archetype": "syn_shadow_ritualist",
+      "className": "Huntress",
+      "ascendClassName": "Ritualist",
       "level": 90,
-      "mainSkill": "Sunder",
+      "mainSkill": "Shadow Illusion",
+      "mainActiveSkillIdx": 3,
+      "enableRing3": true,
+      "synergyId": "syn_giantsblood_shadow_ritualist",
+      "synergyReasonPt": "Grafo detectou Giant's Blood <-> The Vertex, Tribal Mask (zera STR triplicada), Chernobog's Pillar, Blacksteel Tower Shield + Lay Siege (escala Block em dano), e sub-skill #3 de Shadow Illusion (mult Lv20 = 12.68x).",
+      "earnedConfigs": "conditionBlockedRecently=true, conditionSprinting=true",
       "supports": [
-        "Close Combat II",
-        "Concentrated Area",
-        "Brambleslam",
-        "Fist Of Kalguur",
-        "Rage III"
+        "Cold Attunement",
+        "Elemental Armament II",
+        "Sevira's Devotion",
+        "Static Shocks",
+        "Embitter"
       ],
       "activeSupportsPoB": [
-        "Close Combat II",
-        "Concentrated Area",
-        "Brambleslam",
-        "Fist Of Kalguur",
-        "Rage III"
+        "Cold Attunement",
+        "Elemental Armament II",
+        "Sevira's Devotion",
+        "Static Shocks",
+        "Embitter"
       ],
       "treePoints": 103,
       "treeConnected": true,
       "gearTier": "endgame",
-      "effectiveDps": 59229.4,
+      "effectiveDps": 72820.6,
       "dpsSource": "player",
-      "playerDps": 59229.4,
+      "playerDps": 72820.6,
       "minionDps": 0.0,
       "activeMinions": 0,
-      "averageDamage": 59229.4,
-      "speed": 0.78,
-      "critChance": 7.2,
-      "critMultiplier": 3.06,
-      "totalEhp": 7838.6,
-      "life": 2857.0,
-      "es": 0.0,
-      "armour": 5476.0,
-      "evasion": 7.0,
-      "physDmgReduction": 36.0,
+      "averageDamage": 47807.6,
+      "speed": 1.52,
+      "critChance": 9.0,
+      "critMultiplier": 3.43,
+      "totalEhp": 7776.4,
+      "life": 2354.0,
+      "es": 124.0,
+      "armour": 1330.0,
+      "evasion": 0.0,
+      "physDmgReduction": 12.0,
       "evadeChance": 0.0,
-      "lifeRegen": 16.4,
-      "esRecharge": 0.0,
-      "blockChance": 0.0,
-      "maxHitPhys": 3327.0,
-      "maxHitFire": 10204.0,
-      "maxHitCold": 10204.0,
-      "maxHitLight": 10204.0,
-      "maxHitChaos": 11428.0,
+      "lifeRegen": 0.0,
+      "esRecharge": 15.5,
+      "blockChance": 26.0,
+      "maxHitPhys": 2604.0,
+      "maxHitFire": 8850.0,
+      "maxHitCold": 8850.0,
+      "maxHitLight": 8850.0,
+      "maxHitChaos": 9664.0,
       "fireRes": 75.0,
       "coldRes": 75.0,
       "lightRes": 75.0,
       "chaosRes": 75.0,
-      "spirit": 224.0,
-      "spiritUnreserved": 224.0,
-      "easeScore": 67.6,
-      "totalCostEx": 269.2,
+      "spirit": 177.0,
+      "spiritUnreserved": 177.0,
+      "easeScore": 72.0,
+      "totalCostEx": 234.2,
       "valid": true,
       "xmlFile": "best_damage.xml",
       "codeFile": "best_damage.pob.txt",
-      "exportCodeLen": 2047,
+      "exportCodeLen": 2631,
       "topNotables": [
         {
-          "name": "Smash",
+          "name": "Last Stand",
           "ascendancy": "",
           "sd": [
-            "20% increased Melee Damage",
-            "40% increased Melee Damage against Heavy Stunned enemies"
+            "25% increased Attack Damage if you have been Heavy Stunned Recently",
+            "25% increased Attack Damage while you have no Life Flask uses left",
+            "25% increased Attack Damage while Surrounded",
+            "25% increased Attack Damage while on Low Life"
           ]
         },
         {
-          "name": "Overwhelming Strike",
+          "name": "Heavy Weaponry",
           "ascendancy": "",
           "sd": [
-            "25% increased Critical Damage Bonus for Attack Damage",
-            "30% more Stun Buildup with Critical Hits"
+            "15% increased Melee Damage",
+            "15% increased Stun Buildup with Melee Damage",
+            "+15 to Strength"
           ]
         },
         {
-          "name": "Crushing Verdict",
+          "name": "Rapier",
           "ascendancy": "",
           "sd": [
-            "5% reduced Attack Speed",
-            "30% increased Stun Buildup",
-            "50% increased Attack Damage"
+            "30% increased Critical Damage Bonus with One Handed Melee Weapons",
+            "+0.2 metres to Melee Strike Range with One Handed Weapons"
           ]
         },
         {
-          "name": "Singular Purpose",
+          "name": "Greatsword",
           "ascendancy": "",
           "sd": [
-            "5% reduced Attack Speed",
-            "20% increased Stun Buildup",
-            "40% increased Damage with Two Handed Weapons"
+            "+30% to Critical Damage Bonus with Two Handed Melee Weapons",
+            "+0.3 metres to Melee Strike Range with Two Handed Weapons"
           ]
         },
         {
-          "name": "Greatest Defence",
+          "name": "Battle Dance",
           "ascendancy": "",
           "sd": [
-            "4% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield"
+            "35% increased Attack Damage while moving",
+            "5% increased Movement Speed Penalty from using Skills while moving"
           ]
         },
         {
-          "name": "Made to Last",
+          "name": "Cruel Methods",
           "ascendancy": "",
           "sd": [
-            "30% increased Armour",
-            "5% of Physical Damage prevented Recouped as Life"
+            "Break 40% increased Armour",
+            "15% increased Physical Damage"
           ]
         }
       ],
       "recommendedAnoint": {
-        "notable": "Last Stand",
+        "notable": "Explosive Empowerment",
         "sd": [
-          "25% increased Attack Damage if you have been Heavy Stunned Recently",
-          "25% increased Attack Damage while you have no Life Flask uses left",
-          "25% increased Attack Damage while Surrounded",
-          "25% increased Attack Damage while on Low Life"
+          "Empowered Attacks deal 20% increased Damage",
+          "Enemies you kill with Empowered Attacks have a 10% chance to Explode, dealing a tenth of their maximum Life as Fire Damage"
         ],
         "oilsPt": [
           "Paranoia Líquida",
-          "Medo Líquido Concentrado",
-          "Medo Líquido Concentrado"
+          "Sofrimento Líquido Concentrado",
+          "Desespero Líquido"
         ]
       },
       "recommendedAugments": [
         {
-          "name": "Greater Iron Rune",
+          "name": "Body Rune",
           "kind": "rune",
-          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+          "summary": "[Bow/Claw/Crossbow] Leeches #% of Physical Damage as Life; [Wand/Staff] # to maximum Energy Shield; [Helmet/Body Armour/Boots] # to maximum Life"
         },
         {
           "name": "Desert Rune",
@@ -170,48 +176,56 @@
         }
       ],
       "baselineComparison": {
-        "baselineDps": 13630.7,
-        "baselineEhp": 11982.2,
-        "baselineMaxHitPhys": 3877.0,
-        "baselineCostEx": 306.5,
+        "baselineDps": 66315.9,
+        "baselineEhp": 7814.5,
+        "baselineMaxHitPhys": 2626.0,
+        "baselineCostEx": 101.4,
         "baselineActiveSupports": 5,
-        "deltaDps": 45598.7,
-        "deltaEhp": -4143.6,
-        "deltaMaxHitPhys": -550.0,
-        "deltaCostEx": -37.3
+        "deltaDps": 6504.7,
+        "deltaEhp": -38.1,
+        "deltaMaxHitPhys": -22.0,
+        "deltaCostEx": 132.8
       },
-      "explanationPt": "### Melhor Base de Dano — Warrior / Titan (`Sunder`)\n\n- **Por que venceu:** Venceu em **Base de Dano** por atingir o maior DPS real validado no PoB2 (59229 DPS) mantendo piso de sobrevivência e resistências elementais travadas em 75%.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `59229` · Velocidade `0.78/s` · Crítico `7.2%` (`306%` multi) · **DPS efetivo `59229.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Concentrated Area, Brambleslam, Fist Of Kalguur, Rage III.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Smash (20% increased Melee Damage); Overwhelming Strike (25% increased Critical Damage Bonus for Attack Damage); Crushing Verdict (5% reduced Attack Speed); Singular Purpose (5% reduced Attack Speed); Greatest Defence (4% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield); Made to Last (30% increased Armour).\n- **Arquitetura Defensiva:** Vida `2857` · ES `0` · Armour `5476` (DR Fís. `36%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `16/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3327/10204/10204/10204/11428`.\n- **Anoint recomendado no Amuleto:** **Last Stand** (Paranoia Líquida + Medo Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`269.2 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 59229.` · EHP `11982. → 7839.` · MaxHit Fís `3877. → 3327.` · Suportes `5 → 5` · Custo `306.5 → 269.2 Ex`.\n",
+      "explanationPt": "### Melhor Base de Dano — Huntress / Ritualist (`Shadow Illusion`)\n\n- **Por que venceu:** Venceu em **Base de Dano** por atingir o maior DPS real validado no PoB2 (72821 DPS) mantendo piso de sobrevivência e resistências elementais travadas em 75%.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `47808` · Velocidade `1.52/s` · Crítico `9.0%` (`343%` multi) · **DPS efetivo `72820.6`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Cold Attunement, Elemental Armament II, Sevira's Devotion, Static Shocks, Embitter.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Last Stand (25% increased Attack Damage if you have been Heavy Stunned Recently); Heavy Weaponry (15% increased Melee Damage); Rapier (30% increased Critical Damage Bonus with One Handed Melee Weapons); Greatsword (+30% to Critical Damage Bonus with Two Handed Melee Weapons); Battle Dance (35% increased Attack Damage while moving); Cruel Methods (Break 40% increased Armour).\n- **Arquitetura Defensiva:** Vida `2354` · ES `124` · Armour `1330` (DR Fís. `12%`) · Evasion `0` (`0%` evade) · Block `26%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `2604/8850/8850/8850/9664`.\n- **Anoint recomendado no Amuleto:** **Explosive Empowerment** (Paranoia Líquida + Sofrimento Líquido Concentrado + Desespero Líquido).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`234.2 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `66316. → 72821.` · EHP `7814. → 7776.` · MaxHit Fís `2626. → 2604.` · Suportes `5 → 5` · Custo `101.4 → 234.2 Ex`.\n- **Descoberta do Grafo de Sinergias (`syn_giantsblood_shadow_ritualist`):** Grafo detectou Giant's Blood <-> The Vertex, Tribal Mask (zera STR triplicada), Chernobog's Pillar, Blacksteel Tower Shield + Lay Siege (escala Block em dano), e sub-skill #3 de Shadow Illusion (mult Lv20 = 12.68x).\n- **Configs condicionais merecidas (PoB2):** `conditionBlockedRecently=true, conditionSprinting=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
           "name": "Stockfish Two Hand Mace",
           "base": "Massive Greathammer",
           "isUnique": false,
-          "costEx": 33.1,
+          "costEx": 50.6,
           "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Weapon 2",
+          "name": "Chernobog's Pillar, Blacksteel Tower Shield",
+          "base": "Blacksteel Tower Shield",
+          "isUnique": true,
+          "costEx": 15.0,
+          "costSource": "fallback"
         },
         {
           "slot": "Helmet",
-          "name": "Stockfish Crown",
-          "base": "Imperial Greathelm",
-          "isUnique": false,
-          "costEx": 19.6,
-          "costSource": "P2NN-v2"
+          "name": "The Vertex, Tribal Mask",
+          "base": "Tribal Mask",
+          "isUnique": true,
+          "costEx": 6.0,
+          "costSource": "fallback"
         },
         {
           "slot": "Body Armour",
-          "name": "Stockfish Plate",
-          "base": "Abyssal Cuirass",
-          "isUnique": false,
-          "costEx": 92.4,
-          "costSource": "P2NN-v2"
+          "name": "Gloomform, Waxed Jacket",
+          "base": "Waxed Jacket",
+          "isUnique": true,
+          "costEx": 6.0,
+          "costSource": "fallback"
         },
         {
           "slot": "Gloves",
           "name": "Stockfish Grips",
           "base": "Massive Mitts",
           "isUnique": false,
-          "costEx": 4.3,
+          "costEx": 6.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -219,7 +233,7 @@
           "name": "Stockfish Striders",
           "base": "Tasalian Greaves",
           "isUnique": false,
-          "costEx": 48.4,
+          "costEx": 28.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -227,7 +241,7 @@
           "name": "Stockfish Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 5.4,
+          "costEx": 8.3,
           "costSource": "P2NN-v2"
         },
         {
@@ -235,7 +249,7 @@
           "name": "Stockfish Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 28.6,
+          "costEx": 28.8,
           "costSource": "P2NN-v2"
         },
         {
@@ -243,7 +257,15 @@
           "name": "Stockfish Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 28.6,
+          "costEx": 28.8,
+          "costSource": "P2NN-v2"
+        },
+        {
+          "slot": "Ring 3",
+          "name": "Stockfish Band III",
+          "base": "Biostatic Ring",
+          "isUnique": false,
+          "costEx": 28.8,
           "costSource": "P2NN-v2"
         },
         {
@@ -251,7 +273,7 @@
           "name": "Stockfish Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 8.8,
+          "costEx": 26.7,
           "costSource": "P2NN-v2"
         }
       ]
@@ -264,16 +286,21 @@
       "ascendClassName": "Lich",
       "level": 90,
       "mainSkill": "Essence Drain",
+      "mainActiveSkillIdx": 1,
+      "enableRing3": false,
+      "synergyId": "",
+      "synergyReasonPt": "",
+      "earnedConfigs": "",
       "supports": [
-        "Controlled Destruction",
         "Considered Casting",
+        "Controlled Destruction",
         "Living Lightning II",
         "Swift Affliction II",
         "Elemental Focus"
       ],
       "activeSupportsPoB": [
-        "Controlled Destruction",
         "Considered Casting",
+        "Controlled Destruction",
         "Living Lightning II",
         "Swift Affliction II",
         "Elemental Focus"
@@ -312,7 +339,7 @@
       "spirit": 224.0,
       "spiritUnreserved": 224.0,
       "easeScore": 68.7,
-      "totalCostEx": 369.4,
+      "totalCostEx": 290.7,
       "valid": true,
       "xmlFile": "best_defense.xml",
       "codeFile": "best_defense.pob.txt",
@@ -407,21 +434,21 @@
         "baselineDps": 6842.3,
         "baselineEhp": 13222.8,
         "baselineMaxHitPhys": 6113.0,
-        "baselineCostEx": 353.4,
+        "baselineCostEx": 200.6,
         "baselineActiveSupports": 5,
         "deltaDps": -3589.3,
         "deltaEhp": 5353.8,
         "deltaMaxHitPhys": 2494.0,
-        "deltaCostEx": 16.0
+        "deltaCostEx": 90.1
       },
-      "explanationPt": "### Melhor Defesa — Witch / Lich (`Essence Drain`)\n\n- **Por que venceu:** Venceu em **Defesa** por maximizar EHP (18577), Max Hit físico (8607) e elemental (30740) com resistências fechadas.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2345` · Velocidade `1.39/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `3253.0`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Controlled Destruction, Considered Casting, Living Lightning II, Swift Affliction II, Elemental Focus.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Vile Mending (Minions have 20% increased maximum Life); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Eldritch Empowerment [Lich] (Sacrificing Energy Shield does not interrupt Recharge); Dampening Shield (28% increased maximum Energy Shield).\n- **Arquitetura Defensiva:** Vida `2692` · ES `5028` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `45/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `8607/30740/30740/30740/22599`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`369.4 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `6842. → 3253.` · EHP `13223. → 18577.` · MaxHit Fís `6113. → 8607.` · Suportes `5 → 5` · Custo `353.4 → 369.4 Ex`.\n",
+      "explanationPt": "### Melhor Defesa — Witch / Lich (`Essence Drain`)\n\n- **Por que venceu:** Venceu em **Defesa** por maximizar EHP (18577), Max Hit físico (8607) e elemental (30740) com resistências fechadas.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2345` · Velocidade `1.39/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `3253.0`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Swift Affliction II, Elemental Focus.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Vile Mending (Minions have 20% increased maximum Life); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Eldritch Empowerment [Lich] (Sacrificing Energy Shield does not interrupt Recharge); Dampening Shield (28% increased maximum Energy Shield).\n- **Arquitetura Defensiva:** Vida `2692` · ES `5028` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `45/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `8607/30740/30740/30740/22599`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`290.7 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `6842. → 3253.` · EHP `13223. → 18577.` · MaxHit Fís `6113. → 8607.` · Suportes `5 → 5` · Custo `200.6 → 290.7 Ex`.\n",
       "items": [
         {
           "slot": "Weapon 1",
           "name": "Stockfish Wand",
           "base": "Dueling Wand",
           "isUnique": false,
-          "costEx": 74.7,
+          "costEx": 45.7,
           "costSource": "P2NN-v2"
         },
         {
@@ -429,7 +456,7 @@
           "name": "Stockfish Focus",
           "base": "Tasalian Focus",
           "isUnique": false,
-          "costEx": 31.9,
+          "costEx": 21.5,
           "costSource": "P2NN-v2"
         },
         {
@@ -437,7 +464,7 @@
           "name": "Stockfish Crown",
           "base": "Ancestral Tiara",
           "isUnique": false,
-          "costEx": 20.1,
+          "costEx": 15.2,
           "costSource": "P2NN-v2"
         },
         {
@@ -445,7 +472,7 @@
           "name": "Stockfish Plate",
           "base": "Feathered Raiment",
           "isUnique": false,
-          "costEx": 93.7,
+          "costEx": 38.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -453,7 +480,7 @@
           "name": "Stockfish Grips",
           "base": "Sirenscale Gloves",
           "isUnique": false,
-          "costEx": 5.0,
+          "costEx": 9.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -461,7 +488,7 @@
           "name": "Stockfish Striders",
           "base": "Sekhema Sandals",
           "isUnique": false,
-          "costEx": 58.4,
+          "costEx": 33.3,
           "costSource": "P2NN-v2"
         },
         {
@@ -469,7 +496,7 @@
           "name": "Stockfish Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 16.5,
+          "costEx": 26.1,
           "costSource": "P2NN-v2"
         },
         {
@@ -477,7 +504,7 @@
           "name": "Stockfish Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 28.5,
+          "costEx": 30.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -485,7 +512,7 @@
           "name": "Stockfish Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 28.5,
+          "costEx": 30.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -493,7 +520,7 @@
           "name": "Stockfish Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 12.1,
+          "costEx": 39.5,
           "costSource": "P2NN-v2"
         }
       ]
@@ -501,139 +528,138 @@
     {
       "key": "easiest_play",
       "label": "Mais Facil de Jogar",
-      "archetype": "xbow_merc",
-      "className": "Mercenary",
-      "ascendClassName": "Witchhunter",
+      "archetype": "syn_totem_quake",
+      "className": "Warrior",
+      "ascendClassName": "Warbringer",
       "level": 90,
-      "mainSkill": "Explosive Grenade",
+      "mainSkill": "Shockwave Totem",
+      "mainActiveSkillIdx": 2,
+      "enableRing3": false,
+      "synergyId": "syn_totem_subskill_warbringer",
+      "synergyReasonPt": "Detector de sub-skills descobriu Shockwave Totem sub-skill #2 (ShockwaveTotemQuakePlayer) que realmente calcula DPS no PoB2.",
+      "earnedConfigs": "multiplierRage=25",
       "supports": [
         "Concentrated Area",
-        "Fork",
-        "Dismember II",
-        "Armour Explosion",
-        "Gouge"
+        "Jagged Ground",
+        "Brambleslam",
+        "Fist Of Kalguur",
+        "Rage III"
       ],
       "activeSupportsPoB": [
         "Concentrated Area",
-        "Fork",
-        "Dismember II",
-        "Armour Explosion",
-        "Gouge"
+        "Rage III"
       ],
       "treePoints": 103,
       "treeConnected": true,
-      "gearTier": "mid",
-      "effectiveDps": 4761.3,
+      "gearTier": "endgame",
+      "effectiveDps": 4424.3,
       "dpsSource": "player",
-      "playerDps": 4761.3,
+      "playerDps": 4424.3,
       "minionDps": 0.0,
       "activeMinions": 0,
-      "averageDamage": 4761.3,
-      "speed": 0.25,
-      "critChance": 4.6,
-      "critMultiplier": 2.0,
-      "totalEhp": 17315.8,
-      "life": 2186.0,
+      "averageDamage": 4424.3,
+      "speed": 0.8,
+      "critChance": 7.2,
+      "critMultiplier": 2.87,
+      "totalEhp": 6781.7,
+      "life": 2463.0,
       "es": 0.0,
-      "armour": 60.0,
-      "evasion": 6551.0,
-      "physDmgReduction": 1.0,
-      "evadeChance": 41.0,
-      "lifeRegen": 46.9,
+      "armour": 4057.0,
+      "evasion": 7.0,
+      "physDmgReduction": 29.0,
+      "evadeChance": 0.0,
+      "lifeRegen": 0.0,
       "esRecharge": 0.0,
       "blockChance": 0.0,
-      "maxHitPhys": 4175.0,
-      "maxHitFire": 14894.0,
-      "maxHitCold": 14894.0,
-      "maxHitLight": 14894.0,
-      "maxHitChaos": 16681.0,
+      "maxHitPhys": 2817.0,
+      "maxHitFire": 8896.0,
+      "maxHitCold": 8896.0,
+      "maxHitLight": 8896.0,
+      "maxHitChaos": 9852.0,
       "fireRes": 75.0,
       "coldRes": 75.0,
       "lightRes": 75.0,
       "chaosRes": 75.0,
-      "spirit": 196.0,
-      "spiritUnreserved": 196.0,
-      "easeScore": 77.9,
-      "totalCostEx": 97.1,
+      "spirit": 224.0,
+      "spiritUnreserved": 224.0,
+      "easeScore": 89.6,
+      "totalCostEx": 229.2,
       "valid": true,
       "xmlFile": "easiest_play.xml",
       "codeFile": "easiest_play.pob.txt",
-      "exportCodeLen": 1996,
+      "exportCodeLen": 2090,
       "topNotables": [
         {
-          "name": "Tawhoa's Cultivation",
+          "name": "Rongokurai's Grace",
           "ascendancy": "",
           "sd": [
-            "Regenerate 1% of maximum Life per second while you have a Totem",
-            "+1% to Maximum Elemental Resistances while you have a Totem",
-            "+10% to Cold Resistance while you have a Totem",
-            "+10% to Fire Resistance while you have a Totem",
-            "+10% to Lightning Resistance while you have a Totem"
+            "50% more Armour from Equipped Boots while you have a Totem",
+            "Hits against you have 50% reduced Critical Damage Bonus while you have a Totem",
+            "25% of Armour also applies to Elemental Damage while you have a Totem"
           ]
         },
         {
-          "name": "Spiked Shield",
-          "ascendancy": "",
+          "name": "Imploding Impacts",
+          "ascendancy": "Warbringer",
           "sd": [
-            "2% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield",
-            "50% increased Armour, Evasion and Energy Shield from Equipped Shield"
+            "Fully Broken Armour you inflict increases all Damage Taken from Hits instead",
+            "You can Break Enemy Armour to below 0"
           ]
         },
         {
-          "name": "Tolerant Equipment",
+          "name": "Made to Last",
           "ascendancy": "",
           "sd": [
-            "15% increased Armour and Evasion Rating",
-            "Immune to Bleeding if Equipped Helmet has higher Armour than Evasion Rating",
-            "Immune to Poison if Equipped Helmet has higher Evasion Rating than Armour"
+            "30% increased Armour",
+            "5% of Physical Damage prevented Recouped as Life"
           ]
         },
         {
-          "name": "Mutewind Agility",
+          "name": "Honourless",
           "ascendancy": "",
           "sd": [
-            "3% increased Movement Speed",
-            "+8% to Cold Resistance",
-            "+30% of Armour also applies to Cold Damage"
+            "25% increased Armour if you've Hit an Enemy with a Melee Attack Recently",
+            "50% increased Melee Damage against Immobilised Enemies"
           ]
         },
         {
-          "name": "Mass Rejuvenation",
+          "name": "Ngamahu's Scorching",
           "ascendancy": "",
           "sd": [
-            "Allies in your Presence Regenerate 1% of your Maximum Life per second",
-            "Regenerate 0.5% of maximum Life per second"
+            "Totems have 20% additional Physical Damage Reduction",
+            "50% reduced duration of Ignites inflicted on you while you have a Totem",
+            "Gain 10% of Damage as Extra Fire Damage while you have a Totem"
           ]
         },
         {
-          "name": "Brinerot Ferocity",
+          "name": "Smash",
           "ascendancy": "",
           "sd": [
-            "4% increased Attack Speed",
-            "+8% to Lightning Resistance",
-            "+30% of Armour also applies to Lightning Damage"
+            "20% increased Melee Damage",
+            "40% increased Melee Damage against Heavy Stunned enemies"
           ]
         }
       ],
       "recommendedAnoint": {
-        "notable": "First Teachings of the Keeper",
+        "notable": "Tawhoa's Cultivation",
         "sd": [
-          "+5% to Fire Resistance",
-          "+5% to Chaos Resistance",
-          "Gain Deflection Rating equal to 8% of Evasion Rating",
-          "10% faster start of Energy Shield Recharge"
+          "Regenerate 1% of maximum Life per second while you have a Totem",
+          "+1% to Maximum Elemental Resistances while you have a Totem",
+          "+10% to Cold Resistance while you have a Totem",
+          "+10% to Fire Resistance while you have a Totem",
+          "+10% to Lightning Resistance while you have a Totem"
         ],
         "oilsPt": [
-          "Desgosto Líquido",
-          "Ganância Líquida Diluída",
-          "Desespero Líquido"
+          "Inveja Líquida",
+          "Medo Líquido Concentrado",
+          "Paranoia Líquida"
         ]
       },
       "recommendedAugments": [
         {
-          "name": "Greater Iron Rune",
+          "name": "Body Rune",
           "kind": "rune",
-          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+          "summary": "[Bow/Claw/Crossbow] Leeches #% of Physical Damage as Life; [Wand/Staff] # to maximum Energy Shield; [Helmet/Body Armour/Boots] # to maximum Life"
         },
         {
           "name": "Desert Rune",
@@ -647,56 +673,56 @@
         }
       ],
       "baselineComparison": {
-        "baselineDps": 14189.5,
-        "baselineEhp": 16628.0,
-        "baselineMaxHitPhys": 4164.0,
-        "baselineCostEx": 328.4,
+        "baselineDps": 1347.6,
+        "baselineEhp": 9200.1,
+        "baselineMaxHitPhys": 3252.0,
+        "baselineCostEx": 217.3,
         "baselineActiveSupports": 5,
-        "deltaDps": -9428.2,
-        "deltaEhp": 687.8,
-        "deltaMaxHitPhys": 11.0,
-        "deltaCostEx": -231.3
+        "deltaDps": 3076.7,
+        "deltaEhp": -2418.4,
+        "deltaMaxHitPhys": -435.0,
+        "deltaCostEx": 11.9
       },
-      "explanationPt": "### Mais Facil de Jogar — Mercenary / Witchhunter (`Explosive Grenade`)\n\n- **Por que venceu:** Venceu em **Facilidade de Jogo** (Ease 77.9/100) combinando gameplay à distância/limpa, mobilidade, folga de mana/spirit e sobrevivência consistente.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `4761` · Velocidade `0.25/s` · Crítico `4.6%` (`200%` multi) · **DPS efetivo `4761.3`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Fork, Dismember II, Armour Explosion, Gouge.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Tawhoa's Cultivation (Regenerate 1% of maximum Life per second while you have a Totem); Spiked Shield (2% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield); Tolerant Equipment (15% increased Armour and Evasion Rating); Mutewind Agility (3% increased Movement Speed); Mass Rejuvenation (Allies in your Presence Regenerate 1% of your Maximum Life per second); Brinerot Ferocity (4% increased Attack Speed).\n- **Arquitetura Defensiva:** Vida `2186` · ES `0` · Armour `60` (DR Fís. `1%`) · Evasion `6551` (`41%` evade) · Block `0%` · Regen `47/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `4175/14894/14894/14894/16681`.\n- **Anoint recomendado no Amuleto:** **First Teachings of the Keeper** (Desgosto Líquido + Ganância Líquida Diluída + Desespero Líquido).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** controle de área à distância com explosões de granada/munição. Custo estimado: **`97.1 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `14190. → 4761.` · EHP `16628. → 17316.` · MaxHit Fís `4164. → 4175.` · Suportes `5 → 5` · Custo `328.4 → 97.1 Ex`.\n",
+      "explanationPt": "### Mais Facil de Jogar — Warrior / Warbringer (`Shockwave Totem`)\n\n- **Por que venceu:** Venceu em **Facilidade de Jogo** (Ease 89.6/100) combinando gameplay à distância/limpa, mobilidade, folga de mana/spirit e sobrevivência consistente.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `4424` · Velocidade `0.80/s` · Crítico `7.2%` (`287%` multi) · **DPS efetivo `4424.3`** (fonte: `player`).\n- **Suportes ativos (2/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Rage III.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Rongokurai's Grace (50% more Armour from Equipped Boots while you have a Totem); Imploding Impacts [Warbringer] (Fully Broken Armour you inflict increases all Damage Taken from Hits instead); Made to Last (30% increased Armour); Honourless (25% increased Armour if you've Hit an Enemy with a Melee Attack Recently); Ngamahu's Scorching (Totems have 20% additional Physical Damage Reduction); Smash (20% increased Melee Damage).\n- **Arquitetura Defensiva:** Vida `2463` · ES `0` · Armour `4057` (DR Fís. `29%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `2817/8896/8896/8896/9852`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`229.2 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `1348. → 4424.` · EHP `9200. → 6782.` · MaxHit Fís `3252. → 2817.` · Suportes `5 → 2` · Custo `217.3 → 229.2 Ex`.\n- **Descoberta do Grafo de Sinergias (`syn_totem_subskill_warbringer`):** Detector de sub-skills descobriu Shockwave Totem sub-skill #2 (ShockwaveTotemQuakePlayer) que realmente calcula DPS no PoB2.\n- **Configs condicionais merecidas (PoB2):** `multiplierRage=25`.\n",
       "items": [
         {
           "slot": "Weapon 1",
-          "name": "Stockfish Crossbow",
-          "base": "Gemini Crossbow",
+          "name": "Stockfish Two Hand Mace",
+          "base": "Massive Greathammer",
           "isUnique": false,
-          "costEx": 17.7,
+          "costEx": 50.6,
           "costSource": "P2NN-v2"
         },
         {
           "slot": "Helmet",
           "name": "Stockfish Crown",
-          "base": "Freebooter Cap",
+          "base": "Imperial Greathelm",
           "isUnique": false,
-          "costEx": 5.8,
+          "costEx": 10.6,
           "costSource": "P2NN-v2"
         },
         {
           "slot": "Body Armour",
           "name": "Stockfish Plate",
-          "base": "Slipstrike Vest",
+          "base": "Abyssal Cuirass",
           "isUnique": false,
-          "costEx": 22.0,
+          "costEx": 40.2,
           "costSource": "P2NN-v2"
         },
         {
           "slot": "Gloves",
           "name": "Stockfish Grips",
-          "base": "Polished Bracers",
+          "base": "Massive Mitts",
           "isUnique": false,
-          "costEx": 1.6,
+          "costEx": 6.6,
           "costSource": "P2NN-v2"
         },
         {
           "slot": "Boots",
           "name": "Stockfish Striders",
-          "base": "Drakeskin Boots",
+          "base": "Tasalian Greaves",
           "isUnique": false,
-          "costEx": 6.6,
+          "costEx": 28.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -704,7 +730,7 @@
           "name": "Stockfish Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 3.7,
+          "costEx": 8.3,
           "costSource": "P2NN-v2"
         },
         {
@@ -712,7 +738,7 @@
           "name": "Stockfish Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 16.6,
+          "costEx": 28.8,
           "costSource": "P2NN-v2"
         },
         {
@@ -720,7 +746,7 @@
           "name": "Stockfish Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 16.6,
+          "costEx": 28.8,
           "costSource": "P2NN-v2"
         },
         {
@@ -728,7 +754,7 @@
           "name": "Stockfish Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 6.5,
+          "costEx": 26.7,
           "costSource": "P2NN-v2"
         }
       ]
@@ -741,6 +767,11 @@
       "ascendClassName": "Invoker",
       "level": 90,
       "mainSkill": "Ice Strike",
+      "mainActiveSkillIdx": 1,
+      "enableRing3": false,
+      "synergyId": "",
+      "synergyReasonPt": "",
+      "earnedConfigs": "",
       "supports": [
         "Concentrated Area",
         "Close Combat II",
@@ -789,7 +820,7 @@
       "spirit": 149.0,
       "spiritUnreserved": 149.0,
       "easeScore": 66.1,
-      "totalCostEx": 16.6,
+      "totalCostEx": 11.0,
       "valid": true,
       "xmlFile": "best_budget.xml",
       "codeFile": "best_budget.pob.txt",
@@ -885,21 +916,21 @@
         "baselineDps": 4848.4,
         "baselineEhp": 10507.6,
         "baselineMaxHitPhys": 2641.0,
-        "baselineCostEx": 147.0,
+        "baselineCostEx": 111.6,
         "baselineActiveSupports": 5,
         "deltaDps": 3508.9,
         "deltaEhp": -2835.1,
         "deltaMaxHitPhys": -323.0,
-        "deltaCostEx": -130.4
+        "deltaCostEx": -100.6
       },
-      "explanationPt": "### Melhor Preco (Custo-Beneficio) — Monk / Invoker (`Ice Strike`)\n\n- **Por que venceu:** Venceu em **Melhor Preço** entregando 8357 DPS e 7673 EHP por **16.6 Ex** (dentro do teto configurado).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2067` · Velocidade `4.04/s` · Crítico `4.7%` (`220%` multi) · **DPS efetivo `8357.3`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Rage III, Elemental Focus, Impaling Blade III.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Teachings of the Keeper (+5% to Fire Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Principle of the Hollow (20% increased Evasion Rating); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).\n- **Arquitetura Defensiva:** Vida `1892` · ES `29` · Armour `0` (DR Fís. `33%`) · Evasion `4794` (`34%` evade) · Block `0%` · Regen `0/s` · Res `75/75/76/35` · Max Hit P/F/C/L/Ch: `2318/6861/6861/7115/2933`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Soul Core of Tacati, Greater Iron Rune, Desert Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`16.6 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `4848. → 8357.` · EHP `10508. → 7673.` · MaxHit Fís `2641. → 2318.` · Suportes `5 → 5` · Custo `147.0 → 16.6 Ex`.\n",
+      "explanationPt": "### Melhor Preco (Custo-Beneficio) — Monk / Invoker (`Ice Strike`)\n\n- **Por que venceu:** Venceu em **Melhor Preço** entregando 8357 DPS e 7673 EHP por **11.0 Ex** (dentro do teto configurado).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2067` · Velocidade `4.04/s` · Crítico `4.7%` (`220%` multi) · **DPS efetivo `8357.3`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Rage III, Elemental Focus, Impaling Blade III.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Teachings of the Keeper (+5% to Fire Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Principle of the Hollow (20% increased Evasion Rating); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).\n- **Arquitetura Defensiva:** Vida `1892` · ES `29` · Armour `0` (DR Fís. `33%`) · Evasion `4794` (`34%` evade) · Block `0%` · Regen `0/s` · Res `75/75/76/35` · Max Hit P/F/C/L/Ch: `2318/6861/6861/7115/2933`.\n- **Anoint recomendado no Amuleto:** **Tawhoa's Cultivation** (Inveja Líquida + Medo Líquido Concentrado + Paranoia Líquida).\n- **Runas / Soul Cores sugeridos:** Soul Core of Tacati, Greater Iron Rune, Desert Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`11.0 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `4848. → 8357.` · EHP `10508. → 7673.` · MaxHit Fís `2641. → 2318.` · Suportes `5 → 5` · Custo `111.6 → 11.0 Ex`.\n",
       "items": [
         {
           "slot": "Weapon 1",
           "name": "Stockfish Quarterstaff",
           "base": "Quarterstaff",
           "isUnique": false,
-          "costEx": 3.1,
+          "costEx": 1.9,
           "costSource": "P2NN-v2"
         },
         {
@@ -915,7 +946,7 @@
           "name": "Stockfish Plate",
           "base": "Slipstrike Vest",
           "isUnique": false,
-          "costEx": 3.5,
+          "costEx": 2.4,
           "costSource": "P2NN-v2"
         },
         {
@@ -923,7 +954,7 @@
           "name": "Stockfish Grips",
           "base": "Polished Bracers",
           "isUnique": false,
-          "costEx": 1.2,
+          "costEx": 0.5,
           "costSource": "P2NN-v2"
         },
         {
@@ -931,7 +962,7 @@
           "name": "Stockfish Striders",
           "base": "Drakeskin Boots",
           "isUnique": false,
-          "costEx": 1.5,
+          "costEx": 0.9,
           "costSource": "P2NN-v2"
         },
         {
@@ -939,7 +970,7 @@
           "name": "Stockfish Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 1.6,
+          "costEx": 1.4,
           "costSource": "P2NN-v2"
         },
         {
@@ -947,7 +978,7 @@
           "name": "Stockfish Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 2.3,
+          "costEx": 1.4,
           "costSource": "P2NN-v2"
         },
         {
@@ -955,7 +986,7 @@
           "name": "Stockfish Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 2.3,
+          "costEx": 1.4,
           "costSource": "P2NN-v2"
         },
         {
@@ -971,117 +1002,123 @@
     {
       "key": "best_overall",
       "label": "Melhor Geral",
-      "archetype": "monk_qstaff",
-      "className": "Monk",
-      "ascendClassName": "Invoker",
+      "archetype": "syn_gb_block_slam",
+      "className": "Warrior",
+      "ascendClassName": "Titan",
       "level": 90,
-      "mainSkill": "Ice Strike",
+      "mainSkill": "Sunder",
+      "mainActiveSkillIdx": 1,
+      "enableRing3": false,
+      "synergyId": "syn_giantsblood_block_slam",
+      "synergyReasonPt": "Combo Giant's Blood + The Vertex, Tribal Mask permite empunhar Two Hand Mace com Chernobog's Pillar, Blacksteel Tower Shield e converter Block em dano (Lay Siege + Block Shield).",
+      "earnedConfigs": "conditionBlockedRecently=true",
       "supports": [
         "Concentrated Area",
-        "Close Combat II",
-        "Rage III",
-        "Elemental Focus",
-        "Impaling Blade III"
+        "Cold Attunement",
+        "Brambleslam",
+        "Embitter",
+        "Dismember II"
       ],
       "activeSupportsPoB": [
         "Concentrated Area",
-        "Close Combat II",
-        "Rage III",
-        "Elemental Focus",
-        "Impaling Blade III"
+        "Cold Attunement",
+        "Brambleslam",
+        "Embitter",
+        "Dismember II"
       ],
       "treePoints": 103,
       "treeConnected": true,
-      "gearTier": "budget",
-      "effectiveDps": 8357.3,
+      "gearTier": "endgame",
+      "effectiveDps": 14414.5,
       "dpsSource": "player",
-      "playerDps": 8357.3,
+      "playerDps": 14414.5,
       "minionDps": 0.0,
       "activeMinions": 0,
-      "averageDamage": 2067.3,
-      "speed": 4.04,
-      "critChance": 4.7,
-      "critMultiplier": 2.2,
-      "totalEhp": 7672.5,
-      "life": 1892.0,
-      "es": 29.0,
-      "armour": 0.0,
-      "evasion": 4794.0,
-      "physDmgReduction": 33.0,
-      "evadeChance": 34.0,
-      "lifeRegen": 0.0,
-      "esRecharge": 4.4,
-      "blockChance": 0.0,
-      "maxHitPhys": 2318.0,
-      "maxHitFire": 6861.0,
-      "maxHitCold": 6861.0,
-      "maxHitLight": 7115.0,
-      "maxHitChaos": 2933.0,
+      "averageDamage": 14414.5,
+      "speed": 0.7,
+      "critChance": 5.8,
+      "critMultiplier": 2.0,
+      "totalEhp": 35902.7,
+      "life": 2685.0,
+      "es": 68.0,
+      "armour": 18827.0,
+      "evasion": 203.0,
+      "physDmgReduction": 66.0,
+      "evadeChance": 2.0,
+      "lifeRegen": 88.0,
+      "esRecharge": 8.5,
+      "blockChance": 52.0,
+      "maxHitPhys": 4036.0,
+      "maxHitFire": 11602.0,
+      "maxHitCold": 11602.0,
+      "maxHitLight": 11602.0,
+      "maxHitChaos": 10876.0,
       "fireRes": 75.0,
       "coldRes": 75.0,
-      "lightRes": 76.0,
-      "chaosRes": 35.0,
-      "spirit": 149.0,
-      "spiritUnreserved": 149.0,
-      "easeScore": 66.1,
-      "totalCostEx": 16.6,
+      "lightRes": 75.0,
+      "chaosRes": 75.0,
+      "spirit": 224.0,
+      "spiritUnreserved": 224.0,
+      "easeScore": 69.6,
+      "totalCostEx": 262.3,
       "valid": true,
       "xmlFile": "best_overall.xml",
       "codeFile": "best_overall.pob.txt",
-      "exportCodeLen": 1999,
+      "exportCodeLen": 2444,
       "topNotables": [
         {
-          "name": "Storm Swell",
+          "name": "Tawhoa's Cultivation",
           "ascendancy": "",
           "sd": [
-            "Damage Penetrates 15% Cold Resistance",
-            "Damage Penetrates 8% Lightning Resistance"
+            "Regenerate 1% of maximum Life per second while you have a Totem",
+            "+1% to Maximum Elemental Resistances while you have a Totem",
+            "+10% to Cold Resistance while you have a Totem",
+            "+10% to Fire Resistance while you have a Totem",
+            "+10% to Lightning Resistance while you have a Totem"
           ]
         },
         {
-          "name": "Storm Surge",
+          "name": "Colossal Shield",
           "ascendancy": "",
           "sd": [
-            "Damage Penetrates 8% Cold Resistance",
-            "Damage Penetrates 15% Lightning Resistance"
+            "3% reduced Movement Speed",
+            "50% increased Damage with Shield Skills",
+            "50% increased Armour, Evasion and Energy Shield from Equipped Shield"
           ]
         },
         {
-          "name": "Lead me through Grace...",
-          "ascendancy": "Invoker",
+          "name": "Vigilance",
+          "ascendancy": "",
           "sd": [
-            "+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour",
-            "+1 to Spirit for every 20 Evasion Rating on Equipped Body Armour",
-            "Cannot gain Spirit from Equipment"
+            "12% increased Block chance",
+            "10 Life gained when you Block",
+            "+2% to maximum Block chance"
           ]
         },
         {
-          "name": "First Teachings of the Keeper",
+          "name": "The Molten One's Gift",
           "ascendancy": "",
           "sd": [
-            "+5% to Fire Resistance",
-            "+5% to Chaos Resistance",
-            "Gain Deflection Rating equal to 8% of Evasion Rating",
-            "10% faster start of Energy Shield Recharge"
+            "+10% to Fire Resistance",
+            "15% increased effect of Fully Broken Armour",
+            "Fully Broken Armour you inflict also increases Fire Damage Taken from Hits"
           ]
         },
         {
-          "name": "First Principle of the Hollow",
+          "name": "Relentless",
           "ascendancy": "",
           "sd": [
-            "20% increased Evasion Rating",
-            "20% increased maximum Energy Shield",
-            "+5% to Cold Resistance",
-            "+5% to Lightning Resistance"
+            "15% increased Armour",
+            "Regenerate 0.5% of maximum Life per second",
+            "+10 to Strength"
           ]
         },
         {
-          "name": "Wild Storm",
+          "name": "Unnatural Resilience",
           "ascendancy": "",
           "sd": [
-            "Gain 4% of Damage as Extra Lightning Damage",
-            "Gain 4% of Damage as Extra Cold Damage",
-            "+10 to Dexterity"
+            "+3% to all Elemental Resistances",
+            "+2% to Maximum Fire Resistance if you have at least 5 Red Support Gems Socketed"
           ]
         }
       ],
@@ -1101,72 +1138,80 @@
       },
       "recommendedAugments": [
         {
-          "name": "Soul Core of Tacati",
-          "kind": "soulcore",
-          "summary": "[Bow/Claw/Crossbow] #% increased Magnitude of Poison you inflict; [Helmet/Body Armour/Boots] #% to Chaos Resistance"
-        },
-        {
-          "name": "Greater Iron Rune",
+          "name": "Body Rune",
           "kind": "rune",
-          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+          "summary": "[Bow/Claw/Crossbow] Leeches #% of Physical Damage as Life; [Wand/Staff] # to maximum Energy Shield; [Helmet/Body Armour/Boots] # to maximum Life"
         },
         {
           "name": "Desert Rune",
           "kind": "rune",
           "summary": "[Bow/Claw/Crossbow] Adds # to # Fire Damage; [Wand/Staff] Gain #% of Damage as Extra Fire Damage; [Helmet/Body Armour/Boots] #% to Fire Resistance"
+        },
+        {
+          "name": "Glacial Rune",
+          "kind": "rune",
+          "summary": "[Bow/Claw/Crossbow] Adds # to # Cold Damage; [Wand/Staff] Gain #% of Damage as Extra Cold Damage; [Helmet/Body Armour/Boots] #% to Cold Resistance"
         }
       ],
       "baselineComparison": {
-        "baselineDps": 4848.4,
-        "baselineEhp": 10507.6,
-        "baselineMaxHitPhys": 2641.0,
-        "baselineCostEx": 147.0,
+        "baselineDps": 13630.7,
+        "baselineEhp": 11982.2,
+        "baselineMaxHitPhys": 3877.0,
+        "baselineCostEx": 217.3,
         "baselineActiveSupports": 5,
-        "deltaDps": 3508.9,
-        "deltaEhp": -2835.1,
-        "deltaMaxHitPhys": -323.0,
-        "deltaCostEx": -130.4
+        "deltaDps": 783.8,
+        "deltaEhp": 23920.5,
+        "deltaMaxHitPhys": 159.0,
+        "deltaCostEx": 45.0
       },
-      "explanationPt": "### Melhor Geral — Monk / Invoker (`Ice Strike`)\n\n- **Por que venceu:** Venceu em **Melhor Geral** pelo melhor equilíbrio normalizado entre DPS (8357), EHP (7673), facilidade (66.1) e eficiência por Exalted.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2067` · Velocidade `4.04/s` · Crítico `4.7%` (`220%` multi) · **DPS efetivo `8357.3`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Rage III, Elemental Focus, Impaling Blade III.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Teachings of the Keeper (+5% to Fire Resistance); First Principle of the Hollow (20% increased Evasion Rating); Wild Storm (Gain 4% of Damage as Extra Lightning Damage).\n- **Arquitetura Defensiva:** Vida `1892` · ES `29` · Armour `0` (DR Fís. `33%`) · Evasion `4794` (`34%` evade) · Block `0%` · Regen `0/s` · Res `75/75/76/35` · Max Hit P/F/C/L/Ch: `2318/6861/6861/7115/2933`.\n- **Anoint recomendado no Amuleto:** **Last Stand** (Paranoia Líquida + Medo Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Soul Core of Tacati, Greater Iron Rune, Desert Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`16.6 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `4848. → 8357.` · EHP `10508. → 7673.` · MaxHit Fís `2641. → 2318.` · Suportes `5 → 5` · Custo `147.0 → 16.6 Ex`.\n",
+      "explanationPt": "### Melhor Geral — Warrior / Titan (`Sunder`)\n\n- **Por que venceu:** Venceu em **Melhor Geral** pelo melhor equilíbrio normalizado entre DPS (14415), EHP (35903), facilidade (69.6) e eficiência por Exalted.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `14415` · Velocidade `0.70/s` · Crítico `5.8%` (`200%` multi) · **DPS efetivo `14414.5`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Cold Attunement, Brambleslam, Embitter, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Tawhoa's Cultivation (Regenerate 1% of maximum Life per second while you have a Totem); Colossal Shield (3% reduced Movement Speed); Vigilance (12% increased Block chance); The Molten One's Gift (+10% to Fire Resistance); Relentless (15% increased Armour); Unnatural Resilience (+3% to all Elemental Resistances).\n- **Arquitetura Defensiva:** Vida `2685` · ES `68` · Armour `18827` (DR Fís. `66%`) · Evasion `203` (`2%` evade) · Block `52%` · Regen `88/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `4036/11602/11602/11602/10876`.\n- **Anoint recomendado no Amuleto:** **Last Stand** (Paranoia Líquida + Medo Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`262.3 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 14415.` · EHP `11982. → 35903.` · MaxHit Fís `3877. → 4036.` · Suportes `5 → 5` · Custo `217.3 → 262.3 Ex`.\n- **Descoberta do Grafo de Sinergias (`syn_giantsblood_block_slam`):** Combo Giant's Blood + The Vertex, Tribal Mask permite empunhar Two Hand Mace com Chernobog's Pillar, Blacksteel Tower Shield e converter Block em dano (Lay Siege + Block Shield).\n- **Configs condicionais merecidas (PoB2):** `conditionBlockedRecently=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
-          "name": "Stockfish Quarterstaff",
-          "base": "Quarterstaff",
+          "name": "Stockfish Two Hand Mace",
+          "base": "Massive Greathammer",
           "isUnique": false,
-          "costEx": 3.1,
+          "costEx": 50.6,
           "costSource": "P2NN-v2"
         },
         {
+          "slot": "Weapon 2",
+          "name": "Chernobog's Pillar, Blacksteel Tower Shield",
+          "base": "Blacksteel Tower Shield",
+          "isUnique": true,
+          "costEx": 15.0,
+          "costSource": "fallback"
+        },
+        {
           "slot": "Helmet",
-          "name": "Stockfish Crown",
-          "base": "Freebooter Cap",
-          "isUnique": false,
-          "costEx": 0.5,
-          "costSource": "P2NN-v2"
+          "name": "The Vertex, Tribal Mask",
+          "base": "Tribal Mask",
+          "isUnique": true,
+          "costEx": 6.0,
+          "costSource": "fallback"
         },
         {
           "slot": "Body Armour",
           "name": "Stockfish Plate",
-          "base": "Slipstrike Vest",
+          "base": "Abyssal Cuirass",
           "isUnique": false,
-          "costEx": 3.5,
+          "costEx": 38.6,
           "costSource": "P2NN-v2"
         },
         {
           "slot": "Gloves",
           "name": "Stockfish Grips",
-          "base": "Polished Bracers",
+          "base": "Massive Mitts",
           "isUnique": false,
-          "costEx": 1.2,
+          "costEx": 9.6,
           "costSource": "P2NN-v2"
         },
         {
           "slot": "Boots",
           "name": "Stockfish Striders",
-          "base": "Drakeskin Boots",
+          "base": "Tasalian Greaves",
           "isUnique": false,
-          "costEx": 1.5,
+          "costEx": 33.3,
           "costSource": "P2NN-v2"
         },
         {
@@ -1174,7 +1219,7 @@
           "name": "Stockfish Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 1.6,
+          "costEx": 8.5,
           "costSource": "P2NN-v2"
         },
         {
@@ -1182,7 +1227,7 @@
           "name": "Stockfish Band I",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 2.3,
+          "costEx": 30.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -1190,7 +1235,7 @@
           "name": "Stockfish Band II",
           "base": "Biostatic Ring",
           "isUnique": false,
-          "costEx": 2.3,
+          "costEx": 30.6,
           "costSource": "P2NN-v2"
         },
         {
@@ -1198,7 +1243,7 @@
           "name": "Stockfish Cord",
           "base": "Fine Belt",
           "isUnique": false,
-          "costEx": 0.6,
+          "costEx": 39.5,
           "costSource": "P2NN-v2"
         }
       ]

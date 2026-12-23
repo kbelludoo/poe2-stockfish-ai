@@ -20,8 +20,11 @@ type
     corpusDir: string
     outJson: string
     outMd: string
+    analyzeFile: string
+    reportMd: string
     league: string
     bootstrap: bool
+    buildGloomswarm: bool
     fast: bool
     offline: bool
     maxBuilds: int
@@ -60,6 +63,7 @@ type
     tagString: string
     tags: HashSet[string]
     maxLevel: int
+    bestSubSkillIdx: int
     isMinion, isSpell, isAttack, isChannel, isTotem, isTrigger: bool
 
   SupportInfo = object
@@ -146,8 +150,20 @@ type
     dpsLossPct: float
     ehpLossPct: float
     maxHitPhysLossPct: float
+    blockLoss: float
+    armourLoss: float
     spiritLoss: float
     minEleResAfter: float
+
+  NodeAblation = object
+    nodeId: int
+    name: string
+    kind: string
+    dpsLossPct: float
+    ehpLossPct: float
+    maxHitPhysLossPct: float
+    armourLoss: float
+    blockLoss: float
 
   TreeBreakdown = object
     totalNodes: int
@@ -247,6 +263,7 @@ proc loadCatalog(host: var PobLuaHost): Catalog =
       tagString: s.getOrDefault("tagString").getStr(""),
       tags: parseTagSet(s.getOrDefault("tags")),
       maxLevel: max(1, s.getOrDefault("maxLevel").getInt(20)),
+      bestSubSkillIdx: max(1, s.getOrDefault("bestSubSkillIdx").getInt(1)),
       isMinion: s.getOrDefault("isMinion").getBool(false),
       isSpell: s.getOrDefault("isSpell").getBool(false),
       isAttack: s.getOrDefault("isAttack").getBool(false),
@@ -716,7 +733,7 @@ proc composeXml(treeVersion: string, cls: ClassInfo, asc: AscendInfo, level: int
   result.add("\t\t\t<Sockets/>\n\t\t</Spec>\n\t</Tree>\n")
   result.add("\t<Skills activeSkillSet=\"1\" defaultGemLevel=\"normalMaximum\" showLegacyGems=\"false\" sortGemsByDPS=\"true\">\n")
   result.add("\t\t<SkillSet id=\"1\" title=\"Main\">\n")
-  result.add("\t\t\t<Skill enabled=\"true\" mainActiveSkill=\"1\" label=\"Main\">\n")
+  result.add("\t\t\t<Skill enabled=\"true\" mainActiveSkill=\"" & $max(1, sk.bestSubSkillIdx) & "\" label=\"Main\">\n")
   result.add("\t\t\t\t<Gem gemId=\"" & escXml(sk.gemId) & "\" skillId=\"" & escXml(sk.skillId) &
              "\" nameSpec=\"" & escXml(sk.name) & "\" level=\"" & $min(20, sk.maxLevel) & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
   for sg in sups:
@@ -1332,13 +1349,387 @@ proc writeStudyMarkdown(outPath, treeVersion: string, studied: seq[StudiedBuild]
   if parent.len > 0: createDir(parent)
   writeFile(outPath, md)
 
+proc connectTargetNodes(cat: Catalog, cls: ClassInfo, asc: AscendInfo, targets: seq[int]): seq[int] =
+  var alloc = initHashSet[int]()
+  if cls.startNodeId > 0 and cat.nodesById.hasKey(cls.startNodeId):
+    alloc.incl(cls.startNodeId)
+  var mainTargets: seq[int] = @[]
+  var ascTargets: seq[int] = @[]
+  for tid in targets:
+    if not cat.nodesById.hasKey(tid): continue
+    if cat.nodesById[tid].ascendancyName.len > 0:
+      ascTargets.add(tid)
+    else:
+      mainTargets.add(tid)
+
+  var remaining = initHashSet[int]()
+  for tid in mainTargets: remaining.incl(tid)
+  while remaining.len > 0:
+    var parent = initTable[int, int](1024)
+    var visited = initHashSet[int]()
+    var q = initDeque[int]()
+    for nid in alloc:
+      visited.incl(nid)
+      q.addLast(nid)
+    var hit = 0
+    while q.len > 0 and hit == 0:
+      let cur = q.popFirst()
+      for nb in cat.nodesById[cur].linked:
+        if nb in visited or not cat.nodesById.hasKey(nb): continue
+        let nt = cat.nodesById[nb]
+        if nt.ascendancyName.len > 0: continue
+        if nt.nodeType in ["ClassStart", "AscendClassStart", "Mastery", "OnlyImage"]: continue
+        visited.incl(nb)
+        parent[nb] = cur
+        if nb in remaining:
+          hit = nb
+          break
+        q.addLast(nb)
+    if hit == 0:
+      break
+    var t = hit
+    while t > 0 and t notin alloc:
+      alloc.incl(t)
+      remaining.excl(t)
+      t = parent.getOrDefault(t, -1)
+
+  if asc.startNodeId > 0 and cat.nodesById.hasKey(asc.startNodeId):
+    var aAlloc = initHashSet[int]()
+    aAlloc.incl(asc.startNodeId)
+    var aRem = initHashSet[int]()
+    for tid in ascTargets: aRem.incl(tid)
+    while aRem.len > 0:
+      var parent = initTable[int, int](64)
+      var visited = initHashSet[int]()
+      var q = initDeque[int]()
+      for nid in aAlloc:
+        visited.incl(nid)
+        q.addLast(nid)
+      var hit = 0
+      while q.len > 0 and hit == 0:
+        let cur = q.popFirst()
+        for nb in cat.nodesById[cur].linked:
+          if nb in visited or not cat.nodesById.hasKey(nb): continue
+          let nt = cat.nodesById[nb]
+          if nt.ascendancyName != asc.name: continue
+          visited.incl(nb)
+          parent[nb] = cur
+          if nb in aRem:
+            hit = nb
+            break
+          q.addLast(nb)
+      if hit == 0: break
+      var t = hit
+      while t > 0 and t notin aAlloc:
+        aAlloc.incl(t)
+        alloc.incl(t)
+        aRem.excl(t)
+        t = parent.getOrDefault(t, -1)
+
+  for nid in alloc:
+    if cat.nodesById[nid].nodeType notin ["ClassStart", "AscendClassStart"]:
+      result.add(nid)
+  result.sort()
+
+proc findSupportByName(cat: Catalog, name: string): tuple[ok: bool, sg: SupportInfo] =
+  let low = name.toLowerAscii().strip()
+  for sg in cat.supportGems:
+    if sg.name.toLowerAscii().strip() == low:
+      return (true, sg)
+  (false, SupportInfo())
+
+proc buildGloomswarmCorpus(host: var PobLuaHost, cat: Catalog, cfg: StudyConfig) =
+  createDir(cfg.corpusDir)
+  let (cok, cls, asc) = findClassByAsc(cat, @["Ritualist"])
+  if not cok:
+    stderr.writeLine("ERRO: Ascendencia Ritualist nao encontrada no catalogo PoB2.")
+    return
+
+  const MobNodes = [
+    30233, 38813, 34785, 7068,
+    32349, 28492,
+    35987, 10048, 45599, 37276, 44952, 2645, 5642, 48006, 47363, 13708,
+    11037, 19442, 1087, 18505, 25513, 52392, 59767, 1169, 28613, 31373,
+    39083, 42813, 46683, 54998, 35739, 20397, 64443, 16626
+  ]
+  var targets: seq[int] = @[]
+  for id in MobNodes: targets.add(id)
+  let nodes = connectTargetNodes(cat, cls, asc, targets)
+  var nodeStrs: seq[string] = @[]
+  for id in nodes: nodeStrs.add($id)
+
+  type GemGroupDef = object
+    label: string
+    mainSkill: string
+    level: int
+    supports: seq[string]
+
+  let groups = @[
+    GemGroupDef(label: "Main Shadow Illusion", mainSkill: "Shadow Illusion", level: 20,
+      supports: @["Vorana's Siege", "Embitter", "Cold Attunement", "Elemental Armament II", "Brittle Armour"]),
+    GemGroupDef(label: "Herald of Ice", mainSkill: "Herald of Ice", level: 19,
+      supports: @["Magnified Area II", "Elemental Armament II", "Cold Attunement", "Embitter"]),
+    GemGroupDef(label: "Overwhelming Presence", mainSkill: "Overwhelming Presence", level: 19, supports: @[]),
+    GemGroupDef(label: "Remnants of Kalguur", mainSkill: "Remnants of Kalguur", level: 19, supports: @[]),
+    GemGroupDef(label: "Siren's Scales", mainSkill: "Siren's Scales", level: 20, supports: @[])
+  ]
+
+  let items = @[
+    ("Weapon 1", "Rarity: RARE\nGloomswarm Greathammer\nIronwood Greathammer\nItem Level: 81\nQuality: 20\nImplicits: 1\nCauses 40% increased Stun Buildup\n36% increased Physical Damage\n135% increased Physical Damage\n15% reduced Attack Speed\nAdds 34 to 58 Physical Damage\n17% increased Physical Damage\n+18 to Accuracy Rating\n+3 to Level of all Attack Skills\nGain 35 Life per enemy killed\nLeeches 7.5% of Physical Damage as Mana"),
+    ("Weapon 2", "Rarity: UNIQUE\nChernobog's Pillar\nBlacksteel Tower Shield\nItem Level: 82\nQuality: 20\nImplicits: 1\n+18% to Lightning Resistance\nGrants Skill: Raise Shield\n125% increased Armour\nGain 1% of damage as Fire damage per 1% Chance to Block\n+35% to Fire Resistance\n+26% to Chaos Resistance\n+175 to Stun Threshold"),
+    ("Helmet", "Rarity: UNIQUE\nThe Vertex\nTribal Mask\nItem Level: 82\nQuality: 20\nImplicits: 1\n8% increased Cooldown Recovery Rate\n8% increased Skill Effect Duration\n125% increased Evasion and Energy Shield\n25% increased Critical Hit Chance\n+15% to Chaos Resistance\nEquipment has no Attribute Requirements"),
+    ("Body Armour", "Rarity: UNIQUE\nGloomform\nWaxed Jacket\nItem Level: 82\nQuality: 20\nImplicits: 0\n50% reduced effect of Curses on you\nHits against you have 50% reduced Critical Damage Bonus\n+75 to maximum Life\nGrants Skill: Level 4 Shadow Illusion\n125% increased Evasion and Energy Shield\n+15 to Dexterity\n+15% to Fire Resistance\n20% reduced Light Radius\nEnemies in your Presence are Blinded\nEvasion Rating is doubled while Sprinting"),
+    ("Gloves", "Rarity: UNIQUE\nNightscale\nPauascale Gloves\nItem Level: 82\nQuality: 20\nImplicits: 0\n+18% to Cold Resistance\n+18% to Fire Resistance\nGrants Skill: Level 11 Siren's Scales\n80% increased Energy Shield\n35% increased Critical Hit Chance\n+15 to Intelligence\n+25% to Cold Resistance\n100% increased Mana Regeneration Rate if you've dealt a Critical Hit Recently"),
+    ("Boots", "Rarity: UNIQUE\nLegionstride\nRough Greaves\nItem Level: 82\nQuality: 20\nImplicits: 0\nYour speed is unaffected by Slows while Sprinting\n5% increased Movement Speed\n8% increased Movement Speed while Sprinting\n+60 to Armour\n+60 to Stun Threshold\n+10% to Block chance\n-10 Physical damage taken from Projectile Attacks\n100% increased Block chance while Sprinting\n20% increased Movement Speed while Sprinting"),
+    ("Amulet", "Rarity: UNIQUE\nFellflight\nStellar Amulet\nItem Level: 82\nImplicits: 1\nAllocates Temporal Mastery\n+6 to all Attributes\nGrants Skill: Level 11 Rend\nAdds 6 to 13 Fire damage to Attacks\nAdds 1 to 19 Lightning damage to Attacks\n35% increased Flammability Magnitude\n25% increased chance to Shock\nGain a Power Charge every 3 seconds while Sprinting\nGain 2 Rage per second while Sprinting\nFeral"),
+    ("Ring 1", "Rarity: RARE\nGloomswarm Band I\nPrismatic Ring\nItem Level: 82\nImplicits: 1\n+9% to all Elemental Resistances\nAdds 12 to 22 Physical Damage to Attacks\n+130 to maximum Life\n+168 to maximum Mana\n+15% to Fire and Chaos Resistances\n+17% to Chaos Resistance\n+35 to Strength"),
+    ("Ring 2", "Rarity: RARE\nGloomswarm Band II\nRuby Ring\nItem Level: 82\nImplicits: 1\n+25% to Fire Resistance\n+125 to Evasion Rating\n+130 to maximum Life\n+72 to maximum Mana\n10% increased Cooldown Recovery Rate\n+38% to Cold Resistance\n+33% to Lightning Resistance"),
+    ("Ring 3", "Rarity: RARE\nGloomswarm Band III\nSapphire Ring\nItem Level: 82\nImplicits: 1\n+25% to Cold Resistance\nAdds 12 to 19 Cold damage to Attacks\n20% increased Fire Damage\n+130 to maximum Life\nLeeches 7.5% of Physical Attack Damage as Life\n+38% to Lightning Resistance\n45% increased Mana Regeneration Rate"),
+    ("Belt", "Rarity: RARE\nGloomswarm Cord\nPlate Belt\nItem Level: 82\nImplicits: 2\n+160 to Armour\nHas 3 Charm Slots\nFlasks gain 0.32 charges per Second\n+170 to maximum Life\n+88 to maximum Mana\n21% reduced Charm Charges used\n20.5 Life Regeneration per second\n+33% to Lightning Resistance")
+  ]
+
+  var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+  xml.add("<PathOfBuilding2>\n")
+  xml.add("\t<Build level=\"95\" targetVersion=\"0_1\" className=\"" & escXml(cls.name) &
+          "\" ascendClassName=\"" & escXml(asc.name) & "\" mainSocketGroup=\"1\" viewMode=\"TREE\"/>\n")
+  xml.add("\t<Tree activeSpec=\"1\">\n")
+  xml.add("\t\t<Spec title=\"Gloomswarm Ritualist Main\" treeVersion=\"" & escXml(cat.treeVersion) & "\" classId=\"" & $cls.id &
+          "\" ascendClassId=\"" & $asc.id & "\" nodes=\"" & nodeStrs.join(",") & "\" masteryEffects=\"\">\n")
+  xml.add("\t\t\t<Sockets/>\n\t\t</Spec>\n\t</Tree>\n")
+  xml.add("\t<Skills activeSkillSet=\"1\" defaultGemLevel=\"normalMaximum\" showLegacyGems=\"false\" sortGemsByDPS=\"true\">\n")
+  xml.add("\t\t<SkillSet id=\"1\" title=\"Main\">\n")
+  for gi, g in groups:
+    let (sok, sk) = findSkill(cat, @[g.mainSkill])
+    if not sok: continue
+    let activeIdx = if gi == 0: "3" else: "1"
+    xml.add("\t\t\t<Skill enabled=\"true\" mainActiveSkill=\"" & activeIdx & "\" label=\"" & escXml(g.label) & "\">\n")
+    xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sk.gemId) & "\" skillId=\"" & escXml(sk.skillId) &
+            "\" nameSpec=\"" & escXml(sk.name) & "\" level=\"" & $min(g.level, sk.maxLevel) & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
+    for sn in g.supports:
+      let (okS, sg) = findSupportByName(cat, sn)
+      if not okS: continue
+      xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sg.gemId) & "\" skillId=\"" & escXml(sg.skillId) &
+              "\" nameSpec=\"" & escXml(sg.name) & "\" level=\"" & $min(20, sg.maxLevel) & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
+    xml.add("\t\t\t</Skill>\n")
+  xml.add("\t\t</SkillSet>\n\t</Skills>\n")
+  xml.add("\t<Items activeItemSet=\"1\">\n")
+  for i, it in items:
+    xml.add("\t\t<Item id=\"" & $(i + 1) & "\">\n" & escXml(it[1]) & "\n\t\t</Item>\n")
+  xml.add("\t\t<ItemSet id=\"1\">\n")
+  for i, it in items:
+    xml.add("\t\t\t<Slot name=\"" & escXml(it[0]) & "\" itemId=\"" & $(i + 1) & "\"/>\n")
+  xml.add("\t\t</ItemSet>\n\t</Items>\n")
+  xml.add("\t<Config activeConfigSet=\"1\"><ConfigSet id=\"1\" title=\"Default\"/></Config>\n")
+  xml.add("</PathOfBuilding2>\n")
+
+  let (bm, code) = evalXml(host, xml, "gloomswarm_boot")
+  let outXml = cfg.corpusDir / "12_gloomswarm_ritualist.xml"
+  let outCode = cfg.corpusDir / "12_gloomswarm_ritualist.pob.txt"
+  writeFile(outXml, xml)
+  if code.len > 40:
+    writeFile(outCode, code)
+  echo fmt"GLOOMSWARM_OK nodes={nodes.len} ok={bm.ok} DPS={bm.effectiveDps:.0f} ({bm.dpsSource}) EHP={bm.totalEhp:.0f} Life={bm.life:.0f} ES={bm.es:.0f} Armour={bm.armour:.0f} Ev={bm.evasion:.0f} Block={bm.blockChance:.1f}% MHP={bm.maxHitPhys:.0f} Res={bm.fireRes:.0f}/{bm.coldRes:.0f}/{bm.lightRes:.0f}/{bm.chaosRes:.0f} Sup={bm.activeSupports.len}/5 codeLen={code.len}"
+
+proc removeNodeIdInXml(xml: string, nodeId: int): string =
+  let rx = re("nodes=\"([^\"]*)\"")
+  var m: array[1, string]
+  let b = findBounds(xml, rx, m)
+  if b.first < 0: return xml
+  var kept: seq[string] = @[]
+  for part in m[0].split(','):
+    let s = part.strip()
+    if s.len > 0 and s != $nodeId:
+      kept.add(s)
+  xml[0 ..< b.first] & "nodes=\"" & kept.join(",") & "\"" & xml[b.last + 1 .. ^1]
+
+proc analyzeSingleBuildDeep(host: var PobLuaHost, cat: Catalog, cfg: StudyConfig, filePath: string) =
+  let t0 = epochTime()
+  let raw = readFile(filePath).strip()
+  let xml = if filePath.toLowerAscii().endsWith(".xml"): raw
+            elif raw.startsWith("<"): raw
+            else: decodePobExportCode(raw)
+  if not isPobXml(xml):
+    stderr.writeLine("ERRO: XML PoB2 invalido em " & filePath)
+    quit(1)
+
+  let parsed = parseBuildDataXml(xml)
+  let meta = parsed["meta"]
+  let clsName = meta{"className"}.getStr("")
+  let ascName = meta{"ascendClassName"}.getStr("")
+  let level = max(1, meta{"level"}.getInt(90))
+  var mainSkill = ""
+  var supports: seq[string] = @[]
+  let skillSets = parsed.getOrDefault("skillSets")
+  if skillSets != nil and skillSets.kind == JArray and skillSets.len > 0:
+    let groups = skillSets[0].getOrDefault("groups")
+    if groups != nil and groups.kind == JArray and groups.len > 0:
+      for gm in groups[0].getOrDefault("gems"):
+        if not gm.getOrDefault("enabled").getBool(true): continue
+        let gn = gm.getOrDefault("name").getStr("")
+        if gm.getOrDefault("support").getBool(false): supports.add(gn)
+        elif mainSkill.len == 0: mainSkill = gn
+
+  var nodeIds: seq[int] = @[]
+  let tSpecs = parsed.getOrDefault("treeSpecs")
+  if tSpecs != nil and tSpecs.kind == JArray and tSpecs.len > 0:
+    for n in tSpecs[0].getOrDefault("nodes"): nodeIds.add(n.getInt(0))
+  let tb = analyzeTree(cat, nodeIds)
+
+  var items = extractItemsFromXml(xml)
+  var totalCost = 0.0
+  for i in 0 ..< items.len:
+    parseAndPriceItem(items[i], level)
+    totalCost += items[i].costEx
+  totalCost = round(totalCost, 1)
+
+  let (bm, _) = evalXml(host, xml, "deep_base")
+  if not bm.ok:
+    stderr.writeLine("ERRO: PoB2 falhou no baseline de " & filePath)
+    quit(1)
+
+  # 1. Ablacao causal de TODOS os suportes do grupo principal
+  var supAbls: seq[SupportAblation] = @[]
+  for sName in supports:
+    var wasAct = false
+    let low = sName.toLowerAscii().strip()
+    for a in bm.activeSupports:
+      let al = a.toLowerAscii().strip()
+      if al == low or low in al or al in low: wasAct = true; break
+    let (am, _) = evalXml(host, disableGemInXml(xml, sName), "deep_sup")
+    let aDps = if am.ok: am.effectiveDps else: bm.effectiveDps
+    let gainPct = if bm.effectiveDps > 1.0: round(((bm.effectiveDps - aDps) / bm.effectiveDps) * 100.0, 2) else: 0.0
+    let role = if not wasAct: "inactive_in_pob"
+               elif gainPct >= 15.0: "core_multiplier"
+               elif gainPct > 0.0: "measured_dps_gain"
+               else: "utility_or_no_sheet_delta"
+    supAbls.add(SupportAblation(name: sName, wasActive: wasAct, ablatedDps: round(aDps, 1), dpsGainPct: gainPct, role: role))
+
+  # 2. Ablacao causal de TODOS os slots equipados (incluindo Ring 3!)
+  var slotAbls: seq[SlotAblation] = @[]
+  for it in items:
+    let (am, _) = evalXml(host, removeSlotInXml(xml, it.slot), "deep_slot")
+    if not am.ok: continue
+    slotAbls.add(SlotAblation(
+      slot: it.slot,
+      itemName: it.name,
+      dpsLossPct: if bm.effectiveDps > 1.0: round(((bm.effectiveDps - am.effectiveDps) / bm.effectiveDps) * 100.0, 2) else: 0.0,
+      ehpLossPct: if bm.totalEhp > 1.0: round(((bm.totalEhp - am.totalEhp) / bm.totalEhp) * 100.0, 2) else: 0.0,
+      maxHitPhysLossPct: if bm.maxHitPhys > 1.0: round(((bm.maxHitPhys - am.maxHitPhys) / bm.maxHitPhys) * 100.0, 2) else: 0.0,
+      blockLoss: round(bm.blockChance - am.blockChance, 1),
+      armourLoss: round(bm.armour - am.armour, 0),
+      spiritLoss: round(bm.spirit - am.spirit, 1),
+      minEleResAfter: round(min(am.fireRes, min(am.coldRes, am.lightRes)), 0)
+    ))
+
+  # 3. Ablacao causal de Keystones e Ascendencias presentes na arvore
+  var nodeAbls: seq[NodeAblation] = @[]
+  for nid in nodeIds:
+    if not cat.nodesById.hasKey(nid): continue
+    let tn = cat.nodesById[nid]
+    let isTarget = tn.isKeystone or (tn.ascendancyName.len > 0 and tn.isNotable) or (tn.name.toLowerAscii() in ["lay siege", "volatile catalyst", "authority", "crushing verdict"])
+    if not isTarget: continue
+    let (am, _) = evalXml(host, removeNodeIdInXml(xml, nid), "deep_node")
+    if not am.ok: continue
+    let kind = if tn.isKeystone: "Keystone" elif tn.ascendancyName.len > 0: "Ascendência" else: "Notável"
+    nodeAbls.add(NodeAblation(
+      nodeId: nid, name: tn.name, kind: kind,
+      dpsLossPct: if bm.effectiveDps > 1.0: round(((bm.effectiveDps - am.effectiveDps) / bm.effectiveDps) * 100.0, 2) else: 0.0,
+      ehpLossPct: if bm.totalEhp > 1.0: round(((bm.totalEhp - am.totalEhp) / bm.totalEhp) * 100.0, 2) else: 0.0,
+      maxHitPhysLossPct: if bm.maxHitPhys > 1.0: round(((bm.maxHitPhys - am.maxHitPhys) / bm.maxHitPhys) * 100.0, 2) else: 0.0,
+      armourLoss: round(bm.armour - am.armour, 0),
+      blockLoss: round(bm.blockChance - am.blockChance, 1)
+    ))
+
+  let elapsedS = epochTime() - t0
+  let relFile = extractFilename(filePath)
+  var md = "# Análise Causal da Build — " & clsName & " / " & ascName & " (`" & mainSkill & "`)\n\n"
+  md.add("Fonte analisada: `" & relFile & "` · Motor: **PoB2 `1.0` headless (`CalcOffence/CalcDefence`) + NNUE `P2NN v2`** · Tempo: `" & fmt"{elapsedS:.2f} s" & "` · `gggEgress=0`.\n\n")
+
+  md.add("## 1. Fatos Medidos Estaticamente no PoB2 `1.0` (sem bônus condicionais de Sprint/Set 2)\n\n")
+  md.add("| Métrica | Valor Medido |\n| :--- | :--- |\n")
+  md.add("| Classe / Ascendência / Nível | **" & clsName & " / " & ascName & "** (Lv `" & $level & "`) |\n")
+  md.add("| Skill Principal (Grupo 1) | `" & mainSkill & "` (**" & $bm.activeSupports.len & "/" & $supports.len & "** suportes ativos) |\n")
+  md.add("| **DPS Efetivo** (fonte: `" & bm.dpsSource & "`) | **" & $int(round(bm.effectiveDps)) & "** (Hit médio `" & $int(round(bm.averageDamage)) & "` · Vel `" & fmt"{bm.speed:.2f}/s" & "` · Crítico `" & fmt"{bm.critChance:.1f}%" & "` / `" & $int(round(bm.critMultiplier * 100.0)) & "%`) |\n")
+  md.add("| **Total EHP** | **" & $int(round(bm.totalEhp)) & "** |\n")
+  md.add("| Vida / ES | `" & $int(round(bm.life)) & "` / `" & $int(round(bm.es)) & "` |\n")
+  md.add("| Armour / Evasion / Block | `" & $int(round(bm.armour)) & "` (DR Fís. `" & $int(round(bm.physDmgReduction)) & "%`) / `" & $int(round(bm.evasion)) & "` / `" & fmt"{bm.blockChance:.1f}%" & "` |\n")
+  md.add("| Max Hit (Fís / Fogo / Gelo / Raio / Caos) | `" & $int(round(bm.maxHitPhys)) & " / " & $int(round(bm.maxHitFire)) & " / " & $int(round(bm.maxHitCold)) & " / " & $int(round(bm.maxHitLight)) & " / " & $int(round(bm.maxHitChaos)) & "` |\n")
+  md.add("| Resistências (F / C / L / Ch) | `" & $int(round(bm.fireRes)) & "% / " & $int(round(bm.coldRes)) & "% / " & $int(round(bm.lightRes)) & "% / " & $int(round(bm.chaosRes)) & "%` |\n")
+  md.add("| Spirit (total / livre) | `" & $int(round(bm.spirit)) & "` / `" & $int(round(bm.spiritUnreserved)) & "` |\n")
+  md.add("| Mana (total / livre) / Life Regen | `" & $int(round(bm.mana)) & "` / `" & $int(round(bm.manaUnreserved)) & "` / `" & fmt"{bm.lifeRegen:.1f}/s" & "` |\n")
+  md.add("| Árvore Conectada | `" & $tb.totalNodes & "` nós (`" & fmt"{tb.dmgPct:.0f}%" & "` dano / `" & fmt"{tb.defPct:.0f}%" & "` defesa / `" & fmt"{tb.utilPct:.0f}%" & "` utilidade) |\n")
+  md.add("| Custo Estimado (`P2NN v2` + `poe.ninja`) | **`" & fmt"{totalCost:.1f}" & " Ex`** (`" & $items.len & "` slots equipados) |\n\n")
+
+  md.add("## 2. Ablação Causal de Suportes (PoB2 real)\n\n")
+  md.add("| Suporte | Ativo no PoB2? | DPS sem ele | Ganho causal (%) | Papel |\n| :--- | :---: | ---: | ---: | :--- |\n")
+  for sa in supAbls:
+    md.add("| " & sa.name & " | " & (if sa.wasActive: "Sim" else: "Não") & " | " & $int(round(sa.ablatedDps)) & " | " & fmt"{sa.dpsGainPct:+.2f}%" & " | `" & sa.role & "` |\n")
+  md.add("\n")
+
+  md.add("## 3. Ablação Causal de Todos os " & $slotAbls.len & " Slots de Item (PoB2 real)\n\n")
+  md.add("| Slot | Item | Perda DPS | Perda EHP | Perda MaxHit Fís | Δ Armour | Δ Block | Menor Res Elem após |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n")
+  for sl in slotAbls:
+    md.add("| " & sl.slot & " | " & sl.itemName & " | " & fmt"{sl.dpsLossPct:+.1f}%" & " | " & fmt"{sl.ehpLossPct:+.1f}%" & " | " &
+           fmt"{sl.maxHitPhysLossPct:+.1f}%" & " | " & fmt"{sl.armourLoss:+.0f}" & " | " & fmt"{sl.blockLoss:+.1f}%" & " | " &
+           $int(round(sl.minEleResAfter)) & "% |\n")
+  md.add("\n")
+
+  md.add("## 4. Ablação Causal de Keystones, Ascendência e Notáveis-Chave\n\n")
+  md.add("| Nó | Tipo | Perda DPS | Perda EHP | Perda MaxHit Fís | Δ Armour | Δ Block |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: |\n")
+  for na in nodeAbls:
+    md.add("| " & na.name & " | `" & na.kind & "` | " & fmt"{na.dpsLossPct:+.1f}%" & " | " & fmt"{na.ehpLossPct:+.1f}%" & " | " &
+           fmt"{na.maxHitPhysLossPct:+.1f}%" & " | " & fmt"{na.armourLoss:+.0f}" & " | " & fmt"{na.blockLoss:+.1f}%" & " |\n")
+  md.add("\n")
+
+  md.add("## 5. Avaliação NNUE (`P2NN v2`) Peça por Peça\n\n")
+  md.add("| Slot | Item | Base | Tipo | Score (0–100) | Preço est. (Ex) | Fonte |\n| :--- | :--- | :--- | :---: | ---: | ---: | :--- |\n")
+  for it in items:
+    let sc = if gNnue.loaded: evalItemScore(gNnue, it.feat32).score else: 0.0
+    md.add("| " & it.slot & " | " & it.name & " | " & it.base & " | " & (if it.isUnique: "Unique" else: "Rare") &
+           " | " & fmt"{sc:.1f}" & " | " & fmt"{it.costEx:.1f}" & " | `" & it.costSource & "` |\n")
+  md.add("\n")
+
+  md.add("## 6. Mecânicas Condicionais que o PoB2 Estático NÃO Ativa Automaticamente\n\n")
+  md.add("- **Loop Auto-Bomber de Sprint (`Devotion to the King` → `Queen's Procession` + `Gloomform`):** cada acerto próprio durante o Sprint dispara **Shadow Illusion** escalado pela `Ironwood Greathammer` de 2 mãos (empunhada em 1 mão por `Giant's Blood`, sem requisito de atributo por `The Vertex`). O DPS real de mapa depende da taxa de gatilho (`Cooldown Recovery Rate`: `The Vertex` + `Ruby Ring` + `Volatile Catalyst` + `Authority` + `Heart of the Well`), não só de 1 golpe estático.\n")
+  md.add("- **Defesa Multiplicada em Sprint (`Legionstride` + `Gloomform` + `Iron Reflexes`):** `Legionstride` dobra o Block enquanto corre (Sprint) e dá imunidade a Slows; `Gloomform` dobra Evasion enquanto corre (convertida inteiramente em Armour por `Iron Reflexes`), cega inimigos na Presence e reduz em 50% dano crítico e efeito de curses.\n")
+  md.add("- **Combo Weapon Set 2 (`Fellflight` + `Winter's Bite` + `Arvil's Wheel`):** `Fellflight` gera **Power Charges** e **Rage** durante o Sprint e habilita `Feral`; `Pounce` + `Winter's Bite` garantem Freeze no Opening Blow ativando `Freezing Mark` + `Bhatair's Vengeance`; `Rend` consome Power Charges para dano extra de Raio.\n")
+  md.add("- **Mitigação de Auto-Stun:** `Nightscale` (`Siren's Scales`) + Armour mitigam os auto-hits de `Queen's Procession` para impedir acúmulo de Stun Buildup.\n\n")
+
+  let champPath = cfg.repoRoot / "builds" / "champions_report.json"
+  if fileExists(champPath):
+    try:
+      let rep = parseJson(readFile(champPath))
+      md.add("## 7. Comparativo Direto vs os 5 Campeões do Stockfish (valores estáticos PoB2 `1.0`)\n\n")
+      md.add("| Build | DPS | EHP | MaxHit Fís | Res (F/C/L/Ch) | Custo (Ex) |\n| :--- | ---: | ---: | ---: | :--- | ---: |\n")
+      md.add("| **Gloomswarm Ritualist (Mobalytics)** | " & $int(round(bm.effectiveDps)) & " | " & $int(round(bm.totalEhp)) & " | " &
+             $int(round(bm.maxHitPhys)) & " | " & $int(round(bm.fireRes)) & "/" & $int(round(bm.coldRes)) & "/" &
+             $int(round(bm.lightRes)) & "/" & $int(round(bm.chaosRes)) & " | " & fmt"{totalCost:.1f}" & " |\n")
+      for ch in rep["champions"]:
+        let cCost = ch["totalCostEx"].getFloat(0.0)
+        md.add("| `" & ch["key"].getStr("") & "` — " & ch["ascendClassName"].getStr("") & " (`" & ch["mainSkill"].getStr("") & "`) | " &
+               $int(round(ch["effectiveDps"].getFloat(0.0))) & " | " & $int(round(ch["totalEhp"].getFloat(0.0))) & " | " &
+               $int(round(ch["maxHitPhys"].getFloat(0.0))) & " | " &
+               $int(round(ch["fireRes"].getFloat(0.0))) & "/" & $int(round(ch["coldRes"].getFloat(0.0))) & "/" &
+               $int(round(ch["lightRes"].getFloat(0.0))) & "/" & $int(round(ch["chaosRes"].getFloat(0.0))) & " | " &
+               fmt"{cCost:.1f}" & " |\n")
+    except CatchableError:
+      discard
+
+  let outParent = parentDir(cfg.reportMd)
+  if outParent.len > 0: createDir(outParent)
+  writeFile(cfg.reportMd, md)
+  echo fmt"DEEP_ANALYZE_DONE file={relFile} report={cfg.reportMd} DPS={bm.effectiveDps:.0f} EHP={bm.totalEhp:.0f} MHP={bm.maxHitPhys:.0f} Block={bm.blockChance:.1f}% Armour={bm.armour:.0f} Res={bm.fireRes:.0f}/{bm.coldRes:.0f}/{bm.lightRes:.0f}/{bm.chaosRes:.0f} Sup={bm.activeSupports.len}/{supports.len} sup_abl={supAbls.len} slot_abl={slotAbls.len} node_abl={nodeAbls.len} cost={totalCost:.1f}Ex elapsed_s={elapsedS:.2f}"
+
 proc parseArgs(): StudyConfig =
   result.repoRoot = getCurrentDir()
   result.corpusDir = getCurrentDir() / "corpus"
   result.outJson = getCurrentDir() / "data" / "build_study.json"
   result.outMd = getCurrentDir() / "builds" / "ESTUDO_BUILDS.md"
+  result.analyzeFile = ""
+  result.reportMd = getCurrentDir() / "builds" / "ANALISE_BUILD.md"
   result.league = ""
   result.bootstrap = false
+  result.buildGloomswarm = false
   result.fast = false
   result.offline = false
   result.maxBuilds = 0
@@ -1357,12 +1748,15 @@ proc parseArgs(): StudyConfig =
       case k
       of "help", "h": result.showHelp = true
       of "bootstrap": result.bootstrap = true
+      of "build-gloomswarm": result.buildGloomswarm = true
       of "fast": result.fast = true
       of "offline": result.offline = true
       of "repo-root": (if p.val.len > 0: result.repoRoot = p.val else: pending = "repo-root")
       of "corpus": (if p.val.len > 0: result.corpusDir = p.val else: pending = "corpus")
       of "out-json": (if p.val.len > 0: result.outJson = p.val else: pending = "out-json")
       of "out-md": (if p.val.len > 0: result.outMd = p.val else: pending = "out-md")
+      of "analyze": (if p.val.len > 0: result.analyzeFile = p.val else: pending = "analyze")
+      of "report-md": (if p.val.len > 0: result.reportMd = p.val else: pending = "report-md")
       of "league": (if p.val.len > 0: result.league = p.val else: pending = "league")
       of "max-builds": (if p.val.len > 0: result.maxBuilds = parseInt(p.val) else: pending = "max-builds")
       of "level": (if p.val.len > 0: result.level = parseInt(p.val) else: pending = "level")
@@ -1375,6 +1769,8 @@ proc parseArgs(): StudyConfig =
       of "corpus": result.corpusDir = p.key
       of "out-json": result.outJson = p.key
       of "out-md": result.outMd = p.key
+      of "analyze": result.analyzeFile = p.key
+      of "report-md": result.reportMd = p.key
       of "league": result.league = p.key
       of "max-builds": result.maxBuilds = parseInt(p.key)
       of "level": result.level = parseInt(p.key)
@@ -1408,6 +1804,13 @@ proc main() =
 
   let cat = loadCatalog(gPobLuaHost)
   createDir(cfg.corpusDir)
+
+  if cfg.buildGloomswarm:
+    buildGloomswarmCorpus(gPobLuaHost, cat, cfg)
+
+  if cfg.analyzeFile.len > 0:
+    analyzeSingleBuildDeep(gPobLuaHost, cat, cfg, cfg.analyzeFile)
+    quit(0)
 
   var existingXml = 0
   for kind, fp in walkDir(cfg.corpusDir):

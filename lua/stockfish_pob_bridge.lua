@@ -271,6 +271,64 @@ local function dump_catalog()
 						end
 						table.sort(wtypes)
 					end
+					local sub_ids = { g.grantedEffectId }
+					if g.additionalGrantedEffectId1 and skills_tbl[g.additionalGrantedEffectId1] then
+						sub_ids[#sub_ids + 1] = g.additionalGrantedEffectId1
+					end
+					if g.additionalGrantedEffectId2 and skills_tbl[g.additionalGrantedEffectId2] then
+						sub_ids[#sub_ids + 1] = g.additionalGrantedEffectId2
+					end
+					local function inspect_effect(eff)
+						if type(eff) ~= "table" then return false, 0 end
+						local no_dmg = false
+						local function check_stats(st)
+							if type(st) == "table" then
+								for _, sv in ipairs(st) do
+									if sv == "base_deal_no_damage" then no_dmg = true end
+								end
+							end
+						end
+						check_stats(eff.stats)
+						if type(eff.statSets) == "table" and eff.statSets[1] then
+							check_stats(eff.statSets[1].stats)
+						end
+						local mult = 0
+						if type(eff.levels) == "table" then
+							local lv = eff.levels[20]
+							if type(lv) == "table" and type(lv.baseMultiplier) == "number" then
+								mult = lv.baseMultiplier
+							else
+								local best_lv = -1
+								for k, v in pairs(eff.levels) do
+									local kn = tonumber(k)
+									if kn and kn <= 20 and kn > best_lv and type(v) == "table" and type(v.baseMultiplier) == "number" then
+										best_lv = kn
+										mult = v.baseMultiplier
+									end
+								end
+							end
+						end
+						return (not no_dmg), mult
+					end
+					local best_sub_idx = 1
+					local best_sub_id = tostring(g.grantedEffectId)
+					local best_mult = 0
+					local d1, m1 = inspect_effect(ge)
+					if d1 then best_mult = m1 end
+					if #sub_ids > 1 then
+						for sidx = 1, #sub_ids do
+							local se = skills_tbl[sub_ids[sidx]]
+							local deals, smult = inspect_effect(se)
+							if deals and ((not d1 and sidx > 1 and smult >= 0) or smult > best_mult) then
+								if (not d1) or (smult > best_mult * 1.15) then
+									best_sub_idx = sidx
+									best_sub_id = tostring(sub_ids[sidx])
+									best_mult = smult
+									d1 = true
+								end
+							end
+						end
+					end
 					active_skills[#active_skills + 1] = {
 						name = tostring(g.name),
 						gemId = tostring(gemId),
@@ -282,6 +340,10 @@ local function dump_catalog()
 						reqDex = req_dex,
 						reqInt = req_int,
 						maxLevel = max_lvl,
+						subSkillCount = #sub_ids,
+						bestSubSkillIdx = best_sub_idx,
+						bestSubSkillId = best_sub_id,
+						baseMultiplierLv20 = best_mult,
 						isMinion = (tags.minion == true) or (tags.persistent == true and tostring(g.name):find("Skelet") ~= nil),
 						isSpell = (tags.spell == true),
 						isAttack = (tags.attack == true),
@@ -372,7 +434,7 @@ local function dump_catalog()
 						end)
 						if ok_it and it and it.name and it.baseName then
 							if slot_map[it.type] then
-								if #uniques_out < 450 then
+								if #uniques_out < 2000 then
 									uniques_out[#uniques_out + 1] = {
 										name = tostring(it.name),
 										base = tostring(it.baseName),

@@ -1,144 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="90" targetVersion="0_1" className="Monk" ascendClassName="Invoker" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="90" targetVersion="0_1" className="Warrior" ascendClassName="Titan" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="10" ascendClassId="2" nodes="336,722,1420,2113,4536,4806,7054,7344,7576,7809,8143,8734,9050,10364,11598,11604,12249,12761,12876,15343,15356,15775,15975,16100,17088,17366,17367,17420,18314,18717,18815,18970,19156,20909,21336,23415,24062,24647,24958,25565,25971,26556,26931,27686,27910,29361,30634,32123,32683,33463,33866,34541,36540,36931,37250,37304,37514,37691,38215,38676,40068,40990,41877,42750,42857,44357,44516,44522,44891,46442,47009,47831,48198,49356,49996,50635,52464,52533,52743,52980,53149,53938,53941,54351,54678,55835,56045,56453,56988,58593,58692,59657,60239,60483,61921,62841,62984,63064,63713,63762,64601,65173,65437" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="1" nodes="372,1207,1214,3446,3936,4128,4527,4547,4665,4948,5686,6689,7716,7721,8600,11786,12000,12817,13397,14655,16725,16784,16845,18157,18419,18629,19424,19820,20350,21286,21387,21684,22928,22967,22975,23797,24807,25315,25591,26324,26479,27082,27373,27418,27439,27726,27950,28542,29323,29447,30115,30390,31370,31609,31650,32349,32416,32448,32885,33978,34090,34626,36163,36629,38323,38365,38646,39517,41147,41363,41414,41442,44707,45196,45599,45751,46499,49023,49198,51690,51735,51921,52298,53373,53719,53823,54283,54785,54811,57703,58088,59945,60634,61142,61490,61534,62498,62518,62785,63114,64324,64327,64870" masteryEffects="">
 			<Sockets/>
 		</Spec>
 	</Tree>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
 		<SkillSet id="1" title="Main">
 			<Skill enabled="true" mainActiveSkill="1" label="Stockfish Main">
-				<Gem gemId="Metadata/Items/Gems/SkillGemIceStrike" skillId="IceStrikePlayer" nameSpec="Ice Strike" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemSunder" skillId="SunderPlayer" nameSpec="Sunder" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemRageSupportThree" skillId="SupportRagePlayerThree" nameSpec="Rage III" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemImpalingBladeSupportThree" skillId="SupportImpalingBladePlayerThree" nameSpec="Impaling Blade III" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemAddedColdDamageSupport" skillId="SupportAddedColdDamagePlayer" nameSpec="Cold Attunement" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemBrambleslamSupport" skillId="SupportBrambleslamPlayer" nameSpec="Brambleslam" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemEmbitterSupport" skillId="SupportEmbitterPlayer" nameSpec="Embitter" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemDismemberSupportTwo" skillId="SupportDismemberPlayerTwo" nameSpec="Dismember II" level="1" quality="20" enabled="true" count="1"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
 	<Items activeItemSet="1">
 		<Item id="1">
 Rarity: RARE
-Stockfish Quarterstaff
-Quarterstaff
+Stockfish Two Hand Mace
+Massive Greathammer
 Item Level: 82
 Quality: 20
 Implicits: 0
-70% increased Physical Damage
-Adds 18 to 32 Physical Damage
-15% increased Attack Speed
+172% increased Physical Damage
+Adds 44 to 82 Physical Damage
+24% increased Attack Speed
 		</Item>
 		<Item id="2">
-Rarity: RARE
-Stockfish Crown
-Freebooter Cap
-Item Level: 82
-Quality: 20
-Implicits: 0
-+68 to maximum Life
-+25% to Fire Resistance
-+25% to Cold Resistance
-+18 to Strength
+Rarity: UNIQUE
+Chernobog&apos;s Pillar
+Blacksteel Tower Shield
+League: Dawn of the Hunt
+Implicits: 1
+Grants Skill: Raise Shield
+(100-150)% increased Armour
+Gain 1% of damage as Fire damage per 1% Chance to Block
++(30-40)% to Fire Resistance
++(23-29)% to Chaos Resistance
++(150-200) to Stun Threshold
+
 		</Item>
 		<Item id="3">
-Rarity: RARE
-Stockfish Plate
-Slipstrike Vest
-Item Level: 82
-Quality: 20
-Implicits: 0
-+68 to maximum Life
-+32 to Spirit
-+25% to Fire Resistance
-+25% to Lightning Resistance
-59% increased Evasion Rating
+Rarity: UNIQUE
+The Vertex
+Tribal Mask
+Variant: Pre 0.4.0
+Variant: Equipment
+Variant: Skill Gems
+Has no Attribute Requirements
+(100-150)% increased Evasion and Energy Shield
+(20-30)% increased Critical Hit Chance
++(13-17)% to Chaos Resistance
+{variant:2}Equipment has no Attribute Requirements
+{variant:3}Skill Gems have no Attribute Requirements
+{variant:1}Equipment and Skill Gems have 50% reduced Attribute Requirements
+
 		</Item>
 		<Item id="4">
 Rarity: RARE
-Stockfish Grips
-Polished Bracers
+Stockfish Plate
+Abyssal Cuirass
 Item Level: 82
 Quality: 20
 Implicits: 0
-+68 to maximum Life
-+25% to Cold Resistance
-+25% to Lightning Resistance
-+18 to Dexterity
++144 to maximum Life
++62 to Spirit
++42% to Fire Resistance
++42% to Lightning Resistance
+112% increased Armour
++36% to Chaos Resistance
+Regenerate 25 Life per second
 		</Item>
 		<Item id="5">
 Rarity: RARE
-Stockfish Striders
-Drakeskin Boots
+Stockfish Grips
+Massive Mitts
 Item Level: 82
 Quality: 20
 Implicits: 0
-20% increased Movement Speed
-+68 to maximum Life
-+25% to Fire Resistance
-+25% to Cold Resistance
++144 to maximum Life
++42% to Cold Resistance
++42% to Lightning Resistance
++34 to Dexterity
 		</Item>
 		<Item id="6">
+Rarity: RARE
+Stockfish Striders
+Tasalian Greaves
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++144 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
+		</Item>
+		<Item id="7">
 Rarity: RARE
 Stockfish Talisman
 Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 0
-+68 to maximum Life
-+32 to Spirit
-+18 to all Attributes
++144 to maximum Life
++62 to Spirit
++34 to all Attributes
 		</Item>
-		<Item id="7">
+		<Item id="8">
 Rarity: RARE
 Stockfish Band I
 Biostatic Ring
 Item Level: 82
 Quality: 20
 Implicits: 0
-+68 to maximum Life
-+25% to Fire Resistance
-+25% to Lightning Resistance
-+18 to Intelligence
-+15% to Chaos Resistance
++144 to maximum Life
++42% to Fire Resistance
++42% to Lightning Resistance
++34 to Intelligence
++36% to Chaos Resistance
 		</Item>
-		<Item id="8">
+		<Item id="9">
 Rarity: RARE
 Stockfish Band II
 Biostatic Ring
 Item Level: 82
 Quality: 20
 Implicits: 0
-+68 to maximum Life
-+25% to Cold Resistance
-+25% to Lightning Resistance
-+18 to Strength
++144 to maximum Life
++42% to Cold Resistance
++42% to Lightning Resistance
++34 to Strength
++36% to Chaos Resistance
 		</Item>
-		<Item id="9">
+		<Item id="10">
 Rarity: RARE
 Stockfish Cord
 Fine Belt
 Item Level: 82
 Quality: 20
 Implicits: 0
-+68 to maximum Life
-+25% to Fire Resistance
-+25% to Cold Resistance
-+25% to Lightning Resistance
-+15% to Chaos Resistance
++144 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
++42% to Lightning Resistance
++36% to Chaos Resistance
+Regenerate 20 Life per second
 		</Item>
 		<ItemSet id="1">
 			<Slot name="Weapon 1" itemId="1"/>
-			<Slot name="Helmet" itemId="2"/>
-			<Slot name="Body Armour" itemId="3"/>
-			<Slot name="Gloves" itemId="4"/>
-			<Slot name="Boots" itemId="5"/>
-			<Slot name="Amulet" itemId="6"/>
-			<Slot name="Ring 1" itemId="7"/>
-			<Slot name="Ring 2" itemId="8"/>
-			<Slot name="Belt" itemId="9"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Input name="conditionBlockedRecently" boolean="true"/>
+		</ConfigSet>
+	</Config>
 </PathOfBuilding2>

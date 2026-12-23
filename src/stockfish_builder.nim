@@ -10,7 +10,7 @@
 ##   5. best_overall — Melhor geral (score composto normalizado)
 
 import std/[os, json, strutils, strformat, math, random, tables, sets, algorithm, times, deques, parseopt]
-import pob_lua_host, pob_build_xml, poe2_ai_advisor, win32
+import pob_lua_host, pob_build_xml, poe2_ai_advisor, synergy_graph, win32
 
 type
   BuilderConfig = object
@@ -59,6 +59,10 @@ type
     tags: HashSet[string]
     reqStr, reqDex, reqInt: int
     maxLevel: int
+    subSkillCount: int
+    bestSubSkillIdx: int
+    bestSubSkillId: string
+    baseMultiplierLv20: float
     isMinion, isSpell, isAttack, isChannel, isTotem, isTrigger, isPersistent: bool
     weaponTypes: seq[string]
 
@@ -117,10 +121,15 @@ type
     ascName: string
     level: int
     mainSkill: SkillInfo
+    mainActiveSkillIdx: int
     supports: seq[SupportInfo]
     nodes: seq[int]
     items: seq[ItemSpec]
     gearTier: string
+    enableRing3: bool
+    synergyId: string
+    synergyReasonPt: string
+    earnedConfigs: seq[EarnedConfig]
     # Metricas reais medidas no PoB2
     evaluated: bool
     effectiveDps: float
@@ -408,6 +417,10 @@ proc loadCatalog(host: var PobLuaHost): Catalog =
       reqDex: s.getOrDefault("reqDex").getInt(0),
       reqInt: s.getOrDefault("reqInt").getInt(0),
       maxLevel: max(1, s.getOrDefault("maxLevel").getInt(20)),
+      subSkillCount: max(1, s.getOrDefault("subSkillCount").getInt(1)),
+      bestSubSkillIdx: max(1, s.getOrDefault("bestSubSkillIdx").getInt(1)),
+      bestSubSkillId: s.getOrDefault("bestSubSkillId").getStr(""),
+      baseMultiplierLv20: s.getOrDefault("baseMultiplierLv20").getFloat(0.0),
       isMinion: s.getOrDefault("isMinion").getBool(false),
       isSpell: s.getOrDefault("isSpell").getBool(false),
       isAttack: s.getOrDefault("isAttack").getBool(false),
@@ -541,7 +554,8 @@ proc buildConnectedTree(
   maxPoints: int,
   arch: ArchetypeDef,
   profile: string,
-  seed: int64
+  seed: int64,
+  forcedNodeIds: seq[int] = @[]
 ): seq[int] =
   var rng = initRand(seed)
   var alloc = initHashSet[int]()
@@ -552,6 +566,45 @@ proc buildConnectedTree(
 
   var mainCount = 0
   let targetMain = max(12, maxPoints)
+
+  # 0. Conectar nos forcados (Keystones / Notaveis de sinergia) pelo menor caminho BFS
+  var forcedMain: seq[int] = @[]
+  var forcedAsc: seq[int] = @[]
+  for fid in forcedNodeIds:
+    if not cat.nodesById.hasKey(fid): continue
+    if cat.nodesById[fid].ascendancyName.len > 0: forcedAsc.add(fid)
+    else: forcedMain.add(fid)
+  for targetId in forcedMain:
+    if targetId in alloc: continue
+    var parent = initTable[int, int](512)
+    var visited = initHashSet[int]()
+    var q = initDeque[int]()
+    for nid in alloc:
+      visited.incl(nid)
+      q.addLast(nid)
+    var found = false
+    while q.len > 0 and not found:
+      let cur = q.popFirst()
+      for nb in cat.nodesById[cur].linked:
+        if nb in visited or not cat.nodesById.hasKey(nb): continue
+        let nt = cat.nodesById[nb]
+        if nt.ascendancyName.len > 0 or nt.nodeType in ["ClassStart", "AscendClassStart", "Mastery", "OnlyImage"]: continue
+        visited.incl(nb)
+        parent[nb] = cur
+        if nb == targetId:
+          found = true
+          break
+        q.addLast(nb)
+    if found:
+      var path: seq[int] = @[]
+      var t = targetId
+      while t > 0 and t notin alloc:
+        path.add(t)
+        t = parent.getOrDefault(t, -1)
+      for p in path:
+        if p notin alloc:
+          alloc.incl(p)
+          inc mainCount
 
   while mainCount < targetMain:
     # BFS multi-source a partir dos nos ja alocados
@@ -604,11 +657,40 @@ proc buildConnectedTree(
       alloc.incl(p)
       inc mainCount
 
-  # Ascendencia conectada (ate 8 pontos a partir de asc.startNodeId)
+  # Ascendencia conectada (conecta forcedAsc primeiro + ate 8 pontos a partir de asc.startNodeId)
   if asc.startNodeId > 0 and cat.nodesById.hasKey(asc.startNodeId):
     var aAlloc = initHashSet[int]()
     aAlloc.incl(asc.startNodeId)
     var aCount = 0
+    for targetId in forcedAsc:
+      if targetId in aAlloc: continue
+      if cat.nodesById[targetId].ascendancyName != asc.name: continue
+      var parent = initTable[int, int](64)
+      var visited = initHashSet[int]()
+      var q = initDeque[int]()
+      for nid in aAlloc:
+        visited.incl(nid)
+        q.addLast(nid)
+      var found = false
+      while q.len > 0 and not found:
+        let cur = q.popFirst()
+        for nb in cat.nodesById[cur].linked:
+          if nb in visited or not cat.nodesById.hasKey(nb): continue
+          let nt = cat.nodesById[nb]
+          if nt.ascendancyName != asc.name: continue
+          visited.incl(nb)
+          parent[nb] = cur
+          if nb == targetId:
+            found = true
+            break
+          q.addLast(nb)
+      if found:
+        var t = targetId
+        while t > 0 and t notin aAlloc:
+          aAlloc.incl(t)
+          alloc.incl(t)
+          inc aCount
+          t = parent.getOrDefault(t, -1)
     while aCount < 8:
       var bestId = 0
       var bestScore = -1e9
@@ -928,7 +1010,7 @@ proc makeRareItem(slot, itemName, baseName: string, mods: seq[string], costEx: f
     costSource: if gNnue.loaded: "P2NN-v2" else: "fallback"
   )
 
-proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLvl: int): seq[ItemSpec] =
+proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLvl: int, enableRing3 = false, forcedUniques: seq[UniqueInfo] = @[]): seq[ItemSpec] =
   # Escalas realistas por faixa economica
   let (lifeV, resV, chaosV, msV, spV, lvlBonus, physPct, fMin, fMax, attrV, capPrice) =
     case tier
@@ -1120,6 +1202,15 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
   let rCost = min(capPrice, priceRareWithNnue("ring", ringBase, float(defLife), 0, 0, 0, float(resV), 0, float(resV), float(defChaos), 0, 0, 0, 0, 0, float(attrV)))
   result.add(makeRareItem("Ring 1", "Stockfish Band I", ringBase, r1Mods, rCost))
   result.add(makeRareItem("Ring 2", "Stockfish Band II", ringBase, r2Mods, rCost))
+  if enableRing3:
+    var r3Mods = @[
+      "+" & $defLife & " to maximum Life",
+      "+" & $resV & "% to Fire Resistance",
+      "+" & $resV & "% to Cold Resistance",
+      "+" & $attrV & " to all Attributes"
+    ]
+    if defChaos > 0: r3Mods.add("+" & $defChaos & "% to Chaos Resistance")
+    result.add(makeRareItem("Ring 3", "Stockfish Band III", ringBase, r3Mods, rCost))
 
   let beltBase = pickBestBase(cat, "Belt", arch.prefAttr, maxLvl)
   var beltMods = @[
@@ -1132,6 +1223,21 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
   elif tier == "budget": beltMods.add("+15% to Chaos Resistance")
   if profile == "defense": beltMods.add("Regenerate 20 Life per second")
   result.add(makeRareItem("Belt", "Stockfish Cord", beltBase, beltMods, min(capPrice, priceRareWithNnue("belt", beltBase, float(defLife), 0, 0, 0, float(resV), float(resV), float(resV), float(defChaos), 0, 0, 0, 0, 0, 0))))
+
+  # Aplicar uniques forcados de pacote de sinergia atomicamente (substituindo o slot correspondente)
+  if forcedUniques.len > 0:
+    for u in forcedUniques:
+      var placed = false
+      let uPrice = if gNinjaPrices.hasKey(u.name.toLowerAscii()): round(gNinjaPrices[u.name.toLowerAscii()], 1)
+                   elif u.reqLevel >= 65: 45.0 elif u.reqLevel >= 40: 15.0 else: 6.0
+      let uSrc = if gNinjaPrices.hasKey(u.name.toLowerAscii()): "poe.ninja" else: "fallback"
+      for i in 0 ..< result.len:
+        if result[i].slot == u.slot:
+          result[i] = ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uPrice, costSource: uSrc)
+          placed = true
+          break
+      if not placed:
+        result.add(ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uPrice, costSource: uSrc))
 
 proc sumCost(items: seq[ItemSpec]): float =
   for it in items: result += it.costEx
@@ -1162,7 +1268,7 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
   xml.add("\t</Tree>\n")
   xml.add("\t<Skills activeSkillSet=\"1\" defaultGemLevel=\"normalMaximum\" showLegacyGems=\"false\" sortGemsByDPS=\"true\">\n")
   xml.add("\t\t<SkillSet id=\"1\" title=\"Main\">\n")
-  xml.add("\t\t\t<Skill enabled=\"true\" mainActiveSkill=\"1\" label=\"Stockfish Main\">\n")
+  xml.add("\t\t\t<Skill enabled=\"true\" mainActiveSkill=\"" & $max(1, c.mainActiveSkillIdx) & "\" label=\"Stockfish Main\">\n")
   let ml = min(20, c.mainSkill.maxLevel)
   xml.add("\t\t\t\t<Gem gemId=\"" & escXml(c.mainSkill.gemId) & "\" skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
   for sup in c.supports:
@@ -1181,7 +1287,14 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
     xml.add("\t\t\t<Slot name=\"" & escXml(it.slot) & "\" itemId=\"" & $(i + 1) & "\"/>\n")
   xml.add("\t\t</ItemSet>\n")
   xml.add("\t</Items>\n")
-  xml.add("\t<Config activeConfigSet=\"1\"><ConfigSet id=\"1\" title=\"Default\"/></Config>\n")
+  if c.earnedConfigs.len > 0:
+    xml.add("\t<Config activeConfigSet=\"1\">\n\t\t<ConfigSet id=\"1\" title=\"Default\">\n")
+    for ec in c.earnedConfigs:
+      let attr = if ec.kind == "number": "number=\"" & escXml(ec.val) & "\"" else: "boolean=\"" & escXml(ec.val) & "\""
+      xml.add("\t\t\t<Input name=\"" & escXml(ec.name) & "\" " & attr & "/>\n")
+    xml.add("\t\t</ConfigSet>\n\t</Config>\n")
+  else:
+    xml.add("\t<Config activeConfigSet=\"1\"><ConfigSet id=\"1\" title=\"Default\"/></Config>\n")
   xml.add("</PathOfBuilding2>\n")
   xml
 
@@ -1375,14 +1488,27 @@ proc pickChampions(allCands: seq[BuildCandidate], budgetEx: float): array[5, tup
     scoredOv.add((c, sc))
   scoredOv.sort(proc(a, b: tuple[c: BuildCandidate, sc: float]): int = cmp(b.sc, a.sc))
   var bestOverall = if scoredOv.len > 0: scoredOv[0].c else: validList[0]
-  # Evitar redundancia entre best_overall e best_damage se houver all-rounder distinto >= 82% do score
-  if scoredOv.len > 1 and bestOverall.archetype == bestDmg.archetype and bestOverall.mainSkill.name == bestDmg.mainSkill.name:
+  # Evitar redundancia entre best_overall, best_damage e best_budget (priorizando Chaos Res >= 50%)
+  if scoredOv.len > 1:
     let topSc = scoredOv[0].sc
-    for cand in scoredOv:
-      if (cand.c.archetype != bestDmg.archetype or cand.c.mainSkill.name != bestDmg.mainSkill.name) and
-         cand.c.activeSupports.len >= 5 and cand.sc >= topSc * 0.82:
-        bestOverall = cand.c
-        break
+    let dupDmg = bestOverall.archetype == bestDmg.archetype and bestOverall.mainSkill.name == bestDmg.mainSkill.name
+    let dupBud = bestOverall.archetype == bestBud.archetype and bestOverall.mainSkill.name == bestBud.mainSkill.name
+    if dupDmg or dupBud:
+      var picked = false
+      for cand in scoredOv:
+        let isDmg = cand.c.archetype == bestDmg.archetype and cand.c.mainSkill.name == bestDmg.mainSkill.name
+        let isBud = cand.c.archetype == bestBud.archetype and cand.c.mainSkill.name == bestBud.mainSkill.name
+        if (not isDmg) and (not isBud) and cand.c.activeSupports.len >= 5 and cand.c.chaosRes >= 50.0 and cand.sc >= topSc * 0.72:
+          bestOverall = cand.c
+          picked = true
+          break
+      if not picked:
+        for cand in scoredOv:
+          let isDmg = cand.c.archetype == bestDmg.archetype and cand.c.mainSkill.name == bestDmg.mainSkill.name
+          let isBud = cand.c.archetype == bestBud.archetype and cand.c.mainSkill.name == bestBud.mainSkill.name
+          if (not isDmg) and (not isBud) and cand.c.activeSupports.len >= 5 and cand.sc >= topSc * 0.72:
+            bestOverall = cand.c
+            break
 
   [
     ("Melhor Base de Dano", "best_damage", bestDmg),
@@ -1437,8 +1563,9 @@ proc refineCandidate(
   for slotIdx in 0 ..< min(5, cur.supports.len):
     if isSupActiveInPob(cur, cur.supports[slotIdx].name): continue
     var replaced = false
+    var slotTries = 0
     for candSup in fullSupPool:
-      if evals >= maxMut + 12: break
+      if slotTries >= 12 or evals >= 45: break
       var dup = false
       let cFam = supportFamilyBase(candSup)
       for es in cur.supports:
@@ -1449,6 +1576,7 @@ proc refineCandidate(
       trial.supports[slotIdx] = candSup
       evaluateInPob(host, cat, trial, cls, asc)
       inc evals
+      inc slotTries
       result.add(trial)
       if trial.valid and trial.activeSupports.len > cur.activeSupports.len and isSupActiveInPob(trial, candSup.name):
         cur = trial
@@ -1478,6 +1606,49 @@ proc refineCandidate(
         cur = trial
         curSc = tsc
         break
+
+  # 2B. Mutacao atomica multi-peca (pacotes de sinergia de uniques + keystones)
+  let synNodesP2 = (block:
+    var tmp: seq[SynNode] = @[]
+    for _, tn in cat.nodesById:
+      tmp.add(SynNode(id: tn.id, name: tn.name, ascendancyName: tn.ascendancyName, isKeystone: tn.isKeystone, isNotable: tn.isNotable, sd: tn.sd))
+    tmp)
+  let synUniqsP2 = (block:
+    var tmp: seq[SynUnique] = @[]
+    for u in cat.uniques:
+      tmp.add(SynUnique(name: u.name, base: u.base, itemType: u.itemType, slot: u.slot, reqLevel: u.reqLevel, raw: u.raw))
+    tmp)
+  let bundles = discoverAtomicBundles(synNodesP2, synUniqsP2)
+  for bnd in bundles:
+    if evals >= maxMut + 16: break
+    if profileKey == "best_budget": break
+    var trial = cur
+    trial.id = profileKey & "_bnd_" & bnd.name
+    var applied = 0
+    for unm in bnd.uniqueNames:
+      let low = unm.toLowerAscii().strip()
+      for u in cat.uniques:
+        if u.name.toLowerAscii().strip() == low:
+          let (uCost, uSrc) = lookupUniquePrice(u)
+          for i in 0 ..< trial.items.len:
+            if trial.items[i].slot == u.slot:
+              trial.items[i] = ItemSpec(slot: u.slot, name: u.name, base: u.base, isUnique: true, rawText: u.raw, costEx: uCost, costSource: uSrc)
+              inc applied
+              break
+          break
+    if applied > 0:
+      var rawTs: seq[string] = @[]
+      for it in trial.items: rawTs.add(it.rawText)
+      var supNs: seq[string] = @[]
+      for sg in trial.supports: supNs.add(sg.name)
+      trial.earnedConfigs = collectEarnedConfigs(rawTs, supNs, trial.blockChance, trial.earnedConfigs)
+      evaluateInPob(host, cat, trial, cls, asc)
+      inc evals
+      result.add(trial)
+      let tsc = evalScore(trial)
+      if tsc > curSc * 1.01:
+        cur = trial
+        curSc = tsc
 
   # 2. Teste de Uniques reais do PoB2 (com preco poe.ninja / fallback)
   for u in cat.uniques:
@@ -1934,6 +2105,7 @@ Uso:
         ascName: asc.name,
         level: cfg.level,
         mainSkill: skill,
+        mainActiveSkillIdx: max(1, skill.bestSubSkillIdx),
         supports: initSups,
         nodes: nodes,
         items: items,
@@ -1941,6 +2113,94 @@ Uso:
       )
       evaluateInPob(gPobLuaHost, cat, c, cls, asc)
       allCands.add(c)
+
+  # 4b. Fase 1B: Descoberta algoritmica por grafo de sinergias (multi-peca + sub-skills + Ring 3 + Configs)
+  var synNodes: seq[SynNode] = @[]
+  for _, tn in cat.nodesById:
+    synNodes.add(SynNode(id: tn.id, name: tn.name, ascendancyName: tn.ascendancyName,
+                         isKeystone: tn.isKeystone, isNotable: tn.isNotable, sd: tn.sd))
+  var synSkills: seq[SynSkill] = @[]
+  for sk in cat.activeSkills:
+    synSkills.add(SynSkill(name: sk.name, skillId: sk.skillId, isTotem: sk.isTotem,
+                           isAttack: sk.isAttack, isSpell: sk.isSpell, isMinion: sk.isMinion,
+                           subSkillCount: sk.subSkillCount, bestSubSkillIdx: sk.bestSubSkillIdx,
+                           bestSubSkillId: sk.bestSubSkillId, baseMultiplierLv20: sk.baseMultiplierLv20,
+                           weaponTypes: sk.weaponTypes))
+  var synUniques: seq[SynUnique] = @[]
+  for u in cat.uniques:
+    synUniques.add(SynUnique(name: u.name, base: u.base, itemType: u.itemType,
+                             slot: u.slot, reqLevel: u.reqLevel, raw: u.raw))
+
+  let synPkgs = discoverSynergyPackages(synNodes, synSkills, synUniques)
+  let atomicBundles = discoverAtomicBundles(synNodes, synUniques)
+  echo fmt"SYNERGY_OK packages={synPkgs.len} bundles={atomicBundles.len} uniques_total={cat.uniques.len}"
+
+  proc findUniqueByName(cat: Catalog, nm: string): tuple[ok: bool, u: UniqueInfo] =
+    let low = nm.toLowerAscii().strip()
+    for u in cat.uniques:
+      if u.name.toLowerAscii().strip() == low:
+        return (true, u)
+    (false, UniqueInfo())
+
+  for si, pkg in synPkgs:
+    let arch = ArchetypeDef(
+      key: pkg.archetypeKey,
+      className: "",
+      prefAscs: pkg.prefAscs,
+      prefSkills: @[pkg.mainSkillName],
+      weaponType: pkg.weaponType,
+      offhandType: pkg.offhandType,
+      primaryKind: pkg.primaryKind,
+      prefAttr: pkg.prefAttr
+    )
+    let (cok, cls, asc) = findClassAndAsc(cat, arch)
+    if not cok: continue
+    let (sok, skill) = pickMainSkill(cat, arch)
+    if not sok: continue
+    archMap[arch.key] = (arch, cls, asc)
+
+    var forcedUs: seq[UniqueInfo] = @[]
+    for unm in pkg.uniqueNames:
+      let (uok, uu) = findUniqueByName(cat, unm)
+      if uok: forcedUs.add(uu)
+
+    let supsAll = candidateSupports(cat, skill, arch.primaryKind, 20)
+    var initSups: seq[SupportInfo] = @[]
+    for i in 0 ..< min(5, supsAll.len): initSups.add(supsAll[i])
+
+    for pi, prof in ["damage", "defense"]:
+      let nodes = buildConnectedTree(cat, cls, asc, cfg.maxTreePoints, arch, prof, cfg.seed + int64(5000 + si * 20 + pi), pkg.forcedNodeIds)
+      var items = buildGearSet(cat, arch, "endgame", prof, cfg.level, pkg.enableRing3, forcedUs)
+      var rawTexts: seq[string] = @[]
+      for it in items: rawTexts.add(it.rawText)
+      var supNamesInit: seq[string] = @[]
+      for sg in initSups: supNamesInit.add(sg.name)
+      let baseBlk = if arch.offhandType in ["Shield", "Buckler"]: 26.0 else: 0.0
+      let cfgs = collectEarnedConfigs(rawTexts, supNamesInit, baseBlk, pkg.earnedConfigs)
+      var c = BuildCandidate(
+        id: pkg.id & "_" & prof,
+        archetype: arch.key,
+        profile: prof,
+        classId: cls.id,
+        className: cls.name,
+        ascId: asc.id,
+        ascName: asc.name,
+        level: cfg.level,
+        mainSkill: skill,
+        mainActiveSkillIdx: max(1, pkg.mainActiveSkillIdx),
+        supports: initSups,
+        nodes: nodes,
+        items: items,
+        gearTier: "endgame",
+        enableRing3: pkg.enableRing3,
+        synergyId: pkg.id,
+        synergyReasonPt: pkg.reasonPt,
+        earnedConfigs: cfgs
+      )
+      evaluateInPob(gPobLuaHost, cat, c, cls, asc)
+      echo fmt"SYN {pkg.id}_{prof} | {cls.name}/{asc.name} ({skill.name}#{c.mainActiveSkillIdx}) valid={c.valid} DPS={c.effectiveDps:.0f} EHP={c.totalEhp:.0f} MHP={c.maxHitPhys:.0f} Block={c.blockChance:.0f}% Res={c.fireRes:.0f}/{c.coldRes:.0f}/{c.lightRes:.0f}/{c.chaosRes:.0f} Sup={c.activeSupports.len}/{c.supports.len} Ring3={c.enableRing3}"
+      allCands.add(c)
+
   let tP1 = epochTime() - tP1_0
 
   # 5. Fase 2: Refinamento guiado pelo PoB2 real para cada campeao
@@ -2016,7 +2276,13 @@ Uso:
                 "` · Suportes `" & $b.baselineActiveSupports & " → " & $c.activeSupports.len &
                 "` · Custo `" & fmt"{b.baselineCostEx:.1f}" & " → " & fmt"{c.totalCostEx:.1f}" & " Ex`.\n"
 
-    let explPt = explainChampionPt(ch.label, ch.key, c, archDef, topNotables, recAnoint, recAugs) & cmpNote
+    let synLine = if c.synergyId.len > 0:
+                    "- **Descoberta do Grafo de Sinergias (`" & c.synergyId & "`):** " & c.synergyReasonPt & "\n"
+                  else: ""
+    let cfgLine = if c.earnedConfigs.len > 0:
+                    "- **Configs condicionais merecidas (PoB2):** `" & earnedConfigsToJsonStr(c.earnedConfigs) & "`.\n"
+                  else: ""
+    let explPt = explainChampionPt(ch.label, ch.key, c, archDef, topNotables, recAnoint, recAugs) & cmpNote & synLine & cfgLine
     explMd.add(explPt & "\n---\n\n")
 
     var itemArr = newJArray()
@@ -2042,6 +2308,11 @@ Uso:
       "ascendClassName": meta{"ascendClassName"}.getStr(c.ascName),
       "level": c.level,
       "mainSkill": c.mainSkill.name,
+      "mainActiveSkillIdx": max(1, c.mainActiveSkillIdx),
+      "enableRing3": c.enableRing3,
+      "synergyId": c.synergyId,
+      "synergyReasonPt": c.synergyReasonPt,
+      "earnedConfigs": earnedConfigsToJsonStr(c.earnedConfigs),
       "supports": supNames,
       "activeSupportsPoB": actSupNames,
       "treePoints": c.nodes.len,
@@ -2113,6 +2384,7 @@ Uso:
     "offline": cfg.offline,
     "studyLoaded": gStudy.loaded,
     "studiedBuildsCount": gStudy.studiedCount,
+    "synergyPackagesDiscovered": synPkgs.len,
     "ninjaLoaded": gNinjaLoaded,
     "ninjaEntries": gNinjaPrices.len,
     "ninjaNote": gNinjaErr,
