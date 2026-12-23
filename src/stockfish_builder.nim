@@ -109,12 +109,15 @@ type
     exclusiveMods: int
     coinMods: int
     incursionLimbMods: int
+    bloodmarkedMods: int
+    otherMods: int
     essencesCount: int
     emotionsCount: int
     bossesCount: int
     mapModsCount: int
     uniqueJewelsCount: int
     uniqueFlasksCharmsCount: int
+    uniqueSkippedCount: int
 
   Catalog = object
     treeVersion: string
@@ -265,10 +268,23 @@ type
     learnedSupCount: int
     deadSupCount: int
 
+  NinjaUniqueSpec = object
+    name: string
+    baseType: string
+    category: string
+    reqLevel: int
+    implicits: seq[string]
+    explicits: seq[string]
+    grantedSkills: seq[string]
+    costEx: float
+    corrupted: bool
+    runemastered: bool
+
 var
   gNnue: AdvisorNnue
   gNinjaPrices: Table[string, float]
   gNinjaUniqueEntries = 0
+  gNinjaUniqueSpecs: seq[NinjaUniqueSpec]
   gExPerDivine = 100.0
   gNinjaLoaded = false
   gNinjaErr = ""
@@ -351,6 +367,7 @@ proc loadStudyPriors(path: string): StudyPriors =
 proc fetchNinjaPrices(league: string, offline: bool): string =
   gNinjaPrices = initTable[string, float]()
   gNinjaUniqueEntries = 0
+  gNinjaUniqueSpecs = @[]
   if offline:
     gNinjaErr = "offline mode"
     return "offline"
@@ -409,6 +426,7 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
   # 5 endpoints plurais oficiais de Uniques no poe.ninja PoE2 (0 chamadas GGG)
   let uniqueTypes = ["UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueJewels"]
   var uniBest = initTable[string, tuple[cost: float, corrupted: bool, runemastered: bool]]()
+  var uniSpecIdx = initTable[string, int]()
   for ut in uniqueTypes:
     let path = "/poe2/api/economy/stash/current/item/overview?league=" & encodeCompUrl(activeLeague) & "&type=" & ut
     try:
@@ -428,7 +446,53 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
             let valEx = val * mult
             inc gNinjaUniqueEntries
             anyOk = true
-            for k in [nm.toLowerAscii(), (nm & ", " & bt).toLowerAscii()]:
+            let nmLow = nm.toLowerAscii()
+            var takeSpec = false
+            if not uniSpecIdx.hasKey(nmLow):
+              takeSpec = true
+            else:
+              let prevS = gNinjaUniqueSpecs[uniSpecIdx[nmLow]]
+              takeSpec =
+                (not isRm and prevS.runemastered) or
+                (isRm == prevS.runemastered and not isCorr and prevS.corrupted) or
+                (isRm == prevS.runemastered and isCorr == prevS.corrupted and valEx < prevS.costEx)
+            if takeSpec:
+              var imps: seq[string] = @[]
+              var exps: seq[string] = @[]
+              var grs: seq[string] = @[]
+              let impArr = ln.getOrDefault("implicitModifiers")
+              if impArr != nil and impArr.kind == JArray:
+                for m in impArr:
+                  let t = m.getOrDefault("text").getStr("").strip()
+                  if t.len > 0: imps.add(t)
+              let expArr = ln.getOrDefault("explicitModifiers")
+              if expArr != nil and expArr.kind == JArray:
+                for m in expArr:
+                  let t = m.getOrDefault("text").getStr("").strip()
+                  if t.len > 0: exps.add(t)
+              let grArr = ln.getOrDefault("grantedSkillModifiers")
+              if grArr != nil and grArr.kind == JArray:
+                for m in grArr:
+                  let t = m.getOrDefault("text").getStr("").strip()
+                  if t.len > 0: grs.add(t)
+              let spec = NinjaUniqueSpec(
+                name: nm,
+                baseType: bt,
+                category: ln.getOrDefault("category").getStr(ut),
+                reqLevel: ln.getOrDefault("levelRequired").getInt(1),
+                implicits: imps,
+                explicits: exps,
+                grantedSkills: grs,
+                costEx: valEx,
+                corrupted: isCorr,
+                runemastered: isRm
+              )
+              if uniSpecIdx.hasKey(nmLow):
+                gNinjaUniqueSpecs[uniSpecIdx[nmLow]] = spec
+              else:
+                uniSpecIdx[nmLow] = gNinjaUniqueSpecs.len
+                gNinjaUniqueSpecs.add(spec)
+            for k in [nmLow, (nm & ", " & bt).toLowerAscii()]:
               if k.len == 0: continue
               if not uniBest.hasKey(k):
                 uniBest[k] = (valEx, isCorr, isRm)
@@ -591,12 +655,15 @@ proc loadCatalog(host: var PobLuaHost): Catalog =
       exclusiveMods: fs.getOrDefault("exclusiveMods").getInt(0),
       coinMods: fs.getOrDefault("coinMods").getInt(0),
       incursionLimbMods: fs.getOrDefault("incursionLimbMods").getInt(0),
+      bloodmarkedMods: fs.getOrDefault("bloodmarkedMods").getInt(0),
+      otherMods: fs.getOrDefault("otherMods").getInt(0),
       essencesCount: fs.getOrDefault("essencesCount").getInt(0),
       emotionsCount: fs.getOrDefault("emotionsCount").getInt(0),
       bossesCount: fs.getOrDefault("bossesCount").getInt(0),
       mapModsCount: fs.getOrDefault("mapModsCount").getInt(0),
       uniqueJewelsCount: fs.getOrDefault("uniqueJewelsCount").getInt(0),
-      uniqueFlasksCharmsCount: fs.getOrDefault("uniqueFlasksCharmsCount").getInt(0)
+      uniqueFlasksCharmsCount: fs.getOrDefault("uniqueFlasksCharmsCount").getInt(0),
+      uniqueSkippedCount: fs.getOrDefault("uniqueSkippedCount").getInt(0)
     )
   result.itemModTopTiers = j.getOrDefault("itemModTopTiers")
   result.jewelModTopTiers = j.getOrDefault("jewelModTopTiers")
@@ -1689,14 +1756,17 @@ proc slotForItemType(itemType: string): string =
   of "Helmet": "Helmet"
   of "Body Armour": "Body Armour"
   of "Gloves": "Gloves"
-  of "Boots": "Boots"
+  of "Boots", "Socketless Boots": "Boots"
   of "Amulet": "Amulet"
   of "Ring": "Ring 1"
   of "Belt": "Belt"
   of "Shield", "Focus", "Buckler", "Quiver": "Weapon 2"
-  of "Sceptre", "Wand", "Staff", "Bow", "Crossbow", "Quarterstaff",
+  of "Sceptre", "Wand", "Staff", "Talisman", "Bow", "Crossbow", "Quarterstaff",
      "Two Hand Mace", "One Hand Mace", "Spear", "Two Hand Sword", "One Hand Sword",
-     "Two Hand Axe", "One Hand Axe", "Dagger", "Claw", "Flail": "Weapon 1"
+     "Two Hand Axe", "One Hand Axe", "Dagger", "Claw", "Flail", "Trap Tool": "Weapon 1"
+  of "Jewel": "Jewel"
+  of "Flask": "Flask 1"
+  of "Charm": "Charm 1"
   else: ""
 
 proc mergeCorpusUniques(cat: var Catalog, corpusDir: string): int =
@@ -1748,6 +1818,173 @@ proc mergeCorpusUniques(cat: var Catalog, corpusDir: string): int =
           raw: raw
         ))
         inc result
+
+proc inferItemTypeFromNinjaCategory(catStr, baseType: string): string =
+  let c = catStr.toLowerAscii()
+  let b = baseType.toLowerAscii()
+  if "two hand sword" in c: "Two Hand Sword"
+  elif "one hand sword" in c or "sword" in c: "One Hand Sword"
+  elif "two hand axe" in c: "Two Hand Axe"
+  elif "one hand axe" in c or "axe" in c: "One Hand Axe"
+  elif "two hand mace" in c: "Two Hand Mace"
+  elif "one hand mace" in c or "mace" in c: "One Hand Mace"
+  elif "dagger" in c: "Dagger"
+  elif "claw" in c: "Claw"
+  elif "flail" in c: "Flail"
+  elif "spear" in c: "Spear"
+  elif "quarterstaff" in c: "Quarterstaff"
+  elif "staff" in c: "Staff"
+  elif "wand" in c: "Wand"
+  elif "sceptre" in c: "Sceptre"
+  elif "talisman" in c: "Talisman"
+  elif "crossbow" in c: "Crossbow"
+  elif "bow" in c: "Bow"
+  elif "shield" in c: "Shield"
+  elif "buckler" in c: "Buckler"
+  elif "focus" in c: "Focus"
+  elif "quiver" in c: "Quiver"
+  elif "helmet" in c: "Helmet"
+  elif "body armour" in c: "Body Armour"
+  elif "gloves" in c: "Gloves"
+  elif "boots" in c: "Boots"
+  elif "amulet" in c: "Amulet"
+  elif "ring" in c: "Ring"
+  elif "belt" in c: "Belt"
+  elif "charm" in c or "charm" in b: "Charm"
+  elif "flask" in c or "flask" in b: "Flask"
+  elif "jewel" in c or "jewel" in b: "Jewel"
+  else: ""
+
+proc buildNinjaUniqueRaw(spec: NinjaUniqueSpec, resolvedBase: string): string =
+  var lines = @[
+    "Rarity: UNIQUE",
+    spec.name,
+    resolvedBase,
+    "Unique ID: ninja-" & spec.name.toLowerAscii().replace(" ", "-").replace("'", ""),
+    "Item Level: " & $max(65, spec.reqLevel),
+    "Implicits: " & $spec.implicits.len
+  ]
+  for imp in spec.implicits:
+    let cl = cleanNinjaModText(imp)
+    if cl.len > 0: lines.add(cl)
+  for gr in spec.grantedSkills:
+    let cl = cleanNinjaModText(gr)
+    if cl.len > 0: lines.add("Grants Skill: " & cl)
+  for ex in spec.explicits:
+    let cl = cleanNinjaModText(ex)
+    if cl.len > 0: lines.add(cl)
+  lines.join("\n")
+
+proc mergeNinjaUniques*(cat: var Catalog, repoRoot: string, offline: bool): tuple[distinctNinja, covered, merged: int] =
+  var baseToType = initTable[string, string]()
+  var canonicalByType = initTable[string, string]()
+  for b in cat.bases:
+    let bl = b.name.toLowerAscii().strip()
+    if bl.len > 0 and not baseToType.hasKey(bl):
+      baseToType[bl] = b.itemType
+    if b.itemType.len > 0 and not canonicalByType.hasKey(b.itemType):
+      canonicalByType[b.itemType] = b.name
+
+  var existing = initHashSet[string]()
+  for u in cat.uniques:
+    existing.incl(u.name.split(',')[0].strip().toLowerAscii())
+
+  let overlayPath = repoRoot / "data" / "ninja_uniques_overlay.json"
+  var specs = gNinjaUniqueSpecs
+  if offline and specs.len == 0 and fileExists(overlayPath):
+    try:
+      let j = parseJson(readFile(overlayPath))
+      let arr = j.getOrDefault("missingMerged")
+      if arr != nil and arr.kind == JArray:
+        for el in arr:
+          var s = NinjaUniqueSpec(
+            name: el.getOrDefault("name").getStr(""),
+            baseType: el.getOrDefault("baseType").getStr(""),
+            category: el.getOrDefault("category").getStr(""),
+            reqLevel: el.getOrDefault("reqLevel").getInt(1),
+            costEx: el.getOrDefault("costEx").getFloat(0.0)
+          )
+          for x in el.getOrDefault("implicits"): s.implicits.add(x.getStr(""))
+          for x in el.getOrDefault("explicits"): s.explicits.add(x.getStr(""))
+          for x in el.getOrDefault("grantedSkills"): s.grantedSkills.add(x.getStr(""))
+          if s.name.len > 0: specs.add(s)
+      result.distinctNinja = j.getOrDefault("distinctCount").getInt(specs.len)
+    except CatchableError:
+      discard
+  else:
+    result.distinctNinja = specs.len
+
+  var missingArr = newJArray()
+  for spec in specs:
+    let key = spec.name.strip().toLowerAscii()
+    if key.len == 0: continue
+    if key in existing:
+      inc result.covered
+      continue
+    var resolvedBase = spec.baseType.strip()
+    var itemType = baseToType.getOrDefault(resolvedBase.toLowerAscii(), "")
+    if itemType.len == 0 and resolvedBase.toLowerAscii().startsWith("runemastered "):
+      let stripped = resolvedBase[13 .. ^1].strip()
+      let stType = baseToType.getOrDefault(stripped.toLowerAscii(), "")
+      if stType.len > 0:
+        resolvedBase = stripped
+        itemType = stType
+    if itemType.len == 0:
+      itemType = inferItemTypeFromNinjaCategory(spec.category, resolvedBase)
+      if itemType.len > 0 and canonicalByType.hasKey(itemType):
+        resolvedBase = canonicalByType[itemType]
+    var slot = slotForItemType(itemType)
+    if slot == "Flask 1" and "mana" in resolvedBase.toLowerAscii():
+      slot = "Flask 2"
+    if slot.len == 0: continue
+    let raw = buildNinjaUniqueRaw(spec, resolvedBase)
+    let ui = UniqueInfo(
+      name: spec.name & ", " & resolvedBase,
+      base: resolvedBase,
+      itemType: itemType,
+      slot: slot,
+      reqLevel: max(1, spec.reqLevel),
+      raw: raw
+    )
+    cat.uniques.add(ui)
+    existing.incl(key)
+    if ui.slot == "Jewel":
+      cat.uniqueJewels.add(ui)
+    elif ui.slot.startsWith("Flask") or ui.slot.startsWith("Charm"):
+      cat.uniqueFlasksCharms.add(ui)
+    inc result.merged
+    inc result.covered
+    if not offline:
+      var impsJ = newJArray()
+      for x in spec.implicits: impsJ.add(%x)
+      var expsJ = newJArray()
+      for x in spec.explicits: expsJ.add(%x)
+      var grsJ = newJArray()
+      for x in spec.grantedSkills: grsJ.add(%x)
+      missingArr.add(%*{
+        "name": spec.name,
+        "baseType": spec.baseType,
+        "category": spec.category,
+        "reqLevel": spec.reqLevel,
+        "costEx": round(spec.costEx, 2),
+        "implicits": impsJ,
+        "explicits": expsJ,
+        "grantedSkills": grsJ
+      })
+
+  if not offline and gNinjaUniqueSpecs.len > 0:
+    try:
+      createDir(repoRoot / "data")
+      writeFile(overlayPath, pretty(%*{
+        "distinctCount": result.distinctNinja,
+        "coveredCount": result.covered,
+        "mergedCount": result.merged,
+        "missingMerged": missingArr
+      }))
+    except CatchableError:
+      discard
+  elif offline and result.distinctNinja == 0:
+    result.distinctNinja = specs.len
 
 # ==============================================================================
 # Geracao de XML PoB2 + Avaliacao Headless Real
@@ -2815,13 +3052,14 @@ Uso:
   let tCat0 = epochTime()
   var cat = loadCatalog(gPobLuaHost)
   let corpusUniquesMerged = mergeCorpusUniques(cat, cfg.repoRoot / "corpus")
+  let ninjaCov = mergeNinjaUniques(cat, cfg.repoRoot, cfg.offline)
   let anoints = loadAnointDb(cfg.repoRoot)
   let augs = loadAugmentsDb(cfg.repoRoot)
   if cfg.exportDbPath.len > 0:
     exportFullGameDb(cat, anoints, augs, cfg.repoRoot, cfg.exportDbPath)
   let tCat = epochTime() - tCat0
   let dbBytes = if cfg.exportDbPath.len > 0 and fileExists(cfg.exportDbPath): getFileSize(cfg.exportDbPath) else: 0'i64
-  echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} uJewels={cat.uniqueJewels.len} uFlasks={cat.uniqueFlasksCharms.len} modsTotal={cat.fullStats.itemModsTotal} modGroups={cat.fullStats.itemModGroups} essences={cat.fullStats.essencesCount} emotions={cat.fullStats.emotionsCount} bosses={cat.fullStats.bossesCount} corpus_uniques_merged={corpusUniquesMerged} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
+  echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} uJewels={cat.uniqueJewels.len} uFlasks={cat.uniqueFlasksCharms.len} modsTotal={cat.fullStats.itemModsTotal} bloodmarked={cat.fullStats.bloodmarkedMods} otherMods={cat.fullStats.otherMods} modGroups={cat.fullStats.itemModGroups} essences={cat.fullStats.essencesCount} emotions={cat.fullStats.emotionsCount} bosses={cat.fullStats.bossesCount} corpus_uniques_merged={corpusUniquesMerged} ninja_distinct={ninjaCov.distinctNinja} ninja_covered={ninjaCov.covered} ninja_uniques_merged={ninjaCov.merged} u_skipped={cat.fullStats.uniqueSkippedCount} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
   echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ninja_unique_entries={gNinjaUniqueEntries} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} ggg_egress=0"
 
   # 4. Fase 1: Torneio de arquétipos x perfis
@@ -3100,7 +3338,7 @@ Uso:
   let finals = pickChampions(allCands, cfg.budgetEx)
   var champsJson = newJArray()
   var explMd = "# Explicação Técnica das 6 Builds Campeãs — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v6 (Nim puro + PoB2 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, `" & $cat.fullStats.itemModsTotal & "` mods em 10 tabelas, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
+  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v6.1 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "`, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
 
   for ch in finals:
     var c = ch.c
@@ -3312,7 +3550,7 @@ Uso:
     explMd.add(explPt & "\n---\n\n")
     if ch.key == "immortal_dps":
       var imMd = "# Build Invulnerável + Dano Máximo — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v6** lendo o catálogo completo do PoB2 `1.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, `" & $cat.fullStats.itemModsTotal & "` mods em 10 tabelas).\n\n")
+      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v6.1** lendo o catálogo completo do PoB2 `v0.27.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "`, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias).\n\n")
       imMd.add(explPt & "\n")
       imMd.add("### Equipamentos (`poe.ninja` ao vivo para únicos/óleos + `P2NN-v2` para raros)\n\n")
       imMd.add("| Slot | Item | Base | Origem | Custo (Ex) |\n| :--- | :--- | :--- | :---: | ---: |\n")
@@ -3465,6 +3703,9 @@ Uso:
     "ninjaLoaded": gNinjaLoaded,
     "ninjaEntries": gNinjaPrices.len,
     "ninjaUniqueEntries": gNinjaUniqueEntries,
+    "ninjaDistinctUniques": ninjaCov.distinctNinja,
+    "ninjaCoveredUniques": ninjaCov.covered,
+    "ninjaUniquesMerged": ninjaCov.merged,
     "corpusUniquesMerged": corpusUniquesMerged,
     "exPerDivine": round(gExPerDivine, 2),
     "deepMode": cfg.deep,
@@ -3480,6 +3721,7 @@ Uso:
       "uniques": cat.uniques.len,
       "uniqueJewels": cat.uniqueJewels.len,
       "uniqueFlasksCharms": cat.uniqueFlasksCharms.len,
+      "uniqueSkippedCount": cat.fullStats.uniqueSkippedCount,
       "itemModsTotal": cat.fullStats.itemModsTotal,
       "itemMods": cat.fullStats.itemMods,
       "itemModGroups": cat.fullStats.itemModGroups,
@@ -3490,6 +3732,10 @@ Uso:
       "corruptionMods": cat.fullStats.corruptionMods,
       "desecratedMods": cat.fullStats.desecratedMods,
       "exclusiveMods": cat.fullStats.exclusiveMods,
+      "coinMods": cat.fullStats.coinMods,
+      "incursionLimbMods": cat.fullStats.incursionLimbMods,
+      "bloodmarkedMods": cat.fullStats.bloodmarkedMods,
+      "otherMods": cat.fullStats.otherMods,
       "essencesCount": cat.fullStats.essencesCount,
       "emotionsCount": cat.fullStats.emotionsCount,
       "bossesCount": cat.fullStats.bossesCount,

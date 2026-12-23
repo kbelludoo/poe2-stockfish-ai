@@ -112,18 +112,18 @@ Implicits: 0
 Rarity: UNIQUE
 Legionstride
 Rough Greaves
-Item Level: 82
-Quality: 20
-Implicits: 0
-Your speed is unaffected by Slows while Sprinting
-5% increased Movement Speed
-8% increased Movement Speed while Sprinting
-+60 to Armour
-+60 to Stun Threshold
-+10% to Block chance
--10 Physical damage taken from Projectile Attacks
-100% increased Block chance while Sprinting
-20% increased Movement Speed while Sprinting
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+{version:2,3}{tags:defences,armour}+(50-70) to Armour
+{version:1}{tags:defences,armour}(50-80)% increased Armour
+{version:1}+(30-50) to Stun Threshold
+{version:2,3}+(50-70) to Stun Threshold
+{tags:block}+10% to Block chance
+{tags:physical,attack}-10 Physical damage taken from Projectile Attacks
+{version:3}100% increased Block chance while Sprinting
+{version:3}{tags:speed}20% increased Movement Speed while Sprinting
+
 		</Item>
 		<Item id="7">
 Rarity: RARE

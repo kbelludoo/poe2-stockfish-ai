@@ -2,17 +2,17 @@
   "p2nn_version": 2,
   "engine": "nim-pure-cpu",
   "device_used": "cpu",
-  "elapsed_s": 6.129,
-  "item_elapsed_s": 3.257,
-  "intent_elapsed_s": 1.256,
-  "price_elapsed_s": 5.964,
+  "elapsed_s": 6.24,
+  "item_elapsed_s": 3.452,
+  "intent_elapsed_s": 1.257,
+  "price_elapsed_s": 6.058,
   "item_samples": 14000,
   "item_val_acc_pct": 95.05,
   "item_val_mae": 8.11,
   "price_val_acc_pct": 86.29,
   "price_val_mae_log": 0.841,
   "intent_samples": 906,
-  "intent_val_acc_pct": 94.85,
+  "intent_val_acc_pct": 95.59,
   "intent_distribution": {
     "prioridade_build": 128,
     "avaliar_item": 131,
@@ -25,5 +25,5 @@
   },
   "nnue_bytes": 281096,
   "kb_entries": 1140,
-  "kb_bytes": 413278
+  "kb_bytes": 414080
 }

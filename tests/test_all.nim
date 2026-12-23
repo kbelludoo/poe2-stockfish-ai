@@ -1,6 +1,6 @@
 ## Standalone verification suite for poe2-stockfish-ai (zero deps, zero Python, 0% GPU).
 import std/[unittest, os, osproc, json, strutils]
-import ../src/[poe2_ai_advisor, pob_build_xml, synergy_graph, pob_lua_host]
+import ../src/[poe2_ai_advisor, pob_build_xml, synergy_graph, pob_lua_host, endgame_loadout]
 
 suite "poe2-stockfish-ai Standalone Suite":
   test "parses PoB2 XML metadata, skills, tree and round-trips .pob.txt export code":
@@ -125,7 +125,13 @@ suite "poe2-stockfish-ai Standalone Suite":
     check cc["uniqueJewels"].getInt(0) >= 4
     check cc["uniqueFlasksCharms"].getInt(0) >= 8
     check cc["bases"].getInt(0) > 1400
-    check cc["uniques"].getInt(0) > 410
+    check cc["uniques"].getInt(0) >= 490
+    check cc["uniqueSkippedCount"].getInt(99) == 0
+    let modsSum = cc["itemMods"].getInt(0) + cc["jewelMods"].getInt(0) + cc["flaskMods"].getInt(0) +
+                  cc["charmMods"].getInt(0) + cc["runeMods"].getInt(0) + cc["corruptionMods"].getInt(0) +
+                  cc["desecratedMods"].getInt(0) + cc["exclusiveMods"].getInt(0) + cc["coinMods"].getInt(0) +
+                  cc["incursionLimbMods"].getInt(0) + cc["bloodmarkedMods"].getInt(0) + cc["otherMods"].getInt(0)
+    check modsSum == cc["itemModsTotal"].getInt(-1)
     check rep["champions"].len == 6
     for ch in rep["champions"]:
       check ch["valid"].getBool(false)
@@ -251,3 +257,14 @@ suite "poe2-stockfish-ai Standalone Suite":
     let dpsRa = parseJson(rRa.rawJson)["effectiveDps"].getFloat(0.0)
     check dpsNo > 0.0
     check dpsRa > dpsNo * 1.15
+
+  test "covers 100% of live poe.ninja uniques and normalizes mod markup cleanly":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let rep = parseJson(readFile(repoRoot / "builds" / "champions_report.json"))
+    let nd = rep["ninjaDistinctUniques"].getInt(0)
+    let nc = rep["ninjaCoveredUniques"].getInt(-1)
+    check nd >= 450
+    check nc == nd
+    check cleanNinjaModText("(10-20)% increased [ParriedDebuff|Parried Debuff] [BuffMagnitude|Magnitude]") == "15% increased Parried Debuff Magnitude"
+    check cleanNinjaModText("+(10-14.98)% to [Critical|Critical Hit] Chance") == "+12.49% to Critical Hit Chance"
+    check cleanNinjaModText("Adds (73-156) to (271-367) [Chaos] damage") == "Adds 115 to 319 Chaos damage"

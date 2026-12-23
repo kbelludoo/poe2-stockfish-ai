@@ -6,7 +6,7 @@
 ##   - Applied Anoint (Allocates <Notable>) on Amulet + applied {rune} lines
 ##   - Real Flasks & Charms (Ultimate Life/Mana + Thawing/Staunching/Amethyst)
 
-import std/[strutils]
+import std/[strutils, math]
 
 type
   LoadoutSkillRef* = object
@@ -476,3 +476,54 @@ proc buildFlasksAndCharms*(tier: string, gearMode = ""): seq[LoadoutItem] =
         rawText: "Rarity: MAGIC\nAmethyst Charm\nAmethyst Charm\nImplicits: 0\nUsed when you take Chaos Damage\n+25% to Chaos Resistance",
         costEx: 1.0
       ))
+
+proc cleanNinjaModText*(raw: string): string =
+  ## Converte markup PoE 2 do poe.ninja (`[Key|Display Text]`, `[Tag]`) e resolve
+  ## intervalos numéricos `(a-b)` para o ponto médio (preservando decimais quando houver `.`).
+  var noMarkup = newStringOfCap(raw.len)
+  var i = 0
+  while i < raw.len:
+    if raw[i] == '[':
+      let closeIdx = raw.find(']', i + 1)
+      if closeIdx > i:
+        let inner = raw[i + 1 ..< closeIdx]
+        let pipeIdx = inner.find('|')
+        if pipeIdx >= 0:
+          noMarkup.add(inner[pipeIdx + 1 .. ^1])
+        else:
+          noMarkup.add(inner)
+        i = closeIdx + 1
+        continue
+    noMarkup.add(raw[i])
+    inc i
+
+  var resolved = newStringOfCap(noMarkup.len)
+  i = 0
+  while i < noMarkup.len:
+    if noMarkup[i] == '(':
+      let closeIdx = noMarkup.find(')', i + 1)
+      if closeIdx > i:
+        let inner = noMarkup[i + 1 ..< closeIdx].strip()
+        let dashIdx = inner.find('-')
+        if dashIdx > 0 and dashIdx < inner.len - 1:
+          let aStr = inner[0 ..< dashIdx].strip()
+          let bStr = inner[dashIdx + 1 .. ^1].strip()
+          try:
+            let aVal = parseFloat(aStr)
+            let bVal = parseFloat(bStr)
+            let mid = (aVal + bVal) * 0.5
+            if '.' in aStr or '.' in bStr:
+              let r1 = round(mid, 2)
+              var s = $r1
+              while s.endsWith("0") and '.' in s: s.setLen(s.len - 1)
+              if s.endsWith("."): s.setLen(s.len - 1)
+              resolved.add(s)
+            else:
+              resolved.add($int(round(mid)))
+            i = closeIdx + 1
+            continue
+          except ValueError:
+            discard
+    resolved.add(noMarkup[i])
+    inc i
+  resolved.strip()

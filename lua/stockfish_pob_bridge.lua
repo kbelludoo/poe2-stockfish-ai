@@ -408,10 +408,12 @@ local function dump_catalog()
 		["Two Hand Sword"] = "Weapon 1", ["One Hand Sword"] = "Weapon 1",
 		["Two Hand Axe"] = "Weapon 1", ["One Hand Axe"] = "Weapon 1",
 		["Dagger"] = "Weapon 1", ["Claw"] = "Weapon 1", ["Flail"] = "Weapon 1",
+		["Trap Tool"] = "Weapon 1", ["Socketless Boots"] = "Boots",
 		["Jewel"] = "Jewel", ["Flask"] = "Flask 1", ["Charm"] = "Charm 1",
 	}
 	local uni_cats = 0
 	local uni_raw_count = 0
+	local uni_skipped = 0
 	local uni_jewels_count = 0
 	local uni_flasks_charms_count = 0
 	if type(data and data.uniques) == "table" then
@@ -446,6 +448,16 @@ local function dump_catalog()
 										raw = full_raw,
 									}
 								end
+							else
+								uni_skipped = uni_skipped + 1
+								if uni_skipped <= 10 then
+									io.stderr:write("UNI_SKIP type=" .. tostring(it.type) .. " name=" .. tostring(it.name) .. "\n")
+								end
+							end
+						else
+							uni_skipped = uni_skipped + 1
+							if uni_skipped <= 10 then
+								io.stderr:write("UNI_SKIP parse_fail raw_head=" .. tostring(raw:match("^[^\r\n]+")) .. "\n")
 							end
 						end
 					end
@@ -517,9 +529,21 @@ local function dump_catalog()
 	local excl_mods_count = count_tbl(im.Exclusive)
 	local coin_mods_count = count_tbl(im["Prospero's Coin"])
 	local limb_mods_count = count_tbl(im.IncursionLimb)
+	local bloodmarked_mods_count = count_tbl(im.Bloodmarked)
+	local known_mod_keys = {
+		["Item"] = true, ["Jewel"] = true, ["Flask"] = true, ["Charm"] = true,
+		["Runes"] = true, ["Corruption"] = true, ["Desecrated"] = true, ["Exclusive"] = true,
+		["Prospero's Coin"] = true, ["IncursionLimb"] = true, ["Bloodmarked"] = true,
+	}
+	local other_mods_count = 0
+	for k, v in pairs(im) do
+		if not known_mod_keys[k] and type(v) == "table" then
+			other_mods_count = other_mods_count + count_tbl(v)
+		end
+	end
 	local mods_total = item_mods_count + jewel_mods_count + flask_mods_count + charm_mods_count +
 	                   rune_mods_count + corr_mods_count + desc_mods_count + excl_mods_count +
-	                   coin_mods_count + limb_mods_count
+	                   coin_mods_count + limb_mods_count + bloodmarked_mods_count + other_mods_count
 	local item_top_tiers, item_mod_groups = extract_top_mod_groups(im.Item, 600)
 	local jewel_top_tiers, jewel_mod_groups = extract_top_mod_groups(im.Jewel, 300)
 
@@ -537,12 +561,15 @@ local function dump_catalog()
 		exclusiveMods = excl_mods_count,
 		coinMods = coin_mods_count,
 		incursionLimbMods = limb_mods_count,
+		bloodmarkedMods = bloodmarked_mods_count,
+		otherMods = other_mods_count,
 		essencesCount = count_tbl(data and data.essences),
 		emotionsCount = count_tbl(data and data.emotions),
 		bossesCount = count_tbl(data and data.bosses),
 		mapModsCount = count_tbl(data and data.mapMods),
 		uniqueJewelsCount = uni_jewels_count,
 		uniqueFlasksCharmsCount = uni_flasks_charms_count,
+		uniqueSkippedCount = uni_skipped,
 	}
 
 	return {
