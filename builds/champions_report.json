@@ -1,8 +1,95 @@
 {
   "engine": "stockfish-poe2-nim",
-  "version": "9.0",
+  "version": "10.0",
   "workers": 4,
   "treeVersion": "1_0",
+  "phase1abDistinctSkills": 11,
+  "workerSkillsEvaluated": 286,
+  "pobOnlyUniqueNames": [
+    "Blessed Bonds, Linen Wraps",
+    "Forbidden Gaze, Chain Tiara",
+    "Guiding Palm, Shrine Sceptre",
+    "Merit of Service, Pelage Targe",
+    "Palm of the Dreamer, Shrine Sceptre",
+    "Split Personality, Ruby",
+    "The Deepest Tower, Spiritbone Crown",
+    "The Road Warrior, Raider Plate",
+    "The Wailing Wall, Effigial Tower Shield",
+    "Wylund's Stake, Smithing Hammer"
+  ],
+  "multiSkillComboStats": [
+    {
+      "id": "syn_coc_varashta_spark_comet",
+      "className": "Sorceress",
+      "ascName": "Disciple of Varashta",
+      "mainSkill": "Spark",
+      "secondarySkills": [
+        "Cast on Critical -> Comet"
+      ],
+      "valid": true,
+      "dps": 6013.4,
+      "ehp": 17335.4,
+      "mhp": 6500.0,
+      "activeSup": 3,
+      "totalSup": 5
+    },
+    {
+      "id": "syn_coc_stormweaver_spark_comet",
+      "className": "Sorceress",
+      "ascName": "Stormweaver",
+      "mainSkill": "Spark",
+      "secondarySkills": [
+        "Cast on Critical -> Comet"
+      ],
+      "valid": true,
+      "dps": 6629.0,
+      "ehp": 14847.9,
+      "mhp": 6302.0,
+      "activeSup": 3,
+      "totalSup": 5
+    },
+    {
+      "id": "syn_combo_deadeye_la_rod",
+      "className": "Ranger",
+      "ascName": "Deadeye",
+      "mainSkill": "Lightning Arrow",
+      "secondarySkills": [
+        "Lightning Rod"
+      ],
+      "valid": true,
+      "dps": 73643.2,
+      "ehp": 6510.9,
+      "mhp": 2402.0,
+      "activeSup": 3,
+      "totalSup": 5
+    },
+    {
+      "id": "syn_combo_invoker_icestrike_bell",
+      "className": "Monk",
+      "ascName": "Invoker",
+      "mainSkill": "Ice Strike",
+      "secondarySkills": [
+        "Tempest Bell"
+      ],
+      "valid": true,
+      "dps": 24808.3,
+      "ehp": 7020.0,
+      "mhp": 2424.0,
+      "activeSup": 5,
+      "totalSup": 5
+    }
+  ],
+  "craftingTelemetry": {
+    "generations": 3,
+    "itemModTried": 16,
+    "itemModAccepted": 6,
+    "corruptedTried": 16,
+    "corruptedAccepted": 0,
+    "desecratedTried": 16,
+    "desecratedAccepted": 0,
+    "bloodmarkedTried": 16,
+    "bloodmarkedAccepted": 0
+  },
   "corruptedModsPoolCount": 55,
   "desecratedModsPoolCount": 80,
   "bloodmarkedModsPoolCount": 11,
@@ -142,7 +229,7 @@
   "ninjaNote": "",
   "nnueLoaded": true,
   "gggEgress": 0,
-  "skillsCatalogDamageTotal": 307,
+  "skillsCatalogDamageTotal": 297,
   "catalogCounts": {
     "classes": 10,
     "nodes": 5443,
@@ -172,173 +259,179 @@
     "bossesCount": 22,
     "mapModsCount": 3
   },
-  "evalsTotal": 568,
-  "skillsSimulatedDistinct": 300,
-  "validCandidates": 333,
-  "elapsedS": 477.94,
-  "evalMeanMs": 431.26,
-  "evalP99Ms": 1047.86,
-  "evalMaxMs": 1240.59,
+  "evalsTotal": 581,
+  "skillsSimulatedDistinct": 297,
+  "validCandidates": 353,
+  "elapsedS": 485.297,
+  "evalMeanMs": 451.95,
+  "evalP99Ms": 1168.59,
+  "evalMaxMs": 1563.16,
   "champions": [
     {
       "key": "best_damage",
       "label": "Melhor Base de Dano",
-      "archetype": "scan_0",
-      "className": "Witch",
-      "ascendClassName": "Infernalist",
+      "archetype": "imm_smith_hammer",
+      "className": "Warrior",
+      "ascendClassName": "Smith of Kitava",
       "level": 90,
-      "mainSkill": "Wardbound Minions",
+      "mainSkill": "Hammer of the Gods",
       "mainActiveSkillIdx": 1,
       "secondaryGroupsCount": 0,
       "secondarySkills": [],
-      "craftedMutationsApplied": [],
+      "craftedMutationsApplied": [
+        "Weapon 1: 77% increased Physical Damage (ItemMod, g1)"
+      ],
       "uniqueJewelsEquipped": [],
       "chaosInoculation": false,
       "enableRing3": false,
-      "synergyId": "",
-      "synergyReasonPt": "",
+      "synergyId": "imm_smith_maxres_hammer",
+      "synergyReasonPt": "Smith's Masterwork (Normal Body Armour) + Internal Layer (Crit Immune) + Heatproofing (Ailment Immune) + Molten Symbol (25% Phys->Fire) + Forged in Flame (Max Fire->All) + Dedication to Kitava/Flowing Metal + Giant's Blood/The Vertex + Chernobog + Hammer of the Gods.",
       "earnedConfigs": "",
       "earnedConfigsAblation": [],
-      "gearMode": "",
-      "staticDpsNoConfig": 679245.0,
-      "staticEhpNoConfig": 8592.0,
+      "gearMode": "smith_normal_body",
+      "staticDpsNoConfig": 383020.4,
+      "staticEhpNoConfig": 11035.2,
       "configDeltaDpsPct": 0.0,
       "configDeltaEhpPct": 0.0,
-      "utilityGroupsCount": 4,
-      "jewelsCount": 1,
+      "utilityGroupsCount": 2,
+      "jewelsCount": 2,
       "flasksCharmsCount": 5,
       "runesCount": 4,
       "appliedRunes": [
-        "Gain 5% of Damage as Extra Lightning Damage",
-        "Gain 5% of Damage as Extra Cold Damage",
+        "20% increased Physical Damage",
+        "20% increased Physical Damage",
         "+7% to Chaos Resistance",
         "+25 to maximum Life"
       ],
-      "appliedAnoint": "Bringer of Order",
-      "anointCostEx": 286.68,
+      "appliedAnoint": "Heavy Weaponry",
+      "anointCostEx": 42.71,
       "anointCostSrc": "poe.ninja",
-      "liveUniquePricedCount": 0,
-      "totalUniquesCount": 0,
+      "liveUniquePricedCount": 4,
+      "totalUniquesCount": 4,
       "weaponSet1NodesCount": 16,
       "weaponSet2NodesCount": 16,
-      "swapItemsCount": 2,
+      "swapItemsCount": 1,
       "pobPassivePointsUsed": 111,
-      "pobAscPointsUsed": 8,
+      "pobAscPointsUsed": 9,
       "pobWeaponSet1Used": 16,
       "pobWeaponSet2Used": 16,
       "pobEffectivePassivePoints": 95,
       "supports": [
-        "Feeding Frenzy II",
-        "Rapid Casting II",
-        "Minion Mastery",
-        "Minion Instability",
-        "Concentrated Area"
+        "Close Combat II",
+        "Cold Attunement",
+        "Elemental Armament II",
+        "Concentrated Area",
+        "Embitter"
       ],
       "activeSupportsPoB": [
-        "Feeding Frenzy II",
-        "Rapid Casting II",
-        "Minion Mastery",
-        "Minion Instability",
-        "Concentrated Area"
+        "Close Combat II",
+        "Cold Attunement",
+        "Elemental Armament II",
+        "Concentrated Area",
+        "Embitter"
       ],
-      "treePoints": 119,
+      "treePoints": 121,
       "treeConnected": true,
       "gearTier": "endgame",
-      "effectiveDps": 679245.0,
-      "dpsSource": "minion",
-      "playerDps": 0.0,
-      "minionDps": 679245.0,
-      "activeMinions": 31,
-      "averageDamage": 0.0,
-      "speed": 1.79,
-      "critChance": 0.0,
-      "critMultiplier": 2.0,
-      "totalEhp": 8592.0,
-      "life": 2384.0,
-      "es": 1345.0,
-      "armour": 0.0,
-      "evasion": 7.0,
-      "physDmgReduction": 0.0,
-      "evadeChance": 0.0,
+      "effectiveDps": 383020.4,
+      "dpsSource": "player",
+      "playerDps": 383020.4,
+      "minionDps": 0.0,
+      "activeMinions": 0,
+      "averageDamage": 383020.4,
+      "speed": 0.8,
+      "critChance": 12.9,
+      "critMultiplier": 2.69,
+      "totalEhp": 11035.2,
+      "life": 1733.0,
+      "es": 93.0,
+      "armour": 2759.0,
+      "evasion": 203.0,
+      "physDmgReduction": 28.0,
+      "evadeChance": 2.0,
       "lifeRegen": 0.0,
-      "esRecharge": 168.1,
-      "blockChance": 0.0,
-      "maxHitPhys": 4180.0,
-      "maxHitFire": 13318.0,
-      "maxHitCold": 13319.0,
-      "maxHitLight": 13319.0,
-      "maxHitChaos": 12226.0,
+      "esRecharge": 11.6,
+      "blockChance": 45.0,
+      "maxHitPhys": 2563.0,
+      "maxHitFire": 6656.0,
+      "maxHitCold": 7743.0,
+      "maxHitLight": 7743.0,
+      "maxHitChaos": 7383.0,
       "fireRes": 75.0,
-      "coldRes": 75.0,
-      "lightRes": 75.0,
+      "coldRes": 79.0,
+      "lightRes": 79.0,
       "chaosRes": 75.0,
-      "spirit": 229.0,
-      "spiritUnreserved": 169.0,
-      "easeScore": 100.0,
-      "totalCostEx": 630.2,
+      "spirit": 0.0,
+      "spiritUnreserved": 0.0,
+      "easeScore": 58.4,
+      "totalCostEx": 3097.0,
       "valid": true,
       "xmlFile": "best_damage.xml",
       "codeFile": "best_damage.pob.txt",
-      "exportCodeLen": 3079,
+      "exportCodeLen": 3867,
       "topNotables": [
         {
-          "name": "Mentorship",
+          "name": "Last Stand",
           "ascendancy": "",
           "sd": [
-            "Minions have 15% reduced Attack Speed",
-            "Minions have 15% reduced Cast Speed",
-            "Minions deal 100% increased Damage with Command Skills"
+            "25% increased Attack Damage if you have been Heavy Stunned Recently",
+            "25% increased Attack Damage while you have no Life Flask uses left",
+            "25% increased Attack Damage while Surrounded",
+            "25% increased Attack Damage while on Low Life"
           ]
         },
         {
-          "name": "Deadly Swarm",
+          "name": "Smash",
           "ascendancy": "",
           "sd": [
-            "Minions deal 15% increased Damage",
-            "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
+            "20% increased Melee Damage",
+            "40% increased Melee Damage against Heavy Stunned enemies"
           ]
         },
         {
-          "name": "Relentless Fallen",
-          "ascendancy": "",
+          "name": "Molten Symbol",
+          "ascendancy": "Smith of Kitava",
           "sd": [
-            "3% increased Movement Speed",
-            "Minions have 20% increased Movement Speed",
-            "Minions have 8% increased Attack and Cast Speed"
+            "Body Armour grants 25% of Physical Damage from Hits taken as Fire Damage"
           ]
         },
         {
-          "name": "Empowering Remains",
+          "name": "Greatsword",
           "ascendancy": "",
           "sd": [
-            "40% increased Spell Damage if a Minion has been killed Recently"
+            "+30% to Critical Damage Bonus with Two Handed Melee Weapons",
+            "+0.3 metres to Melee Strike Range with Two Handed Weapons"
           ]
         },
         {
-          "name": "Emboldening Lead",
+          "name": "Brutal",
           "ascendancy": "",
           "sd": [
-            "Minions deal 30% increased Damage if you've Hit Recently"
+            "10% increased Stun Buildup",
+            "16% increased Melee Damage",
+            "+10 to Strength"
           ]
         },
         {
-          "name": "At your Command",
+          "name": "Guided Hand",
           "ascendancy": "",
           "sd": [
-            "Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence"
+            "The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted",
+            "Ancestrally Boosted Attacks deal 30% increased Damage"
           ]
         }
       ],
       "recommendedAnoint": {
-        "notable": "Bringer of Order",
+        "notable": "Heavy Weaponry",
         "sd": [
-          "20% increased Damage",
-          "Minions deal 20% increased Damage"
+          "15% increased Melee Damage",
+          "15% increased Stun Buildup with Melee Damage",
+          "+15 to Strength"
         ],
         "oilsPt": [
-          "Inveja Líquida",
-          "Medo Líquido Concentrado",
-          "Desgosto Líquido"
+          "Paranoia Líquida",
+          "Desgosto Líquido",
+          "Inveja Líquida"
         ]
       },
       "recommendedAugments": [
@@ -359,48 +452,48 @@
         }
       ],
       "baselineComparison": null,
-      "explanationPt": "### Melhor Base de Dano — Witch / Infernalist (`Wardbound Minions`)\n\n- **Por que venceu:** Venceu em **Base de Dano** por atingir o maior DPS real validado no PoB2 (679245 DPS) mantendo piso de sobrevivência e resistências elementais travadas em 75%.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `0` · Velocidade `1.79/s` · Crítico `0.0%` (`200%` multi) · **DPS efetivo `679245.0`** (fonte: `minion`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Feeding Frenzy II, Rapid Casting II, Minion Mastery, Minion Instability, Concentrated Area.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Mentorship (Minions have 15% reduced Attack Speed); Deadly Swarm (Minions deal 15% increased Damage); Relentless Fallen (3% increased Movement Speed); Empowering Remains (40% increased Spell Damage if a Minion has been killed Recently); Emboldening Lead (Minions deal 30% increased Damage if you've Hit Recently); At your Command (Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence).\n- **Arquitetura Defensiva:** Vida `2384` · ES `1345` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `4180/13318/13319/13319/12226`.\n- **Anoint recomendado no Amuleto:** **Bringer of Order** (Inveja Líquida + Medo Líquido Concentrado + Desgosto Líquido).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`630.2 Ex`**.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Bringer of Order (286.68 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Melhor Base de Dano — Warrior / Smith of Kitava (`Hammer of the Gods`)\n\n- **Por que venceu:** Venceu em **Base de Dano** por atingir o maior DPS real validado no PoB2 (383020 DPS) mantendo piso de sobrevivência e resistências elementais travadas em 75%.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `383020` · Velocidade `0.80/s` · Crítico `12.9%` (`269%` multi) · **DPS efetivo `383020.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Cold Attunement, Elemental Armament II, Concentrated Area, Embitter.\n- **Principais Nótaveis/Ascendência na árvore (`121` pts conectados):** Last Stand (25% increased Attack Damage if you have been Heavy Stunned Recently); Smash (20% increased Melee Damage); Molten Symbol [Smith of Kitava] (Body Armour grants 25% of Physical Damage from Hits taken as Fire Damage); Greatsword (+30% to Critical Damage Bonus with Two Handed Melee Weapons); Brutal (10% increased Stun Buildup); Guided Hand (The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted).\n- **Arquitetura Defensiva:** Vida `1733` · ES `93` · Armour `2759` (DR Fís. `28%`) · Evasion `203` (`2%` evade) · Block `45%` · Regen `0/s` · Res `75/79/79/75` · Max Hit P/F/C/L/Ch: `2563/6656/7743/7743/7383`.\n- **Anoint recomendado no Amuleto:** **Heavy Weaponry** (Paranoia Líquida + Desgosto Líquido + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`3097.0 Ex`**.\n- **Descoberta do Grafo de Sinergias (`imm_smith_maxres_hammer`):** Smith's Masterwork (Normal Body Armour) + Internal Layer (Crit Immune) + Heatproofing (Ailment Immune) + Molten Symbol (25% Phys->Fire) + Forged in Flame (Max Fire->All) + Dedication to Kitava/Flowing Metal + Giant's Blood/The Vertex + Chernobog + Hammer of the Gods.\n- **Loadout completo no XML (v4):** `2` skills auxiliares (Elemental Weakness, Infernal Cry) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Heavy Weaponry (42.71 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
-          "name": "Stockfish Wand",
-          "base": "Dueling Wand",
+          "name": "Stockfish Two Hand Mace",
+          "base": "Massive Greathammer",
           "isUnique": false,
-          "costEx": 45.7,
+          "costEx": 101.2,
           "costSource": "P2NN-v2",
-          "tradeCategory": "weapon.wand"
+          "tradeCategory": "weapon.twomace"
         },
         {
           "slot": "Weapon 2",
-          "name": "Stockfish Focus",
-          "base": "Tasalian Focus",
-          "isUnique": false,
-          "costEx": 41.4,
-          "costSource": "P2NN-v2",
-          "tradeCategory": "armour.focus"
+          "name": "Chernobog's Pillar, Blacksteel Tower Shield",
+          "base": "Blacksteel Tower Shield",
+          "isUnique": true,
+          "costEx": 67.9,
+          "costSource": "poe.ninja",
+          "tradeCategory": "armour.shield"
         },
         {
           "slot": "Helmet",
-          "name": "Stockfish Crown",
-          "base": "Ancestral Tiara",
-          "isUnique": false,
-          "costEx": 26.1,
-          "costSource": "P2NN-v2",
+          "name": "The Vertex, Tribal Mask",
+          "base": "Tribal Mask",
+          "isUnique": true,
+          "costEx": 2746.9,
+          "costSource": "poe.ninja",
           "tradeCategory": "armour.helmet"
         },
         {
           "slot": "Body Armour",
-          "name": "Stockfish Plate",
-          "base": "Feathered Raiment",
+          "name": "Abyssal Cuirass (Normal Masterwork)",
+          "base": "Abyssal Cuirass",
           "isUnique": false,
-          "costEx": 32.9,
-          "costSource": "P2NN-v2",
+          "costEx": 1.5,
+          "costSource": "crafted",
           "tradeCategory": "armour.chest"
         },
         {
           "slot": "Gloves",
           "name": "Stockfish Grips",
-          "base": "Sirenscale Gloves",
+          "base": "Massive Mitts",
           "isUnique": false,
           "costEx": 13.3,
           "costSource": "P2NN-v2",
@@ -408,20 +501,20 @@
         },
         {
           "slot": "Boots",
-          "name": "Stockfish Striders",
-          "base": "Sekhema Sandals",
-          "isUnique": false,
-          "costEx": 31.2,
-          "costSource": "P2NN-v2",
+          "name": "Legionstride, Rough Greaves",
+          "base": "Rough Greaves",
+          "isUnique": true,
+          "costEx": 1.9,
+          "costSource": "poe.ninja",
           "tradeCategory": "armour.boots"
         },
         {
           "slot": "Amulet",
-          "name": "Stockfish Talisman",
-          "base": "Absent Amulet",
-          "isUnique": false,
-          "costEx": 42.3,
-          "costSource": "P2NN-v2",
+          "name": "Nighthowl, Lunar Amulet",
+          "base": "Lunar Amulet",
+          "isUnique": true,
+          "costEx": 2.0,
+          "costSource": "poe.ninja",
           "tradeCategory": "accessory.amulet"
         },
         {
@@ -474,7 +567,7 @@
       "earnedConfigsAblation": [],
       "gearMode": "",
       "staticDpsNoConfig": 6703.4,
-      "staticEhpNoConfig": 18820.4,
+      "staticEhpNoConfig": 18563.6,
       "configDeltaDpsPct": 0.0,
       "configDeltaEhpPct": 0.0,
       "utilityGroupsCount": 4,
@@ -526,17 +619,17 @@
       "speed": 1.7,
       "critChance": 0.0,
       "critMultiplier": 0.0,
-      "totalEhp": 18820.4,
+      "totalEhp": 18563.6,
       "life": 2579.0,
       "es": 5143.0,
       "armour": 0.0,
       "evasion": 8.0,
-      "physDmgReduction": 4.0,
+      "physDmgReduction": 0.0,
       "evadeChance": 0.0,
       "lifeRegen": 45.0,
       "esRecharge": 642.9,
       "blockChance": 0.0,
-      "maxHitPhys": 8989.0,
+      "maxHitPhys": 8630.0,
       "maxHitFire": 30820.0,
       "maxHitCold": 30820.0,
       "maxHitLight": 30820.0,
@@ -552,7 +645,7 @@
       "valid": true,
       "xmlFile": "best_defense.xml",
       "codeFile": "best_defense.pob.txt",
-      "exportCodeLen": 3140,
+      "exportCodeLen": 3091,
       "topNotables": [
         {
           "name": "Eldritch Will",
@@ -645,11 +738,11 @@
         "baselineCostEx": 200.6,
         "baselineActiveSupports": 5,
         "deltaDps": -138.9,
-        "deltaEhp": 5597.6,
-        "deltaMaxHitPhys": 2876.0,
+        "deltaEhp": 5340.8,
+        "deltaMaxHitPhys": 2517.0,
         "deltaCostEx": 335.0
       },
-      "explanationPt": "### Melhor Defesa — Witch / Lich (`Essence Drain`)\n\n- **Por que venceu:** Venceu em **Defesa (Anti-One-Shot)** por maximizar o **Max Hit Físico (8989)** e elemental (30820) com EHP (18820) e resistências fechadas (diferente de `best_overall`, que equilibra DPS + Block/EHP).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `3943` · Velocidade `1.70/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `6703.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Swift Affliction II, Elemental Focus.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Vile Mending (Minions have 20% increased maximum Life); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Eldritch Empowerment [Lich] (Sacrificing Energy Shield does not interrupt Recharge); Dampening Shield (28% increased maximum Energy Shield).\n- **Arquitetura Defensiva:** Vida `2579` · ES `5143` · Armour `0` (DR Fís. `4%`) · Evasion `8` (`0%` evade) · Block `0%` · Regen `45/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `8989/30820/30820/30820/22417`.\n- **Anoint recomendado no Amuleto:** **First Principle of the Hollow** (Paranoia Líquida + Desespero Líquido + Desgosto Líquido).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`535.6 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `6842. → 6703.` · EHP `13223. → 18820.` · MaxHit Fís `6113. → 8989.` · Suportes `5 → 5` · Custo `200.6 → 535.6 Ex`.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Despair, Withering Presence, Grim Feast, Ghost Dance) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **First Principle of the Hollow (114.69 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Melhor Defesa — Witch / Lich (`Essence Drain`)\n\n- **Por que venceu:** Venceu em **Defesa (Anti-One-Shot)** por maximizar o **Max Hit Físico (8630)** e elemental (30820) com EHP (18564) e resistências fechadas (diferente de `best_overall`, que equilibra DPS + Block/EHP).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `3943` · Velocidade `1.70/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `6703.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Swift Affliction II, Elemental Focus.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Vile Mending (Minions have 20% increased maximum Life); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Eldritch Empowerment [Lich] (Sacrificing Energy Shield does not interrupt Recharge); Dampening Shield (28% increased maximum Energy Shield).\n- **Arquitetura Defensiva:** Vida `2579` · ES `5143` · Armour `0` (DR Fís. `0%`) · Evasion `8` (`0%` evade) · Block `0%` · Regen `45/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `8630/30820/30820/30820/22417`.\n- **Anoint recomendado no Amuleto:** **First Principle of the Hollow** (Paranoia Líquida + Desespero Líquido + Desgosto Líquido).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`535.6 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `6842. → 6703.` · EHP `13223. → 18564.` · MaxHit Fís `6113. → 8630.` · Suportes `5 → 5` · Custo `200.6 → 535.6 Ex`.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Despair, Withering Presence, Grim Feast, Ghost Dance) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **First Principle of the Hollow (114.69 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -760,32 +853,28 @@
       "enableRing3": false,
       "synergyId": "",
       "synergyReasonPt": "",
-      "earnedConfigs": "conditionSprinting=true",
-      "earnedConfigsAblation": [
-        {
-          "flag": "conditionSprinting",
-          "deltaDpsPct": 0.0,
-          "deltaEhpPct": 1.05
-        }
-      ],
+      "earnedConfigs": "",
+      "earnedConfigsAblation": [],
       "gearMode": "",
-      "staticDpsNoConfig": 2961.6,
-      "staticEhpNoConfig": 10767.1,
+      "staticDpsNoConfig": 3986.3,
+      "staticEhpNoConfig": 13475.5,
       "configDeltaDpsPct": 0.0,
-      "configDeltaEhpPct": 1.05,
+      "configDeltaEhpPct": 0.0,
       "utilityGroupsCount": 4,
       "jewelsCount": 2,
       "flasksCharmsCount": 5,
-      "runesCount": 2,
+      "runesCount": 4,
       "appliedRunes": [
         "Gain 5% of Damage as Extra Cold Damage",
-        "+15 to maximum Mana"
+        "+15 to maximum Mana",
+        "+7% to Chaos Resistance",
+        "+25 to maximum Life"
       ],
       "appliedAnoint": "Immaterial",
       "anointCostEx": 34.33,
       "anointCostSrc": "poe.ninja",
-      "liveUniquePricedCount": 1,
-      "totalUniquesCount": 1,
+      "liveUniquePricedCount": 0,
+      "totalUniquesCount": 0,
       "weaponSet1NodesCount": 16,
       "weaponSet2NodesCount": 16,
       "swapItemsCount": 2,
@@ -796,14 +885,14 @@
       "pobEffectivePassivePoints": 95,
       "supports": [
         "Feeding Frenzy II",
-        "Hulking Minions",
+        "Concentrated Area",
         "Minion Mastery",
         "Crazed Minions",
         "Minion Instability"
       ],
       "activeSupportsPoB": [
         "Feeding Frenzy II",
-        "Hulking Minions",
+        "Concentrated Area",
         "Minion Mastery",
         "Crazed Minions",
         "Minion Instability"
@@ -811,42 +900,42 @@
       "treePoints": 119,
       "treeConnected": true,
       "gearTier": "mid",
-      "effectiveDps": 2961.6,
+      "effectiveDps": 3986.3,
       "dpsSource": "minion",
       "playerDps": 0.0,
-      "minionDps": 2961.6,
+      "minionDps": 3986.3,
       "activeMinions": 0,
       "averageDamage": 0.0,
       "speed": 0.0,
       "critChance": 0.0,
       "critMultiplier": 2.0,
-      "totalEhp": 10879.8,
-      "life": 2007.0,
-      "es": 3300.0,
+      "totalEhp": 13475.5,
+      "life": 2132.0,
+      "es": 4546.0,
       "armour": 0.0,
-      "evasion": 252.0,
+      "evasion": 7.0,
       "physDmgReduction": 0.0,
-      "evadeChance": 3.0,
+      "evadeChance": 0.0,
       "lifeRegen": 0.0,
-      "esRecharge": 412.5,
+      "esRecharge": 568.3,
       "blockChance": 0.0,
-      "maxHitPhys": 5205.0,
-      "maxHitFire": 16586.0,
-      "maxHitCold": 16587.0,
-      "maxHitLight": 16587.0,
-      "maxHitChaos": 11976.0,
+      "maxHitPhys": 6697.0,
+      "maxHitFire": 21336.0,
+      "maxHitCold": 21338.0,
+      "maxHitLight": 21338.0,
+      "maxHitChaos": 14804.0,
       "fireRes": 75.0,
       "coldRes": 75.0,
       "lightRes": 75.0,
       "chaosRes": 75.0,
-      "spirit": 312.0,
-      "spiritUnreserved": 178.0,
-      "easeScore": 100.0,
-      "totalCostEx": 212.1,
+      "spirit": 365.0,
+      "spiritUnreserved": 246.0,
+      "easeScore": 97.9,
+      "totalCostEx": 232.0,
       "valid": true,
       "xmlFile": "easiest_play.xml",
       "codeFile": "easiest_play.pob.txt",
-      "exportCodeLen": 3423,
+      "exportCodeLen": 3092,
       "topNotables": [
         {
           "name": "Vile Mending",
@@ -935,12 +1024,12 @@
         "baselineMaxHitPhys": 3744.0,
         "baselineCostEx": 226.5,
         "baselineActiveSupports": 5,
-        "deltaDps": 1722.5,
-        "deltaEhp": 3440.1,
-        "deltaMaxHitPhys": 1461.0,
-        "deltaCostEx": -14.4
+        "deltaDps": 2747.2,
+        "deltaEhp": 6035.8,
+        "deltaMaxHitPhys": 2953.0,
+        "deltaCostEx": 5.5
       },
-      "explanationPt": "### Mais Facil de Jogar — Witch / Infernalist (`Skeletal Arsonist`)\n\n- **Por que venceu:** Venceu em **Facilidade de Jogo** (Ease 100.0/100) combinando gameplay à distância/limpa, mobilidade, folga de mana/spirit e sobrevivência consistente.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `0` · Velocidade `0.00/s` · Crítico `0.0%` (`200%` multi) · **DPS efetivo `2961.6`** (fonte: `minion`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Feeding Frenzy II, Hulking Minions, Minion Mastery, Crazed Minions, Minion Instability.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Vile Mending (Minions have 20% increased maximum Life); Beidat's Will [Infernalist] (Reserves 33% of Life); Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Relentless Fallen (3% increased Movement Speed); Enhanced Barrier (25% increased maximum Energy Shield); Entropic Incarnation (Minions have +13% to Chaos Resistance).\n- **Arquitetura Defensiva:** Vida `2007` · ES `3300` · Armour `0` (DR Fís. `0%`) · Evasion `252` (`3%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `5205/16586/16587/16587/11976`.\n- **Anoint recomendado no Amuleto:** **Immaterial** (Ira Líquida Diluída + Desgosto Líquido + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`212.1 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `1239. → 2962.` · EHP `7440. → 10880.` · MaxHit Fís `3744. → 5205.` · Suportes `5 → 5` · Custo `226.5 → 212.1 Ex`.\n- **Configs condicionais merecidas (PoB2):** `conditionSprinting=true` (sem configs: `2962` DPS / `10767` EHP · delta `+0.0%` DPS / `+1.1%` EHP).\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `2` `{rune}` aplicados · Anoint aplicado/recomendado: **Immaterial (34.33 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Mais Facil de Jogar — Witch / Infernalist (`Skeletal Arsonist`)\n\n- **Por que venceu:** Venceu em **Facilidade de Jogo** (Ease 97.9/100) combinando gameplay à distância/limpa, mobilidade, folga de mana/spirit e sobrevivência consistente.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `0` · Velocidade `0.00/s` · Crítico `0.0%` (`200%` multi) · **DPS efetivo `3986.3`** (fonte: `minion`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Feeding Frenzy II, Concentrated Area, Minion Mastery, Crazed Minions, Minion Instability.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Vile Mending (Minions have 20% increased maximum Life); Beidat's Will [Infernalist] (Reserves 33% of Life); Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Relentless Fallen (3% increased Movement Speed); Enhanced Barrier (25% increased maximum Energy Shield); Entropic Incarnation (Minions have +13% to Chaos Resistance).\n- **Arquitetura Defensiva:** Vida `2132` · ES `4546` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `6697/21336/21338/21338/14804`.\n- **Anoint recomendado no Amuleto:** **Immaterial** (Ira Líquida Diluída + Desgosto Líquido + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`232.0 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `1239. → 3986.` · EHP `7440. → 13475.` · MaxHit Fís `3744. → 6697.` · Suportes `5 → 5` · Custo `226.5 → 232.0 Ex`.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Immaterial (34.33 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -971,11 +1060,11 @@
         },
         {
           "slot": "Body Armour",
-          "name": "Gloomform, Waxed Jacket",
-          "base": "Waxed Jacket",
-          "isUnique": true,
-          "costEx": 1.0,
-          "costSource": "poe.ninja",
+          "name": "Stockfish Plate",
+          "base": "Feathered Raiment",
+          "isUnique": false,
+          "costEx": 20.9,
+          "costSource": "P2NN-v2",
           "tradeCategory": "armour.chest"
         },
         {
@@ -1323,11 +1412,11 @@
     {
       "key": "best_overall",
       "label": "Melhor Geral",
-      "archetype": "scan_5",
-      "className": "Warrior",
-      "ascendClassName": "Titan",
+      "archetype": "scan_0",
+      "className": "Witch",
+      "ascendClassName": "Infernalist",
       "level": 90,
-      "mainSkill": "Maul",
+      "mainSkill": "Unearth",
       "mainActiveSkillIdx": 1,
       "secondaryGroupsCount": 0,
       "secondarySkills": [],
@@ -1337,168 +1426,158 @@
       "enableRing3": false,
       "synergyId": "",
       "synergyReasonPt": "",
-      "earnedConfigs": "multiplierRage=25, conditionSprinting=true",
-      "earnedConfigsAblation": [
-        {
-          "flag": "multiplierRage",
-          "deltaDpsPct": 71.1,
-          "deltaEhpPct": 0.0
-        },
-        {
-          "flag": "conditionSprinting",
-          "deltaDpsPct": 0.0,
-          "deltaEhpPct": 12.66
-        }
-      ],
+      "earnedConfigs": "",
+      "earnedConfigsAblation": [],
       "gearMode": "",
-      "staticDpsNoConfig": 109475.6,
-      "staticEhpNoConfig": 9345.1,
-      "configDeltaDpsPct": 71.1,
-      "configDeltaEhpPct": 12.66,
-      "utilityGroupsCount": 5,
-      "jewelsCount": 2,
+      "staticDpsNoConfig": 151898.5,
+      "staticEhpNoConfig": 8592.0,
+      "configDeltaDpsPct": 0.0,
+      "configDeltaEhpPct": 0.0,
+      "utilityGroupsCount": 4,
+      "jewelsCount": 1,
       "flasksCharmsCount": 5,
       "runesCount": 4,
       "appliedRunes": [
-        "20% increased Physical Damage",
-        "20% increased Physical Damage",
+        "Gain 5% of Damage as Extra Lightning Damage",
+        "Gain 5% of Damage as Extra Cold Damage",
         "+7% to Chaos Resistance",
         "+25 to maximum Life"
       ],
-      "appliedAnoint": "Left Hand of Darkness",
-      "anointCostEx": 3228.73,
+      "appliedAnoint": "Entropic Incarnation",
+      "anointCostEx": 1510.11,
       "anointCostSrc": "poe.ninja",
-      "liveUniquePricedCount": 1,
-      "totalUniquesCount": 1,
+      "liveUniquePricedCount": 0,
+      "totalUniquesCount": 0,
       "weaponSet1NodesCount": 16,
       "weaponSet2NodesCount": 16,
-      "swapItemsCount": 1,
+      "swapItemsCount": 2,
       "pobPassivePointsUsed": 111,
       "pobAscPointsUsed": 8,
       "pobWeaponSet1Used": 16,
       "pobWeaponSet2Used": 16,
       "pobEffectivePassivePoints": 95,
       "supports": [
-        "Concentrated Area",
-        "Rageforged II",
-        "Rage III",
-        "Impaling Blade III",
-        "Close Combat II"
+        "Feeding Frenzy II",
+        "Minion Pact II",
+        "Minion Mastery",
+        "Minion Splash II",
+        "Rapid Casting II"
       ],
       "activeSupportsPoB": [
-        "Concentrated Area",
-        "Rageforged II",
-        "Rage III",
-        "Impaling Blade III",
-        "Close Combat II"
+        "Feeding Frenzy II",
+        "Minion Pact II",
+        "Minion Mastery",
+        "Minion Splash II",
+        "Rapid Casting II"
       ],
       "treePoints": 119,
       "treeConnected": true,
       "gearTier": "endgame",
-      "effectiveDps": 187316.8,
-      "dpsSource": "player",
-      "playerDps": 187316.8,
-      "minionDps": 0.0,
-      "activeMinions": 0,
-      "averageDamage": 102633.6,
-      "speed": 1.77,
-      "critChance": 11.5,
-      "critMultiplier": 3.4,
-      "totalEhp": 10528.0,
-      "life": 2586.0,
-      "es": 0.0,
-      "armour": 7526.0,
+      "effectiveDps": 151898.5,
+      "dpsSource": "minion",
+      "playerDps": 1799.4,
+      "minionDps": 151898.5,
+      "activeMinions": 28,
+      "averageDamage": 1275.7,
+      "speed": 1.41,
+      "critChance": 15.0,
+      "critMultiplier": 2.0,
+      "totalEhp": 8592.0,
+      "life": 2384.0,
+      "es": 1345.0,
+      "armour": 0.0,
       "evasion": 7.0,
-      "physDmgReduction": 43.0,
+      "physDmgReduction": 0.0,
       "evadeChance": 0.0,
-      "lifeRegen": 14.9,
-      "esRecharge": 0.0,
-      "blockChance": 21.0,
-      "maxHitPhys": 3197.0,
-      "maxHitFire": 9456.0,
-      "maxHitCold": 9456.0,
-      "maxHitLight": 9456.0,
-      "maxHitChaos": 10344.0,
+      "lifeRegen": 0.0,
+      "esRecharge": 168.1,
+      "blockChance": 0.0,
+      "maxHitPhys": 4180.0,
+      "maxHitFire": 13318.0,
+      "maxHitCold": 13319.0,
+      "maxHitLight": 13319.0,
+      "maxHitChaos": 12226.0,
       "fireRes": 75.0,
       "coldRes": 75.0,
       "lightRes": 75.0,
       "chaosRes": 75.0,
-      "spirit": 124.0,
-      "spiritUnreserved": 34.0,
-      "easeScore": 78.0,
-      "totalCostEx": 3520.3,
+      "spirit": 229.0,
+      "spiritUnreserved": 169.0,
+      "easeScore": 100.0,
+      "totalCostEx": 1853.6,
       "valid": true,
       "xmlFile": "best_overall.xml",
       "codeFile": "best_overall.pob.txt",
-      "exportCodeLen": 3395,
+      "exportCodeLen": 3063,
       "topNotables": [
         {
-          "name": "Smash",
+          "name": "Mentorship",
           "ascendancy": "",
           "sd": [
-            "20% increased Melee Damage",
-            "40% increased Melee Damage against Heavy Stunned enemies"
+            "Minions have 15% reduced Attack Speed",
+            "Minions have 15% reduced Cast Speed",
+            "Minions deal 100% increased Damage with Command Skills"
           ]
         },
         {
-          "name": "Greatest Defence",
+          "name": "Deadly Swarm",
           "ascendancy": "",
           "sd": [
-            "4% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield"
+            "Minions deal 15% increased Damage",
+            "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
           ]
         },
         {
-          "name": "Overwhelming Strike",
+          "name": "Relentless Fallen",
           "ascendancy": "",
           "sd": [
-            "25% increased Critical Damage Bonus for Attack Damage",
-            "30% more Stun Buildup with Critical Hits"
+            "3% increased Movement Speed",
+            "Minions have 20% increased Movement Speed",
+            "Minions have 8% increased Attack and Cast Speed"
           ]
         },
         {
-          "name": "Made to Last",
+          "name": "Crystalline Flesh",
           "ascendancy": "",
           "sd": [
-            "30% increased Armour",
-            "5% of Physical Damage prevented Recouped as Life"
+            "Minions have +20% to all Elemental Resistances",
+            "Minions have +5% to all Maximum Elemental Resistances"
           ]
         },
         {
-          "name": "Honourless",
+          "name": "Gravedigger",
           "ascendancy": "",
           "sd": [
-            "25% increased Armour if you've Hit an Enemy with a Melee Attack Recently",
-            "50% increased Melee Damage against Immobilised Enemies"
+            "Minions Revive 15% faster",
+            "Recover 2% of maximum Life when one of your Minions is Revived"
           ]
         },
         {
-          "name": "Crushing Verdict",
+          "name": "Necrotised Flesh",
           "ascendancy": "",
           "sd": [
-            "5% reduced Attack Speed",
-            "30% increased Stun Buildup",
-            "50% increased Attack Damage"
+            "Minions have 40% increased maximum Life",
+            "Minions have 10% reduced Life Recovery rate"
           ]
         }
       ],
       "recommendedAnoint": {
-        "notable": "Left Hand of Darkness",
+        "notable": "Entropic Incarnation",
         "sd": [
-          "Attacks Gain 5% of Damage as extra Chaos Damage",
-          "Minions have 20% additional Physical Damage Reduction",
-          "Minions have +23% to Chaos Resistance"
+          "Minions have +13% to Chaos Resistance",
+          "Minions Gain 10% of Physical Damage as Chaos Damage"
         ],
         "oilsPt": [
-          "Isolamento Líquido Concentrado",
+          "Sofrimento Líquido Concentrado",
           "Sofrimento Líquido Concentrado",
           "Inveja Líquida"
         ]
       },
       "recommendedAugments": [
         {
-          "name": "Greater Iron Rune",
+          "name": "Body Rune",
           "kind": "rune",
-          "summary": "[Bow/Claw/Crossbow] #% increased Physical Damage; [Wand/Staff] #% increased Spell Damage; [Helmet/Body Armour/Boots] #% increased Armour, Evasion and Energy Shield"
+          "summary": "[Bow/Claw/Crossbow] Leeches #% of Physical Damage as Life; [Wand/Staff] # to maximum Energy Shield; [Helmet/Body Armour/Boots] # to maximum Life"
         },
         {
           "name": "Desert Rune",
@@ -1512,30 +1591,39 @@
         }
       ],
       "baselineComparison": null,
-      "explanationPt": "### Melhor Geral — Warrior / Titan (`Maul`)\n\n- **Por que venceu:** Venceu em **Melhor Geral** pelo melhor equilíbrio normalizado entre DPS (187317), EHP (10528), facilidade (78.0) e eficiência por Exalted.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `102634` · Velocidade `1.77/s` · Crítico `11.5%` (`340%` multi) · **DPS efetivo `187316.8`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Rageforged II, Rage III, Impaling Blade III, Close Combat II.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Smash (20% increased Melee Damage); Greatest Defence (4% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield); Overwhelming Strike (25% increased Critical Damage Bonus for Attack Damage); Made to Last (30% increased Armour); Honourless (25% increased Armour if you've Hit an Enemy with a Melee Attack Recently); Crushing Verdict (5% reduced Attack Speed).\n- **Arquitetura Defensiva:** Vida `2586` · ES `0` · Armour `7526` (DR Fís. `43%`) · Evasion `7` (`0%` evade) · Block `21%` · Regen `15/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3197/9456/9456/9456/10344`.\n- **Anoint recomendado no Amuleto:** **Left Hand of Darkness** (Isolamento Líquido Concentrado + Sofrimento Líquido Concentrado + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`3520.3 Ex`**.\n- **Configs condicionais merecidas (PoB2):** `multiplierRage=25, conditionSprinting=true` (sem configs: `109476` DPS / `9345` EHP · delta `+71.1%` DPS / `+12.7%` EHP).\n- **Loadout completo no XML (v4):** `5` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Left Hand of Darkness (3228.73 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Melhor Geral — Witch / Infernalist (`Unearth`)\n\n- **Por que venceu:** Venceu em **Melhor Geral** pelo melhor equilíbrio normalizado entre DPS (151899), EHP (8592), facilidade (100.0) e eficiência por Exalted.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `1276` · Velocidade `1.41/s` · Crítico `15.0%` (`200%` multi) · **DPS efetivo `151898.5`** (fonte: `minion`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Feeding Frenzy II, Minion Pact II, Minion Mastery, Minion Splash II, Rapid Casting II.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Mentorship (Minions have 15% reduced Attack Speed); Deadly Swarm (Minions deal 15% increased Damage); Relentless Fallen (3% increased Movement Speed); Crystalline Flesh (Minions have +20% to all Elemental Resistances); Gravedigger (Minions Revive 15% faster); Necrotised Flesh (Minions have 40% increased maximum Life).\n- **Arquitetura Defensiva:** Vida `2384` · ES `1345` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `4180/13318/13319/13319/12226`.\n- **Anoint recomendado no Amuleto:** **Entropic Incarnation** (Sofrimento Líquido Concentrado + Sofrimento Líquido Concentrado + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`1853.6 Ex`**.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Entropic Incarnation (1510.11 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
-          "name": "Stockfish Talisman",
-          "base": "Runeforged Vicious Talisman",
+          "name": "Stockfish Wand",
+          "base": "Dueling Wand",
           "isUnique": false,
-          "costEx": 101.2,
+          "costEx": 45.7,
           "costSource": "P2NN-v2",
-          "tradeCategory": "weapon.talisman"
+          "tradeCategory": "weapon.wand"
+        },
+        {
+          "slot": "Weapon 2",
+          "name": "Stockfish Focus",
+          "base": "Tasalian Focus",
+          "isUnique": false,
+          "costEx": 41.4,
+          "costSource": "P2NN-v2",
+          "tradeCategory": "armour.focus"
         },
         {
           "slot": "Helmet",
           "name": "Stockfish Crown",
-          "base": "Imperial Greathelm",
+          "base": "Ancestral Tiara",
           "isUnique": false,
-          "costEx": 24.4,
+          "costEx": 26.1,
           "costSource": "P2NN-v2",
           "tradeCategory": "armour.helmet"
         },
         {
           "slot": "Body Armour",
           "name": "Stockfish Plate",
-          "base": "Abyssal Cuirass",
+          "base": "Feathered Raiment",
           "isUnique": false,
           "costEx": 32.9,
           "costSource": "P2NN-v2",
@@ -1544,7 +1632,7 @@
         {
           "slot": "Gloves",
           "name": "Stockfish Grips",
-          "base": "Massive Mitts",
+          "base": "Sirenscale Gloves",
           "isUnique": false,
           "costEx": 13.3,
           "costSource": "P2NN-v2",
@@ -1552,11 +1640,11 @@
         },
         {
           "slot": "Boots",
-          "name": "Legionstride, Rough Greaves",
-          "base": "Rough Greaves",
-          "isUnique": true,
-          "costEx": 1.9,
-          "costSource": "poe.ninja",
+          "name": "Stockfish Striders",
+          "base": "Sekhema Sandals",
+          "isUnique": false,
+          "costEx": 31.2,
+          "costSource": "P2NN-v2",
           "tradeCategory": "armour.boots"
         },
         {
@@ -1564,7 +1652,7 @@
           "name": "Stockfish Talisman",
           "base": "Absent Amulet",
           "isUnique": false,
-          "costEx": 4.3,
+          "costEx": 42.3,
           "costSource": "P2NN-v2",
           "tradeCategory": "accessory.amulet"
         },
@@ -1609,26 +1697,20 @@
       "secondaryGroupsCount": 0,
       "secondarySkills": [],
       "craftedMutationsApplied": [
-        "Body Armour: 4% additional Physical Damage Reduction (Corrupted)"
+        "Weapon 1: 29% increased Cast Speed (ItemMod, g1)"
       ],
       "uniqueJewelsEquipped": [],
       "chaosInoculation": true,
       "enableRing3": false,
       "synergyId": "syn_stormweaver_archmage_es",
       "synergyReasonPt": "Stormweaver com Arcane Surge / Elemental Storm / choque duplo + Chaos Inoculation (Life=1, ChaosRes=100%) + Pure ES.",
-      "earnedConfigs": "conditionSprinting=true",
-      "earnedConfigsAblation": [
-        {
-          "flag": "conditionSprinting",
-          "deltaDpsPct": 6.08,
-          "deltaEhpPct": 20.0
-        }
-      ],
+      "earnedConfigs": "",
+      "earnedConfigsAblation": [],
       "gearMode": "ci_es",
-      "staticDpsNoConfig": 4206.8,
-      "staticEhpNoConfig": 46375.9,
-      "configDeltaDpsPct": 6.08,
-      "configDeltaEhpPct": 20.0,
+      "staticDpsNoConfig": 6496.4,
+      "staticEhpNoConfig": 47837.5,
+      "configDeltaDpsPct": 0.0,
+      "configDeltaEhpPct": 0.0,
       "utilityGroupsCount": 4,
       "jewelsCount": 1,
       "flasksCharmsCount": 5,
@@ -1639,8 +1721,8 @@
         "+45 to maximum Energy Shield",
         "+20% increased Energy Shield"
       ],
-      "appliedAnoint": "Eldritch Will",
-      "anointCostEx": 4941.51,
+      "appliedAnoint": "Voll's Protection",
+      "anointCostEx": 2558.1,
       "anointCostSrc": "poe.ninja",
       "liveUniquePricedCount": 2,
       "totalUniquesCount": 2,
@@ -1653,45 +1735,45 @@
       "pobWeaponSet2Used": 16,
       "pobEffectivePassivePoints": 95,
       "supports": [
-        "Elemental Focus",
+        "Considered Casting",
         "Controlled Destruction",
         "Living Lightning II",
-        "Swift Affliction II",
-        "Coursing Current"
+        "Coursing Current",
+        "Elemental Discharge"
       ],
       "activeSupportsPoB": [
-        "Elemental Focus",
+        "Considered Casting",
         "Controlled Destruction",
         "Living Lightning II",
-        "Swift Affliction II",
-        "Coursing Current"
+        "Coursing Current",
+        "Elemental Discharge"
       ],
       "treePoints": 119,
       "treeConnected": true,
       "gearTier": "endgame",
-      "effectiveDps": 4462.7,
+      "effectiveDps": 6496.4,
       "dpsSource": "player",
-      "playerDps": 4462.7,
+      "playerDps": 6496.4,
       "minionDps": 0.0,
       "activeMinions": 0,
-      "averageDamage": 1964.7,
-      "speed": 2.27,
+      "averageDamage": 2842.2,
+      "speed": 2.29,
       "critChance": 0.0,
       "critMultiplier": 0.0,
-      "totalEhp": 55651.1,
+      "totalEhp": 47837.5,
       "life": 1.0,
-      "es": 11038.0,
+      "es": 10966.0,
       "armour": 600.0,
       "evasion": 63.0,
-      "physDmgReduction": 10.0,
+      "physDmgReduction": 6.0,
       "evadeChance": 1.0,
       "lifeRegen": 0.0,
-      "esRecharge": 1407.3,
-      "blockChance": 50.0,
-      "maxHitPhys": 11564.0,
-      "maxHitFire": 39426.0,
-      "maxHitCold": 39426.0,
-      "maxHitLight": 39426.0,
+      "esRecharge": 1398.2,
+      "blockChance": 43.0,
+      "maxHitPhys": 11029.0,
+      "maxHitFire": 39177.0,
+      "maxHitCold": 39177.0,
+      "maxHitLight": 39177.0,
       "maxHitChaos": 0.0,
       "fireRes": 75.0,
       "coldRes": 75.0,
@@ -1699,12 +1781,12 @@
       "chaosRes": 100.0,
       "spirit": 124.0,
       "spiritUnreserved": 67.0,
-      "easeScore": 78.0,
-      "totalCostEx": 5280.7,
+      "easeScore": 55.0,
+      "totalCostEx": 2897.3,
       "valid": true,
       "xmlFile": "immortal_dps.xml",
       "codeFile": "immortal_dps.pob.txt",
-      "exportCodeLen": 3600,
+      "exportCodeLen": 3548,
       "topNotables": [
         {
           "name": "Shimmering",
@@ -1758,16 +1840,18 @@
         }
       ],
       "recommendedAnoint": {
-        "notable": "Eldritch Will",
+        "notable": "Voll's Protection",
         "sd": [
-          "Add 15% of maximum Energy Shield to your Stun Threshold",
-          "Add 15% of maximum Energy Shield to your Ailment Threshold",
-          "3% increased maximum Life, Mana and Energy Shield"
+          "+15% of Armour also applies to Elemental Damage",
+          "10% faster start of Energy Shield Recharge",
+          "10% increased Block chance",
+          "Gain 10 Energy Shield when you Block",
+          "Recover 10 Life when you Block"
         ],
         "oilsPt": [
           "Isolamento Líquido Concentrado",
-          "Culpa Líquida Diluída",
-          "Isolamento Líquido Concentrado"
+          "Paranoia Líquida",
+          "Desespero Líquido"
         ]
       },
       "recommendedAugments": [
@@ -1793,12 +1877,12 @@
         "baselineMaxHitPhys": 4445.0,
         "baselineCostEx": 200.6,
         "baselineActiveSupports": 5,
-        "deltaDps": 1201.4,
-        "deltaEhp": 46106.1,
-        "deltaMaxHitPhys": 7119.0,
-        "deltaCostEx": 5080.1
+        "deltaDps": 3235.1,
+        "deltaEhp": 38292.5,
+        "deltaMaxHitPhys": 6584.0,
+        "deltaCostEx": 2696.7
       },
-      "explanationPt": "### Invulneravel + Dano Maximo — Sorceress / Stormweaver (`Spark`)\n\n- **Por que venceu:** Venceu em **Invulnerável + Dano Máximo** combinando imunidades/mitigação extrema (Block `50%` · ES `11038` · EHP `55651` · Res `75/75/75/100`) com o maior DPS possível (`4463` DPS).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `1965` · Velocidade `2.27/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `4462.7`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Elemental Focus, Controlled Destruction, Living Lightning II, Swift Affliction II, Coursing Current.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Shimmering (10% faster start of Energy Shield Recharge); Dreamcatcher (25% increased Spell Damage while on Full Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Convalescence (10% reduced Energy Shield Recharge Rate); Dampening Shield (28% increased maximum Energy Shield); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).\n- **Arquitetura Defensiva:** Vida `1` · ES `11038` · Armour `600` (DR Fís. `10%`) · Evasion `63` (`1%` evade) · Block `50%` · Regen `0/s` · Res `75/75/75/100` · Max Hit P/F/C/L/Ch: `11564/39426/39426/39426/0`.\n- **Anoint recomendado no Amuleto:** **Eldritch Will** (Isolamento Líquido Concentrado + Culpa Líquida Diluída + Isolamento Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`5280.7 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `3261. → 4463.` · EHP `9545. → 55651.` · MaxHit Fís `4445. → 11564.` · Suportes `5 → 5` · Custo `200.6 → 5280.7 Ex`.\n- **Descoberta do Grafo de Sinergias (`syn_stormweaver_archmage_es`):** Stormweaver com Arcane Surge / Elemental Storm / choque duplo + Chaos Inoculation (Life=1, ChaosRes=100%) + Pure ES.\n- **Configs condicionais merecidas (PoB2):** `conditionSprinting=true` (sem configs: `4207` DPS / `46376` EHP · delta `+6.1%` DPS / `+20.0%` EHP).\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Frost Bomb, Grim Feast, Overwhelming Presence) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Eldritch Will (4941.51 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Invulneravel + Dano Maximo — Sorceress / Stormweaver (`Spark`)\n\n- **Por que venceu:** Venceu em **Invulnerável + Dano Máximo** combinando imunidades/mitigação extrema (Block `43%` · ES `10966` · EHP `47837` · Res `75/75/75/100`) com o maior DPS possível (`6496` DPS).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2842` · Velocidade `2.29/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `6496.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Coursing Current, Elemental Discharge.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Shimmering (10% faster start of Energy Shield Recharge); Dreamcatcher (25% increased Spell Damage while on Full Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Convalescence (10% reduced Energy Shield Recharge Rate); Dampening Shield (28% increased maximum Energy Shield); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).\n- **Arquitetura Defensiva:** Vida `1` · ES `10966` · Armour `600` (DR Fís. `6%`) · Evasion `63` (`1%` evade) · Block `43%` · Regen `0/s` · Res `75/75/75/100` · Max Hit P/F/C/L/Ch: `11029/39177/39177/39177/0`.\n- **Anoint recomendado no Amuleto:** **Voll's Protection** (Isolamento Líquido Concentrado + Paranoia Líquida + Desespero Líquido).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`2897.3 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `3261. → 6496.` · EHP `9545. → 47837.` · MaxHit Fís `4445. → 11029.` · Suportes `5 → 5` · Custo `200.6 → 2897.3 Ex`.\n- **Descoberta do Grafo de Sinergias (`syn_stormweaver_archmage_es`):** Stormweaver com Arcane Surge / Elemental Storm / choque duplo + Chaos Inoculation (Life=1, ChaosRes=100%) + Pure ES.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Frost Bomb, Grim Feast, Overwhelming Presence) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Voll's Protection (2558.10 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",

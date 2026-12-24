@@ -16,7 +16,7 @@
 			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
 				<Gem gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" skillId="SummonSkeletalArsonistsPlayer" nameSpec="Skeletal Arsonist" level="20" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" skillId="SupportFeedingFrenzyPlayerTwo" nameSpec="Feeding Frenzy II" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemHulkingMinionsSupport" skillId="SupportHulkingMinionsPlayer" nameSpec="Hulking Minions" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMasterySupport" skillId="SupportMinionMasteryPlayer" nameSpec="Minion Mastery" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemCrazedMinionsSupport" skillId="SupportCrazedMinionsPlayer" nameSpec="Crazed Minions" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemMinionInstabilitySupport" skillId="SupportMinionInstabilityPlayer" nameSpec="Minion Instability" level="1" quality="20" enabled="true" count="1"/>
@@ -77,22 +77,21 @@ Implicits: 0
 +20% to Chaos Resistance
 		</Item>
 		<Item id="4">
-Rarity: UNIQUE
-Gloomform
-Waxed Jacket
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-Implicits: 1
-{version:3}Grants Skill: Level (1-20) Shadow Illusion
-{tags:defences,evasion,energy_shield}(100-150)% increased Evasion and Energy Shield
-{tags:attribute}+(10-20) to Dexterity
-{version:2,3}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(10-20)% to Fire Resistance
-20% reduced Light Radius
-{version:3}Evasion Rating is doubled while Sprinting
-{version:3}{tags:ailment}Enemies in your Presence are Blinded
-{version:1,2}You have a Smoke Cloud around you while stationary
-
+Rarity: RARE
+Stockfish Plate
+Feathered Raiment
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
++96 to maximum Life
++48 to Spirit
++35% to Fire Resistance
++35% to Lightning Resistance
+74% increased Energy Shield
++20% to Chaos Resistance
+{rune}+7% to Chaos Resistance
+{rune}+25 to maximum Life
 		</Item>
 		<Item id="5">
 Rarity: RARE
@@ -275,9 +274,5 @@ Implicits: 0
 			<Slot name="Weapon 2 Swap" itemId="19"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1">
-		<ConfigSet id="1" title="Default">
-			<Input name="conditionSprinting" boolean="true"/>
-		</ConfigSet>
-	</Config>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
 </PathOfBuilding2>

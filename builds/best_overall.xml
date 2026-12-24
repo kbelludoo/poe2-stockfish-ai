@@ -1,65 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="90" targetVersion="0_1" className="Warrior" ascendClassName="Titan" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="1" nodes="1200,3936,3949,3980,3988,4015,4331,5410,5660,5710,5800,6153,6544,6923,6952,8600,9187,10362,10671,11275,11984,12000,12418,13893,14511,15247,16725,16845,17112,17138,18073,18207,18353,18505,19011,19424,19674,20496,20645,21070,21387,22975,24807,25162,26070,26092,26176,27296,27373,27418,27439,27687,29323,30115,30123,30371,30780,31805,33452,33556,34210,35048,35876,36027,37226,38130,39347,39598,40292,40415,41493,42390,42762,43149,43164,43507,43650,44461,44952,45075,45090,45363,46325,47429,48014,50561,51369,51690,51903,52298,52392,52796,53194,53261,53308,53386,53443,53719,54811,54998,54999,55058,55190,55473,56061,57388,57703,58197,58528,59777,59785,60634,62216,63114,63790,64284,64489,64900,64939" masteryEffects="">
-			<WeaponSet1 nodes="3949,3980,3988,5660,6923,10671,12418,15247,19674,20645,39598,41493,43507,45075,50561,53443"/>
-			<WeaponSet2 nodes="4015,5410,6952,8600,9187,25162,27439,31805,35876,37226,39347,44461,47429,53194,54998,64489"/>
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="1" nodes="95,752,761,770,1218,1433,1447,1928,2254,3443,4456,4681,4748,5777,7793,8357,8397,8483,8737,8982,8983,9018,9065,10320,10694,10742,11048,11672,13174,13294,14033,14548,14945,15358,15580,17378,17394,17754,17973,18348,20718,22133,22393,22558,22691,23364,23382,23880,25058,25927,26228,28002,28458,28544,28573,29695,30346,30979,31238,31925,32194,32847,33612,33781,34058,34553,35408,35560,35918,36286,36474,37594,38596,38856,38972,39037,39470,39857,39990,40783,40894,41130,41511,41905,41991,43736,43854,44255,44495,44733,44871,44951,45530,46358,47155,47420,48552,48614,48828,49088,49153,49357,49938,50104,50423,51052,55180,55933,56284,57710,58651,59376,59541,61026,61471,61977,63545,64653,65493" masteryEffects="">
+			<WeaponSet1 nodes="752,1928,8983,9065,11048,25927,26228,32847,33612,37594,41905,44951,47420,50104,56284,64653"/>
+			<WeaponSet2 nodes="8483,8982,9018,13294,20718,23364,31925,33781,35408,35918,36474,38596,39990,43854,48614,65493"/>
 			<Sockets>
-				<Socket nodeId="40415" itemId="10"/>
-				<Socket nodeId="55190" itemId="11"/>
+				<Socket nodeId="28544" itemId="11"/>
 			</Sockets>
 		</Spec>
 	</Tree>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
 		<SkillSet id="1" title="Main">
 			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
-				<Gem gemId="Metadata/Items/Gems/SkillGemBearMaul" skillId="BearMaulPlayer" nameSpec="Maul" level="20" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemRageforgedSupportTwo" skillId="SupportRageforgedPlayerTwo" nameSpec="Rageforged II" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemRageSupportThree" skillId="SupportRagePlayerThree" nameSpec="Rage III" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemImpalingBladeSupportThree" skillId="SupportImpalingBladePlayerThree" nameSpec="Impaling Blade III" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemUnearth" skillId="UnearthPlayer" nameSpec="Unearth" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" skillId="SupportFeedingFrenzyPlayerTwo" nameSpec="Feeding Frenzy II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionPactSupportTwo" skillId="SupportMinionPactPlayerTwo" nameSpec="Minion Pact II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMasterySupport" skillId="SupportMinionMasteryPlayer" nameSpec="Minion Mastery" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMeleeSplashSupportTwo" skillId="SupportMinionMeleeSplashPlayerTwo" nameSpec="Minion Splash II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemRapidCastingSupportTwo" skillId="SupportRapidCastingPlayerTwo" nameSpec="Rapid Casting II" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Offering">
+				<Gem gemId="Metadata/Items/Gems/SkillGemPainOffering" skillId="PainOfferingPlayer" nameSpec="Pain Offering" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
 			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Curse">
 				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Warcry">
-				<Gem gemId="Metadata/Items/Gems/SkillGemInfernallCry" skillId="InfernalCryPlayer" nameSpec="Infernal Cry" level="20" quality="20" enabled="true" count="1"/>
-			</Skill>
-			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
-				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfIce" skillId="HeraldOfIcePlayer" nameSpec="Herald of Ice" level="20" quality="20" enabled="true" count="1"/>
-			</Skill>
-			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
-				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfAsh" skillId="HeraldOfAshPlayer" nameSpec="Herald of Ash" level="20" quality="20" enabled="true" count="1"/>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemGrimFeast" skillId="GrimFeastPlayer" nameSpec="Grim Feast" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
 			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
-				<Gem gemId="Metadata/Items/Gems/SkillGemScavengedPlating" skillId="ScavengedPlatingPlayer" nameSpec="Scavenged Plating" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
 	<Items activeItemSet="1">
 		<Item id="1">
 Rarity: RARE
-Stockfish Talisman
-Runeforged Vicious Talisman
+Stockfish Wand
+Dueling Wand
 Item Level: 82
 Quality: 20
 Sockets: S S
 Implicits: 0
-172% increased Physical Damage
-Adds 44 to 82 Physical Damage
-24% increased Attack Speed
-44% increased Critical Hit Chance
-+4 to Level of all Attack Skills
-Leeches 6% of Physical Damage as Mana
-{rune}20% increased Physical Damage
-{rune}20% increased Physical Damage
++62 to Spirit
++4 to Level of all Minion Skills
+Allies in your Presence deal 82% increased Damage
+{rune}Gain 5% of Damage as Extra Lightning Damage
+{rune}Gain 5% of Damage as Extra Cold Damage
 		</Item>
 		<Item id="2">
 Rarity: RARE
+Stockfish Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++122 to maximum Energy Shield
++42% to Fire Resistance
++42% to Cold Resistance
++43 to Spirit
+		</Item>
+		<Item id="3">
+Rarity: RARE
 Stockfish Crown
-Imperial Greathelm
+Ancestral Tiara
 Item Level: 82
 Quality: 20
 Implicits: 0
@@ -67,12 +72,13 @@ Implicits: 0
 +42% to Fire Resistance
 +42% to Cold Resistance
 +34 to Strength
++2 to Level of all Minion Skills
 +30% to Chaos Resistance
 		</Item>
-		<Item id="3">
+		<Item id="4">
 Rarity: RARE
 Stockfish Plate
-Abyssal Cuirass
+Feathered Raiment
 Item Level: 82
 Quality: 20
 Sockets: S S
@@ -81,15 +87,15 @@ Implicits: 0
 +62 to Spirit
 +42% to Fire Resistance
 +42% to Lightning Resistance
-112% increased Armour
+104% increased Energy Shield
 +30% to Chaos Resistance
 {rune}+7% to Chaos Resistance
 {rune}+25 to maximum Life
 		</Item>
-		<Item id="4">
+		<Item id="5">
 Rarity: RARE
 Stockfish Grips
-Massive Mitts
+Sirenscale Gloves
 Item Level: 82
 Quality: 20
 Implicits: 0
@@ -97,41 +103,35 @@ Implicits: 0
 +42% to Cold Resistance
 +42% to Lightning Resistance
 +34 to Dexterity
-14% increased Attack Speed
-Adds 12 to 24 Physical Damage to Attacks
-		</Item>
-		<Item id="5">
-Rarity: UNIQUE
-Legionstride
-Rough Greaves
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-{version:2,3}{tags:defences,armour}+(50-70) to Armour
-{version:1}{tags:defences,armour}(50-80)% increased Armour
-{version:1}+(30-50) to Stun Threshold
-{version:2,3}+(50-70) to Stun Threshold
-{tags:block}+10% to Block chance
-{tags:physical,attack}-10 Physical damage taken from Projectile Attacks
-{version:3}100% increased Block chance while Sprinting
-{version:3}{tags:speed}20% increased Movement Speed while Sprinting
-
+14% increased Cast Speed
 		</Item>
 		<Item id="6">
+Rarity: RARE
+Stockfish Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++122 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
+		</Item>
+		<Item id="7">
 Rarity: RARE
 Stockfish Talisman
 Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 1
-Allocates Left Hand of Darkness
+Allocates Entropic Incarnation
 +122 to maximum Life
 +62 to Spirit
 +34 to all Attributes
-26% increased Critical Damage Bonus
++3 to Level of all Minion Skills
 +28% to Chaos Resistance
 		</Item>
-		<Item id="7">
+		<Item id="8">
 Rarity: RARE
 Stockfish Band I
 Biostatic Ring
@@ -144,7 +144,7 @@ Implicits: 0
 +34 to Intelligence
 +30% to Chaos Resistance
 		</Item>
-		<Item id="8">
+		<Item id="9">
 Rarity: RARE
 Stockfish Band II
 Biostatic Ring
@@ -157,7 +157,7 @@ Implicits: 0
 +34 to Strength
 +30% to Chaos Resistance
 		</Item>
-		<Item id="9">
+		<Item id="10">
 Rarity: RARE
 Stockfish Cord
 Fine Belt
@@ -170,27 +170,16 @@ Implicits: 0
 +42% to Lightning Resistance
 +30% to Chaos Resistance
 		</Item>
-		<Item id="10">
-Rarity: RARE
-Stockfish Jewel 1
-Ruby
-Item Level: 82
-Implicits: 0
-12% increased Physical Damage
-14% increased Melee Damage
-15% increased Critical Damage Bonus
-12% increased Armour
-		</Item>
 		<Item id="11">
 Rarity: RARE
-Stockfish Jewel 2
-Ruby
+Stockfish Jewel 1
+Sapphire
 Item Level: 82
 Implicits: 0
-12% increased Physical Damage
-14% increased Melee Damage
-15% increased Critical Damage Bonus
-12% increased Armour
+14% increased Minion Damage
+8% increased Minion Attack and Cast Speed
+12% increased maximum Energy Shield
++12% to Minion Elemental Resistances
 		</Item>
 		<Item id="12">
 Rarity: MAGIC
@@ -233,40 +222,46 @@ Used when you take Chaos Damage
 		</Item>
 		<Item id="17">
 Rarity: RARE
-Stockfish Swap Warcry/Curse
-Chiming Staff
+Stockfish Swap Wand
+Dueling Wand
 Item Level: 82
 Quality: 20
 Implicits: 0
 +4 to Level of all Spell Skills
 24% increased Cast Speed
 34% increased Skill Effect Duration
+		</Item>
+		<Item id="18">
+Rarity: RARE
+Stockfish Swap Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++60 to maximum Energy Shield
 20% increased Area of Effect
+34% increased Skill Effect Duration
 		</Item>
 		<ItemSet id="1">
 			<Slot name="Weapon 1" itemId="1"/>
-			<Slot name="Helmet" itemId="2"/>
-			<Slot name="Body Armour" itemId="3"/>
-			<Slot name="Gloves" itemId="4"/>
-			<Slot name="Boots" itemId="5"/>
-			<Slot name="Amulet" itemId="6"/>
-			<Slot name="Ring 1" itemId="7"/>
-			<Slot name="Ring 2" itemId="8"/>
-			<Slot name="Belt" itemId="9"/>
-			<Slot name="Jewel 40415" itemId="10"/>
-			<Slot name="Jewel 55190" itemId="11"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Jewel 28544" itemId="11"/>
 			<Slot name="Flask 1" itemId="12"/>
 			<Slot name="Flask 2" itemId="13"/>
 			<Slot name="Charm 1" itemId="14"/>
 			<Slot name="Charm 2" itemId="15"/>
 			<Slot name="Charm 3" itemId="16"/>
 			<Slot name="Weapon 1 Swap" itemId="17"/>
+			<Slot name="Weapon 2 Swap" itemId="18"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1">
-		<ConfigSet id="1" title="Default">
-			<Input name="multiplierRage" number="25"/>
-			<Input name="conditionSprinting" boolean="true"/>
-		</ConfigSet>
-	</Config>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
 </PathOfBuilding2>

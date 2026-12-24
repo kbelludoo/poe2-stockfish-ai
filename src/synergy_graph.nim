@@ -894,10 +894,9 @@ proc collectEarnedConfigs*(
     addEarnedCfg(result, "conditionEnemyShocked", "bool", "true", "Suporte de Shock ativo")
   if hasBlind:
     addEarnedCfg(result, "conditionEnemyBlinded", "bool", "true", "Item cega inimigos na Presence / Smoke Cloud")
-  if hasSprint:
-    addEarnedCfg(result, "conditionSprinting", "bool", "true", "Item com modificador while Sprinting")
   if hasBlockedRecent and blockChance >= 20.0:
     addEarnedCfg(result, "conditionBlockedRecently", "bool", "true", "Mod blocked recently + Block >= 20%")
+  discard hasSprint
 
 proc earnedConfigsToJsonStr*(cfgs: seq[EarnedConfig]): string =
   var parts: seq[string] = @[]

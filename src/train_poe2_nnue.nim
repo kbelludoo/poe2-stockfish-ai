@@ -1685,13 +1685,17 @@ proc main() =
     "intent_elapsed_s": round(tInt, 3),
     "price_elapsed_s": round(tPrice, 3),
     "item_samples": cfg.samples,
+    "item_acc_metric": "4-class tier accuracy",
     "item_val_acc_pct": round(itemAcc, 2),
     "item_val_mae": round(itemMae, 2),
+    "price_samples": ds.n,
+    "price_acc_metric": "4-class price-tier accuracy",
     "price_val_acc_pct": round(priceAcc, 2),
     "price_val_mae_log": round(priceMae, 3),
     "price_mae_log_base": "ln",
-    "val_split": "80/20 holdout",
+    "val_split": "85/15 holdout",
     "intent_samples": texts.len,
+    "intent_acc_metric": "8-class intent accuracy",
     "intent_val_acc_pct": round(intAcc, 2),
     "intent_distribution": intentDist,
     "nnue_bytes": nnueBytes,
@@ -1702,7 +1706,7 @@ proc main() =
 
   echo fmt"ENGINE=nim-pure-cpu DEVICE_USED=cpu elapsed_s={dt:.3f} (item={tItem:.3f}s intent={tInt:.3f}s price={tPrice:.3f}s)"
   echo fmt"TRAIN_ITEM_VAL_ACC={itemAcc:.2f}% TRAIN_ITEM_VAL_MAE={itemMae:.2f}"
-  echo fmt"TRAIN_PRICE_VAL_ACC={priceAcc:.2f}% TRAIN_PRICE_MAE_LOG={priceMae:.3f} (base=ln split=80/20_holdout)"
+  echo fmt"TRAIN_PRICE_VAL_ACC={priceAcc:.2f}% TRAIN_PRICE_MAE_LOG={priceMae:.3f} price_samples={ds.n} (base=ln split=85/15_holdout)"
   echo fmt"TRAIN_INTENT_VAL_ACC={intAcc:.2f}% intent_samples={texts.len}"
   echo fmt"NNUE_BYTES={nnueBytes} KB_ENTRIES={kbEntries.len} KB_BYTES={kbBytes}"
   echo "OUT_NNUE=" & nnuePath

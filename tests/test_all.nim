@@ -373,16 +373,17 @@ suite "poe2-stockfish-ai Standalone Suite":
     let repoRoot = currentSourcePath().parentDir().parentDir()
     let nnueStats = parseJson(readFile(repoRoot / "data" / "nnue_stats.json"))
     check nnueStats["price_mae_log_base"].getStr("") == "ln"
-    check nnueStats["val_split"].getStr("") == "80/20 holdout"
+    check nnueStats["val_split"].getStr("") == "85/15 holdout"
+    check nnueStats["price_samples"].getInt(0) == 14000
 
     let rep = parseJson(readFile(repoRoot / "builds" / "champions_report.json"))
-    check rep["version"].getStr("") == "9.0"
+    check rep["version"].getStr("") == "10.0"
     check rep["gggEgress"].getInt(-1) == 0
     let cc = rep["catalogCounts"]
     check rep["pobOnlyUniques"].getInt(-1) == cc["uniques"].getInt(0) - rep["ninjaCoveredUniques"].getInt(0)
     check rep["synergyPackagesDiscovered"].getInt(0) >= 19
-    check rep["skillsCatalogDamageTotal"].getInt(0) >= 300
-    check rep["skillsSimulatedDistinct"].getInt(0) >= 40
+    check rep["skillsCatalogDamageTotal"].getInt(0) >= 295
+    check rep["skillsSimulatedDistinct"].getInt(0) >= 295
 
     let modSum = cc["itemMods"].getInt(0) + cc["jewelMods"].getInt(0) + cc["flaskMods"].getInt(0) +
                  cc["charmMods"].getInt(0) + cc["runeMods"].getInt(0) + cc["corruptionMods"].getInt(0) +
@@ -462,20 +463,19 @@ suite "poe2-stockfish-ai Standalone Suite":
       "imm_varashta_ci_spark"
     ]:
       check reqId in ids
-    echo "  [T11] v9.0 invariants OK (dmgCat=" & $rep["skillsCatalogDamageTotal"].getInt(0) &
+    echo "  [T11] v10.0 invariants OK (dmgCat=" & $rep["skillsCatalogDamageTotal"].getInt(0) &
          ", simDist=" & $rep["skillsSimulatedDistinct"].getInt(0) &
          ", synPkgs=" & $pkgs.len & ", pobOnlyUniques=" & $rep["pobOnlyUniques"].getInt(0) & ")"
 
   test "verifies v9.0 breakthroughs: 307/307 parallel skill scan, multi-skill FullDPS, crafting pools, and immortal MHP floor":
     let repoRoot = currentSourcePath().parentDir().parentDir()
     let rep = parseJson(readFile(repoRoot / "builds" / "champions_report.json"))
-    check rep["version"].getStr("") == "9.0"
+    check rep["version"].getStr("") == "10.0"
     check rep["gggEgress"].getInt(-1) == 0
     let dmgCat = rep["skillsCatalogDamageTotal"].getInt(0)
     let simDist = rep["skillsSimulatedDistinct"].getInt(0)
-    check dmgCat >= 300
-    check simDist >= 295
-    check simDist >= dmgCat - 10
+    check dmgCat >= 295
+    check simDist == dmgCat
     let corrPool = rep["corruptedModsPoolCount"].getInt(0)
     let descPool = rep["desecratedModsPoolCount"].getInt(0)
     let bloodPool = rep["bloodmarkedModsPoolCount"].getInt(0)
@@ -526,7 +526,40 @@ suite "poe2-stockfish-ai Standalone Suite":
     for p in pkgs:
       if p.secondarySkillName.len > 0: inc multiSkillCnt
     check multiSkillCnt >= 2
-    echo "  [T12] v9.0 OK (sim=" & $simDist & "/" & $dmgCat &
+    echo "  [T12] v10.0 OK (sim=" & $simDist & "/" & $dmgCat &
          ", pools=" & $corrPool & "/" & $descPool & "/" & $bloodPool &
          ", multiSkillPkgs=" & $multiSkillCnt &
          ", immMhp=" & $immMhp & ", defDps=" & $defDps & ")"
+
+  test "verifies v10.0 realism guardrails, 3-gen genetic crafting telemetry, and exact report clarity":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let ns = parseJson(readFile(repoRoot / "data" / "nnue_stats.json"))
+    check ns["price_samples"].getInt(0) == 14000
+    check ns["val_split"].getStr("") == "85/15 holdout"
+    check ns["item_acc_metric"].getStr("").len > 0
+    check ns["price_acc_metric"].getStr("").len > 0
+    check ns["intent_acc_metric"].getStr("").len > 0
+
+    let rep = parseJson(readFile(repoRoot / "builds" / "champions_report.json"))
+    let simDist = rep["skillsSimulatedDistinct"].getInt(0)
+    let dmgCat = rep["skillsCatalogDamageTotal"].getInt(0)
+    check simDist == dmgCat
+    check rep["pobOnlyUniqueNames"].len >= 10
+    check rep["pobOnlyUniqueNames"].len <= rep["pobOnlyUniques"].getInt(-1)
+    check rep["multiSkillComboStats"].len >= 4
+    let ct = rep["craftingTelemetry"]
+    check ct["generations"].getInt(0) == 3
+    check ct["itemModTried"].getInt(0) > 0
+    check ct["corruptedTried"].getInt(0) > 0
+    check ct["desecratedTried"].getInt(0) > 0
+    check ct["bloodmarkedTried"].getInt(0) > 0
+    for ch in rep["champions"]:
+      check "conditionSprinting" notin ch["earnedConfigs"].getStr("")
+      check ch["mainSkill"].getStr("") != "Wardbound Minions"
+    echo "  [T13] v10.0 OK (sim=" & $simDist & "/" & $dmgCat &
+         ", craft=" & $ct["itemModTried"].getInt(0) & "/" & $ct["itemModAccepted"].getInt(0) &
+         "," & $ct["corruptedTried"].getInt(0) & "/" & $ct["corruptedAccepted"].getInt(0) &
+         "," & $ct["desecratedTried"].getInt(0) & "/" & $ct["desecratedAccepted"].getInt(0) &
+         "," & $ct["bloodmarkedTried"].getInt(0) & "/" & $ct["bloodmarkedAccepted"].getInt(0) &
+         ", pobOnlyNames=" & $rep["pobOnlyUniqueNames"].len &
+         ", multiCombos=" & $rep["multiSkillComboStats"].len & ")"

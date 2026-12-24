@@ -84,8 +84,7 @@ Feathered Raiment
 Item Level: 82
 Quality: 20
 Sockets: S S
-Implicits: 1
-{corrupted}4% additional Physical Damage Reduction
+Implicits: 0
 +144 to maximum Life
 +62 to Spirit
 +42% to Fire Resistance
@@ -95,7 +94,6 @@ Implicits: 1
 Regenerate 25 Life per second
 {rune}+7% to Chaos Resistance
 {rune}+25 to maximum Life
-Corrupted
 		</Item>
 		<Item id="5">
 Rarity: RARE

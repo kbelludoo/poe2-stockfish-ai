@@ -706,8 +706,23 @@ local function eval_build(params)
 	local eff_dps = math.max(player_dps, minion_dps)
 	local dps_source = (minion_dps > player_dps and minion_dps > 0) and "minion" or "player"
 
-	local active_supports = {}
+	local ward_unmet = false
 	local env = build.calcsTab.mainEnv
+	if env and env.player and env.player.mainSkill then
+		local ms = env.player.mainSkill
+		local ge_main = ms.activeEffect and ms.activeEffect.grantedEffect
+		local main_id = ge_main and tostring(ge_main.id or "") or ""
+		local main_nm = ge_main and tostring(ge_main.name or "") or ""
+		if (main_id:find("Wardbound", 1, true) or main_nm:find("Wardbound", 1, true)) and safe_num(out.Ward) <= 0 then
+			minion_dps = 0
+			active_minions = 0
+			eff_dps = player_dps
+			dps_source = "player"
+			ward_unmet = true
+		end
+	end
+
+	local active_supports = {}
 	if env and env.player and env.player.mainSkill then
 		local ms = env.player.mainSkill
 		if type(ms.effectList) == "table" then
@@ -767,6 +782,7 @@ local function eval_build(params)
 		lightRes = safe_num(out.LightningResist),
 		chaosRes = eff_chaos_res,
 		chaosInoculation = is_ci,
+		wardCostUnmet = ward_unmet,
 		spirit = safe_num(out.Spirit),
 		spiritUnreserved = safe_num(out.SpiritUnreserved),
 		mana = safe_num(out.Mana),

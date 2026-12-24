@@ -13,12 +13,12 @@
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
 		<SkillSet id="1" title="Main">
 			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
-				<Gem gemId="Metadata/Items/Gems/SkillGemSpark" skillId="SparkPlayer" nameSpec="Spark" level="20" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemUniqueEarthboundTriggeredSpark" skillId="UniqueEarthboundTriggeredSparkPlayer" nameSpec="Spark" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="20" enabled="true" count="1"/>
-				<Gem gemId="Metadata/Items/Gems/SkillGemSwiftAfflictionSupportTwo" skillId="SupportSwiftAfflictionPlayerTwo" nameSpec="Swift Affliction II" level="1" quality="20" enabled="true" count="1"/>
 				<Gem gemId="Metadata/Items/Gems/SkillGemDeadlyCurrentSupport" skillId="SupportDeadlyCurrentPlayer" nameSpec="Coursing Current" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalDischarge" skillId="SupportElementalDischargePlayer" nameSpec="Elemental Discharge" level="1" quality="20" enabled="true" count="1"/>
 			</Skill>
 			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Curse">
 				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
@@ -50,6 +50,8 @@ Gain 14% of Damage as Extra Lightning Damage
 +95 to maximum Mana
 {rune}Gain 5% of Damage as Extra Lightning Damage
 {rune}Gain 5% of Damage as Extra Cold Damage
+29% increased Cast Speed
++4 to Level of all Projectile Skills
 		</Item>
 		<Item id="2">
 Rarity: UNIQUE
@@ -87,8 +89,7 @@ Feathered Raiment
 Item Level: 82
 Quality: 20
 Sockets: S S
-Implicits: 1
-{corrupted}4% additional Physical Damage Reduction
+Implicits: 0
 +220 to maximum Energy Shield
 110% increased Energy Shield
 25% faster start of Energy Shield Recharge
@@ -97,7 +98,6 @@ Implicits: 1
 +42% to Lightning Resistance
 {rune}+45 to maximum Energy Shield
 {rune}+20% increased Energy Shield
-Corrupted
 		</Item>
 		<Item id="5">
 Rarity: RARE
@@ -136,7 +136,7 @@ Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 1
-Allocates Eldritch Will
+Allocates Voll&apos;s Protection
 +65 to maximum Energy Shield
 45% increased maximum Energy Shield
 +62 to Spirit
@@ -149,14 +149,12 @@ Stockfish Band I
 Biostatic Ring
 Item Level: 82
 Quality: 20
-Implicits: 1
-{corrupted}25% increased Damage
+Implicits: 0
 +55 to maximum Energy Shield
 +42% to Fire Resistance
 +42% to Lightning Resistance
 Adds 12 to 24 Physical Damage to Attacks
 +34 to Intelligence
-Corrupted
 		</Item>
 		<Item id="9">
 Rarity: RARE
@@ -277,9 +275,5 @@ Implicits: 0
 			<Slot name="Weapon 2 Swap" itemId="18"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1">
-		<ConfigSet id="1" title="Default">
-			<Input name="conditionSprinting" boolean="true"/>
-		</ConfigSet>
-	</Config>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
 </PathOfBuilding2>

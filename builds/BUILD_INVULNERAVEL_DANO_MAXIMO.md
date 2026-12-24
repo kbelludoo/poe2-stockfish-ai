@@ -1,21 +1,20 @@
 # Build Invulnerável + Dano Máximo — PoE 2 (`1_0`)
 
-> Gerada automaticamente pelo **Stockfish PoE 2 v9.0** lendo o catálogo completo do PoB2 `v0.27.0` (`5443` nós, `587` skills, `657` suportes, `519` únicos incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `507/507` + `12` PoB-only, `10906` mods em 12 categorias).
+> Gerada automaticamente pelo **Stockfish PoE 2 v10.0** lendo o catálogo completo do PoB2 `v0.27.0` (`5443` nós, `587` skills, `657` suportes, `519` únicos incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `507/507` + `12` PoB-only, `10906` mods em 12 categorias).
 
 ### Invulneravel + Dano Maximo — Sorceress / Stormweaver (`Spark`)
 
-- **Por que venceu:** Venceu em **Invulnerável + Dano Máximo** combinando imunidades/mitigação extrema (Block `50%` · ES `11038` · EHP `55651` · Res `75/75/75/100`) com o maior DPS possível (`4463` DPS).
-- **Motor de Dano (PoB2 `1.0`):** Hit médio `1965` · Velocidade `2.27/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `4462.7`** (fonte: `player`).
-- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Elemental Focus, Controlled Destruction, Living Lightning II, Swift Affliction II, Coursing Current.
+- **Por que venceu:** Venceu em **Invulnerável + Dano Máximo** combinando imunidades/mitigação extrema (Block `43%` · ES `10966` · EHP `47837` · Res `75/75/75/100`) com o maior DPS possível (`6496` DPS).
+- **Motor de Dano (PoB2 `1.0`):** Hit médio `2842` · Velocidade `2.29/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `6496.4`** (fonte: `player`).
+- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Coursing Current, Elemental Discharge.
 - **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Shimmering (10% faster start of Energy Shield Recharge); Dreamcatcher (25% increased Spell Damage while on Full Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Convalescence (10% reduced Energy Shield Recharge Rate); Dampening Shield (28% increased maximum Energy Shield); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).
-- **Arquitetura Defensiva:** Vida `1` · ES `11038` · Armour `600` (DR Fís. `10%`) · Evasion `63` (`1%` evade) · Block `50%` · Regen `0/s` · Res `75/75/75/100` · Max Hit P/F/C/L/Ch: `11564/39426/39426/39426/0`.
-- **Anoint recomendado no Amuleto:** **Eldritch Will** (Isolamento Líquido Concentrado + Culpa Líquida Diluída + Isolamento Líquido Concentrado).
+- **Arquitetura Defensiva:** Vida `1` · ES `10966` · Armour `600` (DR Fís. `6%`) · Evasion `63` (`1%` evade) · Block `43%` · Regen `0/s` · Res `75/75/75/100` · Max Hit P/F/C/L/Ch: `11029/39177/39177/39177/0`.
+- **Anoint recomendado no Amuleto:** **Voll's Protection** (Isolamento Líquido Concentrado + Paranoia Líquida + Desespero Líquido).
 - **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`5280.7 Ex`**.
-- **Antes vs Depois (vs corpus estudado):** DPS `3261. → 4463.` · EHP `9545. → 55651.` · MaxHit Fís `4445. → 11564.` · Suportes `5 → 5` · Custo `200.6 → 5280.7 Ex`.
+- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`2897.3 Ex`**.
+- **Antes vs Depois (vs corpus estudado):** DPS `3261. → 6496.` · EHP `9545. → 47837.` · MaxHit Fís `4445. → 11029.` · Suportes `5 → 5` · Custo `200.6 → 2897.3 Ex`.
 - **Descoberta do Grafo de Sinergias (`syn_stormweaver_archmage_es`):** Stormweaver com Arcane Surge / Elemental Storm / choque duplo + Chaos Inoculation (Life=1, ChaosRes=100%) + Pure ES.
-- **Configs condicionais merecidas (PoB2):** `conditionSprinting=true` (sem configs: `4207` DPS / `46376` EHP · delta `+6.1%` DPS / `+20.0%` EHP).
-- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Frost Bomb, Grim Feast, Overwhelming Presence) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Eldritch Will (4941.51 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.
+- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Frost Bomb, Grim Feast, Overwhelming Presence) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Voll's Protection (2558.10 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.
 
 ### Equipamentos (`poe.ninja` ao vivo para únicos/óleos + `P2NN-v2` para raros)
 

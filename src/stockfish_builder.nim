@@ -316,8 +316,17 @@ type
     ok: bool
     rows: int
 
+  CraftingStats = object
+    generations: int
+    itemModTried, itemModAccepted: int
+    corruptedTried, corruptedAccepted: int
+    desecratedTried, desecratedAccepted: int
+    bloodmarkedTried, bloodmarkedAccepted: int
+
 var
   gNnue: AdvisorNnue
+  gCraftStats = CraftingStats(generations: 3)
+  gPobOnlyUniqueNames: seq[string]
   gNinjaPrices: Table[string, float]
   gNinjaUniqueEntries = 0
   gNinjaUniqueSpecs: seq[NinjaUniqueSpec]
@@ -2146,6 +2155,16 @@ proc mergeNinjaUniques*(cat: var Catalog, repoRoot: string, offline: bool): tupl
   var existing = initHashSet[string]()
   for u in cat.uniques:
     existing.incl(u.name.split(',')[0].strip().toLowerAscii())
+  var ninjaSeen = initHashSet[string]()
+  for spec in gNinjaUniqueSpecs:
+    let k = spec.name.strip().toLowerAscii()
+    if k.len > 0: ninjaSeen.incl(k)
+  gPobOnlyUniqueNames.setLen(0)
+  if ninjaSeen.len > 0:
+    for u in cat.uniques:
+      let uk = u.name.split(',')[0].strip().toLowerAscii()
+      if uk.len > 0 and uk notin ninjaSeen:
+        gPobOnlyUniqueNames.add(u.name)
 
   let overlayPath = repoRoot / "data" / "ninja_uniques_overlay.json"
   var specs = gNinjaUniqueSpecs
@@ -2866,49 +2885,113 @@ proc refineCandidate(
       lines.add(modText)
     lines.join("\n")
 
+  proc buildItemModPool(cat: Catalog): seq[SpecialModRec] =
+    if cat.itemModTopTiers == nil or cat.itemModTopTiers.kind != JArray: return
+    proc rollMidLocal(txt: string): string =
+      var i = 0
+      result = newStringOfCap(txt.len)
+      while i < txt.len:
+        if txt[i] == '(':
+          let dash = txt.find('-', i + 1)
+          let closeP = txt.find(')', i + 1)
+          if dash > i + 1 and closeP > dash + 1:
+            try:
+              let a = parseFloat(txt[i + 1 ..< dash])
+              let b = parseFloat(txt[dash + 1 ..< closeP])
+              let mid = 0.5 * (a + b)
+              if abs(mid - round(mid)) < 0.001: result.add($int(round(mid)))
+              else: result.add(fmt"{mid:.1f}")
+              i = closeP + 1
+              continue
+            except ValueError: discard
+        result.add(txt[i])
+        inc i
+    var seen = initHashSet[string]()
+    for el in cat.itemModTopTiers:
+      let rawStat = el.getOrDefault("stat").getStr("").strip()
+      if rawStat.len == 0: continue
+      let rolled = rollMidLocal(rawStat)
+      let low = rolled.toLowerAscii()
+      let isUseful = ("increased armour" in low or "increased energy shield" in low or
+                      "increased evasion" in low or "increased physical damage" in low or
+                      "increased spell damage" in low or "increased attack speed" in low or
+                      "increased cast speed" in low or "critical" in low or
+                      "to maximum life" in low or "to maximum energy shield" in low or
+                      "to level of" in low or "additional physical damage reduction" in low) and
+                      ("reduced " notin low)
+      if not isUseful or rolled in seen: continue
+      seen.incl(rolled)
+      var wks: seq[string] = @[]
+      let wkArr = el.getOrDefault("weightKeys")
+      if wkArr != nil and wkArr.kind == JArray:
+        for w in wkArr: wks.add(w.getStr("").toLowerAscii().strip())
+      if wks.len > 0:
+        result.add(SpecialModRec(name: el.getOrDefault("group").getStr(""), modType: el.getOrDefault("type").getStr(""), text: rolled, weightKeys: wks))
+      if result.len >= 60: break
+
   if profileKey in ["best_damage", "best_defense", "best_overall", "immortal_dps", "custom"]:
-    var cTried = 0
-    for mr in cat.corruptedModsPool:
-      if cTried >= 6 or evals >= maxMut + 32: break
-      for i in 0 ..< cur.items.len:
-        if cur.items[i].isUnique: continue
-        if cur.items[i].slot == "Body Armour" and cur.gearMode == "smith_normal_body": continue
-        if slotMatchesWeightKeys(cur.items[i].slot, mr.weightKeys):
-          var trial = cur
-          trial.id = profileKey & "_corr_" & $evals
-          trial.items[i].rawText = applyCorruptedImplicit(trial.items[i].rawText, mr.text)
-          evaluateInPob(host, cat, trial, cls, asc)
-          inc evals
-          inc cTried
-          result.add(trial)
-          let tsc = evalScore(trial)
-          if trial.valid and tsc > curSc * 1.005:
-            trial.craftedMutationsApplied.add(trial.items[i].slot & ": " & mr.text & " (Corrupted)")
-            cur = trial
-            curSc = tsc
-          break
-    var dbTried = 0
-    for poolIdx, pool in [cat.desecratedModsPool, cat.bloodmarkedModsPool]:
-      let poolName = if poolIdx == 0: "Desecrated" else: "Bloodmarked"
-      for mr in pool:
-        if dbTried >= 4 or evals >= maxMut + 36: break
-        for i in 0 ..< cur.items.len:
-          if cur.items[i].isUnique: continue
-          if cur.items[i].slot == "Body Armour" and cur.gearMode == "smith_normal_body": continue
-          if slotMatchesWeightKeys(cur.items[i].slot, mr.weightKeys):
-            var trial = cur
-            trial.id = profileKey & "_spmod_" & $evals
-            trial.items[i].rawText = appendSpecialAffix(trial.items[i].rawText, mr.text)
-            evaluateInPob(host, cat, trial, cls, asc)
-            inc evals
-            inc dbTried
-            result.add(trial)
-            let tsc = evalScore(trial)
-            if trial.valid and tsc > curSc * 1.005:
-              trial.craftedMutationsApplied.add(trial.items[i].slot & ": " & mr.text & " (" & poolName & ")")
-              cur = trial
-              curSc = tsc
-            break
+    let itemModPool = buildItemModPool(cat)
+    var genRng = initRand(20261224'i64 + int64(cur.level * 13 + cur.mainSkill.name.len * 7))
+    var triedKeys = initHashSet[string]()
+    const MaxCraftEvals = 18
+    var craftEvals = 0
+    let pools = [
+      ("ItemMod", itemModPool, false),
+      ("Corrupted", cat.corruptedModsPool, true),
+      ("Desecrated", cat.desecratedModsPool, false),
+      ("Bloodmarked", cat.bloodmarkedModsPool, false)
+    ]
+    for gen in 1 .. gCraftStats.generations:
+      if craftEvals >= MaxCraftEvals: break
+      var bestGen = cur
+      var bestGenSc = curSc
+      var improved = false
+      for (pName, pool, isCorr) in pools:
+        if pool.len == 0 or craftEvals >= MaxCraftEvals: continue
+        var poolTried = 0
+        let lim = if gen == 1: 2 else: 1
+        let startIdx = genRng.rand(pool.len - 1)
+        for off in 0 ..< pool.len:
+          if poolTried >= lim or craftEvals >= MaxCraftEvals: break
+          let mr = pool[(startIdx + off) mod pool.len]
+          let tKey = pName & "|" & mr.text
+          if tKey in triedKeys: continue
+          for i in 0 ..< cur.items.len:
+            if cur.items[i].isUnique: continue
+            if cur.items[i].slot == "Body Armour" and cur.gearMode == "smith_normal_body": continue
+            if slotMatchesWeightKeys(cur.items[i].slot, mr.weightKeys):
+              triedKeys.incl(tKey)
+              var trial = cur
+              trial.id = profileKey & "_g" & $gen & "_" & pName & "_" & $evals
+              trial.items[i].rawText = if isCorr: applyCorruptedImplicit(trial.items[i].rawText, mr.text)
+                                       else: appendSpecialAffix(trial.items[i].rawText, mr.text)
+              evaluateInPob(host, cat, trial, cls, asc)
+              inc evals
+              inc craftEvals
+              inc poolTried
+              case pName
+              of "ItemMod": inc gCraftStats.itemModTried
+              of "Corrupted": inc gCraftStats.corruptedTried
+              of "Desecrated": inc gCraftStats.desecratedTried
+              of "Bloodmarked": inc gCraftStats.bloodmarkedTried
+              else: discard
+              result.add(trial)
+              let tsc = evalScore(trial)
+              if trial.valid and tsc > bestGenSc * 1.003:
+                trial.craftedMutationsApplied.add(trial.items[i].slot & ": " & mr.text & " (" & pName & ", g" & $gen & ")")
+                bestGen = trial
+                bestGenSc = tsc
+                improved = true
+                case pName
+                of "ItemMod": inc gCraftStats.itemModAccepted
+                of "Corrupted": inc gCraftStats.corruptedAccepted
+                of "Desecrated": inc gCraftStats.desecratedAccepted
+                of "Bloodmarked": inc gCraftStats.bloodmarkedAccepted
+                else: discard
+              break
+      if improved:
+        cur = bestGen
+        curSc = bestGenSc
 
   for u in cat.uniques:
     if evals >= maxMut: break
@@ -3827,6 +3910,7 @@ Uso:
 
   let synPkgs = discoverSynergyPackages(synNodes, synSkills, synUniques)
   let atomicBundles = discoverAtomicBundles(synNodes, synUniques)
+  var multiSkillComboStatsJson = newJArray()
   echo fmt"SYNERGY_OK packages={synPkgs.len} bundles={atomicBundles.len} uniques_total={cat.uniques.len}"
 
   proc findUniqueByName(cat: Catalog, nm: string): tuple[ok: bool, u: UniqueInfo] =
@@ -3921,29 +4005,52 @@ Uso:
       )
       attachEndgameLoadout(cat, anoints, arch, prof, c)
       evaluateInPob(gPobLuaHost, cat, c, cls, asc)
+      if c.secondaryGroups.len > 0 and prof == "damage":
+        var ssArr = newJArray()
+        for sg in c.secondaryGroups: ssArr.add(%sg.label)
+        multiSkillComboStatsJson.add(%*{
+          "id": pkg.id,
+          "className": cls.name,
+          "ascName": asc.name,
+          "mainSkill": skill.name,
+          "secondarySkills": ssArr,
+          "valid": c.valid,
+          "dps": round(c.effectiveDps, 1),
+          "ehp": round(c.totalEhp, 1),
+          "mhp": round(c.maxHitPhys, 1),
+          "activeSup": c.activeSupports.len,
+          "totalSup": c.supports.len
+        })
       echo fmt"SYN {pkg.id}_{prof} | {cls.name}/{asc.name} ({skill.name}#{c.mainActiveSkillIdx} sec={c.secondaryGroups.len}) mode={c.gearMode} valid={c.valid} DPS={c.effectiveDps:.0f} EHP={c.totalEhp:.0f} MHP={c.maxHitPhys:.0f} ES={c.es:.0f} Block={c.blockChance:.0f}% Res={c.fireRes:.0f}/{c.coldRes:.0f}/{c.lightRes:.0f}/{c.chaosRes:.0f} Sup={c.activeSupports.len}/{c.supports.len} Ring3={c.enableRing3}"
       allCands.add(c)
 
-  # 4c. Fase 1C (--deep / --scan-all-skills): Varredura PARALELA multi-worker sobre 100% das 307 active skills de dano!
-  var skillsCatalogDamageTotal = 0
+  # 4c. Fase 1C (--deep / --scan-all-skills): Varredura PARALELA multi-worker sobre 100% das skills de dano distintas!
+  var dmgCatalogNames = initHashSet[string]()
   for sk in cat.activeSkills:
     if (not sk.isTrigger) and (not sk.isPersistent) and (sk.isAttack or sk.isSpell or sk.isMinion or sk.isTotem):
-      inc skillsCatalogDamageTotal
+      let kl = sk.name.toLowerAscii().strip()
+      if kl.len > 0: dmgCatalogNames.incl(kl)
+  let skillsCatalogDamageTotal = dmgCatalogNames.len
   var scannedSkillsDistinct = initHashSet[string]()
   for c in allCands:
-    if c.mainSkill.name.len > 0: scannedSkillsDistinct.incl(c.mainSkill.name.toLowerAscii().strip())
+    let kl = c.mainSkill.name.toLowerAscii().strip()
+    if kl.len > 0 and kl in dmgCatalogNames: scannedSkillsDistinct.incl(kl)
+  let phase1abDistinctCount = scannedSkillsDistinct.len
+  var totalWorkerEval = 0
   if cfg.deep or cfg.scanAllSkills:
     let tScan0 = epochTime()
     var extraSk: seq[SkillInfo] = @[]
+    var extraSeen = initHashSet[string]()
     for sk in cat.activeSkills:
-      if sk.name.toLowerAscii().strip() in scannedSkillsDistinct: continue
+      let kl = sk.name.toLowerAscii().strip()
+      if kl.len == 0 or kl in scannedSkillsDistinct or kl in extraSeen: continue
       if sk.isTrigger or sk.isPersistent: continue
       if not (sk.isAttack or sk.isSpell or sk.isMinion or sk.isTotem): continue
+      extraSeen.incl(kl)
       extraSk.add(sk)
     extraSk.sort(proc(a, b: SkillInfo): int = cmp(b.baseMultiplierLv20, a.baseMultiplierLv20))
     let useWorkers = min(max(1, cfg.workers), max(1, extraSk.len))
     var promotedCnt = 0
-    var totalWorkerEval = 0
     if useWorkers > 1 and extraSk.len >= 12:
       let tmpDir = getTempDir() / ("poe2_sf_shards_" & $getCurrentProcessId())
       if dirExists(tmpDir): removeDir(tmpDir)
@@ -4036,7 +4143,7 @@ Uso:
         scannedSkillsDistinct.incl(sk.name.toLowerAscii().strip())
         inc totalWorkerEval
         inc promotedCnt
-    echo fmt"SCAN307_OK workers={useWorkers} evaluated={totalWorkerEval} distinct_simulated={scannedSkillsDistinct.len}/{skillsCatalogDamageTotal} wall_s={epochTime() - tScan0:.2f} top_promoted={promotedCnt}"
+    echo fmt"SCAN_ALL_OK workers={useWorkers} phase1ab_skills={phase1abDistinctCount} worker_evaluated={totalWorkerEval} distinct_simulated={scannedSkillsDistinct.len}/{skillsCatalogDamageTotal} wall_s={epochTime() - tScan0:.2f} top_promoted={promotedCnt}"
 
   let tP1 = epochTime() - tP1_0
 
@@ -4077,6 +4184,7 @@ Uso:
       for ex in extraFix:
         allCands.add(ex)
   let tP2 = epochTime() - tP2_0
+  echo fmt"CRAFT_STATS gens={gCraftStats.generations} itemMod={gCraftStats.itemModTried}/{gCraftStats.itemModAccepted} corrupted={gCraftStats.corruptedTried}/{gCraftStats.corruptedAccepted} desecrated={gCraftStats.desecratedTried}/{gCraftStats.desecratedAccepted} bloodmarked={gCraftStats.bloodmarkedTried}/{gCraftStats.bloodmarkedAccepted}"
   echo fmt"PHASES_OK t_catalog={tCat:.2f}s t_phase1={tP1:.2f}s t_phase2={tP2:.2f}s"
 
   # 6. Fase 3: Polish final (Anoint PoB2-medido unificado + Runes em todos os tiers + Weapon Set 2 + Config/noCfg delta)
@@ -4084,7 +4192,7 @@ Uso:
   let finals = pickChampions(allCands, cfg.budgetEx)
   var champsJson = newJArray()
   var explMd = "# Explicação Técnica das 6 Builds Campeãs — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v9.0 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
+  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v10.0 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
 
   for ch in finals:
     var c = ch.c
@@ -4329,7 +4437,7 @@ Uso:
     explMd.add(explPt & "\n---\n\n")
     if ch.key == "immortal_dps":
       var imMd = "# Build Invulnerável + Dano Máximo — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v9.0** lendo o catálogo completo do PoB2 `v0.27.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias).\n\n")
+      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v10.0** lendo o catálogo completo do PoB2 `v0.27.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias).\n\n")
       imMd.add(explPt & "\n")
       imMd.add("### Equipamentos (`poe.ninja` ao vivo para únicos/óleos + `P2NN-v2` para raros)\n\n")
       imMd.add("| Slot | Item | Base | Origem | Custo (Ex) |\n| :--- | :--- | :--- | :---: | ---: |\n")
@@ -4511,11 +4619,28 @@ Uso:
     if st.ok: inc ninjaEndpointsOk
     ninjaEndpointStatsJson.add(%*{"name": st.name, "ok": st.ok, "rows": st.rows})
 
+  var pobOnlyNamesJ = newJArray()
+  for nm in gPobOnlyUniqueNames: pobOnlyNamesJ.add(%nm)
   let report = %*{
     "engine": "stockfish-poe2-nim",
-    "version": "9.0",
+    "version": "10.0",
     "workers": cfg.workers,
     "treeVersion": cat.treeVersion,
+    "phase1abDistinctSkills": phase1abDistinctCount,
+    "workerSkillsEvaluated": totalWorkerEval,
+    "pobOnlyUniqueNames": pobOnlyNamesJ,
+    "multiSkillComboStats": multiSkillComboStatsJson,
+    "craftingTelemetry": {
+      "generations": gCraftStats.generations,
+      "itemModTried": gCraftStats.itemModTried,
+      "itemModAccepted": gCraftStats.itemModAccepted,
+      "corruptedTried": gCraftStats.corruptedTried,
+      "corruptedAccepted": gCraftStats.corruptedAccepted,
+      "desecratedTried": gCraftStats.desecratedTried,
+      "desecratedAccepted": gCraftStats.desecratedAccepted,
+      "bloodmarkedTried": gCraftStats.bloodmarkedTried,
+      "bloodmarkedAccepted": gCraftStats.bloodmarkedAccepted
+    },
     "corruptedModsPoolCount": cat.corruptedModsPool.len,
     "desecratedModsPoolCount": cat.desecratedModsPool.len,
     "bloodmarkedModsPoolCount": cat.bloodmarkedModsPool.len,
@@ -4575,11 +4700,7 @@ Uso:
       "mapModsCount": cat.fullStats.mapModsCount
     },
     "evalsTotal": gBench.count,
-    "skillsSimulatedDistinct": (block:
-      var skSet = scannedSkillsDistinct
-      for x in allCands:
-        if x.mainSkill.name.len > 0: skSet.incl(x.mainSkill.name.toLowerAscii().strip())
-      skSet.len),
+    "skillsSimulatedDistinct": scannedSkillsDistinct.len,
     "validCandidates": (block:
       var k = 0
       for x in allCands:
