@@ -4,7 +4,7 @@
 ## Chernobog's Pillar + Legionstride + Lay Siege), Evasion->Armour (Iron Reflexes),
 ## 3-Ring Ritualist (Unfurled Finger + Mystic Attunement), and hidden high-multiplier
 ## sub-skills (Shadow Illusion sub-skill 3, Shockwave Totem sub-skill 2).
-## ZERO hardcoded node IDs — every ID and unique name is discovered from PoB2 text!
+## ZERO hardcoded node IDs Ã¢â‚¬â€ every ID and unique name is discovered from PoB2 text!
 
 import std/[strutils]
 
@@ -104,6 +104,11 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
   var sacredRitualsId = 0
   var fourthTeachingId = 0
   var unnaturalResId = 0
+  var sanguimancyId = 0
+  var bloodBarbsId = 0
+  var graspingWoundsId = 0
+  var deadeyeProjId = 0
+  var stormweaverArcId = 0
 
   for n in nodes:
     let tx = joinedSd(n)
@@ -144,6 +149,14 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
       elif "disciple of varashta" in an:
         if "60% of your current energy shield is added to your armour" in tx: sacredRitualsId = n.id
         elif "-1 second to base energy shield recharge delay" in tx: fourthTeachingId = n.id
+      elif "blood mage" in an:
+        if "sanguimancy" in n.name.toLowerAscii() or "life remnants" in tx: sanguimancyId = n.id
+        elif "blood barbs" in n.name.toLowerAscii() or ("elemental damage" in tx and "bleed" in tx): bloodBarbsId = n.id
+        elif "grasping wounds" in n.name.toLowerAscii() or "loss of life" in tx: graspingWoundsId = n.id
+      elif "deadeye" in an and n.isNotable and deadeyeProjId == 0:
+        if "tailwind" in tx or "additional projectile" in tx: deadeyeProjId = n.id
+      elif "stormweaver" in an and n.isNotable and stormweaverArcId == 0:
+        if "arcane surge" in tx or "elemental storm" in tx or "two shocks" in tx: stormweaverArcId = n.id
 
   # Fallback sem nome de unique especifico: busca por propriedade mecanica
   var noAttrHelm = ""
@@ -153,6 +166,9 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
   var sprintRageAmulet = ""
   var highEvBody = ""
   var highEvScore = 0
+  var rathpithFocus = ""
+  var vestigeHelm = ""
+  var magebloodBelt = ""
 
   for u in uniques:
     let r = u.raw.toLowerAscii()
@@ -175,6 +191,12 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
       elif highEvScore < 50 and "evasion rating" in r and "increased" in r:
         highEvBody = u.name
         highEvScore = 40
+    if sl == "Weapon 2" and "per 100 maximum life" in r and "non-channelling spells" in r:
+      rathpithFocus = u.name
+    elif sl == "Helmet" and "enemies in your presence are blinded" in r and "chill" in r:
+      vestigeHelm = u.name
+    elif sl == "Belt" and ("mage's legacies" in r or "legacy of amethyst" in r):
+      magebloodBelt = u.name
 
   # Detectar sub-skills ocultas de alto multiplicador compativeis com Two Hand Mace (zero hardcode de nome!)
   proc supportsWeapon(sk: SynSkill, wt: string): bool =
@@ -277,7 +299,7 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     var p = SynergyPackage(
       id: "syn_iron_reflexes_fortress",
       title: "Fortaleza Iron Reflexes + Evasion Body + Shield",
-      reasonPt: "Iron Reflexes converte toda Evasion de " & highEvBody & " em Armour real contra hits físicos.",
+      reasonPt: "Iron Reflexes converte toda Evasion de " & highEvBody & " em Armour real contra hits fÃƒÂ­sicos.",
       archetypeKey: "syn_ir_fortress",
       primaryKind: "melee_shield",
       prefAttr: "str",
@@ -298,8 +320,8 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
   if unfurledFingerId > 0 and mysticAttunementId > 0:
     var p = SynergyPackage(
       id: "syn_ritualist_3ring_caster",
-      title: "Ritualist 3 Anéis (+25% Mystic Attunement)",
-      reasonPt: "Unfurled Finger adiciona Ring 3 e Mystic Attunement amplifica os 3 anéis + amuleto em +25%.",
+      title: "Ritualist 3 AnÃƒÂ©is (+25% Mystic Attunement)",
+      reasonPt: "Unfurled Finger adiciona Ring 3 e Mystic Attunement amplifica os 3 anÃƒÂ©is + amuleto em +25%.",
       archetypeKey: "syn_ritualist_caster",
       primaryKind: "spell",
       prefAttr: "int",
@@ -314,7 +336,7 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueId(p.forcedNodeIds, mysticAttunementId)
     result.add(p)
 
-  # Pacotes Imortais + Dano Maximo (v6 — descobertos automaticamente por texto real do PoB2 1.0)
+  # Pacotes Imortais + Dano Maximo (v6 Ã¢â‚¬â€ descobertos automaticamente por texto real do PoB2 1.0)
   if turtleCharmId > 0 and renlyTrainingId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0 and bestHiddenAttack.name.len > 0:
     var p = SynergyPackage(
       id: "imm_warbringer_75block_shadow",
@@ -455,6 +477,89 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueStr(p.uniqueNames, blockDmgShield)
     addUniqueStr(p.uniqueNames, sprintBlockBoots)
     addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  # 4 pacotes adicionais de endgame / mirror-tier (PoB2 v0.27.0)
+  if rathpithFocus.len > 0 and (sanguimancyId > 0 or bloodBarbsId > 0):
+    var p = SynergyPackage(
+      id: "syn_bloodmage_rathpith_exsang",
+      title: "Blood Mage Rathpith Globe + Exsanguinate",
+      reasonPt: "Sanguimancy + Blood Barbs + Grasping Wounds + Rathpith Globe (escala crÃƒÂ­tico e dano de spells com Vida mÃƒÂ¡xima) + Vestige of Darkness.",
+      archetypeKey: "bm_rathpith_exsang",
+      primaryKind: "spell",
+      prefAttr: "int",
+      prefAscs: @["Blood Mage"],
+      mainSkillName: "Exsanguinate",
+      mainActiveSkillIdx: 1,
+      weaponType: "Wand",
+      offhandType: "Focus",
+      gearMode: "life_caster"
+    )
+    addUniqueId(p.forcedNodeIds, sanguimancyId)
+    addUniqueId(p.forcedNodeIds, bloodBarbsId)
+    addUniqueId(p.forcedNodeIds, graspingWoundsId)
+    addUniqueStr(p.uniqueNames, rathpithFocus)
+    addUniqueStr(p.uniqueNames, vestigeHelm)
+    result.add(p)
+
+  if rathpithFocus.len > 0 and magebloodBelt.len > 0 and (sanguimancyId > 0 or graspingWoundsId > 0):
+    var p = SynergyPackage(
+      id: "syn_bloodmage_mageblood_fortress",
+      title: "Blood Mage Mirror-Tier (Rathpith + Mageblood)",
+      reasonPt: "Combo mirror-tier: Blood Mage (Sanguimancy/Blood Barbs/Grasping Wounds) + Rathpith Globe + Vestige of Darkness + Mageblood (Mage's Legacies permanentes).",
+      archetypeKey: "bm_mageblood_fortress",
+      primaryKind: "spell",
+      prefAttr: "int",
+      prefAscs: @["Blood Mage"],
+      mainSkillName: "Exsanguinate",
+      mainActiveSkillIdx: 1,
+      weaponType: "Wand",
+      offhandType: "Focus",
+      gearMode: "life_caster",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, sanguimancyId)
+    addUniqueId(p.forcedNodeIds, bloodBarbsId)
+    addUniqueId(p.forcedNodeIds, graspingWoundsId)
+    addUniqueStr(p.uniqueNames, rathpithFocus)
+    addUniqueStr(p.uniqueNames, vestigeHelm)
+    addUniqueStr(p.uniqueNames, magebloodBelt)
+    result.add(p)
+
+  if deadeyeProjId > 0:
+    var p = SynergyPackage(
+      id: "syn_deadeye_crit_bow",
+      title: "Deadeye Crit Bow (Tailwind/Proj)",
+      reasonPt: "Deadeye com Tailwind/projÃƒÂ©teis extras + arco/aljava escalando dano crÃƒÂ­tico e mobilidade.",
+      archetypeKey: "deadeye_crit_bow",
+      primaryKind: "bow",
+      prefAttr: "dex",
+      prefAscs: @["Deadeye"],
+      mainSkillName: "Lightning Arrow",
+      mainActiveSkillIdx: 1,
+      weaponType: "Bow",
+      offhandType: "Quiver"
+    )
+    addUniqueId(p.forcedNodeIds, deadeyeProjId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    result.add(p)
+
+  if stormweaverArcId > 0:
+    var p = SynergyPackage(
+      id: "syn_stormweaver_archmage_es",
+      title: "Stormweaver Pure ES Caster",
+      reasonPt: "Stormweaver com Arcane Surge / Elemental Storm / choque duplo + equipamento Pure ES (`ci_es`).",
+      archetypeKey: "stormweaver_es",
+      primaryKind: "spell",
+      prefAttr: "int",
+      prefAscs: @["Stormweaver"],
+      mainSkillName: "Spark",
+      mainActiveSkillIdx: 1,
+      weaponType: "Wand",
+      offhandType: "Focus",
+      gearMode: "ci_es"
+    )
+    addUniqueId(p.forcedNodeIds, stormweaverArcId)
     result.add(p)
 
 proc collectEarnedConfigs*(

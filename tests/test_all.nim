@@ -120,6 +120,7 @@ suite "poe2-stockfish-ai Standalone Suite":
     check rep["gggEgress"].getInt(-1) == 0
     check rep["studyLoaded"].getBool(false)
     check rep["synergyPackagesDiscovered"].getInt(0) >= 6
+    check rep["skillsSimulatedDistinct"].getInt(0) >= 8
     let cc = rep["catalogCounts"]
     check cc["itemModsTotal"].getInt(0) > 1000
     check cc["uniqueJewels"].getInt(0) >= 4
@@ -295,3 +296,66 @@ suite "poe2-stockfish-ai Standalone Suite":
     check trade2CategoryForItemType("Amulet") == "accessory.amulet"
     check trade2CategoryForItemType("Charm") == "charm"
     check trade2CategoryForItemType("Tablet") == "tablet"
+
+  test "builds an on-demand custom build via --class --asc --skill":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let builderExe = repoRoot / "stockfish_builder.exe"
+    let tmpOut = getTempDir() / "poe2_sf_test_custom"
+    if dirExists(tmpOut): removeDir(tmpOut)
+    createDir(tmpOut)
+    defer:
+      if dirExists(tmpOut): removeDir(tmpOut)
+
+    let cmd = quoteShell(builderExe) &
+              " --repo-root " & quoteShell(repoRoot) &
+              " --out " & quoteShell(tmpOut) &
+              " --class Witch --asc " & quoteShell("Blood Mage") &
+              " --skill Exsanguinate --goal overall --offline --iters 3"
+    let (output, rc) = execCmdEx(cmd)
+    if rc != 0: echo output
+    check rc == 0
+    check "CUSTOM_BUILD_OK" in output
+    let xml = readFile(tmpOut / "custom_build.xml")
+    let code = readFile(tmpOut / "custom_build.pob.txt")
+    check isPobXml(xml)
+    check decodePobExportCode(code) == xml
+    let rep = parseJson(readFile(tmpOut / "custom_build_report.json"))
+    check rep["ascendClassName"].getStr("") == "Blood Mage"
+    check rep["mainSkill"].getStr("") == "Exsanguinate"
+    check rep["valid"].getBool(false)
+    check rep["treeConnected"].getBool(false)
+    check rep["activeSupportsPoB"].len >= 4
+
+  test "build_study --analyze handles ItemSet attribute order and generic reports":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let studyExe = repoRoot / "build_study.exe"
+    let tmpOut = getTempDir() / "poe2_sf_test_analyze"
+    if dirExists(tmpOut): removeDir(tmpOut)
+    createDir(tmpOut)
+    defer:
+      if dirExists(tmpOut): removeDir(tmpOut)
+
+    let srcXml = readFile(repoRoot / "builds" / "best_overall.xml")
+    var reordered = srcXml
+    # Wrap active slots inside <ItemSet id="1"> and reorder attributes to itemId="..." name="..."
+    reordered = reordered.replace("<Slot name=\"Weapon 1\" itemId=\"1\"/>", "<Slot itemId=\"1\" name=\"Weapon 1\"/>")
+    reordered = reordered.replace("<Slot name=\"Weapon 2\" itemId=\"2\"/>", "<Slot itemId=\"2\" name=\"Weapon 2\"/>")
+    reordered = reordered.replace("<Slot name=\"Helmet\" itemId=\"3\"/>", "<Slot itemId=\"3\" name=\"Helmet\"/>")
+    reordered = reordered.replace("<Slot name=\"Body Armour\" itemId=\"4\"/>", "<Slot itemId=\"4\" name=\"Body Armour\"/>")
+    reordered = reordered.replace("<Slot name=\"Gloves\" itemId=\"5\"/>", "<Slot itemId=\"5\" name=\"Gloves\"/>")
+    let xmlPath = tmpOut / "sample.xml"
+    let mdPath = tmpOut / "sample.md"
+    writeFile(xmlPath, reordered)
+    let cmd = quoteShell(studyExe) &
+              " --repo-root " & quoteShell(repoRoot) &
+              " --analyze " & quoteShell(xmlPath) &
+              " --report-md " & quoteShell(mdPath) &
+              " --offline"
+    let (output, rc) = execCmdEx(cmd)
+    if rc != 0: echo output
+    check rc == 0
+    check "DEEP_ANALYZE_DONE" in output
+    check "slot_abl=0 " notin output
+    let md = readFile(mdPath)
+    check "Gloomswarm Ritualist (Mobalytics)" notin md
+    check "Ablação Causal de Todos os " in md

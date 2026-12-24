@@ -1,6 +1,6 @@
 # Explicação Técnica das 6 Builds Campeãs — PoE 2 (`1_0`)
 
-Gerado automaticamente pelo **Stockfish PoE 2 v6.1 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`5443` nós, `587` skills, `657` suportes, `1609` bases, `516` uniques incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `504/504`, `10906` mods em 12 categorias, `1909` anoints e `304` runas/soul cores).
+Gerado automaticamente pelo **Stockfish PoE 2 v7.0 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`5443` nós, `587` skills, `657` suportes, `1609` bases, `519` uniques incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `507/507`, `10906` mods em 12 categorias, `1909` anoints e `304` runas/soul cores).
 
 ### Melhor Base de Dano — Warrior / Titan (`Hammer of the Gods`)
 
@@ -11,24 +11,26 @@ Gerado automaticamente pelo **Stockfish PoE 2 v6.1 (Nim puro + PoB2 v0.27.0 head
 - **Arquitetura Defensiva:** Vida `2501` · ES `68` · Armour `6017` (DR Fís. `38%`) · Evasion `203` (`2%` evade) · Block `0%` · Regen `14/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3072/9175/9175/9175/10140`.
 - **Anoint recomendado no Amuleto:** **Left Hand of Darkness** (Isolamento Líquido Concentrado + Sofrimento Líquido Concentrado + Inveja Líquida).
 - **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`6269.3 Ex`**.
+- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`6284.3 Ex`**.
 - **Configs condicionais merecidas (PoB2):** `multiplierRage=25` (sem configs: `220586` DPS / `7190` EHP · delta `+25.1%` DPS / `+0.0%` EHP).
-- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `4` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Left Hand of Darkness (3205.72 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
+- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `4` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Left Hand of Darkness (3231.07 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
 
 ---
 
-### Melhor Defesa — Witch / Lich (`Essence Drain`)
+### Melhor Defesa — Sorceress / Stormweaver (`Spark`)
 
-- **Por que venceu:** Venceu em **Defesa (Anti-One-Shot)** por maximizar o **Max Hit Físico (8776)** e elemental (31342) com EHP (18734) e resistências fechadas (diferente de `best_overall`, que equilibra DPS + Block/EHP).
-- **Motor de Dano (PoB2 `1.0`):** Hit médio `3943` · Velocidade `1.70/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `6703.4`** (fonte: `player`).
-- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Swift Affliction II, Elemental Focus.
-- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Vile Mending (Minions have 20% increased maximum Life); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Eldritch Empowerment [Lich] (Sacrificing Energy Shield does not interrupt Recharge); Dampening Shield (28% increased maximum Energy Shield).
-- **Arquitetura Defensiva:** Vida `2471` · ES `5359` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `45/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `8776/31342/31342/31342/22493`.
-- **Anoint recomendado no Amuleto:** **Fleshcrafting** (Isolamento Líquido Concentrado + Ganância Líquida Diluída + Medo Líquido Concentrado).
-- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`3122.3 Ex`**.
-- **Antes vs Depois (vs corpus estudado):** DPS `6842. → 6703.` · EHP `13223. → 18734.` · MaxHit Fís `6113. → 8776.` · Suportes `5 → 5` · Custo `200.6 → 3122.3 Ex`.
-- **Loadout completo no XML (v4):** `5` skills auxiliares (Despair, Withering Presence, Grim Feast, Ghost Dance, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Fleshcrafting (2701.44 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.
+- **Por que venceu:** Venceu em **Defesa (Anti-One-Shot)** por maximizar o **Max Hit Físico (16622)** e elemental (59115) com EHP (64102) e resistências fechadas (diferente de `best_overall`, que equilibra DPS + Block/EHP).
+- **Motor de Dano (PoB2 `1.0`):** Hit médio `1990` · Velocidade `1.93/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `3869.8`** (fonte: `player`).
+- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Swift Affliction II, Coursing Current.
+- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Dampening Shield (28% increased maximum Energy Shield); Dependable Ward (+8% to Chaos Resistance); Heavy Buffer (40% increased maximum Energy Shield).
+- **Arquitetura Defensiva:** Vida `1219` · ES `15016` · Armour `804` (DR Fís. `8%`) · Evasion `8` (`0%` evade) · Block `50%` · Regen `0/s` · Res `75/75/75/34` · Max Hit P/F/C/L/Ch: `16622/59115/59115/59115/13684`.
+- **Anoint recomendado no Amuleto:** **First Principle of the Hollow** (Paranoia Líquida + Desespero Líquido + Desgosto Líquido).
+- **Runas / Soul Cores sugeridos:** Soul Core of Tacati, Body Rune, Desert Rune.
+- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`453.1 Ex`**.
+- **Antes vs Depois (vs corpus estudado):** DPS `3261. → 3870.` · EHP `9545. → 64102.` · MaxHit Fís `4445. → 16622.` · Suportes `5 → 5` · Custo `200.6 → 453.1 Ex`.
+- **Descoberta do Grafo de Sinergias (`syn_stormweaver_archmage_es`):** Stormweaver com Arcane Surge / Elemental Storm / choque duplo + equipamento Pure ES (`ci_es`).
+- **Configs condicionais merecidas (PoB2):** `conditionSprinting=true` (sem configs: `3638` DPS / `53686` EHP · delta `+6.4%` DPS / `+19.4%` EHP).
+- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Frost Bomb, Grim Feast, Overwhelming Presence) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **First Principle of the Hollow (114.00 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.
 
 ---
 
@@ -41,26 +43,26 @@ Gerado automaticamente pelo **Stockfish PoE 2 v6.1 (Nim puro + PoB2 v0.27.0 head
 - **Arquitetura Defensiva:** Vida `2007` · ES `3300` · Armour `0` (DR Fís. `0%`) · Evasion `252` (`3%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `5205/16586/16587/16587/11976`.
 - **Anoint recomendado no Amuleto:** **Immaterial** (Ira Líquida Diluída + Desgosto Líquido + Inveja Líquida).
 - **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`213.2 Ex`**.
-- **Antes vs Depois (vs corpus estudado):** DPS `1239. → 2962.` · EHP `7440. → 10880.` · MaxHit Fís `3744. → 5205.` · Suportes `5 → 5` · Custo `226.5 → 213.2 Ex`.
+- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`212.7 Ex`**.
+- **Antes vs Depois (vs corpus estudado):** DPS `1239. → 2962.` · EHP `7440. → 10880.` · MaxHit Fís `3744. → 5205.` · Suportes `5 → 5` · Custo `226.5 → 212.7 Ex`.
 - **Configs condicionais merecidas (PoB2):** `conditionSprinting=true` (sem configs: `2962` DPS / `10767` EHP · delta `+0.0%` DPS / `+1.1%` EHP).
-- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `2` `{rune}` aplicados · Anoint aplicado/recomendado: **Immaterial (35.44 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.
+- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `2` `{rune}` aplicados · Anoint aplicado/recomendado: **Immaterial (34.91 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.
 
 ---
 
 ### Melhor Preco (Custo-Beneficio) — Monk / Invoker (`Ice Strike`)
 
-- **Por que venceu:** Venceu em **Melhor Preço** entregando 9626 DPS e 7997 EHP por **161.8 Ex** (dentro do teto configurado).
-- **Motor de Dano (PoB2 `1.0`):** Hit médio `2466` · Velocidade `3.90/s` · Crítico `6.3%` (`220%` multi) · **DPS efetivo `9626.3`** (fonte: `player`).
-- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Rage III, Volcanic Eruption, Dismember II.
-- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Teachings of the Keeper (+5% to Fire Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Principle of the Hollow (20% increased Evasion Rating); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).
-- **Arquitetura Defensiva:** Vida `1961` · ES `29` · Armour `1026` (DR Fís. `37%`) · Evasion `4608` (`34%` evade) · Block `0%` · Regen `10/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `2033/7107/7107/7107/7902`.
-- **Anoint recomendado no Amuleto:** **Mass Rejuvenation** (Ira Líquida Diluída + Paranoia Líquida + Ganância Líquida Diluída).
-- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`161.8 Ex`**.
-- **Antes vs Depois (vs corpus estudado):** DPS `4848. → 9626.` · EHP `10508. → 7997.` · MaxHit Fís `2641. → 2033.` · Suportes `5 → 5` · Custo `111.6 → 161.8 Ex`.
-- **Configs condicionais merecidas (PoB2):** `multiplierRage=25` (sem configs: `6223` DPS / `8799` EHP · delta `+54.7%` DPS / `-9.1%` EHP).
-- **Loadout completo no XML (v4):** `3` skills auxiliares (Elemental Weakness, Freezing Mark, Herald of Ice) · `0` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Mass Rejuvenation (11.84 Ex, poe.ninja)** · Weapon Set 2: `0/0` pts de troca (`0` armas swap) · `valid=true` `treeConnected=true`.
+- **Por que venceu:** Venceu em **Melhor Preço** entregando 11075 DPS e 8233 EHP por **40.6 Ex** (dentro do teto configurado).
+- **Motor de Dano (PoB2 `1.0`):** Hit médio `2740` · Velocidade `4.04/s` · Crítico `4.7%` (`220%` multi) · **DPS efetivo `11075.4`** (fonte: `player`).
+- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Rage III, Close Combat II, Dismember II, Impaling Blade III.
+- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Teachings of the Keeper (+5% to Fire Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Principle of the Hollow (20% increased Evasion Rating); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).
+- **Arquitetura Defensiva:** Vida `1839` · ES `29` · Armour `0` (DR Fís. `35%`) · Evasion `5156` (`36%` evade) · Block `0%` · Regen `0/s` · Res `75/75/76/57` · Max Hit P/F/C/L/Ch: `2288/6671/6671/6919/4310`.
+- **Anoint recomendado no Amuleto:** **Insulated Treads** (Ira Líquida Diluída + Ira Líquida Diluída + Ira Líquida Diluída).
+- **Runas / Soul Cores sugeridos:** Soul Core of Tacati, Greater Iron Rune, Desert Rune.
+- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`40.6 Ex`**.
+- **Antes vs Depois (vs corpus estudado):** DPS `4848. → 11075.` · EHP `10508. → 8233.` · MaxHit Fís `2641. → 2288.` · Suportes `5 → 5` · Custo `111.6 → 40.6 Ex`.
+- **Configs condicionais merecidas (PoB2):** `multiplierRage=25` (sem configs: `8795` DPS / `8233` EHP · delta `+25.9%` DPS / `+0.0%` EHP).
+- **Loadout completo no XML (v4):** `3` skills auxiliares (Elemental Weakness, Freezing Mark, Herald of Ice) · `0` jewels encaixadas · `4` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Insulated Treads (1.59 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
 
 ---
 
@@ -73,10 +75,10 @@ Gerado automaticamente pelo **Stockfish PoE 2 v6.1 (Nim puro + PoB2 v0.27.0 head
 - **Arquitetura Defensiva:** Vida `2398` · ES `68` · Armour `15214` (DR Fís. `61%`) · Evasion `203` (`2%` evade) · Block `52%` · Regen `69/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3531/10257/10257/10257/9728`.
 - **Anoint recomendado no Amuleto:** **Spiked Shield** (Medo Líquido Concentrado + Sofrimento Líquido Concentrado + Medo Líquido Concentrado).
 - **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4335.9 Ex`**.
-- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 43953.` · EHP `11982. → 28445.` · MaxHit Fís `3877. → 3531.` · Suportes `5 → 5` · Custo `217.3 → 4335.9 Ex`.
+- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4325.4 Ex`**.
+- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 43953.` · EHP `11982. → 28445.` · MaxHit Fís `3877. → 3531.` · Suportes `5 → 5` · Custo `217.3 → 4325.4 Ex`.
 - **Descoberta do Grafo de Sinergias (`syn_giantsblood_block_slam`):** Combo Giant's Blood + The Vertex, Tribal Mask permite empunhar Two Hand Mace com Chernobog's Pillar, Blacksteel Tower Shield e converter Block em dano (Lay Siege + Block Shield).
-- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1253.86 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
+- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1254.06 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
 
 ---
 
@@ -89,10 +91,10 @@ Gerado automaticamente pelo **Stockfish PoE 2 v6.1 (Nim puro + PoB2 v0.27.0 head
 - **Arquitetura Defensiva:** Vida `1950` · ES `93` · Armour `10013` (DR Fís. `51%`) · Evasion `203` (`2%` evade) · Block `75%` · Regen `63/s` · Res `77/75/75/75` · Max Hit P/F/C/L/Ch: `2781/8674/8107/8107/7986`.
 - **Anoint recomendado no Amuleto:** **Spiked Shield** (Medo Líquido Concentrado + Sofrimento Líquido Concentrado + Medo Líquido Concentrado).
 - **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4328.2 Ex`**.
-- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 44668.` · EHP `11982. → 25524.` · MaxHit Fís `3877. → 2781.` · Suportes `5 → 5` · Custo `217.3 → 4328.2 Ex`.
+- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4317.7 Ex`**.
+- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 44668.` · EHP `11982. → 25524.` · MaxHit Fís `3877. → 2781.` · Suportes `5 → 5` · Custo `217.3 → 4317.7 Ex`.
 - **Descoberta do Grafo de Sinergias (`imm_warbringer_75block_sunder`):** Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + Sunder.
-- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1253.86 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
+- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1254.06 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
 
 ---
 

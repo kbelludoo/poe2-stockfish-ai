@@ -1,6 +1,6 @@
 # Build Invulnerável + Dano Máximo — PoE 2 (`1_0`)
 
-> Gerada automaticamente pelo **Stockfish PoE 2 v6.1** lendo o catálogo completo do PoB2 `v0.27.0` (`5443` nós, `587` skills, `657` suportes, `516` únicos incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `504/504`, `10906` mods em 12 categorias).
+> Gerada automaticamente pelo **Stockfish PoE 2 v7.0** lendo o catálogo completo do PoB2 `v0.27.0` (`5443` nós, `587` skills, `657` suportes, `519` únicos incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `507/507`, `10906` mods em 12 categorias).
 
 ### Invulneravel + Dano Maximo — Warrior / Warbringer (`Sunder`)
 
@@ -11,18 +11,18 @@
 - **Arquitetura Defensiva:** Vida `1950` · ES `93` · Armour `10013` (DR Fís. `51%`) · Evasion `203` (`2%` evade) · Block `75%` · Regen `63/s` · Res `77/75/75/75` · Max Hit P/F/C/L/Ch: `2781/8674/8107/8107/7986`.
 - **Anoint recomendado no Amuleto:** **Spiked Shield** (Medo Líquido Concentrado + Sofrimento Líquido Concentrado + Medo Líquido Concentrado).
 - **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.
-- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4328.2 Ex`**.
-- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 44668.` · EHP `11982. → 25524.` · MaxHit Fís `3877. → 2781.` · Suportes `5 → 5` · Custo `217.3 → 4328.2 Ex`.
+- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4317.7 Ex`**.
+- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 44668.` · EHP `11982. → 25524.` · MaxHit Fís `3877. → 2781.` · Suportes `5 → 5` · Custo `217.3 → 4317.7 Ex`.
 - **Descoberta do Grafo de Sinergias (`imm_warbringer_75block_sunder`):** Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + Sunder.
-- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1253.86 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
+- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1254.06 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
 
 ### Equipamentos (`poe.ninja` ao vivo para únicos/óleos + `P2NN-v2` para raros)
 
 | Slot | Item | Base | Origem | Custo (Ex) |
 | :--- | :--- | :--- | :---: | ---: |
 | Weapon 1 | Stockfish Two Hand Mace | Massive Greathammer | `P2NN-v2` | 101.2 |
-| Weapon 2 | Chernobog's Pillar, Blacksteel Tower Shield | Blacksteel Tower Shield | `poe.ninja` | 68.1 |
-| Helmet | The Vertex, Tribal Mask | Tribal Mask | `poe.ninja` | 2754.1 |
+| Weapon 2 | Chernobog's Pillar, Blacksteel Tower Shield | Blacksteel Tower Shield | `poe.ninja` | 67.8 |
+| Helmet | The Vertex, Tribal Mask | Tribal Mask | `poe.ninja` | 2743.7 |
 | Body Armour | Stockfish Plate | Abyssal Cuirass | `P2NN-v2` | 29.7 |
 | Gloves | Stockfish Grips | Massive Mitts | `P2NN-v2` | 12.3 |
 | Boots | Legionstride, Rough Greaves | Rough Greaves | `poe.ninja` | 1.9 |

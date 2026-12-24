@@ -311,20 +311,45 @@ proc fetchNinjaCurrency(league: string, offline: bool) =
               break
     if target.len == 0: target = "Standard"
     let enc = target.replace(" ", "%20")
-    let resp = httpRequest("GET", "poe.ninja", "/poe2/api/economy/exchange/current/overview?league=" & enc & "&type=Currency", "Accept: application/json\r\n", "", 3000)
+    var exPerDiv = 100.0
+    let resp = httpRequest("GET", "poe.ninja", "/poe2/api/economy/exchange/current/overview?league=" & enc & "&type=Currency", "Accept: application/json\r\n", "", 3500)
     if resp.error.len == 0 and resp.statusCode == 200 and resp.body.len > 2:
       let j = parseJson(resp.body)
       if j.hasKey("items") and j.hasKey("lines"):
+        let corePrimary = j.getOrDefault("core").getOrDefault("primary").getStr("divine").toLowerAscii()
         var names = initTable[string, string]()
         for it in j["items"]:
           let id = it.getOrDefault("id").getStr("")
           if id.len > 0: names[id] = it.getOrDefault("name").getStr(id)
+        if corePrimary == "divine":
+          for ln in j["lines"]:
+            if ln.getOrDefault("id").getStr("").toLowerAscii() == "exalted":
+              let p = ln.getOrDefault("primaryValue").getFloat(0.0)
+              if p > 0.0: exPerDiv = 1.0 / p
+              break
+        let mult = if corePrimary == "divine" and exPerDiv > 0.0: exPerDiv else: 1.0
         for ln in j["lines"]:
           let id = ln.getOrDefault("id").getStr("")
           let nm = names.getOrDefault(id, id)
           let val = ln.getOrDefault("primaryValue").getFloat(0.0)
           if nm.len > 0 and val > 0.0:
-            gNinjaPrices[nm.toLowerAscii()] = val
+            gNinjaPrices[nm.toLowerAscii()] = val * mult
+    for ut in ["UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueJewels", "UniqueCharms", "UniqueTablets"]:
+      let ur = httpRequest("GET", "poe.ninja", "/poe2/api/economy/stash/current/item/overview?league=" & enc & "&type=" & ut, "Accept: application/json\r\n", "", 4000)
+      if ur.error.len == 0 and ur.statusCode == 200 and ur.body.len > 2:
+        let uj = parseJson(ur.body)
+        if uj.hasKey("lines") and uj["lines"].kind == JArray:
+          let cp = uj.getOrDefault("core").getOrDefault("primary").getStr("divine").toLowerAscii()
+          let mult = if cp == "divine" and exPerDiv > 0.0: exPerDiv else: 1.0
+          for ln in uj["lines"]:
+            let nm = ln.getOrDefault("name").getStr("").strip()
+            let bt = ln.getOrDefault("baseType").getStr("").strip()
+            let val = ln.getOrDefault("primaryValue").getFloat(0.0)
+            if nm.len == 0 or val <= 0.0: continue
+            let valEx = val * mult
+            for k in [nm.toLowerAscii(), (nm & ", " & bt).toLowerAscii()]:
+              if k.len > 0 and (not gNinjaPrices.hasKey(k) or valEx < gNinjaPrices[k]):
+                gNinjaPrices[k] = valEx
   except CatchableError:
     discard
 
@@ -807,14 +832,31 @@ proc extractItemsFromXml(xml: string): seq[ParsedItem] =
     byId[m[0]] = decodeXmlEntities(m[1]).strip()
     pos = e + 1
 
-  let rxSlot = re("<Slot\\s+[^>]*name=\"([^\"]+)\"[^>]*itemId=\"([^\"]+)\"")
+  # Respeitar activeItemSet quando houver <ItemSet>, e ler atributos name/itemId em qualquer ordem
+  var activeSetXml = xml
+  let rxAct = re("activeItemSet=\"([^\"]+)\"")
+  var am: array[1, string]
+  if findBounds(xml, rxAct, am).first >= 0:
+    let setPat = "<ItemSet\\s+[^>]*id=\"" & am[0] & "\"[^>]*>([\\s\\S]*?)</ItemSet>"
+    var sm: array[1, string]
+    if findBounds(xml, re(setPat), sm).first >= 0:
+      activeSetXml = sm[0]
+
+  let rxSlotTag = re("<Slot\\s+[^>]+/>")
+  let rxNameAttr = re("name=\"([^\"]+)\"")
+  let rxIdAttr = re("itemId=\"([^\"]+)\"")
+  var nmMatch: array[1, string]
+  var idMatch: array[1, string]
   pos = 0
-  while pos < xml.len:
-    let (s, e) = findBounds(xml, rxSlot, m, pos)
+  while pos < activeSetXml.len:
+    let (s, e) = findBounds(activeSetXml, rxSlotTag, pos)
     if s < 0: break
-    let slotName = m[0]
-    let itemId = m[1]
+    let tag = activeSetXml[s .. e]
     pos = e + 1
+    if findBounds(tag, rxNameAttr, nmMatch).first < 0: continue
+    if findBounds(tag, rxIdAttr, idMatch).first < 0: continue
+    let slotName = decodeXmlEntities(nmMatch[0])
+    let itemId = idMatch[0]
     if itemId == "0" or not byId.hasKey(itemId): continue
     if "Flask" in slotName or "Charm" in slotName or "Jewel" in slotName or "Swap" in slotName: continue
     let raw = byId[itemId]
@@ -950,12 +992,34 @@ proc disableGemInXml(xml, gemName: string): string =
   xml[0 ..< tagStart] & tag & xml[tagEnd + 2 .. ^1]
 
 proc removeSlotInXml(xml, slotName: string): string =
-  let pat = "<Slot name=\"" & escXml(slotName) & "\""
-  let idx = xml.find(pat)
-  if idx < 0: return xml
-  let tagEnd = xml.find("/>", start = idx)
-  if tagEnd < 0: return xml
-  xml[0 ..< idx] & xml[tagEnd + 2 .. ^1]
+  let needle = "name=\"" & escXml(slotName) & "\""
+  let rxSlotTag = re("<Slot\\s+[^>]+/>")
+  var pos = 0
+  var chosenStart = -1
+  var chosenEnd = -1
+  var activeStart = 0
+  var activeEnd = xml.len
+  let rxAct = re("activeItemSet=\"([^\"]+)\"")
+  var am: array[1, string]
+  if findBounds(xml, rxAct, am).first >= 0:
+    let setPat = "<ItemSet\\s+[^>]*id=\"" & am[0] & "\"[^>]*>([\\s\\S]*?)</ItemSet>"
+    let sb = findBounds(xml, re(setPat))
+    if sb.first >= 0:
+      activeStart = sb.first
+      activeEnd = sb.last
+  pos = activeStart
+  while pos < activeEnd:
+    let (s, e) = findBounds(xml, rxSlotTag, pos)
+    if s < 0 or s > activeEnd: break
+    let tag = xml[s .. e]
+    if needle in tag:
+      chosenStart = s
+      chosenEnd = e
+      break
+    pos = e + 1
+  if chosenStart < 0:
+    return xml
+  xml[0 ..< chosenStart] & xml[chosenEnd + 1 .. ^1]
 
 proc inferPrimaryKind(mainSkillName: string, items: seq[ParsedItem], bm: PobMetrics): string =
   let sk = mainSkillName.toLowerAscii()
@@ -1559,11 +1623,35 @@ proc analyzeSingleBuildDeep(host: var PobLuaHost, cat: Catalog, cfg: StudyConfig
   let level = max(1, meta{"level"}.getInt(90))
   var mainSkill = ""
   var supports: seq[string] = @[]
+  var mainGroupIdx = max(1, meta{"mainSocketGroup"}.getInt(1)) - 1
   let skillSets = parsed.getOrDefault("skillSets")
   if skillSets != nil and skillSets.kind == JArray and skillSets.len > 0:
     let groups = skillSets[0].getOrDefault("groups")
     if groups != nil and groups.kind == JArray and groups.len > 0:
-      for gm in groups[0].getOrDefault("gems"):
+      if mainGroupIdx < 0 or mainGroupIdx >= groups.len:
+        mainGroupIdx = 0
+      # Se o grupo selecionado for utilitário sem suportes ou com <=1 gema, prioriza o primeiro grupo FullDPS com suportes
+      let g0 = groups[mainGroupIdx]
+      let g0Gems = g0.getOrDefault("gems")
+      var g0HasSup = false
+      if g0Gems != nil and g0Gems.kind == JArray:
+        for gm in g0Gems:
+          if gm.getOrDefault("enabled").getBool(true) and gm.getOrDefault("support").getBool(false):
+            g0HasSup = true; break
+      if (not g0HasSup) or (not g0.getOrDefault("includeInFullDPS").getBool(true)):
+        for gi in 0 ..< groups.len:
+          let gg = groups[gi]
+          if not gg.getOrDefault("enabled").getBool(true): continue
+          let gms = gg.getOrDefault("gems")
+          if gms == nil or gms.kind != JArray or gms.len < 2: continue
+          var supCnt = 0
+          for gm in gms:
+            if gm.getOrDefault("enabled").getBool(true) and gm.getOrDefault("support").getBool(false):
+              inc supCnt
+          if supCnt >= 2 and gg.getOrDefault("includeInFullDPS").getBool(false):
+            mainGroupIdx = gi
+            break
+      for gm in groups[mainGroupIdx].getOrDefault("gems"):
         if not gm.getOrDefault("enabled").getBool(true): continue
         let gn = gm.getOrDefault("name").getStr("")
         if gm.getOrDefault("support").getBool(false): supports.add(gn)
@@ -1689,19 +1777,44 @@ proc analyzeSingleBuildDeep(host: var PobLuaHost, cat: Catalog, cfg: StudyConfig
            " | " & fmt"{sc:.1f}" & " | " & fmt"{it.costEx:.1f}" & " | `" & it.costSource & "` |\n")
   md.add("\n")
 
-  md.add("## 6. Mecânicas Condicionais que o PoB2 Estático NÃO Ativa Automaticamente\n\n")
-  md.add("- **Loop Auto-Bomber de Sprint (`Devotion to the King` → `Queen's Procession` + `Gloomform`):** cada acerto próprio durante o Sprint dispara **Shadow Illusion** escalado pela `Ironwood Greathammer` de 2 mãos (empunhada em 1 mão por `Giant's Blood`, sem requisito de atributo por `The Vertex`). O DPS real de mapa depende da taxa de gatilho (`Cooldown Recovery Rate`: `The Vertex` + `Ruby Ring` + `Volatile Catalyst` + `Authority` + `Heart of the Well`), não só de 1 golpe estático.\n")
-  md.add("- **Defesa Multiplicada em Sprint (`Legionstride` + `Gloomform` + `Iron Reflexes`):** `Legionstride` dobra o Block enquanto corre (Sprint) e dá imunidade a Slows; `Gloomform` dobra Evasion enquanto corre (convertida inteiramente em Armour por `Iron Reflexes`), cega inimigos na Presence e reduz em 50% dano crítico e efeito de curses.\n")
-  md.add("- **Combo Weapon Set 2 (`Fellflight` + `Winter's Bite` + `Arvil's Wheel`):** `Fellflight` gera **Power Charges** e **Rage** durante o Sprint e habilita `Feral`; `Pounce` + `Winter's Bite` garantem Freeze no Opening Blow ativando `Freezing Mark` + `Bhatair's Vengeance`; `Rend` consome Power Charges para dano extra de Raio.\n")
-  md.add("- **Mitigação de Auto-Stun:** `Nightscale` (`Siren's Scales`) + Armour mitigam os auto-hits de `Queen's Procession` para impedir acúmulo de Stun Buildup.\n\n")
+  let xmlLow = xml.toLowerAscii()
+  let isGloomswarm = ("gloomswarm" in relFile.toLowerAscii()) or ("queen's procession" in xmlLow)
+  md.add("## 6. Mecânicas e Gargalos Detectados Automaticamente\n\n")
+  if isGloomswarm:
+    md.add("- **Loop Auto-Bomber de Sprint (`Devotion to the King` → `Queen's Procession` + `Gloomform`):** cada acerto próprio durante o Sprint dispara **Shadow Illusion** escalado pela `Ironwood Greathammer` de 2 mãos (empunhada em 1 mão por `Giant's Blood`, sem requisito de atributo por `The Vertex`).\n")
+    md.add("- **Defesa Multiplicada em Sprint (`Legionstride` + `Gloomform` + `Iron Reflexes`):** `Legionstride` dobra o Block enquanto corre; `Gloomform` dobra Evasion (convertida em Armour por `Iron Reflexes`), cega inimigos na Presence e reduz dano crítico/curses.\n")
+    md.add("- **Combo Weapon Set 2 (`Fellflight` + `Winter's Bite` + `Arvil's Wheel`):** gera Power Charges/Rage em Sprint e habilita Freeze/Freezing Mark + Rend.\n")
+  else:
+    var autoNotes: seq[string] = @[]
+    if "rathpith globe" in xmlLow:
+      autoNotes.add("**`Rathpith Globe`:** escala dano e crítico de spells não-canalizadas com base na Vida máxima.")
+    if "mageblood" in xmlLow:
+      autoNotes.add("**`Mageblood`:** aplica efeitos permanentes de utilidade/resistência/defesa via Mage's Legacies (alto impacto de custo).")
+    if "vestige of darkness" in xmlLow:
+      autoNotes.add("**`Vestige of Darkness`:** cega inimigos na Presence e faz dano físico contribuir para Chill/Freeze.")
+    if "chernobog's pillar" in xmlLow:
+      autoNotes.add("**`Chernobog's Pillar`:** converte Block chance em dano extra de Fogo.")
+    if "the vertex" in xmlLow:
+      autoNotes.add("**`The Vertex`:** remove requisitos de atributo dos equipamentos (permite combos pesados como `Giant's Blood`).")
+    let emptyRunes = xml.count("Rune: None")
+    if emptyRunes > 0:
+      autoNotes.add("**Sockets de runa vazios:** `" & $emptyRunes & "` encaixes `Rune: None` detectados (ganho imediato disponível em resistências/vida/dano).")
+    if "name=\"Flask 1\" itemId=\"0\"" in xml or "itemId=\"0\" name=\"Flask 1\"" in xml:
+      autoNotes.add("**Frascos/Charms não preenchidos:** há slots de Flask/Charm com `itemId=0` no XML.")
+    if autoNotes.len == 0:
+      autoNotes.add("Nenhuma mecânica condicional oculta crítica detectada além dos valores estáticos medidos acima.")
+    for an in autoNotes:
+      md.add("- " & an & "\n")
+  md.add("\n")
 
   let champPath = cfg.repoRoot / "builds" / "champions_report.json"
   if fileExists(champPath):
     try:
       let rep = parseJson(readFile(champPath))
-      md.add("## 7. Comparativo Direto vs os 5 Campeões do Stockfish (valores estáticos PoB2 `1.0`)\n\n")
+      md.add("## 7. Comparativo Direto vs os " & $rep["champions"].len & " Campeões do Stockfish (valores estáticos PoB2 `v0.27.0`)\n\n")
       md.add("| Build | DPS | EHP | MaxHit Fís | Res (F/C/L/Ch) | Custo (Ex) |\n| :--- | ---: | ---: | ---: | :--- | ---: |\n")
-      md.add("| **Gloomswarm Ritualist (Mobalytics)** | " & $int(round(bm.effectiveDps)) & " | " & $int(round(bm.totalEhp)) & " | " &
+      let selfLabel = clsName & " / " & ascName & " (`" & mainSkill & "`)"
+      md.add("| **" & selfLabel & "** | " & $int(round(bm.effectiveDps)) & " | " & $int(round(bm.totalEhp)) & " | " &
              $int(round(bm.maxHitPhys)) & " | " & $int(round(bm.fireRes)) & "/" & $int(round(bm.coldRes)) & "/" &
              $int(round(bm.lightRes)) & "/" & $int(round(bm.chaosRes)) & " | " & fmt"{totalCost:.1f}" & " |\n")
       for ch in rep["champions"]:

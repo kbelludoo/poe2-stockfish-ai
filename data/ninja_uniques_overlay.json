@@ -1,14 +1,74 @@
 {
-  "distinctCount": 504,
-  "coveredCount": 504,
-  "mergedCount": 9,
+  "distinctCount": 507,
+  "coveredCount": 507,
+  "mergedCount": 12,
   "missingMerged": [
+    {
+      "name": "Zalatl's Ire",
+      "baseType": "Condemned Talisman",
+      "category": "[Talisman]",
+      "reqLevel": 61,
+      "costEx": 581.9,
+      "implicits": [
+        "(10-20)% increased Effect of your [Mark] Skills"
+      ],
+      "explicits": [
+        "Adds (1-7) to (933-1028) [Lightning|Lightning] Damage",
+        "(11-17)% increased [Attack] Speed",
+        "[Lightning] damage from [Hit|Hits] [Contributes] to [Electrocute|Electrocution] Buildup",
+        "Your Skills treat [Electrocute|Electrocuted] targets as though also [Frozen]\nCan Consume [Electrocute|Electrocution] from targets as though it was [Frozen|Freeze]",
+        "100% of Damage with [Werewolf] and Ice Fragment Skills [Conversion|Converted] to [Lightning] Damage"
+      ],
+      "grantedSkills": [
+        "Level (14-18) Stormhunt"
+      ]
+    },
+    {
+      "name": "Gatecrasher",
+      "baseType": "Runeforged Sturdy Crossbow",
+      "category": "[Crossbow]",
+      "reqLevel": 38,
+      "costEx": 19.14,
+      "implicits": [],
+      "explicits": [
+        "Adds 1 to (41-52) [Physical|Physical] Damage",
+        "(7-13)% increased [Reload] speed",
+        "Loads an additional bolt",
+        "Loads (2-3) additional bolts",
+        "+25% to [Block] chance",
+        "[Physical] Damage from [Hit|Hits] also [Contributes|Contributes] to [Shock] Chance"
+      ],
+      "grantedSkills": [
+        "Level (14-19) Kinetic Overload"
+      ]
+    },
+    {
+      "name": "Goldshaper",
+      "baseType": "Construct Hammer",
+      "category": "[Mace|One Hand Mace]",
+      "reqLevel": 36,
+      "costEx": 7.87,
+      "implicits": [
+        "25% chance for [Slam] Skills to create [JaggedGround|Jagged Ground]"
+      ],
+      "explicits": [
+        "(126-148)% increased [Physical] Damage",
+        "[Attack|Attacks] [Gain] (10-18)% of Damage as Extra [Physical] Damage",
+        "[Attack|Attacks] [Gain] (10-20)% of Damage as Extra [Fire|Fire] Damage",
+        "+300 to [Armour]",
+        "+(30-40)% to [Resistances|Fire Resistance]",
+        "Causes (40-50)% increased [Stun|Stun] Buildup",
+        "Inflicts [MoltenGold|Molten Gold] on [Hit] if you have [HeavyStun|Heavy Stunned] a target in the past 10 seconds",
+        "You are [Unaffected] by [Ignite]"
+      ],
+      "grantedSkills": []
+    },
     {
       "name": "The Grand Project",
       "baseType": "Irradiated Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 2389.02,
+      "costEx": 2379.98,
       "implicits": [
         "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
       ],
@@ -22,7 +82,7 @@
       "baseType": "Irradiated Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 584.11,
+      "costEx": 581.9,
       "implicits": [
         "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
       ],
@@ -36,7 +96,7 @@
       "baseType": "Abyss Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 171.23,
+      "costEx": 170.58,
       "implicits": [
         "Adds [ContainsAbyss|Abysses] to a Map \n1 use remaining"
       ],
@@ -51,7 +111,7 @@
       "baseType": "Ritual Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 45.97,
+      "costEx": 45.8,
       "implicits": [
         "Adds [ContainsRitual|Ritual Altars] to a Map \n(1-5) uses remaining"
       ],
@@ -66,7 +126,7 @@
       "baseType": "Delirium Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 11.49,
+      "costEx": 11.45,
       "implicits": [
         "Adds a [ContainsDelirium|Mirror of Delirium] to a Map \n(1-5) uses remaining"
       ],
@@ -82,7 +142,7 @@
       "baseType": "Overseer Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 11.49,
+      "costEx": 11.45,
       "implicits": [
         "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(4-5) uses remaining"
       ],
@@ -96,7 +156,7 @@
       "baseType": "Breach Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 2.89,
+      "costEx": 2.88,
       "implicits": [
         "Adds an [ContainsBreach|Otherworldy Breach] to a Map \n(3-5) uses remaining"
       ],
@@ -114,7 +174,7 @@
       "baseType": "Overseer Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 2.89,
+      "costEx": 2.88,
       "implicits": [
         "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(2-5) uses remaining"
       ],
@@ -128,7 +188,7 @@
       "baseType": "Irradiated Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 2.89,
+      "costEx": 2.88,
       "implicits": [
         "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
       ],
