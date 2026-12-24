@@ -527,3 +527,41 @@ proc cleanNinjaModText*(raw: string): string =
     resolved.add(noMarkup[i])
     inc i
   resolved.strip()
+
+proc trade2CategoryForItemType*(itemType: string): string =
+  ## Mapeia classes/tipos de item do PoB2/PoE 2 para o filtro oficial `type_filters.category.option` do Trade2.
+  case itemType.strip().toLowerAscii()
+  of "dagger", "daggers": "weapon.dagger"
+  of "claw", "claws": "weapon.claw"
+  of "one hand sword", "one hand swords": "weapon.onesword"
+  of "one hand axe", "one hand axes": "weapon.oneaxe"
+  of "one hand mace", "one hand maces": "weapon.onemace"
+  of "spear", "spears": "weapon.spear"
+  of "flail", "flails": "weapon.flail"
+  of "two hand sword", "two hand swords": "weapon.twosword"
+  of "two hand axe", "two hand axes": "weapon.twoaxe"
+  of "two hand mace", "two hand maces": "weapon.twomace"
+  of "quarterstaff", "quarterstaves": "weapon.warstaff"
+  of "talisman", "talismans": "weapon.talisman"
+  of "bow", "bows": "weapon.bow"
+  of "crossbow", "crossbows": "weapon.crossbow"
+  of "wand", "wands": "weapon.wand"
+  of "sceptre", "sceptres": "weapon.sceptre"
+  of "staff", "staves": "weapon.staff"
+  of "trap tool", "trap", "traps": "weapon.trap"
+  of "helmet", "helmets": "armour.helmet"
+  of "body armour", "body armours": "armour.chest"
+  of "gloves": "armour.gloves"
+  of "boots", "socketless boots": "armour.boots"
+  of "quiver", "quivers": "armour.quiver"
+  of "shield", "shields": "armour.shield"
+  of "buckler", "bucklers": "armour.buckler"
+  of "focus", "foci": "armour.focus"
+  of "amulet", "amulets": "accessory.amulet"
+  of "ring", "rings": "accessory.ring"
+  of "belt", "belts": "accessory.belt"
+  of "jewel", "jewels": "jewel"
+  of "flask", "flasks": "flask"
+  of "charm", "charms": "charm"
+  of "tablet", "tablets": "tablet"
+  else: ""

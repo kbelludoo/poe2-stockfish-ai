@@ -8,13 +8,127 @@
   "studiedBuildsCount": 12,
   "synergyPackagesDiscovered": 10,
   "ninjaLoaded": true,
-  "ninjaEntries": 2096,
-  "ninjaUniqueEntries": 754,
-  "ninjaDistinctUniques": 483,
-  "ninjaCoveredUniques": 483,
-  "ninjaUniquesMerged": 0,
+  "ninjaEntries": 2663,
+  "ninjaUniqueEntries": 780,
+  "ninjaEndpointsTotal": 22,
+  "ninjaEndpointsOk": 22,
+  "ninjaEndpointStats": [
+    {
+      "name": "exchange:Currency",
+      "ok": true,
+      "rows": 53
+    },
+    {
+      "name": "exchange:Delirium",
+      "ok": true,
+      "rows": 26
+    },
+    {
+      "name": "exchange:Runes",
+      "ok": true,
+      "rows": 145
+    },
+    {
+      "name": "exchange:SoulCores",
+      "ok": true,
+      "rows": 52
+    },
+    {
+      "name": "exchange:Essences",
+      "ok": true,
+      "rows": 82
+    },
+    {
+      "name": "exchange:Fragments",
+      "ok": true,
+      "rows": 31
+    },
+    {
+      "name": "exchange:UncutGems",
+      "ok": true,
+      "rows": 42
+    },
+    {
+      "name": "exchange:Ritual",
+      "ok": true,
+      "rows": 40
+    },
+    {
+      "name": "exchange:Expedition",
+      "ok": true,
+      "rows": 13
+    },
+    {
+      "name": "exchange:Breach",
+      "ok": true,
+      "rows": 28
+    },
+    {
+      "name": "exchange:Abyss",
+      "ok": true,
+      "rows": 15
+    },
+    {
+      "name": "exchange:Idols",
+      "ok": true,
+      "rows": 35
+    },
+    {
+      "name": "exchange:LineageSupportGems",
+      "ok": true,
+      "rows": 88
+    },
+    {
+      "name": "exchange:Verisium",
+      "ok": true,
+      "rows": 24
+    },
+    {
+      "name": "exchange:Forgemarks",
+      "ok": true,
+      "rows": 17
+    },
+    {
+      "name": "unique:UniqueWeapons",
+      "ok": true,
+      "rows": 179
+    },
+    {
+      "name": "unique:UniqueArmours",
+      "ok": true,
+      "rows": 460
+    },
+    {
+      "name": "unique:UniqueAccessories",
+      "ok": true,
+      "rows": 98
+    },
+    {
+      "name": "unique:UniqueFlasks",
+      "ok": true,
+      "rows": 7
+    },
+    {
+      "name": "unique:UniqueJewels",
+      "ok": true,
+      "rows": 15
+    },
+    {
+      "name": "unique:UniqueCharms",
+      "ok": true,
+      "rows": 12
+    },
+    {
+      "name": "unique:UniqueTablets",
+      "ok": true,
+      "rows": 9
+    }
+  ],
+  "ninjaDistinctUniques": 504,
+  "ninjaCoveredUniques": 504,
+  "ninjaUniquesMerged": 9,
   "corpusUniquesMerged": 1,
-  "exPerDivine": 301.84,
+  "exPerDivine": 292.06,
   "deepMode": true,
   "ninjaNote": "",
   "nnueLoaded": true,
@@ -25,7 +139,7 @@
     "activeSkills": 587,
     "supportGems": 657,
     "bases": 1609,
-    "uniques": 507,
+    "uniques": 516,
     "uniqueJewels": 16,
     "uniqueFlasksCharms": 19,
     "uniqueSkippedCount": 0,
@@ -48,12 +162,12 @@
     "bossesCount": 22,
     "mapModsCount": 3
   },
-  "evalsTotal": 392,
-  "validCandidates": 200,
-  "elapsedS": 204.939,
-  "evalMeanMs": 410.42,
-  "evalP99Ms": 987.02,
-  "evalMaxMs": 1113.45,
+  "evalsTotal": 395,
+  "validCandidates": 201,
+  "elapsedS": 220.766,
+  "evalMeanMs": 434.3,
+  "evalP99Ms": 1025.52,
+  "evalMaxMs": 1248.17,
   "champions": [
     {
       "key": "best_damage",
@@ -91,7 +205,7 @@
         "+25 to maximum Life"
       ],
       "appliedAnoint": "Left Hand of Darkness",
-      "anointCostEx": 2523.74,
+      "anointCostEx": 3205.72,
       "anointCostSrc": "poe.ninja",
       "liveUniquePricedCount": 1,
       "totalUniquesCount": 1,
@@ -151,7 +265,7 @@
       "spirit": 124.0,
       "spiritUnreserved": 4.0,
       "easeScore": 67.6,
-      "totalCostEx": 5851.6,
+      "totalCostEx": 6269.3,
       "valid": true,
       "xmlFile": "best_damage.xml",
       "codeFile": "best_damage.pob.txt",
@@ -239,7 +353,7 @@
         }
       ],
       "baselineComparison": null,
-      "explanationPt": "### Melhor Base de Dano — Warrior / Titan (`Hammer of the Gods`)\n\n- **Por que venceu:** Venceu em **Base de Dano** por atingir o maior DPS real validado no PoB2 (276006 DPS) mantendo piso de sobrevivência e resistências elementais travadas em 75%.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `187891` · Velocidade `1.24/s` · Crítico `9.0%` (`370%` multi) · **DPS efetivo `276006.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Concentrated Area, Brambleslam, Fist Of Kalguur, Rage III.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Smash (20% increased Melee Damage); Overwhelming Strike (25% increased Critical Damage Bonus for Attack Damage); Crushing Verdict (5% reduced Attack Speed); Singular Purpose (5% reduced Attack Speed); Made to Last (30% increased Armour); Honourless (25% increased Armour if you've Hit an Enemy with a Melee Attack Recently).\n- **Arquitetura Defensiva:** Vida `2501` · ES `68` · Armour `6017` (DR Fís. `38%`) · Evasion `203` (`2%` evade) · Block `0%` · Regen `14/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3072/9175/9175/9175/10140`.\n- **Anoint recomendado no Amuleto:** **Left Hand of Darkness** (Isolamento Líquido Concentrado + Sofrimento Líquido Concentrado + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`5851.6 Ex`**.\n- **Configs condicionais merecidas (PoB2):** `multiplierRage=25` (sem configs: `220586` DPS / `7190` EHP · delta `+25.1%` DPS / `+0.0%` EHP).\n- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `4` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Left Hand of Darkness (2523.74 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Melhor Base de Dano — Warrior / Titan (`Hammer of the Gods`)\n\n- **Por que venceu:** Venceu em **Base de Dano** por atingir o maior DPS real validado no PoB2 (276006 DPS) mantendo piso de sobrevivência e resistências elementais travadas em 75%.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `187891` · Velocidade `1.24/s` · Crítico `9.0%` (`370%` multi) · **DPS efetivo `276006.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Concentrated Area, Brambleslam, Fist Of Kalguur, Rage III.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Smash (20% increased Melee Damage); Overwhelming Strike (25% increased Critical Damage Bonus for Attack Damage); Crushing Verdict (5% reduced Attack Speed); Singular Purpose (5% reduced Attack Speed); Made to Last (30% increased Armour); Honourless (25% increased Armour if you've Hit an Enemy with a Melee Attack Recently).\n- **Arquitetura Defensiva:** Vida `2501` · ES `68` · Armour `6017` (DR Fís. `38%`) · Evasion `203` (`2%` evade) · Block `0%` · Regen `14/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3072/9175/9175/9175/10140`.\n- **Anoint recomendado no Amuleto:** **Left Hand of Darkness** (Isolamento Líquido Concentrado + Sofrimento Líquido Concentrado + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** combate corpo a corpo de alto impacto exigindo leitura de telegraphs. Custo estimado: **`6269.3 Ex`**.\n- **Configs condicionais merecidas (PoB2):** `multiplierRage=25` (sem configs: `220586` DPS / `7190` EHP · delta `+25.1%` DPS / `+0.0%` EHP).\n- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `4` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Left Hand of Darkness (3205.72 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -254,7 +368,7 @@
           "name": "The Vertex, Tribal Mask",
           "base": "Tribal Mask",
           "isUnique": true,
-          "costEx": 3018.4,
+          "costEx": 2754.1,
           "costSource": "poe.ninja"
         },
         {
@@ -345,7 +459,7 @@
         "+25 to maximum Life"
       ],
       "appliedAnoint": "Fleshcrafting",
-      "anointCostEx": 2133.84,
+      "anointCostEx": 2701.44,
       "anointCostSrc": "poe.ninja",
       "liveUniquePricedCount": 0,
       "totalUniquesCount": 0,
@@ -405,7 +519,7 @@
       "spirit": 124.0,
       "spiritUnreserved": 9.0,
       "easeScore": 68.7,
-      "totalCostEx": 2554.7,
+      "totalCostEx": 3122.3,
       "valid": true,
       "xmlFile": "best_defense.xml",
       "codeFile": "best_defense.pob.txt",
@@ -502,9 +616,9 @@
         "deltaDps": -138.9,
         "deltaEhp": 5511.3,
         "deltaMaxHitPhys": 2663.0,
-        "deltaCostEx": 2354.1
+        "deltaCostEx": 2921.7
       },
-      "explanationPt": "### Melhor Defesa — Witch / Lich (`Essence Drain`)\n\n- **Por que venceu:** Venceu em **Defesa (Anti-One-Shot)** por maximizar o **Max Hit Físico (8776)** e elemental (31342) com EHP (18734) e resistências fechadas (diferente de `best_overall`, que equilibra DPS + Block/EHP).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `3943` · Velocidade `1.70/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `6703.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Swift Affliction II, Elemental Focus.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Vile Mending (Minions have 20% increased maximum Life); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Eldritch Empowerment [Lich] (Sacrificing Energy Shield does not interrupt Recharge); Dampening Shield (28% increased maximum Energy Shield).\n- **Arquitetura Defensiva:** Vida `2471` · ES `5359` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `45/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `8776/31342/31342/31342/22493`.\n- **Anoint recomendado no Amuleto:** **Fleshcrafting** (Isolamento Líquido Concentrado + Ganância Líquida Diluída + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`2554.7 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `6842. → 6703.` · EHP `13223. → 18734.` · MaxHit Fís `6113. → 8776.` · Suportes `5 → 5` · Custo `200.6 → 2554.7 Ex`.\n- **Loadout completo no XML (v4):** `5` skills auxiliares (Despair, Withering Presence, Grim Feast, Ghost Dance, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Fleshcrafting (2133.84 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Melhor Defesa — Witch / Lich (`Essence Drain`)\n\n- **Por que venceu:** Venceu em **Defesa (Anti-One-Shot)** por maximizar o **Max Hit Físico (8776)** e elemental (31342) com EHP (18734) e resistências fechadas (diferente de `best_overall`, que equilibra DPS + Block/EHP).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `3943` · Velocidade `1.70/s` · Crítico `0.0%` (`0%` multi) · **DPS efetivo `6703.4`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Considered Casting, Controlled Destruction, Living Lightning II, Swift Affliction II, Elemental Focus.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Vile Mending (Minions have 20% increased maximum Life); Enhanced Barrier (25% increased maximum Energy Shield); Rapid Recharge (12% increased Energy Shield Recharge Rate); Eldritch Empowerment [Lich] (Sacrificing Energy Shield does not interrupt Recharge); Dampening Shield (28% increased maximum Energy Shield).\n- **Arquitetura Defensiva:** Vida `2471` · ES `5359` · Armour `0` (DR Fís. `0%`) · Evasion `7` (`0%` evade) · Block `0%` · Regen `45/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `8776/31342/31342/31342/22493`.\n- **Anoint recomendado no Amuleto:** **Fleshcrafting** (Isolamento Líquido Concentrado + Ganância Líquida Diluída + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** caster à distância: foque em posicionamento e área de efeito. Custo estimado: **`3122.3 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `6842. → 6703.` · EHP `13223. → 18734.` · MaxHit Fís `6113. → 8776.` · Suportes `5 → 5` · Custo `200.6 → 3122.3 Ex`.\n- **Loadout completo no XML (v4):** `5` skills auxiliares (Despair, Withering Presence, Grim Feast, Ghost Dance, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Fleshcrafting (2701.44 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -605,29 +719,27 @@
         {
           "flag": "conditionSprinting",
           "deltaDpsPct": 0.0,
-          "deltaEhpPct": 27.77
+          "deltaEhpPct": 1.05
         }
       ],
       "gearMode": "",
       "staticDpsNoConfig": 2961.6,
-      "staticEhpNoConfig": 16093.4,
+      "staticEhpNoConfig": 10767.1,
       "configDeltaDpsPct": 0.0,
-      "configDeltaEhpPct": 27.77,
+      "configDeltaEhpPct": 1.05,
       "utilityGroupsCount": 4,
       "jewelsCount": 2,
       "flasksCharmsCount": 5,
-      "runesCount": 4,
+      "runesCount": 2,
       "appliedRunes": [
         "Gain 5% of Damage as Extra Cold Damage",
-        "+15 to maximum Mana",
-        "+7% to Chaos Resistance",
-        "+25 to maximum Life"
+        "+15 to maximum Mana"
       ],
       "appliedAnoint": "Immaterial",
-      "anointCostEx": 27.0,
+      "anointCostEx": 35.44,
       "anointCostSrc": "poe.ninja",
-      "liveUniquePricedCount": 2,
-      "totalUniquesCount": 2,
+      "liveUniquePricedCount": 1,
+      "totalUniquesCount": 1,
       "weaponSet1NodesCount": 16,
       "weaponSet2NodesCount": 16,
       "swapItemsCount": 2,
@@ -662,33 +774,33 @@
       "speed": 0.0,
       "critChance": 0.0,
       "critMultiplier": 2.0,
-      "totalEhp": 20563.1,
-      "life": 2033.0,
-      "es": 3022.0,
-      "armour": 600.0,
-      "evasion": 7.0,
-      "physDmgReduction": 7.0,
-      "evadeChance": 0.0,
+      "totalEhp": 10879.8,
+      "life": 2007.0,
+      "es": 3300.0,
+      "armour": 0.0,
+      "evasion": 252.0,
+      "physDmgReduction": 0.0,
+      "evadeChance": 3.0,
       "lifeRegen": 0.0,
-      "esRecharge": 377.8,
-      "blockChance": 50.0,
-      "maxHitPhys": 4984.0,
-      "maxHitFire": 15657.0,
-      "maxHitCold": 15658.0,
-      "maxHitLight": 15658.0,
-      "maxHitChaos": 11492.0,
+      "esRecharge": 412.5,
+      "blockChance": 0.0,
+      "maxHitPhys": 5205.0,
+      "maxHitFire": 16586.0,
+      "maxHitCold": 16587.0,
+      "maxHitLight": 16587.0,
+      "maxHitChaos": 11976.0,
       "fireRes": 75.0,
       "coldRes": 75.0,
       "lightRes": 75.0,
       "chaosRes": 75.0,
-      "spirit": 325.0,
-      "spiritUnreserved": 191.0,
+      "spirit": 312.0,
+      "spiritUnreserved": 178.0,
       "easeScore": 100.0,
-      "totalCostEx": 248.1,
+      "totalCostEx": 213.2,
       "valid": true,
       "xmlFile": "easiest_play.xml",
       "codeFile": "easiest_play.pob.txt",
-      "exportCodeLen": 3495,
+      "exportCodeLen": 3423,
       "topNotables": [
         {
           "name": "Vile Mending",
@@ -778,11 +890,11 @@
         "baselineCostEx": 226.5,
         "baselineActiveSupports": 5,
         "deltaDps": 1722.5,
-        "deltaEhp": 13123.4,
-        "deltaMaxHitPhys": 1240.0,
-        "deltaCostEx": 21.6
+        "deltaEhp": 3440.1,
+        "deltaMaxHitPhys": 1461.0,
+        "deltaCostEx": -13.3
       },
-      "explanationPt": "### Mais Facil de Jogar — Witch / Infernalist (`Skeletal Arsonist`)\n\n- **Por que venceu:** Venceu em **Facilidade de Jogo** (Ease 100.0/100) combinando gameplay à distância/limpa, mobilidade, folga de mana/spirit e sobrevivência consistente.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `0` · Velocidade `0.00/s` · Crítico `0.0%` (`200%` multi) · **DPS efetivo `2961.6`** (fonte: `minion`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Feeding Frenzy II, Hulking Minions, Minion Mastery, Crazed Minions, Minion Instability.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Vile Mending (Minions have 20% increased maximum Life); Beidat's Will [Infernalist] (Reserves 33% of Life); Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Relentless Fallen (3% increased Movement Speed); Enhanced Barrier (25% increased maximum Energy Shield); Entropic Incarnation (Minions have +13% to Chaos Resistance).\n- **Arquitetura Defensiva:** Vida `2033` · ES `3022` · Armour `600` (DR Fís. `7%`) · Evasion `7` (`0%` evade) · Block `50%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `4984/15657/15658/15658/11492`.\n- **Anoint recomendado no Amuleto:** **Immaterial** (Ira Líquida Diluída + Desgosto Líquido + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`248.1 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `1239. → 2962.` · EHP `7440. → 20563.` · MaxHit Fís `3744. → 4984.` · Suportes `5 → 5` · Custo `226.5 → 248.1 Ex`.\n- **Configs condicionais merecidas (PoB2):** `conditionSprinting=true` (sem configs: `2962` DPS / `16093` EHP · delta `+0.0%` DPS / `+27.8%` EHP).\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Immaterial (27.00 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Mais Facil de Jogar — Witch / Infernalist (`Skeletal Arsonist`)\n\n- **Por que venceu:** Venceu em **Facilidade de Jogo** (Ease 100.0/100) combinando gameplay à distância/limpa, mobilidade, folga de mana/spirit e sobrevivência consistente.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `0` · Velocidade `0.00/s` · Crítico `0.0%` (`200%` multi) · **DPS efetivo `2961.6`** (fonte: `minion`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Feeding Frenzy II, Hulking Minions, Minion Mastery, Crazed Minions, Minion Instability.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Vile Mending (Minions have 20% increased maximum Life); Beidat's Will [Infernalist] (Reserves 33% of Life); Eldritch Will (Add 15% of maximum Energy Shield to your Stun Threshold); Relentless Fallen (3% increased Movement Speed); Enhanced Barrier (25% increased maximum Energy Shield); Entropic Incarnation (Minions have +13% to Chaos Resistance).\n- **Arquitetura Defensiva:** Vida `2007` · ES `3300` · Armour `0` (DR Fís. `0%`) · Evasion `252` (`3%` evade) · Block `0%` · Regen `0/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `5205/16586/16587/16587/11976`.\n- **Anoint recomendado no Amuleto:** **Immaterial** (Ira Líquida Diluída + Desgosto Líquido + Inveja Líquida).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** estilo invocador: deixe os lacaios atacarem enquanto posiciona e desvia. Custo estimado: **`213.2 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `1239. → 2962.` · EHP `7440. → 10880.` · MaxHit Fís `3744. → 5205.` · Suportes `5 → 5` · Custo `226.5 → 213.2 Ex`.\n- **Configs condicionais merecidas (PoB2):** `conditionSprinting=true` (sem configs: `2962` DPS / `10767` EHP · delta `+0.0%` DPS / `+1.1%` EHP).\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Pain Offering, Elemental Weakness, Grim Feast, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `2` `{rune}` aplicados · Anoint aplicado/recomendado: **Immaterial (35.44 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`2` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -794,11 +906,11 @@
         },
         {
           "slot": "Weapon 2",
-          "name": "Chernobog's Pillar, Blacksteel Tower Shield",
-          "base": "Blacksteel Tower Shield",
-          "isUnique": true,
-          "costEx": 56.0,
-          "costSource": "poe.ninja"
+          "name": "Stockfish Focus",
+          "base": "Tasalian Focus",
+          "isUnique": false,
+          "costEx": 22.0,
+          "costSource": "P2NN-v2"
         },
         {
           "slot": "Helmet",
@@ -810,11 +922,11 @@
         },
         {
           "slot": "Body Armour",
-          "name": "Stockfish Plate",
-          "base": "Feathered Raiment",
-          "isUnique": false,
-          "costEx": 20.9,
-          "costSource": "P2NN-v2"
+          "name": "Gloomform, Waxed Jacket",
+          "base": "Waxed Jacket",
+          "isUnique": true,
+          "costEx": 1.0,
+          "costSource": "poe.ninja"
         },
         {
           "slot": "Gloves",
@@ -826,11 +938,11 @@
         },
         {
           "slot": "Boots",
-          "name": "Legionstride, Rough Greaves",
-          "base": "Rough Greaves",
-          "isUnique": true,
-          "costEx": 2.0,
-          "costSource": "poe.ninja"
+          "name": "Stockfish Striders",
+          "base": "Sekhema Sandals",
+          "isUnique": false,
+          "costEx": 12.6,
+          "costSource": "P2NN-v2"
         },
         {
           "slot": "Amulet",
@@ -902,7 +1014,7 @@
         "+25 to maximum Life"
       ],
       "appliedAnoint": "Mass Rejuvenation",
-      "anointCostEx": 10.7,
+      "anointCostEx": 11.84,
       "anointCostSrc": "poe.ninja",
       "liveUniquePricedCount": 1,
       "totalUniquesCount": 1,
@@ -962,7 +1074,7 @@
       "spirit": 54.0,
       "spiritUnreserved": 25.0,
       "easeScore": 68.3,
-      "totalCostEx": 160.5,
+      "totalCostEx": 161.8,
       "valid": true,
       "xmlFile": "best_budget.xml",
       "codeFile": "best_budget.pob.txt",
@@ -1060,9 +1172,9 @@
         "deltaDps": 4777.9,
         "deltaEhp": -2510.8,
         "deltaMaxHitPhys": -608.0,
-        "deltaCostEx": 48.9
+        "deltaCostEx": 50.2
       },
-      "explanationPt": "### Melhor Preco (Custo-Beneficio) — Monk / Invoker (`Ice Strike`)\n\n- **Por que venceu:** Venceu em **Melhor Preço** entregando 9626 DPS e 7997 EHP por **160.5 Ex** (dentro do teto configurado).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2466` · Velocidade `3.90/s` · Crítico `6.3%` (`220%` multi) · **DPS efetivo `9626.3`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Rage III, Volcanic Eruption, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Teachings of the Keeper (+5% to Fire Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Principle of the Hollow (20% increased Evasion Rating); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).\n- **Arquitetura Defensiva:** Vida `1961` · ES `29` · Armour `1026` (DR Fís. `37%`) · Evasion `4608` (`34%` evade) · Block `0%` · Regen `10/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `2033/7107/7107/7107/7902`.\n- **Anoint recomendado no Amuleto:** **Mass Rejuvenation** (Ira Líquida Diluída + Paranoia Líquida + Ganância Líquida Diluída).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`160.5 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `4848. → 9626.` · EHP `10508. → 7997.` · MaxHit Fís `2641. → 2033.` · Suportes `5 → 5` · Custo `111.6 → 160.5 Ex`.\n- **Configs condicionais merecidas (PoB2):** `multiplierRage=25` (sem configs: `6223` DPS / `8799` EHP · delta `+54.7%` DPS / `-9.1%` EHP).\n- **Loadout completo no XML (v4):** `3` skills auxiliares (Elemental Weakness, Freezing Mark, Herald of Ice) · `0` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Mass Rejuvenation (10.70 Ex, poe.ninja)** · Weapon Set 2: `0/0` pts de troca (`0` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Melhor Preco (Custo-Beneficio) — Monk / Invoker (`Ice Strike`)\n\n- **Por que venceu:** Venceu em **Melhor Preço** entregando 9626 DPS e 7997 EHP por **161.8 Ex** (dentro do teto configurado).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `2466` · Velocidade `3.90/s` · Crítico `6.3%` (`220%` multi) · **DPS efetivo `9626.3`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Rage III, Volcanic Eruption, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`103` pts conectados):** Storm Swell (Damage Penetrates 15% Cold Resistance); Storm Surge (Damage Penetrates 8% Cold Resistance); First Teachings of the Keeper (+5% to Fire Resistance); Lead me through Grace... [Invoker] (+1 to Spirit for every 8 Item Energy Shield on Equipped Body Armour); First Principle of the Hollow (20% increased Evasion Rating); Immaterial (50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds).\n- **Arquitetura Defensiva:** Vida `1961` · ES `29` · Armour `1026` (DR Fís. `37%`) · Evasion `4608` (`34%` evade) · Block `0%` · Regen `10/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `2033/7107/7107/7107/7902`.\n- **Anoint recomendado no Amuleto:** **Mass Rejuvenation** (Ira Líquida Diluída + Paranoia Líquida + Ganância Líquida Diluída).\n- **Runas / Soul Cores sugeridos:** Greater Iron Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`161.8 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `4848. → 9626.` · EHP `10508. → 7997.` · MaxHit Fís `2641. → 2033.` · Suportes `5 → 5` · Custo `111.6 → 161.8 Ex`.\n- **Configs condicionais merecidas (PoB2):** `multiplierRage=25` (sem configs: `6223` DPS / `8799` EHP · delta `+54.7%` DPS / `-9.1%` EHP).\n- **Loadout completo no XML (v4):** `3` skills auxiliares (Elemental Weakness, Freezing Mark, Herald of Ice) · `0` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Mass Rejuvenation (11.84 Ex, poe.ninja)** · Weapon Set 2: `0/0` pts de troca (`0` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -1077,7 +1189,7 @@
           "name": "Abyssus, Goliath Greathelm",
           "base": "Goliath Greathelm",
           "isUnique": true,
-          "costEx": 11.2,
+          "costEx": 11.4,
           "costSource": "poe.ninja"
         },
         {
@@ -1168,7 +1280,7 @@
         "+25 to maximum Life"
       ],
       "appliedAnoint": "Spiked Shield",
-      "anointCostEx": 1003.62,
+      "anointCostEx": 1253.86,
       "anointCostSrc": "poe.ninja",
       "liveUniquePricedCount": 3,
       "totalUniquesCount": 3,
@@ -1228,7 +1340,7 @@
       "spirit": 124.0,
       "spiritUnreserved": 4.0,
       "easeScore": 57.1,
-      "totalCostEx": 4337.9,
+      "totalCostEx": 4335.9,
       "valid": true,
       "xmlFile": "best_overall.xml",
       "codeFile": "best_overall.pob.txt",
@@ -1328,9 +1440,9 @@
         "deltaDps": 30322.0,
         "deltaEhp": 16463.1,
         "deltaMaxHitPhys": -346.0,
-        "deltaCostEx": 4120.6
+        "deltaCostEx": 4118.6
       },
-      "explanationPt": "### Melhor Geral — Warrior / Titan (`Sunder`)\n\n- **Por que venceu:** Venceu em **Melhor Geral** pelo melhor equilíbrio normalizado entre DPS (43953), EHP (28445), facilidade (57.1) e eficiência por Exalted.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `43953` · Velocidade `0.79/s` · Crítico `8.3%` (`256%` multi) · **DPS efetivo `43952.7`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Brambleslam, Embitter, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Tawhoa's Cultivation (Regenerate 1% of maximum Life per second while you have a Totem); Colossal Shield (3% reduced Movement Speed); Vigilance (12% increased Block chance); The Molten One's Gift (+10% to Fire Resistance); Relentless (15% increased Armour); Unnatural Resilience (+3% to all Elemental Resistances).\n- **Arquitetura Defensiva:** Vida `2398` · ES `68` · Armour `15214` (DR Fís. `61%`) · Evasion `203` (`2%` evade) · Block `52%` · Regen `69/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3531/10257/10257/10257/9728`.\n- **Anoint recomendado no Amuleto:** **Spiked Shield** (Medo Líquido Concentrado + Sofrimento Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4337.9 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 43953.` · EHP `11982. → 28445.` · MaxHit Fís `3877. → 3531.` · Suportes `5 → 5` · Custo `217.3 → 4337.9 Ex`.\n- **Descoberta do Grafo de Sinergias (`syn_giantsblood_block_slam`):** Combo Giant's Blood + The Vertex, Tribal Mask permite empunhar Two Hand Mace com Chernobog's Pillar, Blacksteel Tower Shield e converter Block em dano (Lay Siege + Block Shield).\n- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1003.62 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Melhor Geral — Warrior / Titan (`Sunder`)\n\n- **Por que venceu:** Venceu em **Melhor Geral** pelo melhor equilíbrio normalizado entre DPS (43953), EHP (28445), facilidade (57.1) e eficiência por Exalted.\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `43953` · Velocidade `0.79/s` · Crítico `8.3%` (`256%` multi) · **DPS efetivo `43952.7`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Concentrated Area, Close Combat II, Brambleslam, Embitter, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Tawhoa's Cultivation (Regenerate 1% of maximum Life per second while you have a Totem); Colossal Shield (3% reduced Movement Speed); Vigilance (12% increased Block chance); The Molten One's Gift (+10% to Fire Resistance); Relentless (15% increased Armour); Unnatural Resilience (+3% to all Elemental Resistances).\n- **Arquitetura Defensiva:** Vida `2398` · ES `68` · Armour `15214` (DR Fís. `61%`) · Evasion `203` (`2%` evade) · Block `52%` · Regen `69/s` · Res `75/75/75/75` · Max Hit P/F/C/L/Ch: `3531/10257/10257/10257/9728`.\n- **Anoint recomendado no Amuleto:** **Spiked Shield** (Medo Líquido Concentrado + Sofrimento Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4335.9 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 43953.` · EHP `11982. → 28445.` · MaxHit Fís `3877. → 3531.` · Suportes `5 → 5` · Custo `217.3 → 4335.9 Ex`.\n- **Descoberta do Grafo de Sinergias (`syn_giantsblood_block_slam`):** Combo Giant's Blood + The Vertex, Tribal Mask permite empunhar Two Hand Mace com Chernobog's Pillar, Blacksteel Tower Shield e converter Block em dano (Lay Siege + Block Shield).\n- **Loadout completo no XML (v4):** `6` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash, Scavenged Plating, Overwhelming Presence) · `2` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1253.86 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -1345,7 +1457,7 @@
           "name": "Chernobog's Pillar, Blacksteel Tower Shield",
           "base": "Blacksteel Tower Shield",
           "isUnique": true,
-          "costEx": 56.0,
+          "costEx": 68.1,
           "costSource": "poe.ninja"
         },
         {
@@ -1353,7 +1465,7 @@
           "name": "The Vertex, Tribal Mask",
           "base": "Tribal Mask",
           "isUnique": true,
-          "costEx": 3018.4,
+          "costEx": 2754.1,
           "costSource": "poe.ninja"
         },
         {
@@ -1377,7 +1489,7 @@
           "name": "Legionstride, Rough Greaves",
           "base": "Rough Greaves",
           "isUnique": true,
-          "costEx": 2.0,
+          "costEx": 1.9,
           "costSource": "poe.ninja"
         },
         {
@@ -1444,7 +1556,7 @@
         "+25 to maximum Life"
       ],
       "appliedAnoint": "Spiked Shield",
-      "anointCostEx": 1003.62,
+      "anointCostEx": 1253.86,
       "anointCostSrc": "poe.ninja",
       "liveUniquePricedCount": 4,
       "totalUniquesCount": 4,
@@ -1504,7 +1616,7 @@
       "spirit": 62.0,
       "spiritUnreserved": 2.0,
       "easeScore": 58.4,
-      "totalCostEx": 4331.1,
+      "totalCostEx": 4328.2,
       "valid": true,
       "xmlFile": "immortal_dps.xml",
       "codeFile": "immortal_dps.pob.txt",
@@ -1603,9 +1715,9 @@
         "deltaDps": 31037.8,
         "deltaEhp": 13541.6,
         "deltaMaxHitPhys": -1096.0,
-        "deltaCostEx": 4113.8
+        "deltaCostEx": 4110.9
       },
-      "explanationPt": "### Invulneravel + Dano Maximo — Warrior / Warbringer (`Sunder`)\n\n- **Por que venceu:** Venceu em **Invulnerável + Dano Máximo** combinando imunidades/mitigação extrema (Block `75%` · ES `93` · EHP `25524` · Res `77/75/75/75`) com o maior DPS possível (`44668` DPS).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `44668` · Velocidade `0.79/s` · Crítico `7.7%` (`215%` multi) · **DPS efetivo `44668.5`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Concentrated Area, Cold Attunement, Embitter, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Tawhoa's Cultivation (Regenerate 1% of maximum Life per second while you have a Totem); Vigilance (12% increased Block chance); The Molten One's Gift (+10% to Fire Resistance); Turtle Charm [Warbringer] (You take 15% of damage from Blocked Hits); Imploding Impacts [Warbringer] (Fully Broken Armour you inflict increases all Damage Taken from Hits instead); Relentless (15% increased Armour).\n- **Arquitetura Defensiva:** Vida `1950` · ES `93` · Armour `10013` (DR Fís. `51%`) · Evasion `203` (`2%` evade) · Block `75%` · Regen `63/s` · Res `77/75/75/75` · Max Hit P/F/C/L/Ch: `2781/8674/8107/8107/7986`.\n- **Anoint recomendado no Amuleto:** **Spiked Shield** (Medo Líquido Concentrado + Sofrimento Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4331.1 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 44668.` · EHP `11982. → 25524.` · MaxHit Fís `3877. → 2781.` · Suportes `5 → 5` · Custo `217.3 → 4331.1 Ex`.\n- **Descoberta do Grafo de Sinergias (`imm_warbringer_75block_sunder`):** Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + Sunder.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1003.62 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
+      "explanationPt": "### Invulneravel + Dano Maximo — Warrior / Warbringer (`Sunder`)\n\n- **Por que venceu:** Venceu em **Invulnerável + Dano Máximo** combinando imunidades/mitigação extrema (Block `75%` · ES `93` · EHP `25524` · Res `77/75/75/75`) com o maior DPS possível (`44668` DPS).\n- **Motor de Dano (PoB2 `1.0`):** Hit médio `44668` · Velocidade `0.79/s` · Crítico `7.7%` (`215%` multi) · **DPS efetivo `44668.5`** (fonte: `player`).\n- **Suportes ativos (5/5 validados pelo PoB2 e taticamente coerentes):** Close Combat II, Concentrated Area, Cold Attunement, Embitter, Dismember II.\n- **Principais Nótaveis/Ascendência na árvore (`119` pts conectados):** Tawhoa's Cultivation (Regenerate 1% of maximum Life per second while you have a Totem); Vigilance (12% increased Block chance); The Molten One's Gift (+10% to Fire Resistance); Turtle Charm [Warbringer] (You take 15% of damage from Blocked Hits); Imploding Impacts [Warbringer] (Fully Broken Armour you inflict increases all Damage Taken from Hits instead); Relentless (15% increased Armour).\n- **Arquitetura Defensiva:** Vida `1950` · ES `93` · Armour `10013` (DR Fís. `51%`) · Evasion `203` (`2%` evade) · Block `75%` · Regen `63/s` · Res `77/75/75/75` · Max Hit P/F/C/L/Ch: `2781/8674/8107/8107/7986`.\n- **Anoint recomendado no Amuleto:** **Spiked Shield** (Medo Líquido Concentrado + Sofrimento Líquido Concentrado + Medo Líquido Concentrado).\n- **Runas / Soul Cores sugeridos:** Body Rune, Desert Rune, Glacial Rune.\n- **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4328.2 Ex`**.\n- **Antes vs Depois (vs corpus estudado):** DPS `13631. → 44668.` · EHP `11982. → 25524.` · MaxHit Fís `3877. → 2781.` · Suportes `5 → 5` · Custo `217.3 → 4328.2 Ex`.\n- **Descoberta do Grafo de Sinergias (`imm_warbringer_75block_sunder`):** Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + Sunder.\n- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1253.86 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.\n",
       "items": [
         {
           "slot": "Weapon 1",
@@ -1620,7 +1732,7 @@
           "name": "Chernobog's Pillar, Blacksteel Tower Shield",
           "base": "Blacksteel Tower Shield",
           "isUnique": true,
-          "costEx": 56.0,
+          "costEx": 68.1,
           "costSource": "poe.ninja"
         },
         {
@@ -1628,7 +1740,7 @@
           "name": "The Vertex, Tribal Mask",
           "base": "Tribal Mask",
           "isUnique": true,
-          "costEx": 3018.4,
+          "costEx": 2754.1,
           "costSource": "poe.ninja"
         },
         {
@@ -1652,7 +1764,7 @@
           "name": "Legionstride, Rough Greaves",
           "base": "Rough Greaves",
           "isUnique": true,
-          "costEx": 2.0,
+          "costEx": 1.9,
           "costSource": "poe.ninja"
         },
         {
@@ -1660,7 +1772,7 @@
           "name": "Nighthowl, Lunar Amulet",
           "base": "Lunar Amulet",
           "isUnique": true,
-          "costEx": 1.9,
+          "costEx": 1.0,
           "costSource": "poe.ninja"
         },
         {

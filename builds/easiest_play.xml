@@ -51,19 +51,16 @@ Allies in your Presence deal 58% increased Damage
 {rune}+15 to maximum Mana
 		</Item>
 		<Item id="2">
-Rarity: UNIQUE
-Chernobog&apos;s Pillar
-Blacksteel Tower Shield
+Rarity: RARE
+Stockfish Focus
+Tasalian Focus
 Item Level: 82
 Quality: 20
-Implicits: 1
-+18% to Lightning Resistance
-Grants Skill: Raise Shield
-125% increased Armour
-Gain 1% of damage as Fire damage per 1% Chance to Block
+Implicits: 0
++96 to maximum Energy Shield
 +35% to Fire Resistance
-+26% to Chaos Resistance
-+175 to Stun Threshold
++35% to Cold Resistance
++36 to Spirit
 		</Item>
 		<Item id="3">
 Rarity: RARE
@@ -80,21 +77,22 @@ Implicits: 0
 +20% to Chaos Resistance
 		</Item>
 		<Item id="4">
-Rarity: RARE
-Stockfish Plate
-Feathered Raiment
-Item Level: 82
-Quality: 20
-Sockets: S S
-Implicits: 0
-+96 to maximum Life
-+48 to Spirit
-+35% to Fire Resistance
-+35% to Lightning Resistance
-74% increased Energy Shield
-+20% to Chaos Resistance
-{rune}+7% to Chaos Resistance
-{rune}+25 to maximum Life
+Rarity: UNIQUE
+Gloomform
+Waxed Jacket
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
+Implicits: 1
+{version:3}Grants Skill: Level (1-20) Shadow Illusion
+{tags:defences,evasion,energy_shield}(100-150)% increased Evasion and Energy Shield
+{tags:attribute}+(10-20) to Dexterity
+{version:2,3}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(10-20)% to Fire Resistance
+20% reduced Light Radius
+{version:3}Evasion Rating is doubled while Sprinting
+{version:3}{tags:ailment}Enemies in your Presence are Blinded
+{version:1,2}You have a Smoke Cloud around you while stationary
+
 		</Item>
 		<Item id="5">
 Rarity: RARE
@@ -109,21 +107,16 @@ Implicits: 0
 +26 to Dexterity
 		</Item>
 		<Item id="6">
-Rarity: UNIQUE
-Legionstride
-Rough Greaves
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-{version:2,3}{tags:defences,armour}+(50-70) to Armour
-{version:1}{tags:defences,armour}(50-80)% increased Armour
-{version:1}+(30-50) to Stun Threshold
-{version:2,3}+(50-70) to Stun Threshold
-{tags:block}+10% to Block chance
-{tags:physical,attack}-10 Physical damage taken from Projectile Attacks
-{version:3}100% increased Block chance while Sprinting
-{version:3}{tags:speed}20% increased Movement Speed while Sprinting
-
+Rarity: RARE
+Stockfish Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+25% increased Movement Speed
++96 to maximum Life
++35% to Fire Resistance
++35% to Cold Resistance
 		</Item>
 		<Item id="7">
 Rarity: RARE

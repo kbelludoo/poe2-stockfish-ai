@@ -280,11 +280,17 @@ type
     corrupted: bool
     runemastered: bool
 
+  NinjaEndpointStat = object
+    name: string
+    ok: bool
+    rows: int
+
 var
   gNnue: AdvisorNnue
   gNinjaPrices: Table[string, float]
   gNinjaUniqueEntries = 0
   gNinjaUniqueSpecs: seq[NinjaUniqueSpec]
+  gNinjaEndpointStats: seq[NinjaEndpointStat]
   gExPerDivine = 100.0
   gNinjaLoaded = false
   gNinjaErr = ""
@@ -368,6 +374,7 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
   gNinjaPrices = initTable[string, float]()
   gNinjaUniqueEntries = 0
   gNinjaUniqueSpecs = @[]
+  gNinjaEndpointStats = @[]
   if offline:
     gNinjaErr = "offline mode"
     return "offline"
@@ -386,16 +393,24 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
       discard
   if activeLeague.len == 0:
     activeLeague = "Standard"
-  let exTypes = ["Currency", "Delirium", "Runes", "SoulCores", "Essences", "Fragments", "UncutGems"]
+  # 15 endpoints oficiais de Exchange no poe.ninja PoE2 (0 chamadas GGG):
+  # 7 originais + Ritual, Expedition, Breach, Abyss, Idols, LineageSupportGems, Verisium, Forgemarks
+  let exTypes = [
+    "Currency", "Delirium", "Runes", "SoulCores", "Essences", "Fragments", "UncutGems",
+    "Ritual", "Expedition", "Breach", "Abyss", "Idols", "LineageSupportGems", "Verisium", "Forgemarks"
+  ]
   var anyOk = false
   var exPerDiv = 0.0
   for et in exTypes:
     let path = "/poe2/api/economy/exchange/current/overview?league=" & encodeCompUrl(activeLeague) & "&type=" & et
+    var epOk = false
+    var epRows = 0
     try:
       let resp = httpRequest("GET", "poe.ninja", path, "Accept: application/json\r\n", "", 2500)
       if resp.error.len == 0 and resp.statusCode == 200 and resp.body.len > 2:
         let j = parseJson(resp.body)
         if j.hasKey("items") and j["items"].kind == JArray and j.hasKey("lines") and j["lines"].kind == JArray:
+          epOk = true
           var names = initTable[string, string]()
           for it in j["items"]:
             let id = it.getOrDefault("id").getStr("")
@@ -418,22 +433,31 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
               if nm.len > 0: gNinjaPrices[nm.toLowerAscii()] = valEx
               if id.len > 0: gNinjaPrices[id.toLowerAscii()] = valEx
               anyOk = true
+              inc epRows
     except CatchableError:
-      discard
+      epOk = false
+    gNinjaEndpointStats.add(NinjaEndpointStat(name: "exchange:" & et, ok: epOk, rows: epRows))
   if exPerDiv > 0.0:
     gExPerDivine = exPerDiv
 
-  # 5 endpoints plurais oficiais de Uniques no poe.ninja PoE2 (0 chamadas GGG)
-  let uniqueTypes = ["UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueJewels"]
+  # 7 endpoints plurais oficiais de Uniques no poe.ninja PoE2 (0 chamadas GGG):
+  # 5 originais + UniqueCharms, UniqueTablets
+  let uniqueTypes = [
+    "UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueJewels",
+    "UniqueCharms", "UniqueTablets"
+  ]
   var uniBest = initTable[string, tuple[cost: float, corrupted: bool, runemastered: bool]]()
   var uniSpecIdx = initTable[string, int]()
   for ut in uniqueTypes:
     let path = "/poe2/api/economy/stash/current/item/overview?league=" & encodeCompUrl(activeLeague) & "&type=" & ut
+    var epOk = false
+    var epRows = 0
     try:
       let resp = httpRequest("GET", "poe.ninja", path, "Accept: application/json\r\n", "", 4500)
       if resp.error.len == 0 and resp.statusCode == 200 and resp.body.len > 2:
         let j = parseJson(resp.body)
         if j.hasKey("lines") and j["lines"].kind == JArray:
+          epOk = true
           let corePrimary = j.getOrDefault("core").getOrDefault("primary").getStr("divine").toLowerAscii()
           let mult = if corePrimary == "divine" and gExPerDivine > 0.0: gExPerDivine else: 1.0
           for ln in j["lines"]:
@@ -445,6 +469,7 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
             if nm.len == 0 or val <= 0.0: continue
             let valEx = val * mult
             inc gNinjaUniqueEntries
+            inc epRows
             anyOk = true
             let nmLow = nm.toLowerAscii()
             var takeSpec = false
@@ -505,7 +530,8 @@ proc fetchNinjaPrices(league: string, offline: bool): string =
                 if better:
                   uniBest[k] = (valEx, isCorr, isRm)
     except CatchableError:
-      discard
+      epOk = false
+    gNinjaEndpointStats.add(NinjaEndpointStat(name: "unique:" & ut, ok: epOk, rows: epRows))
   for k, v in uniBest:
     gNinjaPrices[k] = v.cost
 
@@ -1767,6 +1793,7 @@ proc slotForItemType(itemType: string): string =
   of "Jewel": "Jewel"
   of "Flask": "Flask 1"
   of "Charm": "Charm 1"
+  of "Tablet": "Tablet"
   else: ""
 
 proc mergeCorpusUniques(cat: var Catalog, corpusDir: string): int =
@@ -1853,6 +1880,7 @@ proc inferItemTypeFromNinjaCategory(catStr, baseType: string): string =
   elif "charm" in c or "charm" in b: "Charm"
   elif "flask" in c or "flask" in b: "Flask"
   elif "jewel" in c or "jewel" in b: "Jewel"
+  elif "tablet" in c or "tablet" in b: "Tablet"
   else: ""
 
 proc buildNinjaUniqueRaw(spec: NinjaUniqueSpec, resolvedBase: string): string =
@@ -3060,7 +3088,10 @@ Uso:
   let tCat = epochTime() - tCat0
   let dbBytes = if cfg.exportDbPath.len > 0 and fileExists(cfg.exportDbPath): getFileSize(cfg.exportDbPath) else: 0'i64
   echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} uJewels={cat.uniqueJewels.len} uFlasks={cat.uniqueFlasksCharms.len} modsTotal={cat.fullStats.itemModsTotal} bloodmarked={cat.fullStats.bloodmarkedMods} otherMods={cat.fullStats.otherMods} modGroups={cat.fullStats.itemModGroups} essences={cat.fullStats.essencesCount} emotions={cat.fullStats.emotionsCount} bosses={cat.fullStats.bossesCount} corpus_uniques_merged={corpusUniquesMerged} ninja_distinct={ninjaCov.distinctNinja} ninja_covered={ninjaCov.covered} ninja_uniques_merged={ninjaCov.merged} u_skipped={cat.fullStats.uniqueSkippedCount} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
-  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ninja_unique_entries={gNinjaUniqueEntries} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} ggg_egress=0"
+  var nNinjaOk = 0
+  for st in gNinjaEndpointStats:
+    if st.ok: inc nNinjaOk
+  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ninja_unique_entries={gNinjaUniqueEntries} ninja_endpoints={nNinjaOk}/{gNinjaEndpointStats.len} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} ggg_egress=0"
 
   # 4. Fase 1: Torneio de arquétipos x perfis
   let tP1_0 = epochTime()
@@ -3571,17 +3602,40 @@ Uso:
     var itemArr = newJArray()
     var liveUniCnt = 0
     var totalUniCnt = 0
+    var baseTypeByName = initTable[string, string]()
+    for b in cat.bases:
+      baseTypeByName[b.name.toLowerAscii().strip()] = b.itemType
+    for u in cat.uniques:
+      baseTypeByName[u.name.toLowerAscii().strip()] = u.itemType
+      baseTypeByName[u.base.toLowerAscii().strip()] = u.itemType
     for it in c.items:
       if it.isUnique:
         inc totalUniCnt
         if it.costSource == "poe.ninja": inc liveUniCnt
+      var iType = baseTypeByName.getOrDefault(it.name.toLowerAscii().strip(), "")
+      if iType.len == 0:
+        iType = baseTypeByName.getOrDefault(it.base.toLowerAscii().strip(), "")
+      var tradeCat = trade2CategoryForItemType(iType)
+      if tradeCat.len == 0:
+        tradeCat = case it.slot
+          of "Helmet": "armour.helmet"
+          of "Body Armour": "armour.chest"
+          of "Gloves": "armour.gloves"
+          of "Boots": "armour.boots"
+          of "Amulet": "accessory.amulet"
+          of "Ring 1", "Ring 2", "Ring 3": "accessory.ring"
+          of "Belt": "accessory.belt"
+          of "Weapon 1": trade2CategoryForItemType(archDef.weaponType)
+          of "Weapon 2": trade2CategoryForItemType(archDef.offhandType)
+          else: ""
       itemArr.add(%*{
         "slot": it.slot,
         "name": it.name,
         "base": it.base,
         "isUnique": it.isUnique,
         "costEx": it.costEx,
-        "costSource": it.costSource
+        "costSource": it.costSource,
+        "tradeCategory": tradeCat
       })
     var supNames = newJArray()
     for sg in c.supports: supNames.add(%sg.name)
@@ -3691,6 +3745,12 @@ Uso:
   let p99Ms = if sortedMs.len > 0: sortedMs[p99Idx] else: 0.0
   let maxMs = if sortedMs.len > 0: sortedMs[^1] else: 0.0
 
+  var ninjaEndpointsOk = 0
+  var ninjaEndpointStatsJson = newJArray()
+  for st in gNinjaEndpointStats:
+    if st.ok: inc ninjaEndpointsOk
+    ninjaEndpointStatsJson.add(%*{"name": st.name, "ok": st.ok, "rows": st.rows})
+
   let report = %*{
     "engine": "stockfish-poe2-nim",
     "treeVersion": cat.treeVersion,
@@ -3703,6 +3763,9 @@ Uso:
     "ninjaLoaded": gNinjaLoaded,
     "ninjaEntries": gNinjaPrices.len,
     "ninjaUniqueEntries": gNinjaUniqueEntries,
+    "ninjaEndpointsTotal": gNinjaEndpointStats.len,
+    "ninjaEndpointsOk": ninjaEndpointsOk,
+    "ninjaEndpointStats": ninjaEndpointStatsJson,
     "ninjaDistinctUniques": ninjaCov.distinctNinja,
     "ninjaCoveredUniques": ninjaCov.covered,
     "ninjaUniquesMerged": ninjaCov.merged,

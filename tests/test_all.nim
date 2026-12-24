@@ -265,6 +265,33 @@ suite "poe2-stockfish-ai Standalone Suite":
     let nc = rep["ninjaCoveredUniques"].getInt(-1)
     check nd >= 450
     check nc == nd
+    check rep["ninjaEndpointsTotal"].getInt(0) == 22
+    check rep["ninjaEndpointsOk"].getInt(0) == 22
+    let eps = rep["ninjaEndpointStats"]
+    check eps.len == 22
+    var epNames: seq[string] = @[]
+    for e in eps:
+      check e["ok"].getBool(false)
+      check e["rows"].getInt(0) > 0
+      epNames.add e["name"].getStr("")
+    for required in [
+      "exchange:Currency", "exchange:Delirium", "exchange:Runes", "exchange:SoulCores",
+      "exchange:Essences", "exchange:Fragments", "exchange:UncutGems",
+      "exchange:Ritual", "exchange:Expedition", "exchange:Breach", "exchange:Abyss",
+      "exchange:Idols", "exchange:LineageSupportGems", "exchange:Verisium", "exchange:Forgemarks",
+      "unique:UniqueWeapons", "unique:UniqueArmours", "unique:UniqueAccessories",
+      "unique:UniqueFlasks", "unique:UniqueJewels", "unique:UniqueCharms", "unique:UniqueTablets"
+    ]:
+      check required in epNames
     check cleanNinjaModText("(10-20)% increased [ParriedDebuff|Parried Debuff] [BuffMagnitude|Magnitude]") == "15% increased Parried Debuff Magnitude"
     check cleanNinjaModText("+(10-14.98)% to [Critical|Critical Hit] Chance") == "+12.49% to Critical Hit Chance"
     check cleanNinjaModText("Adds (73-156) to (271-367) [Chaos] damage") == "Adds 115 to 319 Chaos damage"
+    check trade2CategoryForItemType("Quarterstaff") == "weapon.warstaff"
+    check trade2CategoryForItemType("Talisman") == "weapon.talisman"
+    check trade2CategoryForItemType("Flail") == "weapon.flail"
+    check trade2CategoryForItemType("Trap Tool") == "weapon.trap"
+    check trade2CategoryForItemType("Buckler") == "armour.buckler"
+    check trade2CategoryForItemType("Body Armour") == "armour.chest"
+    check trade2CategoryForItemType("Amulet") == "accessory.amulet"
+    check trade2CategoryForItemType("Charm") == "charm"
+    check trade2CategoryForItemType("Tablet") == "tablet"

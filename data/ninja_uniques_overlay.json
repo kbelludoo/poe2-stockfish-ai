@@ -1,6 +1,146 @@
 {
-  "distinctCount": 483,
-  "coveredCount": 483,
-  "mergedCount": 0,
-  "missingMerged": []
+  "distinctCount": 504,
+  "coveredCount": 504,
+  "mergedCount": 9,
+  "missingMerged": [
+    {
+      "name": "The Grand Project",
+      "baseType": "Irradiated Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 2389.02,
+      "implicits": [
+        "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
+      ],
+      "explicits": [
+        "Can only be applied to [PrecursorTower|Precursor Tower Maps]\nCompleting the Tower makes all nearby Maps accessible"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Visions of Paradise",
+      "baseType": "Irradiated Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 584.11,
+      "implicits": [
+        "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
+      ],
+      "explicits": [
+        "If Map was not previously [IrradiatedNonAtlas|Irradiated], completing Map adds [IrradiatedNonAtlas|Irradiation] instead"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Unforeseen Consequences",
+      "baseType": "Abyss Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 171.23,
+      "implicits": [
+        "Adds [ContainsAbyss|Abysses] to a Map \n1 use remaining"
+      ],
+      "explicits": [
+        "Map is overrun by the [ContainsAbyss|Abyssal]",
+        "Map contains (14-18) additional [ContainsAbyss|Abysses]"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Freedom of Faith",
+      "baseType": "Ritual Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 45.97,
+      "implicits": [
+        "Adds [ContainsRitual|Ritual Altars] to a Map \n(1-5) uses remaining"
+      ],
+      "explicits": [
+        "Favours at [ContainsRitual|Ritual Altars] in Area costs (10-15)% increased Tribute",
+        "Can Reroll Favours at [ContainsRitual|Ritual Altars] in your Maps twice as many times"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Clear Skies",
+      "baseType": "Delirium Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 11.49,
+      "implicits": [
+        "Adds a [ContainsDelirium|Mirror of Delirium] to a Map \n(1-5) uses remaining"
+      ],
+      "explicits": [
+        "[ContainsDelirium|Delirium] Fog in your Maps never dissipates",
+        "[ContainsDelirium|Delirium] Fog in Map applies (1-10)% increased [Delirious|Deliriousness] to Players",
+        "[ContainsDelirium|Delirium] Fog in Map applies (1-10)% reduced [Delirious|Deliriousness] to Players"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Season of the Hunt",
+      "baseType": "Overseer Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 11.49,
+      "implicits": [
+        "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(4-5) uses remaining"
+      ],
+      "explicits": [
+        "[MapBoss|Map Bosses] are Hunted by [AzmeriSpirit|Azmeri Spirits]"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Wraeclast Besieged",
+      "baseType": "Breach Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 2.89,
+      "implicits": [
+        "Adds an [ContainsBreach|Otherworldy Breach] to a Map \n(3-5) uses remaining"
+      ],
+      "explicits": [
+        "[ContainsBreach|Breach] Hives in Map have (2-5) additional waves of Hiveborn Monsters",
+        "[ContainsBreach|Breaches] in Map have (1-10)% increased Pack Size",
+        "[ContainsBreach|Breaches] in Map have (1-20)% reduced Pack Size",
+        "Unstable [ContainsBreach|Breaches] in Map take 120 additional seconds to collapse after timer is filled",
+        "Unstable [ContainsBreach|Breaches] in Map spawn (2-5) additional [Rarity|Rare] Monsters when Stabilised"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Cruel Hegemony",
+      "baseType": "Overseer Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 2.89,
+      "implicits": [
+        "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(2-5) uses remaining"
+      ],
+      "explicits": [
+        "[MapBoss|Map Bosses] have 1 additional [MonsterModifiers|Modifier]"
+      ],
+      "grantedSkills": []
+    },
+    {
+      "name": "Mastered Domain",
+      "baseType": "Irradiated Tablet",
+      "category": "Tablet",
+      "reqLevel": 0,
+      "costEx": 2.89,
+      "implicits": [
+        "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
+      ],
+      "explicits": [
+        "Map also counts as a [Biome|Desert] Map",
+        "Map also counts as a [Biome|Forest] Map",
+        "Map also counts as a [Biome|Grass] Map",
+        "Map also counts as a [Biome|Mountain] Map",
+        "Map also counts as a [Biome|Water] Map",
+        "Map also counts as a [Biome|Swamp] Map"
+      ],
+      "grantedSkills": []
+    }
+  ]
 }
