@@ -8,7 +8,7 @@
       "baseType": "Condemned Talisman",
       "category": "[Talisman]",
       "reqLevel": 61,
-      "costEx": 581.9,
+      "costEx": 582.58,
       "implicits": [
         "(10-20)% increased Effect of your [Mark] Skills"
       ],
@@ -47,7 +47,7 @@
       "baseType": "Construct Hammer",
       "category": "[Mace|One Hand Mace]",
       "reqLevel": 36,
-      "costEx": 7.87,
+      "costEx": 7.88,
       "implicits": [
         "25% chance for [Slam] Skills to create [JaggedGround|Jagged Ground]"
       ],
@@ -68,7 +68,7 @@
       "baseType": "Irradiated Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 2379.98,
+      "costEx": 2382.76,
       "implicits": [
         "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
       ],
@@ -82,7 +82,7 @@
       "baseType": "Irradiated Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 581.9,
+      "costEx": 582.58,
       "implicits": [
         "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining"
       ],
@@ -96,7 +96,7 @@
       "baseType": "Abyss Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 170.58,
+      "costEx": 170.78,
       "implicits": [
         "Adds [ContainsAbyss|Abysses] to a Map \n1 use remaining"
       ],
@@ -111,7 +111,7 @@
       "baseType": "Ritual Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 45.8,
+      "costEx": 45.85,
       "implicits": [
         "Adds [ContainsRitual|Ritual Altars] to a Map \n(1-5) uses remaining"
       ],
@@ -126,7 +126,7 @@
       "baseType": "Delirium Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 11.45,
+      "costEx": 11.46,
       "implicits": [
         "Adds a [ContainsDelirium|Mirror of Delirium] to a Map \n(1-5) uses remaining"
       ],
@@ -142,7 +142,7 @@
       "baseType": "Overseer Tablet",
       "category": "Tablet",
       "reqLevel": 0,
-      "costEx": 11.45,
+      "costEx": 11.46,
       "implicits": [
         "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(4-5) uses remaining"
       ],

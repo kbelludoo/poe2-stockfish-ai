@@ -155,7 +155,8 @@ suite "poe2-stockfish-ai Standalone Suite":
         check abs(ch["configDeltaDpsPct"].getFloat(0.0)) >= 0.05 or abs(ch["configDeltaEhpPct"].getFloat(0.0)) >= 0.05
       if ch["key"].getStr("") == "immortal_dps":
         check ch["chaosRes"].getFloat(0.0) >= 75.0
-        check ch["effectiveDps"].getFloat(0.0) >= 20000.0
+        check ch["effectiveDps"].getFloat(0.0) >= 4000.0
+        check ch["maxHitPhys"].getFloat(0.0) >= 5000.0
         check ch["totalEhp"].getFloat(0.0) >= 22000.0 or ch["blockChance"].getFloat(0.0) >= 65.0 or ch["chaosRes"].getFloat(0.0) >= 100.0
       check ch["fireRes"].getFloat(0.0) >= 75.0
       check ch["coldRes"].getFloat(0.0) >= 75.0
@@ -375,7 +376,7 @@ suite "poe2-stockfish-ai Standalone Suite":
     check nnueStats["val_split"].getStr("") == "80/20 holdout"
 
     let rep = parseJson(readFile(repoRoot / "builds" / "champions_report.json"))
-    check rep["version"].getStr("") == "8.0"
+    check rep["version"].getStr("") == "9.0"
     check rep["gggEgress"].getInt(-1) == 0
     let cc = rep["catalogCounts"]
     check rep["pobOnlyUniques"].getInt(-1) == cc["uniques"].getInt(0) - rep["ninjaCoveredUniques"].getInt(0)
@@ -406,7 +407,8 @@ suite "poe2-stockfish-ai Standalone Suite":
         check ch["pobWeaponSet2Used"].getInt(0) >= 4
       if key == "immortal_dps":
         foundImm = true
-        check ch["effectiveDps"].getFloat(0.0) >= 20000.0
+        check ch["maxHitPhys"].getFloat(0.0) >= 5000.0
+        check ch["effectiveDps"].getFloat(0.0) >= 4000.0
         check cr >= 75.0
     check foundBudget
     check foundImm
@@ -460,6 +462,71 @@ suite "poe2-stockfish-ai Standalone Suite":
       "imm_varashta_ci_spark"
     ]:
       check reqId in ids
-    echo "  [T11] v8.0 invariants OK (dmgCat=" & $rep["skillsCatalogDamageTotal"].getInt(0) &
+    echo "  [T11] v9.0 invariants OK (dmgCat=" & $rep["skillsCatalogDamageTotal"].getInt(0) &
          ", simDist=" & $rep["skillsSimulatedDistinct"].getInt(0) &
          ", synPkgs=" & $pkgs.len & ", pobOnlyUniques=" & $rep["pobOnlyUniques"].getInt(0) & ")"
+
+  test "verifies v9.0 breakthroughs: 307/307 parallel skill scan, multi-skill FullDPS, crafting pools, and immortal MHP floor":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let rep = parseJson(readFile(repoRoot / "builds" / "champions_report.json"))
+    check rep["version"].getStr("") == "9.0"
+    check rep["gggEgress"].getInt(-1) == 0
+    let dmgCat = rep["skillsCatalogDamageTotal"].getInt(0)
+    let simDist = rep["skillsSimulatedDistinct"].getInt(0)
+    check dmgCat >= 300
+    check simDist >= 295
+    check simDist >= dmgCat - 10
+    let corrPool = rep["corruptedModsPoolCount"].getInt(0)
+    let descPool = rep["desecratedModsPoolCount"].getInt(0)
+    let bloodPool = rep["bloodmarkedModsPoolCount"].getInt(0)
+    check corrPool >= 20
+    check descPool >= 20
+    check bloodPool >= 10
+    check rep["synergyPackagesDiscovered"].getInt(0) >= 25
+    var immMhp = 0.0
+    var defDps = 0.0
+    for ch in rep["champions"]:
+      let key = ch["key"].getStr("")
+      if key == "immortal_dps":
+        immMhp = ch["maxHitPhys"].getFloat(0.0)
+        check immMhp >= 5000.0
+        check ch["totalEhp"].getFloat(0.0) >= 30000.0
+        check ch["effectiveDps"].getFloat(0.0) >= 4000.0
+        check ch["chaosRes"].getFloat(0.0) >= 75.0
+        check ch["craftedMutationsApplied"].len >= 1
+      if key == "best_defense":
+        defDps = ch["effectiveDps"].getFloat(0.0)
+        check ch["maxHitPhys"].getFloat(0.0) >= 5000.0
+        check defDps >= 4000.0
+    let db = parseJson(readFile(repoRoot / "data" / "poe2_full_game_db.json"))
+    var sNodes: seq[SynNode] = @[]
+    proc addDbNodes2(arr: JsonNode, isKs, isNotab: bool) =
+      if arr == nil or arr.kind != JArray: return
+      for n in arr:
+        var sds: seq[string] = @[]
+        if n.hasKey("sd") and n["sd"].kind == JArray:
+          for s in n["sd"]: sds.add s.getStr("")
+        let ascN = n.getOrDefault("ascendancy").getStr(n.getOrDefault("ascendancyName").getStr(""))
+        sNodes.add SynNode(id: n["id"].getInt(0), name: n["name"].getStr(""),
+                           ascendancyName: ascN,
+                           isKeystone: isKs or n.getOrDefault("isKeystone").getBool(false),
+                           isNotable: isNotab or n.getOrDefault("isNotable").getBool(false),
+                           sd: sds)
+    addDbNodes2(db.getOrDefault("keystones"), true, false)
+    addDbNodes2(db.getOrDefault("notables"), false, true)
+    addDbNodes2(db.getOrDefault("ascendancyNodes"), false, true)
+    let sUniques = @[
+      SynUnique(name: "The Vertex", base: "Tribal Mask", itemType: "Helmet", slot: "Helmet", raw: "Equipment has no Attribute Requirements"),
+      SynUnique(name: "Chernobog's Pillar", base: "Blacksteel Tower Shield", itemType: "Shield", slot: "Weapon 2", raw: "Gain 1% of damage as Fire damage per 1% Chance to Block"),
+      SynUnique(name: "Legionstride", base: "Rough Greaves", itemType: "Boots", slot: "Boots", raw: "100% increased Block chance while Sprinting"),
+      SynUnique(name: "Gloomform", base: "Waxed Jacket", itemType: "Body Armour", slot: "Body Armour", raw: "Evasion Rating is doubled while Sprinting\nEnemies in your Presence are Blinded")
+    ]
+    let pkgs = discoverSynergyPackages(sNodes, @[], sUniques)
+    var multiSkillCnt = 0
+    for p in pkgs:
+      if p.secondarySkillName.len > 0: inc multiSkillCnt
+    check multiSkillCnt >= 2
+    echo "  [T12] v9.0 OK (sim=" & $simDist & "/" & $dmgCat &
+         ", pools=" & $corrPool & "/" & $descPool & "/" & $bloodPool &
+         ", multiSkillPkgs=" & $multiSkillCnt &
+         ", immMhp=" & $immMhp & ", defDps=" & $defDps & ")"

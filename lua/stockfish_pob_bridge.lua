@@ -518,6 +518,60 @@ local function dump_catalog()
 		return list, #list
 	end
 
+	local function extract_special_mods(mod_tbl, max_mods)
+		local out = {}
+		if type(mod_tbl) ~= "table" then return out end
+		local seen = {}
+		local function roll_mid(txt)
+			return txt:gsub("%((%-?%d+%.?%d*)%-(%-?%d+%.?%d*)%)", function(a, b)
+				local na, nb = tonumber(a), tonumber(b)
+				if not na or not nb then return a end
+				local mid = (na + nb) * 0.5
+				if math.abs(mid - math.floor(mid + 0.5)) < 0.001 then
+					return tostring(math.floor(mid + 0.5))
+				end
+				return string.format("%.1f", mid)
+			end)
+		end
+		local keys = {}
+		for k in pairs(mod_tbl) do keys[#keys + 1] = k end
+		table.sort(keys)
+		for _, k in ipairs(keys) do
+			local m = mod_tbl[k]
+			if type(m) == "table" and type(m[1]) == "string" then
+				local txt = roll_mid(m[1])
+				local low = txt:lower()
+				local is_good = (low:find("increased ") or low:find("additional physical damage reduction") or
+				                 low:find("to level of") or low:find("maximum .* resistance") or
+				                 low:find("to maximum life") or low:find("to maximum energy shield") or
+				                 low:find("critical") or low:find("attack speed") or low:find("cast speed") or
+				                 low:find("chance to block") or low:find("damage taken") or low:find("as extra")) and
+				                (not low:find("reduced "))
+				if is_good and (not seen[txt]) then
+					seen[txt] = true
+					local wks = {}
+					if type(m.weightKey) == "table" and type(m.weightVal) == "table" then
+						for wi, wk in ipairs(m.weightKey) do
+							if safe_num(m.weightVal[wi]) > 0 then
+								wks[#wks + 1] = tostring(wk)
+							end
+						end
+					end
+					if #wks > 0 then
+						out[#out + 1] = {
+							name = tostring(k),
+							modType = tostring(m.type or ""),
+							text = txt,
+							weightKeys = wks,
+						}
+						if max_mods and #out >= max_mods then break end
+					end
+				end
+			end
+		end
+		return out
+	end
+
 	local im = (data and type(data.itemMods) == "table") and data.itemMods or {}
 	local item_mods_count = count_tbl(im.Item)
 	local jewel_mods_count = count_tbl(im.Jewel)
@@ -546,6 +600,9 @@ local function dump_catalog()
 	                   coin_mods_count + limb_mods_count + bloodmarked_mods_count + other_mods_count
 	local item_top_tiers, item_mod_groups = extract_top_mod_groups(im.Item, 600)
 	local jewel_top_tiers, jewel_mod_groups = extract_top_mod_groups(im.Jewel, 300)
+	local corr_mods_pool = extract_special_mods(im.Corruption, 80)
+	local desc_mods_pool = extract_special_mods(im.Desecrated, 80)
+	local blood_mods_pool = extract_special_mods(im.Bloodmarked, 80)
 
 	local full_stats = {
 		itemModsTotal = mods_total,
@@ -584,10 +641,19 @@ local function dump_catalog()
 		fullCatalogStats = full_stats,
 		itemModTopTiers = item_top_tiers,
 		jewelModTopTiers = jewel_top_tiers,
+		corruptedModsPool = corr_mods_pool,
+		desecratedModsPool = desc_mods_pool,
+		bloodmarkedModsPool = blood_mods_pool,
 	}
 end
 
+local eval_counter = 0
+
 local function eval_build(params)
+	eval_counter = eval_counter + 1
+	if (eval_counter % 20) == 0 then
+		collectgarbage("collect")
+	end
 	local xml = params and params.xml
 	if type(xml) ~= "string" or #xml < 20 then
 		return { ok = false, error = "XML vazio ou invalido" }

@@ -9,7 +9,7 @@
 ##   4. best_budget  — Melhor custo-beneficio (<= --budget-ex)
 ##   5. best_overall — Melhor geral (score composto normalizado)
 
-import std/[os, json, strutils, strformat, math, random, tables, sets, algorithm, times, deques, parseopt]
+import std/[os, osproc, json, strutils, strformat, math, random, tables, sets, algorithm, times, deques, parseopt]
 import pob_lua_host, pob_build_xml, poe2_ai_advisor, synergy_graph, endgame_loadout, win32
 
 type
@@ -27,6 +27,9 @@ type
     deep: bool
     priceRaresTrade: bool
     scanAllSkills: bool
+    workers: int
+    workerScanIn: string
+    workerScanOut: string
     goal: string
     filterClass: string
     filterAsc: string
@@ -125,6 +128,23 @@ type
     uniqueFlasksCharmsCount: int
     uniqueSkippedCount: int
 
+  SpecialModRec = object
+    name: string
+    modType: string
+    text: string
+    weightKeys: seq[string]
+
+  SecondarySkillGroup = object
+    label: string
+    metaName: string
+    metaGemId: string
+    metaSkillId: string
+    payloadName: string
+    payloadGemId: string
+    payloadSkillId: string
+    supports: seq[SupportInfo]
+    count: int
+
   Catalog = object
     treeVersion: string
     classes: seq[ClassInfo]
@@ -135,6 +155,9 @@ type
     uniques: seq[UniqueInfo]
     uniqueJewels: seq[UniqueInfo]
     uniqueFlasksCharms: seq[UniqueInfo]
+    corruptedModsPool: seq[SpecialModRec]
+    desecratedModsPool: seq[SpecialModRec]
+    bloodmarkedModsPool: seq[SpecialModRec]
     fullStats: FullCatalogStats
     itemModTopTiers: JsonNode
     jewelModTopTiers: JsonNode
@@ -170,6 +193,8 @@ type
     synergyReasonPt: string
     earnedConfigs: seq[EarnedConfig]
     utilityGroups: seq[UtilitySkillGroup]
+    secondaryGroups: seq[SecondarySkillGroup]
+    craftedMutationsApplied: seq[string]
     jewels: seq[SocketedJewel]
     flasksCharms: seq[ItemSpec]
     swapItems: seq[ItemSpec]
@@ -849,6 +874,24 @@ proc loadCatalog(host: var PobLuaHost): Catalog =
     )
   result.itemModTopTiers = j.getOrDefault("itemModTopTiers")
   result.jewelModTopTiers = j.getOrDefault("jewelModTopTiers")
+  proc loadModPool(arr: JsonNode): seq[SpecialModRec] =
+    if arr == nil or arr.kind != JArray: return
+    for el in arr:
+      var wks: seq[string] = @[]
+      let wkArr = el.getOrDefault("weightKeys")
+      if wkArr != nil and wkArr.kind == JArray:
+        for w in wkArr: wks.add(w.getStr("").toLowerAscii().strip())
+      let txt = el.getOrDefault("text").getStr("").strip()
+      if txt.len > 0:
+        result.add(SpecialModRec(
+          name: el.getOrDefault("name").getStr(""),
+          modType: el.getOrDefault("modType").getStr(""),
+          text: txt,
+          weightKeys: wks
+        ))
+  result.corruptedModsPool = loadModPool(j.getOrDefault("corruptedModsPool"))
+  result.desecratedModsPool = loadModPool(j.getOrDefault("desecratedModsPool"))
+  result.bloodmarkedModsPool = loadModPool(j.getOrDefault("bloodmarkedModsPool"))
 
 # ==============================================================================
 # Solver de Arvore Conectada (BFS Guloso Guiado por Perfil)
@@ -878,11 +921,12 @@ proc scorePassiveNode(tn: TreeNode, arch: ArchetypeDef, profile: string, gearMod
       if "recharge" in s: def += 6.0
       if "block chance" in s: def += 7.5
       if "maximum block" in s: def += 15.0
-    elif gearMode == "max_block":
+    elif gearMode in ["max_block", "armour_block_fortress"]:
       if "maximum block" in s: def += 18.0
-      if "block chance" in s: def += 11.5
-      if "armour" in s: def += 4.5
-      if "maximum life" in s: def += 5.5
+      if "block chance" in s: def += 12.0
+      if "armour" in s: def += (if gearMode == "armour_block_fortress": 9.0 else: 4.5)
+      if "maximum life" in s: def += (if gearMode == "armour_block_fortress": 9.5 else: 5.5)
+      if "physical damage reduction" in s: def += 12.0
     elif gearMode == "smith_normal_body":
       if "maximum fire resistance" in s: def += 20.0
       elif "maximum" in s and "resistance" in s: def += 14.0
@@ -1578,7 +1622,9 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
   let isCi = gearMode == "ci_es"
   let isSmith = gearMode == "smith_normal_body"
   let isMaxBlock = gearMode == "max_block"
+  let isArmourFort = gearMode == "armour_block_fortress"
   let isLifeCaster = gearMode == "life_caster"
+  let fortLife = if isArmourFort or (isSmith and profile == "defense"): defLife + 42 else: defLife
 
   let wepBase = pickBestBase(cat, arch.weaponType, arch.prefAttr, maxLvl)
   var wepMods: seq[string] = @[]
@@ -1692,17 +1738,20 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
     "+" & $resV & "% to Cold Resistance",
     "+" & $attrV & " to Intelligence"
   ] else: @[
-    "+" & $defLife & " to maximum Life",
+    "+" & $fortLife & " to maximum Life",
     "+" & $resV & "% to Fire Resistance",
     "+" & $resV & "% to Cold Resistance",
     "+" & $attrV & " to Strength"
   ]
+  if isArmourFort or (isSmith and profile == "defense"):
+    helmMods.add("95% increased Armour")
+    helmMods.add("+180 to Armour")
   var hMLvl = 0.0
   if arch.primaryKind == "minion":
     hMLvl = float(min(2, lvlBonus))
     helmMods.add("+" & $int(hMLvl) & " to Level of all Minion Skills")
   if (not isCi) and defChaos > 0: helmMods.add("+" & $defChaos & "% to Chaos Resistance")
-  result.add(makeRareItem("Helmet", "Stockfish Crown", helmBase, helmMods, min(capPrice, priceRareWithNnue("helmet", helmBase, (if isCi: 0.0 else: float(defLife)), (if isCi: 420.0 else: 80.0), 0, 0, float(resV), float(resV), 0, (if isCi: 0.0 else: float(defChaos)), 0, 0, hMLvl, 0, 0, float(attrV)))))
+  result.add(makeRareItem("Helmet", "Stockfish Crown", helmBase, helmMods, min(capPrice, priceRareWithNnue("helmet", helmBase, (if isCi: 0.0 else: float(fortLife)), (if isCi: 420.0 else: 80.0), (if isArmourFort: 380.0 else: 0.0), 0, float(resV), float(resV), 0, (if isCi: 0.0 else: float(defChaos)), 0, 0, hMLvl, 0, 0, float(attrV)))))
 
   let bodyBase = pickBestBase(cat, "Body Armour", (if isSmith: "str" else: armourAttr), maxLvl)
   var bodyItem: ItemSpec
@@ -1723,6 +1772,17 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
     let bRunes = pickRunesForSlot("Body Armour", arch.primaryKind, tier)
     if bRunes.mods.len > 0:
       bodyItem.rawText = appendRunesToRareRaw(bodyItem.rawText, @["+45 to maximum Energy Shield", "+20% increased Energy Shield"])
+  elif isArmourFort:
+    let afBodyMods = @[
+      "+" & $(fortLife + 50) & " to maximum Life",
+      "120% increased Armour",
+      "+280 to Armour",
+      "+40% of Armour also applies to Elemental Damage",
+      "+" & $resV & "% to Fire Resistance",
+      "+" & $resV & "% to Lightning Resistance"
+    ]
+    bodyItem = makeRareItem("Body Armour", "Stockfish Fortress Plate", bodyBase, afBodyMods, min(capPrice, priceRareWithNnue("body", bodyBase, float(fortLife + 50), 0, 1250, 0, float(resV), 0, float(resV), 0, 0, 0, 0, 0, 0, 0)))
+    bodyItem.rawText = appendRunesToRareRaw(bodyItem.rawText, @["+40% increased Armour", "+25 to maximum Life"])
   elif isLifeCaster:
     var lcBodyMods = @[
       "+" & $(defLife + 60) & " to maximum Life",
@@ -2216,13 +2276,22 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
   xml.add("\t</Tree>\n")
   xml.add("\t<Skills activeSkillSet=\"1\" defaultGemLevel=\"normalMaximum\" showLegacyGems=\"false\" sortGemsByDPS=\"true\">\n")
   xml.add("\t\t<SkillSet id=\"1\" title=\"Main\">\n")
-  xml.add("\t\t\t<Skill enabled=\"true\" set1=\"true\" set2=\"" & (if c.swapItems.len > 0: "false" else: "true") & "\" mainActiveSkill=\"" & $max(1, c.mainActiveSkillIdx) & "\" label=\"Stockfish Main\">\n")
+  let mainFullDpsAttr = if c.secondaryGroups.len > 0: " includeInFullDPS=\"true\"" else: ""
+  xml.add("\t\t\t<Skill enabled=\"true\" set1=\"true\" set2=\"" & (if c.swapItems.len > 0: "false" else: "true") & "\"" & mainFullDpsAttr & " mainActiveSkill=\"" & $max(1, c.mainActiveSkillIdx) & "\" label=\"Stockfish Main\">\n")
   let ml = min(20, c.mainSkill.maxLevel)
   xml.add("\t\t\t\t<Gem gemId=\"" & escXml(c.mainSkill.gemId) & "\" skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
   for sup in c.supports:
     let sl = min(20, sup.maxLevel)
     xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sup.gemId) & "\" skillId=\"" & escXml(sup.skillId) & "\" nameSpec=\"" & escXml(sup.name) & "\" level=\"" & $sl & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
   xml.add("\t\t\t</Skill>\n")
+  for sg in c.secondaryGroups:
+    xml.add("\t\t\t<Skill enabled=\"true\" set1=\"true\" set2=\"true\" includeInFullDPS=\"true\" mainActiveSkill=\"1\" label=\"" & escXml(sg.label) & "\">\n")
+    if sg.metaGemId.len > 0:
+      xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sg.metaGemId) & "\" skillId=\"" & escXml(sg.metaSkillId) & "\" nameSpec=\"" & escXml(sg.metaName) & "\" level=\"20\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
+    xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sg.payloadGemId) & "\" skillId=\"" & escXml(sg.payloadSkillId) & "\" nameSpec=\"" & escXml(sg.payloadName) & "\" level=\"20\" quality=\"20\" enabled=\"true\" count=\"" & $max(1, sg.count) & "\"/>\n")
+    for sup in sg.supports:
+      xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sup.gemId) & "\" skillId=\"" & escXml(sup.skillId) & "\" nameSpec=\"" & escXml(sup.name) & "\" level=\"" & $min(20, sup.maxLevel) & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
+    xml.add("\t\t\t</Skill>\n")
   for ug in c.utilityGroups:
     let s1 = if ug.useWeaponSet2 and c.swapItems.len > 0: "false" else: "true"
     let s2 = "true"
@@ -2416,20 +2485,21 @@ proc scoreImmortalDps(c: BuildCandidate): float =
   if not c.valid or not c.treeConnected: return -1.0
   if c.fireRes < 75.0 or c.coldRes < 75.0 or c.lightRes < 75.0 or c.chaosRes < 75.0: return -1.0
   let minEleRes = min(c.fireRes, min(c.coldRes, c.lightRes))
-  let gateBlock = (c.blockChance >= 65.0 and c.totalEhp >= 22000.0)
-  let gateCi = (c.chaosRes >= 100.0 and c.es >= 4000.0 and c.totalEhp >= 22000.0)
-  let gateMaxRes = (minEleRes >= 80.0 and c.totalEhp >= 28000.0)
-  let gateFort = (c.totalEhp >= 35000.0 and c.maxHitPhys >= 4000.0)
+  let gateBlock = (c.blockChance >= 65.0 and c.totalEhp >= 22000.0 and c.maxHitPhys >= 5000.0)
+  let gateCi = (c.chaosRes >= 100.0 and c.es >= 4000.0 and c.totalEhp >= 22000.0 and c.maxHitPhys >= 6000.0)
+  let gateMaxRes = (minEleRes >= 80.0 and c.totalEhp >= 28000.0 and c.maxHitPhys >= 5500.0)
+  let gateFort = (c.totalEhp >= 35000.0 and c.maxHitPhys >= 6000.0)
   let gateOk = gateBlock or gateCi or gateMaxRes or gateFort
   let supMult = if c.activeSupports.len >= 5: 1.0 elif c.activeSupports.len >= 4: 0.65 else: 0.25
   let survBonus = 1.0 +
     0.18 * clamp((c.blockChance - 50.0) / 25.0, 0.0, 1.0) +
     (if c.chaosRes >= 100.0: 0.20 else: 0.0) +
     0.18 * clamp((minEleRes - 75.0) / 15.0, 0.0, 1.0) +
+    0.25 * clamp((c.maxHitPhys - 5000.0) / 8000.0, 0.0, 1.0) +
     0.12 * clamp(c.totalEhp / 60000.0, 0.0, 1.0)
   if gateOk:
     return c.effectiveDps * survBonus * supMult
-  sqrt(max(1.0, c.effectiveDps)) * (c.totalEhp / 5000.0) * supMult * 0.05
+  sqrt(max(1.0, c.effectiveDps)) * (c.maxHitPhys / 3000.0) * (c.totalEhp / 5000.0) * supMult * 0.05
 
 proc pickChampions(allCands: seq[BuildCandidate], budgetEx: float): array[6, tuple[label, key: string, c: BuildCandidate]] =
   var validList: seq[BuildCandidate] = @[]
@@ -2448,7 +2518,7 @@ proc pickChampions(allCands: seq[BuildCandidate], budgetEx: float): array[6, tup
   var maxDps = 0.0
   for c in validList:
     if c.effectiveDps > maxDps: maxDps = c.effectiveDps
-  let dpsFloor = 2500.0
+  let dpsFloor = 4000.0
 
   var bestDmg = validList[0]
   var bestDef = validList[0]
@@ -2721,28 +2791,124 @@ proc refineCandidate(
         cur = trial
         curSc = tsc
 
-  # 2. Teste de Uniques reais do PoB2 (equipamentos + Unique Jewels + Unique Flasks/Charms, nunca sobrescrevendo Normal Body do Smith!)
+  # 2. Teste de Uniques reais do PoB2 (equipamentos + Multi-Socket Unique Jewels + Unique Flasks/Charms + Rare Crafting Pools!)
   if cur.jewels.len > 0 and profileKey in ["best_damage", "best_defense", "best_overall", "immortal_dps", "custom"]:
     var jTested = 0
     for uj in cat.uniqueJewels:
-      if evals >= maxMut or jTested >= 4: break
+      if evals >= maxMut + 24 or jTested >= 10: break
       if uj.reqLevel > cur.level: continue
       let (uCost, _) = lookupUniquePrice(uj)
-      var trial = cur
-      trial.id = profileKey & "_ujew_" & $evals
-      let jPos = trial.jewels.high
-      trial.jewels[jPos].name = uj.name
-      trial.jewels[jPos].base = uj.base
-      trial.jewels[jPos].rawText = uj.raw
-      trial.jewels[jPos].costEx = uCost
-      evaluateInPob(host, cat, trial, cls, asc)
-      inc evals
-      inc jTested
-      result.add(trial)
-      let tsc = evalScore(trial)
-      if tsc > curSc * 1.01:
-        cur = trial
-        curSc = tsc
+      var rawJew = uj.raw
+      if "prism of belief" in uj.name.toLowerAscii():
+        rawJew = "Rarity: UNIQUE\nPrism of Belief\nDiamond\nImplicits: 0\n+3 to Level of all " & cur.mainSkill.name & " Skills"
+      let isRadius = "radius:" in rawJew.toLowerAscii()
+      let sockTries = if isRadius and cur.jewels.len >= 2: 2 else: 1
+      for st in 0 ..< sockTries:
+        if evals >= maxMut + 24: break
+        var trial = cur
+        let jPos = max(0, trial.jewels.high - st)
+        trial.id = profileKey & "_ujew_" & $evals
+        trial.jewels[jPos].name = uj.name
+        trial.jewels[jPos].base = uj.base
+        trial.jewels[jPos].rawText = rawJew
+        trial.jewels[jPos].costEx = uCost
+        evaluateInPob(host, cat, trial, cls, asc)
+        inc evals
+        inc jTested
+        result.add(trial)
+        let tsc = evalScore(trial)
+        if trial.valid and tsc > curSc * 1.008:
+          cur = trial
+          curSc = tsc
+          break
+
+  # 2C. Mutador combinatorio de raros usando pools reais do PoB2 v0.27.0 (Corrupted / Desecrated / Bloodmarked)
+  proc slotMatchesWeightKeys(slot: string, wks: seq[string]): bool =
+    let sl = slot.toLowerAscii()
+    for wk in wks:
+      if wk == "default": continue
+      if sl == "body armour" and ("body_armour" in wk or wk == "armour"): return true
+      if sl == "helmet" and ("helmet" in wk or wk == "armour"): return true
+      if sl == "gloves" and ("gloves" in wk or wk == "armour"): return true
+      if sl == "boots" and ("boots" in wk or wk == "armour"): return true
+      if sl == "amulet" and "amulet" in wk: return true
+      if sl == "belt" and "belt" in wk: return true
+      if sl.startsWith("ring") and "ring" in wk: return true
+      if sl == "weapon 1" and ("weapon" in wk or "mace" in wk or "bow" in wk or "wand" in wk or "staff" in wk or "sword" in wk or "quarterstaff" in wk): return true
+      if sl == "weapon 2" and ("shield" in wk or "focus" in wk or "quiver" in wk or "buckler" in wk): return true
+    false
+
+  proc applyCorruptedImplicit(raw: string, impMod: string): string =
+    var lines = raw.splitLines()
+    var outLines: seq[string] = @[]
+    var replaced = false
+    for ln in lines:
+      if (not replaced) and ln.startsWith("Implicits:"):
+        outLines.add("Implicits: 1")
+        outLines.add("{corrupted}" & impMod)
+        replaced = true
+      elif ln.startsWith("{corrupted}"):
+        continue
+      else:
+        outLines.add(ln)
+    if not replaced:
+      outLines.add("{corrupted}" & impMod)
+    if "Corrupted" notin outLines:
+      outLines.add("Corrupted")
+    outLines.join("\n")
+
+  proc appendSpecialAffix(raw: string, modText: string): string =
+    var lines = raw.splitLines()
+    if modText in lines: return raw
+    if lines.len > 0 and lines[^1] == "Corrupted":
+      lines.insert(modText, lines.high)
+    else:
+      lines.add(modText)
+    lines.join("\n")
+
+  if profileKey in ["best_damage", "best_defense", "best_overall", "immortal_dps", "custom"]:
+    var cTried = 0
+    for mr in cat.corruptedModsPool:
+      if cTried >= 6 or evals >= maxMut + 32: break
+      for i in 0 ..< cur.items.len:
+        if cur.items[i].isUnique: continue
+        if cur.items[i].slot == "Body Armour" and cur.gearMode == "smith_normal_body": continue
+        if slotMatchesWeightKeys(cur.items[i].slot, mr.weightKeys):
+          var trial = cur
+          trial.id = profileKey & "_corr_" & $evals
+          trial.items[i].rawText = applyCorruptedImplicit(trial.items[i].rawText, mr.text)
+          evaluateInPob(host, cat, trial, cls, asc)
+          inc evals
+          inc cTried
+          result.add(trial)
+          let tsc = evalScore(trial)
+          if trial.valid and tsc > curSc * 1.005:
+            trial.craftedMutationsApplied.add(trial.items[i].slot & ": " & mr.text & " (Corrupted)")
+            cur = trial
+            curSc = tsc
+          break
+    var dbTried = 0
+    for poolIdx, pool in [cat.desecratedModsPool, cat.bloodmarkedModsPool]:
+      let poolName = if poolIdx == 0: "Desecrated" else: "Bloodmarked"
+      for mr in pool:
+        if dbTried >= 4 or evals >= maxMut + 36: break
+        for i in 0 ..< cur.items.len:
+          if cur.items[i].isUnique: continue
+          if cur.items[i].slot == "Body Armour" and cur.gearMode == "smith_normal_body": continue
+          if slotMatchesWeightKeys(cur.items[i].slot, mr.weightKeys):
+            var trial = cur
+            trial.id = profileKey & "_spmod_" & $evals
+            trial.items[i].rawText = appendSpecialAffix(trial.items[i].rawText, mr.text)
+            evaluateInPob(host, cat, trial, cls, asc)
+            inc evals
+            inc dbTried
+            result.add(trial)
+            let tsc = evalScore(trial)
+            if trial.valid and tsc > curSc * 1.005:
+              trial.craftedMutationsApplied.add(trial.items[i].slot & ": " & mr.text & " (" & poolName & ")")
+              cur = trial
+              curSc = tsc
+            break
 
   for u in cat.uniques:
     if evals >= maxMut: break
@@ -3190,6 +3356,9 @@ proc parseArgs(): BuilderConfig =
   result.filterSkill = ""
   result.filterTier = ""
   result.offline = false
+  result.workers = min(4, max(1, countProcessors() div 2))
+  result.workerScanIn = ""
+  result.workerScanOut = ""
   result.seed = 20261221
 
   var pending = ""
@@ -3206,6 +3375,9 @@ proc parseArgs(): BuilderConfig =
       of "deep": result.deep = true
       of "price-rares-trade": result.priceRaresTrade = true
       of "scan-all-skills": result.scanAllSkills = true
+      of "workers": (if p.val.len > 0: result.workers = max(1, parseInt(p.val)) else: pending = "workers")
+      of "worker-scan-in": (if p.val.len > 0: result.workerScanIn = p.val else: pending = "worker-scan-in")
+      of "worker-scan-out": (if p.val.len > 0: result.workerScanOut = p.val else: pending = "worker-scan-out")
       of "goal": (if p.val.len > 0: result.goal = p.val.toLowerAscii() else: pending = "goal")
       of "class": (if p.val.len > 0: result.filterClass = p.val else: pending = "class")
       of "asc": (if p.val.len > 0: result.filterAsc = p.val else: pending = "asc")
@@ -3238,6 +3410,9 @@ proc parseArgs(): BuilderConfig =
       of "asc": result.filterAsc = p.key
       of "skill": result.filterSkill = p.key
       of "tier": result.filterTier = p.key.toLowerAscii()
+      of "workers": result.workers = max(1, parseInt(p.key))
+      of "worker-scan-in": result.workerScanIn = p.key
+      of "worker-scan-out": result.workerScanOut = p.key
       of "seed": result.seed = parseBiggestInt(p.key).int64
       else: discard
       pending = ""
@@ -3295,7 +3470,7 @@ Uso:
   let ninjaCov = mergeNinjaUniques(cat, cfg.repoRoot, cfg.offline)
   let anoints = loadAnointDb(cfg.repoRoot)
   let augs = loadAugmentsDb(cfg.repoRoot)
-  if cfg.exportDbPath.len > 0:
+  if cfg.workerScanIn.len == 0 and cfg.exportDbPath.len > 0:
     exportFullGameDb(cat, anoints, augs, cfg.repoRoot, cfg.exportDbPath)
   let tCat = epochTime() - tCat0
   let dbBytes = if cfg.exportDbPath.len > 0 and fileExists(cfg.exportDbPath): getFileSize(cfg.exportDbPath) else: 0'i64
@@ -3357,6 +3532,62 @@ Uso:
     var utilNs: seq[string] = @[]
     for ug in c.utilityGroups: utilNs.add(ug.name)
     c.earnedConfigs = collectEarnedConfigs(rawTs, supNs, c.blockChance, @[], utilNs)
+
+  # 3a. Modo Worker Paralelo (--worker-scan-in / --worker-scan-out): avalia um shard de skills sem tocar builds/ nem data/
+  if cfg.workerScanIn.len > 0 and cfg.workerScanOut.len > 0:
+    let wIn = parseJson(readFile(cfg.workerScanIn))
+    let wSkills = wIn["skills"]
+    let wLvl = wIn.getOrDefault("level").getInt(90)
+    let wPts = wIn.getOrDefault("maxTreePoints").getInt(95)
+    let wSeed = wIn.getOrDefault("seed").getBiggestInt(20261221).int64
+    var skByName = initTable[string, SkillInfo]()
+    for sk in cat.activeSkills:
+      let kl = sk.name.toLowerAscii().strip()
+      if not skByName.hasKey(kl): skByName[kl] = sk
+    var wOutArr = newJArray()
+    let wt0 = epochTime()
+    var wEval = 0
+    for si, skNode in wSkills.elems:
+      let skName = skNode.getStr("")
+      let kl = skName.toLowerAscii().strip()
+      if not skByName.hasKey(kl): continue
+      let sk = skByName[kl]
+      var wType = if sk.isSpell: "Wand" elif sk.isMinion: "Sceptre" else: "Two Hand Mace"
+      var oType = if sk.isSpell: "Focus" else: ""
+      if sk.weaponTypes.len > 0:
+        let wt0s = sk.weaponTypes[0]
+        if wt0s in ["Bow", "Crossbow", "Quarterstaff", "Spear", "Two Hand Mace", "One Hand Mace", "Two Hand Sword", "One Hand Sword", "Dagger", "Flail", "Wand", "Staff", "Sceptre", "Talisman"]:
+          wType = wt0s
+          oType = if wt0s == "Bow": "Quiver" elif wt0s == "Wand": "Focus" elif wt0s == "Spear": "Buckler" else: ""
+      let pKind = if sk.isMinion: "minion" elif sk.isTotem: "totem" elif sk.isSpell: "spell" elif wType == "Bow": "bow" elif wType == "Crossbow": "crossbow" elif wType == "Quarterstaff": "monk" elif wType == "Spear": "spear" else: "melee"
+      let pAttr = if pKind in ["spell", "minion"]: "int" elif pKind in ["bow", "crossbow", "monk", "spear"]: "dex" else: "str"
+      let ascHint = if pKind == "minion": @["Infernalist", "Lich"] elif pAttr == "int": @["Stormweaver", "Lich"] elif pAttr == "dex": @["Ritualist", "Deadeye", "Invoker"] else: @["Titan", "Warbringer"]
+      let eArch = ArchetypeDef(key: "wscan_" & $si, className: "", prefAscs: ascHint, prefSkills: @[sk.name], weaponType: wType, offhandType: oType, primaryKind: pKind, prefAttr: pAttr)
+      let (cok, cls, asc) = findClassAndAsc(cat, eArch)
+      if not cok: continue
+      let sPool = candidateSupports(cat, sk, pKind, 14)
+      var iSups: seq[SupportInfo] = @[]
+      for k in 0 ..< min(5, sPool.len): iSups.add(sPool[k])
+      let nodes = buildConnectedTree(cat, cls, asc, wPts, eArch, "damage", wSeed + int64(si * 17))
+      let items = buildGearSet(cat, eArch, "endgame", "damage", wLvl)
+      var ec = BuildCandidate(id: "wscan_" & $si, archetype: eArch.key, profile: "damage", classId: cls.id, className: cls.name, ascId: asc.id, ascName: asc.name, level: wLvl, mainSkill: sk, mainActiveSkillIdx: max(1, sk.bestSubSkillIdx), supports: iSups, nodes: nodes, items: items, gearTier: "endgame")
+      attachEndgameLoadout(cat, anoints, eArch, "damage", ec)
+      evaluateInPob(gPobLuaHost, cat, ec, cls, asc)
+      inc wEval
+      wOutArr.add(%*{
+        "name": sk.name,
+        "valid": ec.valid,
+        "dps": round(ec.effectiveDps, 1),
+        "ehp": round(ec.totalEhp, 1),
+        "mhp": round(ec.maxHitPhys, 1),
+        "wType": wType,
+        "oType": oType,
+        "pKind": pKind,
+        "pAttr": pAttr,
+        "activeSup": ec.activeSupports.len
+      })
+    writeFile(cfg.workerScanOut, $(%*{"evaluated": wEval, "elapsedS": round(epochTime() - wt0, 2), "skills": wOutArr}))
+    quit(0)
 
   # 3b. Modo Gerador Sob Demanda (--class / --asc / --skill)
   if cfg.filterClass.len > 0 or cfg.filterAsc.len > 0 or cfg.filterSkill.len > 0:
@@ -3640,6 +3871,31 @@ Uso:
       for sg in initSups: supNamesInit.add(sg.name)
       let baseBlk = if arch.offhandType in ["Shield", "Buckler"]: 26.0 else: 0.0
       let cfgs = collectEarnedConfigs(rawTexts, supNamesInit, baseBlk, pkg.earnedConfigs)
+      var secGroups: seq[SecondarySkillGroup] = @[]
+      if pkg.secondarySkillName.len > 0:
+        var metaSk = SkillInfo()
+        var paySk = SkillInfo()
+        for sk in cat.activeSkills:
+          let nl = sk.name.toLowerAscii().strip()
+          if pkg.secondaryMetaName.len > 0 and nl == pkg.secondaryMetaName.toLowerAscii().strip():
+            metaSk = sk
+          if nl == pkg.secondarySkillName.toLowerAscii().strip():
+            paySk = sk
+        if paySk.name.len > 0:
+          let pPool = candidateSupports(cat, paySk, arch.primaryKind, 8)
+          var pSups: seq[SupportInfo] = @[]
+          for k in 0 ..< min(3, pPool.len): pSups.add(pPool[k])
+          secGroups.add(SecondarySkillGroup(
+            label: (if metaSk.name.len > 0: metaSk.name & " -> " & paySk.name else: paySk.name),
+            metaName: metaSk.name,
+            metaGemId: metaSk.gemId,
+            metaSkillId: metaSk.skillId,
+            payloadName: paySk.name,
+            payloadGemId: paySk.gemId,
+            payloadSkillId: paySk.skillId,
+            supports: pSups,
+            count: max(1, pkg.secondaryCount)
+          ))
       var c = BuildCandidate(
         id: pkg.id & "_" & prof,
         archetype: arch.key,
@@ -3652,6 +3908,7 @@ Uso:
         mainSkill: skill,
         mainActiveSkillIdx: max(1, pkg.mainActiveSkillIdx),
         supports: initSups,
+        secondaryGroups: secGroups,
         nodes: nodes,
         items: items,
         gearTier: "endgame",
@@ -3664,56 +3921,122 @@ Uso:
       )
       attachEndgameLoadout(cat, anoints, arch, prof, c)
       evaluateInPob(gPobLuaHost, cat, c, cls, asc)
-      echo fmt"SYN {pkg.id}_{prof} | {cls.name}/{asc.name} ({skill.name}#{c.mainActiveSkillIdx}) mode={c.gearMode} valid={c.valid} DPS={c.effectiveDps:.0f} EHP={c.totalEhp:.0f} MHP={c.maxHitPhys:.0f} ES={c.es:.0f} Block={c.blockChance:.0f}% Res={c.fireRes:.0f}/{c.coldRes:.0f}/{c.lightRes:.0f}/{c.chaosRes:.0f} Sup={c.activeSupports.len}/{c.supports.len} Ring3={c.enableRing3}"
+      echo fmt"SYN {pkg.id}_{prof} | {cls.name}/{asc.name} ({skill.name}#{c.mainActiveSkillIdx} sec={c.secondaryGroups.len}) mode={c.gearMode} valid={c.valid} DPS={c.effectiveDps:.0f} EHP={c.totalEhp:.0f} MHP={c.maxHitPhys:.0f} ES={c.es:.0f} Block={c.blockChance:.0f}% Res={c.fireRes:.0f}/{c.coldRes:.0f}/{c.lightRes:.0f}/{c.chaosRes:.0f} Sup={c.activeSupports.len}/{c.supports.len} Ring3={c.enableRing3}"
       allCands.add(c)
 
-  # 4c. Fase 1C (--deep / --scan-all-skills): Varredura ampla sobre TODAS as active skills de dano do catalogo PoB2
+  # 4c. Fase 1C (--deep / --scan-all-skills): Varredura PARALELA multi-worker sobre 100% das 307 active skills de dano!
   var skillsCatalogDamageTotal = 0
   for sk in cat.activeSkills:
     if (not sk.isTrigger) and (not sk.isPersistent) and (sk.isAttack or sk.isSpell or sk.isMinion or sk.isTotem):
       inc skillsCatalogDamageTotal
+  var scannedSkillsDistinct = initHashSet[string]()
+  for c in allCands:
+    if c.mainSkill.name.len > 0: scannedSkillsDistinct.incl(c.mainSkill.name.toLowerAscii().strip())
   if cfg.deep or cfg.scanAllSkills:
-    var covered = initHashSet[string]()
-    for c in allCands: covered.incl(c.mainSkill.name.toLowerAscii().strip())
+    let tScan0 = epochTime()
     var extraSk: seq[SkillInfo] = @[]
     for sk in cat.activeSkills:
-      if sk.name.toLowerAscii().strip() in covered: continue
+      if sk.name.toLowerAscii().strip() in scannedSkillsDistinct: continue
       if sk.isTrigger or sk.isPersistent: continue
-      if cfg.scanAllSkills:
-        if not (sk.isAttack or sk.isSpell or sk.isMinion or sk.isTotem): continue
-      else:
-        if sk.isMinion: continue
-        if sk.baseMultiplierLv20 < 4.0: continue
-        if not (sk.isAttack or sk.isSpell): continue
+      if not (sk.isAttack or sk.isSpell or sk.isMinion or sk.isTotem): continue
       extraSk.add(sk)
     extraSk.sort(proc(a, b: SkillInfo): int = cmp(b.baseMultiplierLv20, a.baseMultiplierLv20))
-    let scanLim = if cfg.scanAllSkills: extraSk.len else: min(36, extraSk.len)
-    for xi in 0 ..< scanLim:
-      let sk = extraSk[xi]
-      var wType = if sk.isSpell: "Wand" elif sk.isMinion: "Sceptre" else: "Two Hand Mace"
-      var oType = if sk.isSpell: "Focus" else: ""
-      if sk.weaponTypes.len > 0:
-        let wt0 = sk.weaponTypes[0]
-        if wt0 in ["Bow", "Crossbow", "Quarterstaff", "Spear", "Two Hand Mace", "One Hand Mace", "Two Hand Sword", "One Hand Sword", "Dagger", "Flail", "Wand", "Staff", "Sceptre", "Talisman"]:
-          wType = wt0
-          oType = if wt0 == "Bow": "Quiver" elif wt0 == "Wand": "Focus" elif wt0 == "Spear": "Buckler" else: ""
-      let pKind = if sk.isMinion: "minion" elif sk.isTotem: "totem" elif sk.isSpell: "spell" elif wType == "Bow": "bow" elif wType == "Crossbow": "crossbow" elif wType == "Quarterstaff": "monk" elif wType == "Spear": "spear" else: "melee"
-      let pAttr = if pKind in ["spell", "minion"]: "int" elif pKind in ["bow", "crossbow", "monk", "spear"]: "dex" else: "str"
-      let ascHint = if pKind == "minion": @["Infernalist", "Lich"] elif pAttr == "int": @["Stormweaver", "Lich"] elif pAttr == "dex": @["Ritualist", "Deadeye", "Invoker"] else: @["Titan", "Warbringer"]
-      let eArch = ArchetypeDef(key: "scan_" & $xi, className: "", prefAscs: ascHint, prefSkills: @[sk.name], weaponType: wType, offhandType: oType, primaryKind: pKind, prefAttr: pAttr)
-      let (cok, cls, asc) = findClassAndAsc(cat, eArch)
-      if not cok: continue
-      archMap[eArch.key] = (eArch, cls, asc)
-      let sPool = candidateSupports(cat, sk, pKind, 14)
-      var iSups: seq[SupportInfo] = @[]
-      for k in 0 ..< min(5, sPool.len): iSups.add(sPool[k])
-      let nodes = buildConnectedTree(cat, cls, asc, cfg.maxTreePoints, eArch, "damage", cfg.seed + int64(8000 + xi * 13))
-      let items = buildGearSet(cat, eArch, "endgame", "damage", cfg.level)
-      var ec = BuildCandidate(id: "scan_" & $xi, archetype: eArch.key, profile: "damage", classId: cls.id, className: cls.name, ascId: asc.id, ascName: asc.name, level: cfg.level, mainSkill: sk, mainActiveSkillIdx: max(1, sk.bestSubSkillIdx), supports: iSups, nodes: nodes, items: items, gearTier: "endgame")
-      attachEndgameLoadout(cat, anoints, eArch, "damage", ec)
-      evaluateInPob(gPobLuaHost, cat, ec, cls, asc)
-      allCands.add(ec)
-    echo fmt"SCAN586_OK evaluated={scanLim} damage_catalog_total={skillsCatalogDamageTotal} total_active_skills={cat.activeSkills.len} scan_all={cfg.scanAllSkills}"
+    let useWorkers = min(max(1, cfg.workers), max(1, extraSk.len))
+    var promotedCnt = 0
+    var totalWorkerEval = 0
+    if useWorkers > 1 and extraSk.len >= 12:
+      let tmpDir = getTempDir() / ("poe2_sf_shards_" & $getCurrentProcessId())
+      if dirExists(tmpDir): removeDir(tmpDir)
+      createDir(tmpDir)
+      defer:
+        if dirExists(tmpDir): removeDir(tmpDir)
+      var procs: seq[Process] = @[]
+      var outPaths: seq[string] = @[]
+      let chunk = (extraSk.len + useWorkers - 1) div useWorkers
+      for wi in 0 ..< useWorkers:
+        let st = wi * chunk
+        if st >= extraSk.len: break
+        let en = min(extraSk.len, st + chunk)
+        var arr = newJArray()
+        for k in st ..< en: arr.add(%extraSk[k].name)
+        let inP = tmpDir / ("in_" & $wi & ".json")
+        let outP = tmpDir / ("out_" & $wi & ".json")
+        writeFile(inP, $(%*{"skills": arr, "level": cfg.level, "maxTreePoints": cfg.maxTreePoints, "seed": cfg.seed + int64(8000 + wi * 1000)}))
+        outPaths.add(outP)
+        procs.add(startProcess(getAppFilename(), args = @["--repo-root", cfg.repoRoot, "--offline", "--worker-scan-in", inP, "--worker-scan-out", outP], options = {poStdErrToStdOut}))
+      for p in procs:
+        discard p.waitForExit()
+        p.close()
+      var discovered: seq[tuple[name: string, dps: float, ehp: float, valid: bool, wType, oType, pKind, pAttr: string]] = @[]
+      for outP in outPaths:
+        if not fileExists(outP): continue
+        try:
+          let wj = parseJson(readFile(outP))
+          totalWorkerEval += wj.getOrDefault("evaluated").getInt(0)
+          for row in wj.getOrDefault("skills"):
+            let nm = row.getOrDefault("name").getStr("")
+            if nm.len > 0:
+              scannedSkillsDistinct.incl(nm.toLowerAscii().strip())
+              discovered.add((nm, row.getOrDefault("dps").getFloat(0.0), row.getOrDefault("ehp").getFloat(0.0), row.getOrDefault("valid").getBool(false), row.getOrDefault("wType").getStr("Two Hand Mace"), row.getOrDefault("oType").getStr(""), row.getOrDefault("pKind").getStr("melee"), row.getOrDefault("pAttr").getStr("str")))
+        except CatchableError as e:
+          stderr.writeLine("WORKER_PARSE_ERR " & outP & ": " & e.msg)
+      discovered.sort(proc(a, b: tuple[name: string, dps: float, ehp: float, valid: bool, wType, oType, pKind, pAttr: string]): int =
+        let va = if a.valid: 1 else: 0
+        let vb = if b.valid: 1 else: 0
+        if va != vb: return cmp(vb, va)
+        cmp(b.dps, a.dps))
+      var skMap = initTable[string, SkillInfo]()
+      for sk in extraSk: skMap[sk.name.toLowerAscii().strip()] = sk
+      for xi in 0 ..< min(8, discovered.len):
+        let d = discovered[xi]
+        if not d.valid or d.dps <= 0.0: continue
+        let kl = d.name.toLowerAscii().strip()
+        if not skMap.hasKey(kl): continue
+        let sk = skMap[kl]
+        let ascHint = if d.pKind == "minion": @["Infernalist", "Lich"] elif d.pAttr == "int": @["Stormweaver", "Lich"] elif d.pAttr == "dex": @["Ritualist", "Deadeye", "Invoker"] else: @["Titan", "Warbringer"]
+        let eArch = ArchetypeDef(key: "scan_" & $xi, className: "", prefAscs: ascHint, prefSkills: @[sk.name], weaponType: d.wType, offhandType: d.oType, primaryKind: d.pKind, prefAttr: d.pAttr)
+        let (cok, cls, asc) = findClassAndAsc(cat, eArch)
+        if not cok: continue
+        archMap[eArch.key] = (eArch, cls, asc)
+        let sPool = candidateSupports(cat, sk, d.pKind, 14)
+        var iSups: seq[SupportInfo] = @[]
+        for k in 0 ..< min(5, sPool.len): iSups.add(sPool[k])
+        let nodes = buildConnectedTree(cat, cls, asc, cfg.maxTreePoints, eArch, "damage", cfg.seed + int64(8000 + xi * 13))
+        let items = buildGearSet(cat, eArch, "endgame", "damage", cfg.level)
+        var ec = BuildCandidate(id: "scan_" & $xi, archetype: eArch.key, profile: "damage", classId: cls.id, className: cls.name, ascId: asc.id, ascName: asc.name, level: cfg.level, mainSkill: sk, mainActiveSkillIdx: max(1, sk.bestSubSkillIdx), supports: iSups, nodes: nodes, items: items, gearTier: "endgame")
+        attachEndgameLoadout(cat, anoints, eArch, "damage", ec)
+        evaluateInPob(gPobLuaHost, cat, ec, cls, asc)
+        allCands.add(ec)
+        inc promotedCnt
+    else:
+      for xi, sk in extraSk:
+        var wType = if sk.isSpell: "Wand" elif sk.isMinion: "Sceptre" else: "Two Hand Mace"
+        var oType = if sk.isSpell: "Focus" else: ""
+        if sk.weaponTypes.len > 0:
+          let wt0 = sk.weaponTypes[0]
+          if wt0 in ["Bow", "Crossbow", "Quarterstaff", "Spear", "Two Hand Mace", "One Hand Mace", "Two Hand Sword", "One Hand Sword", "Dagger", "Flail", "Wand", "Staff", "Sceptre", "Talisman"]:
+            wType = wt0
+            oType = if wt0 == "Bow": "Quiver" elif wt0 == "Wand": "Focus" elif wt0 == "Spear": "Buckler" else: ""
+        let pKind = if sk.isMinion: "minion" elif sk.isTotem: "totem" elif sk.isSpell: "spell" elif wType == "Bow": "bow" elif wType == "Crossbow": "crossbow" elif wType == "Quarterstaff": "monk" elif wType == "Spear": "spear" else: "melee"
+        let pAttr = if pKind in ["spell", "minion"]: "int" elif pKind in ["bow", "crossbow", "monk", "spear"]: "dex" else: "str"
+        let ascHint = if pKind == "minion": @["Infernalist", "Lich"] elif pAttr == "int": @["Stormweaver", "Lich"] elif pAttr == "dex": @["Ritualist", "Deadeye", "Invoker"] else: @["Titan", "Warbringer"]
+        let eArch = ArchetypeDef(key: "scan_" & $xi, className: "", prefAscs: ascHint, prefSkills: @[sk.name], weaponType: wType, offhandType: oType, primaryKind: pKind, prefAttr: pAttr)
+        let (cok, cls, asc) = findClassAndAsc(cat, eArch)
+        if not cok: continue
+        archMap[eArch.key] = (eArch, cls, asc)
+        let sPool = candidateSupports(cat, sk, pKind, 14)
+        var iSups: seq[SupportInfo] = @[]
+        for k in 0 ..< min(5, sPool.len): iSups.add(sPool[k])
+        let nodes = buildConnectedTree(cat, cls, asc, cfg.maxTreePoints, eArch, "damage", cfg.seed + int64(8000 + xi * 13))
+        let items = buildGearSet(cat, eArch, "endgame", "damage", cfg.level)
+        var ec = BuildCandidate(id: "scan_" & $xi, archetype: eArch.key, profile: "damage", classId: cls.id, className: cls.name, ascId: asc.id, ascName: asc.name, level: cfg.level, mainSkill: sk, mainActiveSkillIdx: max(1, sk.bestSubSkillIdx), supports: iSups, nodes: nodes, items: items, gearTier: "endgame")
+        attachEndgameLoadout(cat, anoints, eArch, "damage", ec)
+        evaluateInPob(gPobLuaHost, cat, ec, cls, asc)
+        allCands.add(ec)
+        scannedSkillsDistinct.incl(sk.name.toLowerAscii().strip())
+        inc totalWorkerEval
+        inc promotedCnt
+    echo fmt"SCAN307_OK workers={useWorkers} evaluated={totalWorkerEval} distinct_simulated={scannedSkillsDistinct.len}/{skillsCatalogDamageTotal} wall_s={epochTime() - tScan0:.2f} top_promoted={promotedCnt}"
 
   let tP1 = epochTime() - tP1_0
 
@@ -3723,7 +4046,7 @@ Uso:
   var maxDpsNow = 0.0
   for c in allCands:
     if c.valid and c.effectiveDps > maxDpsNow: maxDpsNow = c.effectiveDps
-  let dpsFloor = 2500.0
+  let dpsFloor = 4000.0
   let mutPerChamp = max(2, effectiveIters div 5)
 
   for ch in initChamps:
@@ -3761,7 +4084,7 @@ Uso:
   let finals = pickChampions(allCands, cfg.budgetEx)
   var champsJson = newJArray()
   var explMd = "# Explicação Técnica das 6 Builds Campeãs — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v8.0 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
+  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v9.0 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
 
   for ch in finals:
     var c = ch.c
@@ -3775,6 +4098,7 @@ Uso:
     let anointLimit = if cfg.deep: 10 else: 6
     let curNoAnointCost = c.totalCostEx - c.anointCostEx
     let maxAnointEx = if ch.key == "best_budget": max(1.0, cfg.budgetEx - curNoAnointCost - 2.0)
+                      elif ch.key == "best_defense": 1500.0
                       elif c.gearTier == "mid": 120.0
                       else: 5000.0
     var aCands = topAnointCandidates(cat, anoints, archDef, ch.key, c.gearTier, c.nodes, maxAnointEx, anointLimit)
@@ -4005,7 +4329,7 @@ Uso:
     explMd.add(explPt & "\n---\n\n")
     if ch.key == "immortal_dps":
       var imMd = "# Build Invulnerável + Dano Máximo — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v8.0** lendo o catálogo completo do PoB2 `v0.27.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias).\n\n")
+      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v9.0** lendo o catálogo completo do PoB2 `v0.27.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias).\n\n")
       imMd.add(explPt & "\n")
       imMd.add("### Equipamentos (`poe.ninja` ao vivo para únicos/óleos + `P2NN-v2` para raros)\n\n")
       imMd.add("| Slot | Item | Base | Origem | Custo (Ex) |\n| :--- | :--- | :--- | :---: | ---: |\n")
@@ -4068,6 +4392,13 @@ Uso:
     var appliedRunesJson = newJArray()
     for rn in c.appliedRunes: appliedRunesJson.add(%rn)
 
+    var secSkillsArr = newJArray()
+    for sg in c.secondaryGroups: secSkillsArr.add(%sg.label)
+    var craftedMutArr = newJArray()
+    for cm in c.craftedMutationsApplied: craftedMutArr.add(%cm)
+    var uJewEqArr = newJArray()
+    for jw in c.jewels:
+      if "rarity: unique" in jw.rawText.toLowerAscii(): uJewEqArr.add(%jw.name)
     champsJson.add(%*{
       "key": ch.key,
       "label": ch.label,
@@ -4077,6 +4408,11 @@ Uso:
       "level": c.level,
       "mainSkill": c.mainSkill.name,
       "mainActiveSkillIdx": max(1, c.mainActiveSkillIdx),
+      "secondaryGroupsCount": c.secondaryGroups.len,
+      "secondarySkills": secSkillsArr,
+      "craftedMutationsApplied": craftedMutArr,
+      "uniqueJewelsEquipped": uJewEqArr,
+      "chaosInoculation": (c.gearMode == "ci_es" and c.chaosRes >= 100.0),
       "enableRing3": c.enableRing3,
       "synergyId": c.synergyId,
       "synergyReasonPt": c.synergyReasonPt,
@@ -4177,8 +4513,12 @@ Uso:
 
   let report = %*{
     "engine": "stockfish-poe2-nim",
-    "version": "8.0",
+    "version": "9.0",
+    "workers": cfg.workers,
     "treeVersion": cat.treeVersion,
+    "corruptedModsPoolCount": cat.corruptedModsPool.len,
+    "desecratedModsPoolCount": cat.desecratedModsPool.len,
+    "bloodmarkedModsPoolCount": cat.bloodmarkedModsPool.len,
     "league": resolvedLeague,
     "budgetEx": cfg.budgetEx,
     "offline": cfg.offline,
@@ -4236,9 +4576,9 @@ Uso:
     },
     "evalsTotal": gBench.count,
     "skillsSimulatedDistinct": (block:
-      var skSet = initHashSet[string]()
+      var skSet = scannedSkillsDistinct
       for x in allCands:
-        if x.mainSkill.name.len > 0: skSet.incl(x.mainSkill.name.toLowerAscii())
+        if x.mainSkill.name.len > 0: skSet.incl(x.mainSkill.name.toLowerAscii().strip())
       skSet.len),
     "validCandidates": (block:
       var k = 0

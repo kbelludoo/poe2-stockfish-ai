@@ -54,6 +54,9 @@ type
     prefAscs*: seq[string]
     mainSkillName*: string
     mainActiveSkillIdx*: int
+    secondaryMetaName*: string
+    secondarySkillName*: string
+    secondaryCount*: int
     weaponType*: string
     offhandType*: string
     gearMode*: string
@@ -706,6 +709,149 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueId(p.forcedNodeIds, stormweaverArcId)
     if chaosInocId > 0:
       addUniqueId(p.forcedNodeIds, chaosInocId)
+    result.add(p)
+
+  # Pacotes v9.0: Combos Multi-Skill / Meta-Triggers + Fortalezas Anti-One-Shot (Alto MHP)
+  if chaosInocId > 0 and sacredRitualsId > 0:
+    var p = SynergyPackage(
+      id: "syn_coc_varashta_spark_comet",
+      title: "Disciple of Varashta CI + Cast on Critical (Spark + Comet)",
+      reasonPt: "Combo multi-skill (includeInFullDPS): Spark principal dispara Comet via Cast on Critical com Chaos Inoculation (Life=1, ChaosRes=100%) e Sacred Rituals (60% ES->Armour).",
+      archetypeKey: "coc_varashta_spark_comet",
+      primaryKind: "spell",
+      prefAttr: "int",
+      prefAscs: @["Disciple of Varashta"],
+      mainSkillName: "Spark",
+      mainActiveSkillIdx: 1,
+      secondaryMetaName: "Cast on Critical",
+      secondarySkillName: "Comet",
+      secondaryCount: 1,
+      weaponType: "Wand",
+      offhandType: "Focus",
+      gearMode: "ci_es",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, chaosInocId)
+    addUniqueId(p.forcedNodeIds, sacredRitualsId)
+    addUniqueId(p.forcedNodeIds, fourthTeachingId)
+    if noAttrHelm.len > 0: addUniqueStr(p.uniqueNames, noAttrHelm)
+    result.add(p)
+
+  if stormweaverArcId > 0:
+    var p = SynergyPackage(
+      id: "syn_coc_stormweaver_spark_comet",
+      title: "Stormweaver CI + Cast on Critical (Spark + Comet)",
+      reasonPt: "Combo multi-skill (includeInFullDPS): Spark dispara Comet via Cast on Critical com Stormweaver + Chaos Inoculation (Life=1, ChaosRes=100%).",
+      archetypeKey: "coc_stormweaver_spark_comet",
+      primaryKind: "spell",
+      prefAttr: "int",
+      prefAscs: @["Stormweaver"],
+      mainSkillName: "Spark",
+      mainActiveSkillIdx: 1,
+      secondaryMetaName: "Cast on Critical",
+      secondarySkillName: "Comet",
+      secondaryCount: 1,
+      weaponType: "Wand",
+      offhandType: "Focus",
+      gearMode: (if chaosInocId > 0: "ci_es" else: "pure_es"),
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, stormweaverArcId)
+    if chaosInocId > 0: addUniqueId(p.forcedNodeIds, chaosInocId)
+    result.add(p)
+
+  if deadeyeProjId > 0:
+    var p = SynergyPackage(
+      id: "syn_combo_deadeye_la_rod",
+      title: "Deadeye Combo (Lightning Arrow + Lightning Rod)",
+      reasonPt: "Combo multi-skill (includeInFullDPS): Lightning Arrow ativa continuamente Lightning Rod com projéteis extras do Deadeye.",
+      archetypeKey: "combo_deadeye_la_rod",
+      primaryKind: "bow",
+      prefAttr: "dex",
+      prefAscs: @["Deadeye"],
+      mainSkillName: "Lightning Arrow",
+      mainActiveSkillIdx: 1,
+      secondarySkillName: "Lightning Rod",
+      secondaryCount: 1,
+      weaponType: "Bow",
+      offhandType: "Quiver"
+    )
+    addUniqueId(p.forcedNodeIds, deadeyeProjId)
+    if noAttrHelm.len > 0: addUniqueStr(p.uniqueNames, noAttrHelm)
+    result.add(p)
+
+  block:
+    var p = SynergyPackage(
+      id: "syn_combo_invoker_icestrike_bell",
+      title: "Invoker Combo (Ice Strike + Tempest Bell)",
+      reasonPt: "Combo multi-skill (includeInFullDPS): Ice Strike constrói combo para detonar Tempest Bell em melee crítico.",
+      archetypeKey: "combo_invoker_icestrike_bell",
+      primaryKind: "monk",
+      prefAttr: "dex",
+      prefAscs: @["Invoker"],
+      mainSkillName: "Ice Strike",
+      mainActiveSkillIdx: 1,
+      secondarySkillName: "Tempest Bell",
+      secondaryCount: 1,
+      weaponType: "Quarterstaff",
+      offhandType: ""
+    )
+    result.add(p)
+
+  if turtleCharmId > 0 and renlyTrainingId > 0 and giantsBloodId > 0 and blockDmgShield.len > 0:
+    var p = SynergyPackage(
+      id: "imm_warbringer_armour_fortress_sunder",
+      title: "Warbringer Armour-Block Fortress (75% Block + Alto MHP) + Sunder",
+      reasonPt: "Turtle Charm (75% Max Block) + Renly's Training + Chernobog's Pillar + Peitoral Raro Armour/Life/PDR (sem Gloomform de baixa vida) para evitar one-shots nos 25% não bloqueados.",
+      archetypeKey: "imm_wb_armour_fortress_sunder",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Warbringer"],
+      mainSkillName: "Sunder",
+      mainActiveSkillIdx: 1,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "armour_block_fortress",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, turtleCharmId)
+    addUniqueId(p.forcedNodeIds, renlyTrainingId)
+    addUniqueId(p.forcedNodeIds, implodingImpactsId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    if noAttrHelm.len > 0: addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    if sprintBlockBoots.len > 0: addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    result.add(p)
+
+  if smithMasterworkId > 0 and forgedInFlameId > 0 and giantsBloodId > 0 and blockDmgShield.len > 0:
+    var p = SynergyPackage(
+      id: "imm_smith_armour_fortress_hammer",
+      title: "Smith of Kitava Armour-MaxRes Fortress + Hammer of the Gods",
+      reasonPt: "Smith's Masterwork + Internal Layer (Crit Immune) + Heatproofing (Ailment Immune) + Molten Symbol (25% Phys->Fire) + Forged in Flame + capacete/amuleto/botas raros de alto Life/Armour + Chernobog + Hammer of the Gods.",
+      archetypeKey: "imm_smith_armour_fortress_hammer",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Smith of Kitava"],
+      mainSkillName: "Hammer of the Gods",
+      mainActiveSkillIdx: 1,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "smith_normal_body",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, smithMasterworkId)
+    addUniqueId(p.forcedNodeIds, forgedInFlameId)
+    addUniqueId(p.forcedNodeIds, coalStokerId)
+    addUniqueId(p.forcedNodeIds, internalLayerId)
+    addUniqueId(p.forcedNodeIds, moltenSymbolId)
+    addUniqueId(p.forcedNodeIds, heatproofingId)
+    addUniqueId(p.forcedNodeIds, dedicationKitavaId)
+    addUniqueId(p.forcedNodeIds, flowingMetalId)
+    addUniqueId(p.forcedNodeIds, unnaturalResId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
     result.add(p)
 
 proc collectEarnedConfigs*(
