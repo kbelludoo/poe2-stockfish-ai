@@ -1689,6 +1689,8 @@ proc main() =
     "item_val_mae": round(itemMae, 2),
     "price_val_acc_pct": round(priceAcc, 2),
     "price_val_mae_log": round(priceMae, 3),
+    "price_mae_log_base": "ln",
+    "val_split": "80/20 holdout",
     "intent_samples": texts.len,
     "intent_val_acc_pct": round(intAcc, 2),
     "intent_distribution": intentDist,
@@ -1700,7 +1702,7 @@ proc main() =
 
   echo fmt"ENGINE=nim-pure-cpu DEVICE_USED=cpu elapsed_s={dt:.3f} (item={tItem:.3f}s intent={tInt:.3f}s price={tPrice:.3f}s)"
   echo fmt"TRAIN_ITEM_VAL_ACC={itemAcc:.2f}% TRAIN_ITEM_VAL_MAE={itemMae:.2f}"
-  echo fmt"TRAIN_PRICE_VAL_ACC={priceAcc:.2f}% TRAIN_PRICE_MAE_LOG={priceMae:.3f}"
+  echo fmt"TRAIN_PRICE_VAL_ACC={priceAcc:.2f}% TRAIN_PRICE_MAE_LOG={priceMae:.3f} (base=ln split=80/20_holdout)"
   echo fmt"TRAIN_INTENT_VAL_ACC={intAcc:.2f}% intent_samples={texts.len}"
   echo fmt"NNUE_BYTES={nnueBytes} KB_ENTRIES={kbEntries.len} KB_BYTES={kbBytes}"
   echo "OUT_NNUE=" & nnuePath

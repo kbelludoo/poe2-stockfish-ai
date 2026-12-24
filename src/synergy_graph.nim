@@ -320,8 +320,8 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
   if unfurledFingerId > 0 and mysticAttunementId > 0:
     var p = SynergyPackage(
       id: "syn_ritualist_3ring_caster",
-      title: "Ritualist 3 AnÃƒÂ©is (+25% Mystic Attunement)",
-      reasonPt: "Unfurled Finger adiciona Ring 3 e Mystic Attunement amplifica os 3 anÃƒÂ©is + amuleto em +25%.",
+      title: "Ritualist 3 Anéis (+25% Mystic Attunement)",
+      reasonPt: "Unfurled Finger adiciona Ring 3 e Mystic Attunement amplifica os 3 anéis + amuleto em +25%.",
       archetypeKey: "syn_ritualist_caster",
       primaryKind: "spell",
       prefAttr: "int",
@@ -479,12 +479,151 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     addUniqueStr(p.uniqueNames, sprintRageAmulet)
     result.add(p)
 
+  # Pacotes Imortais + Dano Maximo v8.0 (skills reais de alto DPS no PoB2 v0.27.0)
+  if turtleCharmId > 0 and renlyTrainingId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0:
+    var p = SynergyPackage(
+      id: "imm_warbringer_75block_hammer",
+      title: "Warbringer 75% Block Fortress + Hammer of the Gods",
+      reasonPt: "Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + Hammer of the Gods.",
+      archetypeKey: "imm_wb_block_hammer",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Warbringer"],
+      mainSkillName: "Hammer of the Gods",
+      mainActiveSkillIdx: 1,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "max_block",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, turtleCharmId)
+    addUniqueId(p.forcedNodeIds, renlyTrainingId)
+    addUniqueId(p.forcedNodeIds, implodingImpactsId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, ironReflexesId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintEvBody)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  if smithMasterworkId > 0 and forgedInFlameId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0:
+    var p = SynergyPackage(
+      id: "imm_smith_maxres_sunder",
+      title: "Smith of Kitava Max-Res + Crit/Ailment Immune + Sunder",
+      reasonPt: "Smith's Masterwork (Normal Body Armour) + Internal Layer (Crit Immune) + Heatproofing (Ailment Immune) + Molten Symbol (25% Phys->Fire) + Forged in Flame (Max Fire->All) + Dedication to Kitava/Flowing Metal + Giant's Blood/The Vertex + Chernobog + Sunder.",
+      archetypeKey: "imm_smith_sunder",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Smith of Kitava"],
+      mainSkillName: "Sunder",
+      mainActiveSkillIdx: 1,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "smith_normal_body",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, smithMasterworkId)
+    addUniqueId(p.forcedNodeIds, forgedInFlameId)
+    addUniqueId(p.forcedNodeIds, coalStokerId)
+    addUniqueId(p.forcedNodeIds, internalLayerId)
+    addUniqueId(p.forcedNodeIds, moltenSymbolId)
+    addUniqueId(p.forcedNodeIds, heatproofingId)
+    addUniqueId(p.forcedNodeIds, dedicationKitavaId)
+    addUniqueId(p.forcedNodeIds, flowingMetalId)
+    addUniqueId(p.forcedNodeIds, unnaturalResId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  if smithMasterworkId > 0 and forgedInFlameId > 0 and giantsBloodId > 0 and noAttrHelm.len > 0 and blockDmgShield.len > 0:
+    var p = SynergyPackage(
+      id: "imm_smith_maxres_hammer",
+      title: "Smith of Kitava Max-Res + Crit/Ailment Immune + Hammer of the Gods",
+      reasonPt: "Smith's Masterwork (Normal Body Armour) + Internal Layer (Crit Immune) + Heatproofing (Ailment Immune) + Molten Symbol (25% Phys->Fire) + Forged in Flame (Max Fire->All) + Dedication to Kitava/Flowing Metal + Giant's Blood/The Vertex + Chernobog + Hammer of the Gods.",
+      archetypeKey: "imm_smith_hammer",
+      primaryKind: "melee_shield",
+      prefAttr: "str",
+      prefAscs: @["Smith of Kitava"],
+      mainSkillName: "Hammer of the Gods",
+      mainActiveSkillIdx: 1,
+      weaponType: "Two Hand Mace",
+      offhandType: "Shield",
+      gearMode: "smith_normal_body",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, smithMasterworkId)
+    addUniqueId(p.forcedNodeIds, forgedInFlameId)
+    addUniqueId(p.forcedNodeIds, coalStokerId)
+    addUniqueId(p.forcedNodeIds, internalLayerId)
+    addUniqueId(p.forcedNodeIds, moltenSymbolId)
+    addUniqueId(p.forcedNodeIds, heatproofingId)
+    addUniqueId(p.forcedNodeIds, dedicationKitavaId)
+    addUniqueId(p.forcedNodeIds, flowingMetalId)
+    addUniqueId(p.forcedNodeIds, unnaturalResId)
+    addUniqueId(p.forcedNodeIds, giantsBloodId)
+    addUniqueId(p.forcedNodeIds, laySiegeId)
+    addUniqueStr(p.uniqueNames, noAttrHelm)
+    addUniqueStr(p.uniqueNames, blockDmgShield)
+    addUniqueStr(p.uniqueNames, sprintBlockBoots)
+    addUniqueStr(p.uniqueNames, sprintRageAmulet)
+    result.add(p)
+
+  if chaosInocId > 0 and chayulaGiftId > 0:
+    var p = SynergyPackage(
+      id: "imm_chayula_ci_icestrike",
+      title: "Acolyte of Chayula CI (100% Chaos+Bleed Immune + 20% Phys->0) + Ice Strike",
+      reasonPt: "Chaos Inoculation (Life=1, imune a Chaos e Bleed) + Chayula's Gift (20% Phys taken as Chaos -> anulado!) + Pure ES + Ice Strike (Quarterstaff).",
+      archetypeKey: "imm_chayula_ci_icestrike",
+      primaryKind: "monk",
+      prefAttr: "dex",
+      prefAscs: @["Acolyte of Chayula"],
+      mainSkillName: "Ice Strike",
+      mainActiveSkillIdx: 1,
+      weaponType: "Quarterstaff",
+      offhandType: "",
+      gearMode: "ci_es",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, chaosInocId)
+    addUniqueId(p.forcedNodeIds, chayulaGiftId)
+    if noAttrHelm.len > 0: addUniqueStr(p.uniqueNames, noAttrHelm)
+    result.add(p)
+
+  if chaosInocId > 0 and sacredRitualsId > 0:
+    var p = SynergyPackage(
+      id: "imm_varashta_ci_spark",
+      title: "Disciple of Varashta CI (60% ES->Armour) + Spark",
+      reasonPt: "Chaos Inoculation (Life=1, imune a Chaos e Bleed) + Sacred Rituals (60% do ES vira Armour!) + The Fourth Teaching + Pure ES + Spark.",
+      archetypeKey: "imm_varashta_ci_spark",
+      primaryKind: "spell",
+      prefAttr: "int",
+      prefAscs: @["Disciple of Varashta"],
+      mainSkillName: "Spark",
+      mainActiveSkillIdx: 1,
+      weaponType: "Wand",
+      offhandType: "Focus",
+      gearMode: "ci_es",
+      immortalCandidate: true
+    )
+    addUniqueId(p.forcedNodeIds, chaosInocId)
+    addUniqueId(p.forcedNodeIds, sacredRitualsId)
+    addUniqueId(p.forcedNodeIds, fourthTeachingId)
+    if noAttrHelm.len > 0: addUniqueStr(p.uniqueNames, noAttrHelm)
+    result.add(p)
+
   # 4 pacotes adicionais de endgame / mirror-tier (PoB2 v0.27.0)
   if rathpithFocus.len > 0 and (sanguimancyId > 0 or bloodBarbsId > 0):
     var p = SynergyPackage(
       id: "syn_bloodmage_rathpith_exsang",
       title: "Blood Mage Rathpith Globe + Exsanguinate",
-      reasonPt: "Sanguimancy + Blood Barbs + Grasping Wounds + Rathpith Globe (escala crÃƒÂ­tico e dano de spells com Vida mÃƒÂ¡xima) + Vestige of Darkness.",
+      reasonPt: "Sanguimancy + Blood Barbs + Grasping Wounds + Rathpith Globe (escala crítico e dano de spells com Vida máxima) + Vestige of Darkness.",
       archetypeKey: "bm_rathpith_exsang",
       primaryKind: "spell",
       prefAttr: "int",
@@ -530,7 +669,7 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     var p = SynergyPackage(
       id: "syn_deadeye_crit_bow",
       title: "Deadeye Crit Bow (Tailwind/Proj)",
-      reasonPt: "Deadeye com Tailwind/projÃƒÂ©teis extras + arco/aljava escalando dano crÃƒÂ­tico e mobilidade.",
+      reasonPt: "Deadeye com Tailwind/projéteis extras + arco/aljava escalando dano crítico e mobilidade.",
       archetypeKey: "deadeye_crit_bow",
       primaryKind: "bow",
       prefAttr: "dex",
@@ -545,10 +684,15 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
     result.add(p)
 
   if stormweaverArcId > 0:
+    let swMode = if chaosInocId > 0: "ci_es" else: "pure_es"
+    let swReason = if chaosInocId > 0:
+      "Stormweaver com Arcane Surge / Elemental Storm / choque duplo + Chaos Inoculation (Life=1, ChaosRes=100%) + Pure ES."
+    else:
+      "Stormweaver com Arcane Surge / Elemental Storm / choque duplo + equipamento Pure ES."
     var p = SynergyPackage(
       id: "syn_stormweaver_archmage_es",
-      title: "Stormweaver Pure ES Caster",
-      reasonPt: "Stormweaver com Arcane Surge / Elemental Storm / choque duplo + equipamento Pure ES (`ci_es`).",
+      title: (if chaosInocId > 0: "Stormweaver CI Pure ES Caster" else: "Stormweaver Pure ES Caster"),
+      reasonPt: swReason,
       archetypeKey: "stormweaver_es",
       primaryKind: "spell",
       prefAttr: "int",
@@ -557,9 +701,11 @@ proc discoverSynergyPackages*(nodes: seq[SynNode], skills: seq[SynSkill], unique
       mainActiveSkillIdx: 1,
       weaponType: "Wand",
       offhandType: "Focus",
-      gearMode: "ci_es"
+      gearMode: swMode
     )
     addUniqueId(p.forcedNodeIds, stormweaverArcId)
+    if chaosInocId > 0:
+      addUniqueId(p.forcedNodeIds, chaosInocId)
     result.add(p)
 
 proc collectEarnedConfigs*(

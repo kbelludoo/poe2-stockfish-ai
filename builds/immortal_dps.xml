@@ -29,9 +29,6 @@
 			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
 				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfIce" skillId="HeraldOfIcePlayer" nameSpec="Herald of Ice" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
-				<Gem gemId="Metadata/Items/Gems/SkillGemHeraldOfAsh" skillId="HeraldOfAshPlayer" nameSpec="Herald of Ash" level="20" quality="20" enabled="true" count="1"/>
-			</Skill>
 		</SkillSet>
 	</Skills>
 	<Items activeItemSet="1">

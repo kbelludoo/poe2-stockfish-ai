@@ -675,6 +675,9 @@ local function eval_build(params)
 	end
 	local eff_passive = passive_used - math.min(ws1_used, ws2_used)
 
+	local is_ci = (out.ChaosInoculation == true)
+	local eff_chaos_res = is_ci and 100 or safe_num(out.ChaosResist)
+
 	return {
 		ok = true,
 		effectiveDps = eff_dps,
@@ -696,7 +699,8 @@ local function eval_build(params)
 		fireRes = safe_num(out.FireResist),
 		coldRes = safe_num(out.ColdResist),
 		lightRes = safe_num(out.LightningResist),
-		chaosRes = safe_num(out.ChaosResist),
+		chaosRes = eff_chaos_res,
+		chaosInoculation = is_ci,
 		spirit = safe_num(out.Spirit),
 		spiritUnreserved = safe_num(out.SpiritUnreserved),
 		mana = safe_num(out.Mana),

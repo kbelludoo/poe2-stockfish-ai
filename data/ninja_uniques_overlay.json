@@ -25,21 +25,21 @@
     },
     {
       "name": "Gatecrasher",
-      "baseType": "Runeforged Sturdy Crossbow",
+      "baseType": "Sturdy Crossbow",
       "category": "[Crossbow]",
-      "reqLevel": 38,
-      "costEx": 19.14,
+      "reqLevel": 10,
+      "costEx": 1.01,
       "implicits": [],
       "explicits": [
-        "Adds 1 to (41-52) [Physical|Physical] Damage",
-        "(7-13)% increased [Reload] speed",
+        "Adds 1 to (42-52) [Physical|Physical] Damage",
+        "(7-14)% increased [Reload] speed",
         "Loads an additional bolt",
         "Loads (2-3) additional bolts",
         "+25% to [Block] chance",
         "[Physical] Damage from [Hit|Hits] also [Contributes|Contributes] to [Shock] Chance"
       ],
       "grantedSkills": [
-        "Level (14-19) Kinetic Overload"
+        "Level (13-19) Kinetic Overload"
       ]
     },
     {

@@ -325,6 +325,10 @@ suite "poe2-stockfish-ai Standalone Suite":
     check rep["valid"].getBool(false)
     check rep["treeConnected"].getBool(false)
     check rep["activeSupportsPoB"].len >= 4
+    echo "  [T9] Blood Mage/Exsanguinate DPS=" & $rep["effectiveDps"].getFloat(0.0) &
+         " EHP=" & $rep["totalEhp"].getFloat(0.0) &
+         " Sup=" & $rep["activeSupportsPoB"].len &
+         " Cost=" & $rep["totalCostEx"].getFloat(0.0) & "Ex"
 
   test "build_study --analyze handles ItemSet attribute order and generic reports":
     let repoRoot = currentSourcePath().parentDir().parentDir()
@@ -359,3 +363,103 @@ suite "poe2-stockfish-ai Standalone Suite":
     let md = readFile(mdPath)
     check "Gloomswarm Ritualist (Mobalytics)" notin md
     check "Ablação Causal de Todos os " in md
+    for ln in output.splitLines():
+      if "DEEP_ANALYZE_DONE" in ln:
+        echo "  [T10] " & ln.strip()
+        break
+
+  test "verifies v8.0 invariants: real CI, immortal packages, NNUE metadata, and report transparency":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let nnueStats = parseJson(readFile(repoRoot / "data" / "nnue_stats.json"))
+    check nnueStats["price_mae_log_base"].getStr("") == "ln"
+    check nnueStats["val_split"].getStr("") == "80/20 holdout"
+
+    let rep = parseJson(readFile(repoRoot / "builds" / "champions_report.json"))
+    check rep["version"].getStr("") == "8.0"
+    check rep["gggEgress"].getInt(-1) == 0
+    let cc = rep["catalogCounts"]
+    check rep["pobOnlyUniques"].getInt(-1) == cc["uniques"].getInt(0) - rep["ninjaCoveredUniques"].getInt(0)
+    check rep["synergyPackagesDiscovered"].getInt(0) >= 19
+    check rep["skillsCatalogDamageTotal"].getInt(0) >= 300
+    check rep["skillsSimulatedDistinct"].getInt(0) >= 40
+
+    let modSum = cc["itemMods"].getInt(0) + cc["jewelMods"].getInt(0) + cc["flaskMods"].getInt(0) +
+                 cc["charmMods"].getInt(0) + cc["runeMods"].getInt(0) + cc["corruptionMods"].getInt(0) +
+                 cc["desecratedMods"].getInt(0) + cc["exclusiveMods"].getInt(0) + cc["coinMods"].getInt(0) +
+                 cc["incursionLimbMods"].getInt(0) + cc["bloodmarkedMods"].getInt(0) + cc["otherMods"].getInt(0)
+    check modSum == cc["itemModsTotal"].getInt(-1)
+    check cc["otherMods"].getInt(-1) == 0
+
+    var foundBudget = false
+    var foundImm = false
+    for ch in rep["champions"]:
+      let key = ch["key"].getStr("")
+      let gm = ch["gearMode"].getStr("")
+      let cr = ch["chaosRes"].getFloat(0.0)
+      check not (gm == "ci_es" and cr < 100.0)
+      if gm == "ci_es":
+        check cr >= 100.0
+        check ch["life"].getFloat(999.0) <= 1.0
+      if key == "best_budget":
+        foundBudget = true
+        check ch["totalCostEx"].getFloat(999.0) <= 50.0
+        check ch["pobWeaponSet2Used"].getInt(0) >= 4
+      if key == "immortal_dps":
+        foundImm = true
+        check ch["effectiveDps"].getFloat(0.0) >= 20000.0
+        check cr >= 75.0
+    check foundBudget
+    check foundImm
+
+    let db = parseJson(readFile(repoRoot / "data" / "poe2_full_game_db.json"))
+    var sNodes: seq[SynNode] = @[]
+    proc addDbNodes(arr: JsonNode, isKs, isNotab: bool) =
+      if arr == nil or arr.kind != JArray: return
+      for n in arr:
+        var sds: seq[string] = @[]
+        if n.hasKey("sd") and n["sd"].kind == JArray:
+          for s in n["sd"]: sds.add s.getStr("")
+        let ascN = n.getOrDefault("ascendancy").getStr(n.getOrDefault("ascendancyName").getStr(""))
+        sNodes.add SynNode(id: n["id"].getInt(0), name: n["name"].getStr(""),
+                           ascendancyName: ascN,
+                           isKeystone: isKs or n.getOrDefault("isKeystone").getBool(false),
+                           isNotable: isNotab or n.getOrDefault("isNotable").getBool(false),
+                           sd: sds)
+    addDbNodes(db.getOrDefault("keystones"), true, false)
+    addDbNodes(db.getOrDefault("notables"), false, true)
+    addDbNodes(db.getOrDefault("ascendancyNodes"), false, true)
+    var sSkills: seq[SynSkill] = @[]
+    for sk in db["activeSkills"]:
+      var wts: seq[string] = @[]
+      if sk.hasKey("weaponTypes") and sk["weaponTypes"].kind == JArray:
+        for w in sk["weaponTypes"]: wts.add w.getStr("")
+      sSkills.add SynSkill(name: sk["name"].getStr(""), skillId: sk.getOrDefault("skillId").getStr(""),
+                           isTotem: sk.getOrDefault("isTotem").getBool(false),
+                           isAttack: sk.getOrDefault("isAttack").getBool(false),
+                           isSpell: sk.getOrDefault("isSpell").getBool(false),
+                           isMinion: sk.getOrDefault("isMinion").getBool(false),
+                           subSkillCount: sk.getOrDefault("subSkillCount").getInt(1),
+                           bestSubSkillIdx: sk.getOrDefault("bestSubSkillIdx").getInt(1),
+                           bestSubSkillId: sk.getOrDefault("bestSubSkillId").getStr(""),
+                           baseMultiplierLv20: sk.getOrDefault("baseMultiplierLv20").getFloat(0.0),
+                           weaponTypes: wts)
+    let sUniques = @[
+      SynUnique(name: "The Vertex", base: "Tribal Mask", itemType: "Helmet", slot: "Helmet", raw: "Equipment has no Attribute Requirements"),
+      SynUnique(name: "Chernobog's Pillar", base: "Blacksteel Tower Shield", itemType: "Shield", slot: "Weapon 2", raw: "Gain 1% of damage as Fire damage per 1% Chance to Block"),
+      SynUnique(name: "Legionstride", base: "Rough Greaves", itemType: "Boots", slot: "Boots", raw: "100% increased Block chance while Sprinting"),
+      SynUnique(name: "Gloomform", base: "Waxed Jacket", itemType: "Body Armour", slot: "Body Armour", raw: "Evasion Rating is doubled while Sprinting\nEnemies in your Presence are Blinded")
+    ]
+    let pkgs = discoverSynergyPackages(sNodes, sSkills, sUniques)
+    var ids: seq[string] = @[]
+    for p in pkgs: ids.add p.id
+    for reqId in [
+      "imm_warbringer_75block_hammer",
+      "imm_smith_maxres_sunder",
+      "imm_smith_maxres_hammer",
+      "imm_chayula_ci_icestrike",
+      "imm_varashta_ci_spark"
+    ]:
+      check reqId in ids
+    echo "  [T11] v8.0 invariants OK (dmgCat=" & $rep["skillsCatalogDamageTotal"].getInt(0) &
+         ", simDist=" & $rep["skillsSimulatedDistinct"].getInt(0) &
+         ", synPkgs=" & $pkgs.len & ", pobOnlyUniques=" & $rep["pobOnlyUniques"].getInt(0) & ")"

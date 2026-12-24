@@ -36,9 +36,6 @@
 			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
 				<Gem gemId="Metadata/Items/Gems/SkillGemScavengedPlating" skillId="ScavengedPlatingPlayer" nameSpec="Scavenged Plating" level="20" quality="20" enabled="true" count="1"/>
 			</Skill>
-			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
-				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="20" quality="20" enabled="true" count="1"/>
-			</Skill>
 		</SkillSet>
 	</Skills>
 	<Items activeItemSet="1">

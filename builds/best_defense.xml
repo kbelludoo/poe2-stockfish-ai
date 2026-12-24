@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="90" targetVersion="0_1" className="Sorceress" ascendClassName="Stormweaver" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="90" targetVersion="0_1" className="Sorceress" ascendClassName="Disciple of Varashta" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="7" ascendClassId="1" nodes="116,344,517,869,1433,1823,1878,2254,3215,3894,4061,4345,4456,4748,4931,6006,6715,7246,7424,7554,8382,8616,8867,9018,9642,10452,11672,11679,12882,13294,13307,13359,13537,14328,14598,14666,14739,15408,15782,16498,17973,18959,20718,21404,22141,22691,23039,23364,23939,25363,25618,25893,26614,27491,27674,29148,29432,29695,30346,30979,31238,31644,31943,32964,33781,34006,34058,34531,34617,34840,35918,36746,36994,38105,38578,39037,39204,39990,40377,40691,41372,42045,42077,42825,43736,43854,44082,44098,44213,44299,44344,44733,44871,45885,46275,46318,46358,46628,48030,48614,49235,49455,50423,51169,51797,53675,54521,54814,57710,58789,59376,59498,61042,61863,62436,64770,64789,65413,65493" masteryEffects="">
-			<WeaponSet1 nodes="116,3215,6006,6715,8382,11672,22141,23939,31943,38105,41372,42045,48030,51797,61863,62436"/>
-			<WeaponSet2 nodes="4345,9018,13294,14598,20718,23364,33781,35918,39990,43854,48614,50423,53675,54814,59498,65493"/>
+		<Spec title="Stockfish" treeVersion="1_0" classId="7" ascendClassId="3" nodes="327,517,703,1603,2254,3251,3628,4059,4203,4748,5188,5335,5594,7338,8540,8569,9485,9510,9642,9652,10131,10382,10552,10881,11838,12249,12661,12761,13289,14131,14446,14666,15408,15975,16695,17366,17367,17602,17973,18895,18970,19156,19355,21227,21336,22613,22691,22710,23046,24647,25557,26268,27671,28229,29240,29361,29695,30061,30265,30346,30634,31630,31908,31950,32664,32681,32705,33112,34006,34207,36290,36450,36623,37974,41029,41654,42736,43736,44871,44917,45111,45230,46034,46091,47976,48198,48736,49046,50107,50485,50755,50881,51040,52971,52980,53941,55420,55668,56045,56216,56349,56857,58329,58779,59214,59651,59798,59799,60685,61196,61403,61926,62230,62841,62984,63064,64223,64474,65437" masteryEffects="">
+			<WeaponSet1 nodes="703,5335,7338,10552,12661,17366,18895,18970,21336,22691,29361,37974,44917,52980,59798,59799"/>
+			<WeaponSet2 nodes="5594,8540,22710,26268,28229,30061,31908,41654,45111,45230,50107,50485,50881,55420,59214,59651"/>
 			<Sockets>
-				<Socket nodeId="344" itemId="11"/>
+				<Socket nodeId="22613" itemId="11"/>
 			</Sockets>
 		</Spec>
 	</Tree>
@@ -67,18 +67,20 @@ Gain 1% of damage as Fire damage per 1% Chance to Block
 +175 to Stun Threshold
 		</Item>
 		<Item id="3">
-Rarity: RARE
-Stockfish Crown
-Ancestral Tiara
-Item Level: 82
-Quality: 20
-Implicits: 0
-+165 to maximum Energy Shield
-95% increased Energy Shield
-24% faster start of Energy Shield Recharge
-+42% to Fire Resistance
-+42% to Cold Resistance
-+34 to Intelligence
+Rarity: UNIQUE
+The Vertex
+Tribal Mask
+Variant: Pre 0.4.0
+Variant: Equipment
+Variant: Skill Gems
+Has no Attribute Requirements
+{tags:defences,evasion,energy_shield}(100-150)% increased Evasion and Energy Shield
+{tags:critical}(20-30)% increased Critical Hit Chance
+{tags:chaos_resistance,chaos,resistance}+(13-17)% to Chaos Resistance
+{variant:2}Equipment has no Attribute Requirements
+{variant:3}Skill Gems have no Attribute Requirements
+{variant:1}Equipment and Skill Gems have 50% reduced Attribute Requirements
+
 		</Item>
 		<Item id="4">
 Rarity: RARE
@@ -111,21 +113,18 @@ Implicits: 0
 14% increased Cast Speed
 		</Item>
 		<Item id="6">
-Rarity: UNIQUE
-Legionstride
-Rough Greaves
-Version: Pre 0.1.1
-Version: Pre 1.0.0
-Version: Current
-{version:2,3}{tags:defences,armour}+(50-70) to Armour
-{version:1}{tags:defences,armour}(50-80)% increased Armour
-{version:1}+(30-50) to Stun Threshold
-{version:2,3}+(50-70) to Stun Threshold
-{tags:block}+10% to Block chance
-{tags:physical,attack}-10 Physical damage taken from Projectile Attacks
-{version:3}100% increased Block chance while Sprinting
-{version:3}{tags:speed}20% increased Movement Speed while Sprinting
-
+Rarity: RARE
+Stockfish Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++135 to maximum Energy Shield
+85% increased Energy Shield
++42% to Fire Resistance
++42% to Cold Resistance
++42% to Lightning Resistance
 		</Item>
 		<Item id="7">
 Rarity: RARE
@@ -134,7 +133,7 @@ Absent Amulet
 Item Level: 82
 Quality: 20
 Implicits: 1
-Allocates First Principle of the Hollow
+Allocates Enhanced Barrier
 +65 to maximum Energy Shield
 45% increased maximum Energy Shield
 +62 to Spirit
@@ -263,7 +262,7 @@ Implicits: 0
 			<Slot name="Ring 1" itemId="8"/>
 			<Slot name="Ring 2" itemId="9"/>
 			<Slot name="Belt" itemId="10"/>
-			<Slot name="Jewel 344" itemId="11"/>
+			<Slot name="Jewel 22613" itemId="11"/>
 			<Slot name="Flask 1" itemId="12"/>
 			<Slot name="Flask 2" itemId="13"/>
 			<Slot name="Charm 1" itemId="14"/>
@@ -273,9 +272,5 @@ Implicits: 0
 			<Slot name="Weapon 2 Swap" itemId="18"/>
 		</ItemSet>
 	</Items>
-	<Config activeConfigSet="1">
-		<ConfigSet id="1" title="Default">
-			<Input name="conditionSprinting" boolean="true"/>
-		</ConfigSet>
-	</Config>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
 </PathOfBuilding2>

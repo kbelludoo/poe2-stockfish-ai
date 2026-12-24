@@ -25,6 +25,8 @@ type
     iters: int
     offline: bool
     deep: bool
+    priceRaresTrade: bool
+    scanAllSkills: bool
     goal: string
     filterClass: string
     filterAsc: string
@@ -300,6 +302,11 @@ var
   gNinjaErr = ""
   gBench: EvalBench
   gStudy: StudyPriors
+  gGggEgress = 0
+  gTradeRarePriced = 0
+  gLastTradeCallMs = 0'i64
+  gTradeRateLimited = false
+  gTradeRareCache = initTable[string, tuple[ok: bool, costEx: float, listingsCount: int]]()
 
 proc escXml(s: string): string =
   result = newStringOfCap(s.len)
@@ -316,6 +323,151 @@ proc encodeCompUrl(s: string): string =
   for ch in s:
     if ch == ' ': result.add("%20")
     else: result.add(ch)
+
+proc slotFallbackTradeCat(slot: string): string =
+  case slot
+  of "Helmet": "armour.helmet"
+  of "Body Armour": "armour.chest"
+  of "Gloves": "armour.gloves"
+  of "Boots": "armour.boots"
+  of "Amulet": "accessory.amulet"
+  of "Ring 1", "Ring 2", "Ring 3": "accessory.ring"
+  of "Belt": "accessory.belt"
+  of "Shield": "armour.shield"
+  else: ""
+
+proc currencyToEx(amount: float, currency: string): float =
+  let cl = currency.toLowerAscii().strip()
+  if cl in ["exalted", "ex", "exa"]:
+    return amount
+  if cl in ["divine", "div"]:
+    return amount * max(1.0, gExPerDivine)
+  if cl in ["chaos", "c"]:
+    return amount * max(0.05, gNinjaPrices.getOrDefault("chaos orb", 0.5))
+  if cl in ["regal", "alch", "alchemy"]:
+    return amount * 0.1
+  if cl in ["mirror", "mir"]:
+    return amount * gNinjaPrices.getOrDefault("mirror of kalandra", max(1000.0, gExPerDivine * 100.0))
+  0.0
+
+proc trade2RateSleep() =
+  let nowMs = int64(epochTime() * 1000.0)
+  if gLastTradeCallMs > 0:
+    let delta = nowMs - gLastTradeCallMs
+    if delta < 2200'i64:
+      sleep(int(2200'i64 - delta))
+  gLastTradeCallMs = int64(epochTime() * 1000.0)
+
+proc priceRareOnTrade2*(it: ItemSpec, itemType, league, tier: string): tuple[ok: bool, costEx: float, listingsCount: int] =
+  result = (false, it.costEx, 0)
+  if gTradeRateLimited or it.isUnique or league.len == 0:
+    return
+  var tradeCat = trade2CategoryForItemType(itemType)
+  if tradeCat.len == 0:
+    tradeCat = slotFallbackTradeCat(it.slot)
+  if tradeCat.len == 0:
+    return
+  let cacheKey = tradeCat & "|" & it.base.toLowerAscii().strip() & "|" & tier
+  if gTradeRareCache.hasKey(cacheKey):
+    return gTradeRareCache[cacheKey]
+
+  let hdrs = "Content-Type: application/json\r\nAccept: application/json\r\nAccept-Language: en-US,en;q=0.9\r\n"
+  let searchPath = "/api/trade/search/poe2/" & encodeCompUrl(league)
+  let baseClean = it.base.strip()
+  let tryBase = baseClean.len > 0 and ("stockfish" notin baseClean.toLowerAscii())
+
+  var searchId = ""
+  var resultIds: seq[string] = @[]
+  for attempt in 0 .. 1:
+    let useBase = (attempt == 0) and tryBase
+    if attempt == 1 and not tryBase:
+      break
+    var qObj = %*{
+      "status": {"option": "securable"},
+      "filters": {
+        "type_filters": {
+          "filters": {
+            "category": {"option": tradeCat},
+            "rarity": {"option": "rare"}
+          }
+        },
+        "trade_filters": {
+          "filters": {
+            "price": {"option": "exalted"}
+          }
+        }
+      }
+    }
+    if useBase:
+      qObj["type"] = %baseClean
+    let body = $(%*{"query": qObj, "sort": {"price": "asc"}})
+    trade2RateSleep()
+    inc gGggEgress
+    let resp = httpRequest("POST", "pathofexile2.com", searchPath, hdrs, body, 10000, true)
+    if resp.statusCode == 429:
+      gTradeRateLimited = true
+      stderr.writeLine("TRADE2_429 rate-limited; falling back to P2NN-v2")
+      return
+    if resp.statusCode != 200 or resp.body.len == 0:
+      stderr.writeLine(fmt"TRADE2_SEARCH_HTTP_{resp.statusCode} cat={tradeCat} base={baseClean} err={resp.error}")
+      continue
+    try:
+      let j = parseJson(resp.body)
+      searchId = j.getOrDefault("id").getStr("")
+      let arr = j.getOrDefault("result")
+      resultIds.setLen(0)
+      if arr != nil and arr.kind == JArray:
+        for el in arr:
+          if resultIds.len >= 5: break
+          let idStr = el.getStr("")
+          if idStr.len > 0: resultIds.add(idStr)
+      if searchId.len > 0 and resultIds.len > 0:
+        break
+    except CatchableError as e:
+      stderr.writeLine("TRADE2_SEARCH_PARSE_ERR: " & e.msg)
+      continue
+
+  if searchId.len == 0 or resultIds.len == 0:
+    gTradeRareCache[cacheKey] = result
+    return
+
+  trade2RateSleep()
+  inc gGggEgress
+  let fetchPath = "/api/trade/fetch/" & resultIds.join(",") & "?query=" & searchId & "&realm=poe2"
+  let fResp = httpRequest("GET", "pathofexile2.com", fetchPath, "Accept: application/json\r\nAccept-Language: en-US,en;q=0.9\r\n", "", 10000, true)
+  if fResp.statusCode == 429:
+    gTradeRateLimited = true
+    stderr.writeLine("TRADE2_FETCH_429 rate-limited; falling back to P2NN-v2")
+    return
+  if fResp.statusCode != 200 or fResp.body.len == 0:
+    stderr.writeLine(fmt"TRADE2_FETCH_HTTP_{fResp.statusCode} cat={tradeCat} err={fResp.error}")
+    gTradeRareCache[cacheKey] = result
+    return
+
+  var prices: seq[float] = @[]
+  try:
+    let fj = parseJson(fResp.body)
+    let arr = fj.getOrDefault("result")
+    if arr != nil and arr.kind == JArray:
+      for row in arr:
+        let listing = row{"listing"}
+        let price = listing{"price"}
+        if price != nil and price.kind == JObject:
+          let amt = price.getOrDefault("amount").getFloat(0.0)
+          let cur = price.getOrDefault("currency").getStr("")
+          let ex = currencyToEx(amt, cur)
+          if ex > 0.0:
+            prices.add(ex)
+  except CatchableError as e:
+    stderr.writeLine("TRADE2_FETCH_PARSE_ERR: " & e.msg)
+    return
+
+  if prices.len > 0:
+    prices.sort()
+    let med = if (prices.len mod 2) == 1: prices[prices.len div 2]
+              else: 0.5 * (prices[prices.len div 2 - 1] + prices[prices.len div 2])
+    result = (true, round(med, 1), prices.len)
+  gTradeRareCache[cacheKey] = result
 
 # ==============================================================================
 # Precos poe.ninja (0 chamadas GGG)
@@ -2223,6 +2375,8 @@ proc evaluateInPob(host: var PobLuaHost, cat: Catalog, c: var BuildCandidate, cl
       c.utilityGroups.delete(dropIdx)
       evaluateInPob(host, cat, c, cls, asc)
       return
+  if c.gearMode == "ci_es" and c.chaosRes < 100.0:
+    c.gearMode = "pure_es"
   c.valid = c.treeConnected and c.effectiveDps > 0.0 and c.totalEhp > 0.0 and
             c.fireRes >= 75.0 and c.coldRes >= 75.0 and c.lightRes >= 75.0 and
             c.spiritUnreserved >= 0.0
@@ -3050,6 +3204,8 @@ proc parseArgs(): BuilderConfig =
       of "help", "h": result.showHelp = true
       of "offline": result.offline = true
       of "deep": result.deep = true
+      of "price-rares-trade": result.priceRaresTrade = true
+      of "scan-all-skills": result.scanAllSkills = true
       of "goal": (if p.val.len > 0: result.goal = p.val.toLowerAscii() else: pending = "goal")
       of "class": (if p.val.len > 0: result.filterClass = p.val else: pending = "class")
       of "asc": (if p.val.len > 0: result.filterAsc = p.val else: pending = "asc")
@@ -3089,12 +3245,13 @@ proc parseArgs(): BuilderConfig =
 proc main() =
   let cfg = parseArgs()
   if cfg.showHelp:
-    echo """stockfish_builder (Nim 2.4+ puro, --mm:orc, 0% GPU, 0 chamadas GGG)
+    echo """stockfish_builder (Nim 2.4+ puro, --mm:orc, 0% GPU, 0 chamadas GGG por padrao)
 
 Uso:
   stockfish_builder.exe [--repo-root DIR] [--out DIR] [--league NAME]
                         [--budget-ex 50] [--level 90] [--points 95]
-                        [--iters 25] [--deep] [--offline] [--seed S]
+                        [--iters 25] [--deep] [--scan-all-skills]
+                        [--price-rares-trade] [--offline] [--seed S]
                         [--class NAME] [--asc NAME] [--skill NAME]
                         [--goal all|damage|defense|immortal|budget|easy|overall]
                         [--tier budget|mid|endgame]"""
@@ -3142,11 +3299,12 @@ Uso:
     exportFullGameDb(cat, anoints, augs, cfg.repoRoot, cfg.exportDbPath)
   let tCat = epochTime() - tCat0
   let dbBytes = if cfg.exportDbPath.len > 0 and fileExists(cfg.exportDbPath): getFileSize(cfg.exportDbPath) else: 0'i64
-  echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} uJewels={cat.uniqueJewels.len} uFlasks={cat.uniqueFlasksCharms.len} modsTotal={cat.fullStats.itemModsTotal} bloodmarked={cat.fullStats.bloodmarkedMods} otherMods={cat.fullStats.otherMods} modGroups={cat.fullStats.itemModGroups} essences={cat.fullStats.essencesCount} emotions={cat.fullStats.emotionsCount} bosses={cat.fullStats.bossesCount} corpus_uniques_merged={corpusUniquesMerged} ninja_distinct={ninjaCov.distinctNinja} ninja_covered={ninjaCov.covered} ninja_uniques_merged={ninjaCov.merged} u_skipped={cat.fullStats.uniqueSkippedCount} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
+  let pobOnlyUniques = max(0, cat.uniques.len - ninjaCov.covered)
+  echo fmt"CATALOG_OK treeVersion={cat.treeVersion} classes={cat.classes.len} nodes={cat.nodesById.len} activeSkills={cat.activeSkills.len} supports={cat.supportGems.len} bases={cat.bases.len} uniques={cat.uniques.len} uJewels={cat.uniqueJewels.len} uFlasks={cat.uniqueFlasksCharms.len} pobOnlyUniques={pobOnlyUniques} modsTotal={cat.fullStats.itemModsTotal} itemMods={cat.fullStats.itemMods} jewelMods={cat.fullStats.jewelMods} flaskMods={cat.fullStats.flaskMods} charmMods={cat.fullStats.charmMods} runeMods={cat.fullStats.runeMods} corruptionMods={cat.fullStats.corruptionMods} desecratedMods={cat.fullStats.desecratedMods} exclusiveMods={cat.fullStats.exclusiveMods} coinMods={cat.fullStats.coinMods} incursionLimbMods={cat.fullStats.incursionLimbMods} bloodmarked={cat.fullStats.bloodmarkedMods} otherMods={cat.fullStats.otherMods} modGroups={cat.fullStats.itemModGroups} essences={cat.fullStats.essencesCount} emotions={cat.fullStats.emotionsCount} bosses={cat.fullStats.bossesCount} corpus_uniques_merged={corpusUniquesMerged} ninja_distinct={ninjaCov.distinctNinja} ninja_covered={ninjaCov.covered} ninja_uniques_merged={ninjaCov.merged} u_skipped={cat.fullStats.uniqueSkippedCount} anoints={anoints.recipes.len} augs={augs.len} db_bytes={dbBytes} t_cat_s={tCat:.2f}"
   var nNinjaOk = 0
   for st in gNinjaEndpointStats:
     if st.ok: inc nNinjaOk
-  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ninja_unique_entries={gNinjaUniqueEntries} ninja_endpoints={nNinjaOk}/{gNinjaEndpointStats.len} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} ggg_egress=0"
+  echo fmt"PRICES_OK ninja_loaded={gNinjaLoaded} ninja_entries={gNinjaPrices.len} ninja_unique_entries={gNinjaUniqueEntries} ninja_endpoints={nNinjaOk}/{gNinjaEndpointStats.len} ex_per_div={gExPerDivine:.1f} nnue_loaded={gNnue.loaded} deep={cfg.deep} scan_all={cfg.scanAllSkills} price_rares_trade={cfg.priceRaresTrade} ggg_egress={gGggEgress}"
 
   proc attachEndgameLoadout(cat: Catalog, anoints: AnointDb, arch: ArchetypeDef, profile: string, c: var BuildCandidate) =
     var skillRefs: seq[LoadoutSkillRef] = @[]
@@ -3272,7 +3430,13 @@ Uso:
     var sPool = candidateSupports(cat, targetSkill, pKind, 14)
     var cSups: seq[SupportInfo] = @[]
     for i in 0 ..< min(5, sPool.len): cSups.add(sPool[i])
-    let cNodes = buildConnectedTree(cat, targetCls, targetAsc, cfg.maxTreePoints, cArch, cGoal, cfg.seed, @[], cGearMode)
+    var cForced: seq[int] = @[]
+    if cGearMode == "ci_es":
+      for nid, tn in cat.nodesById:
+        if tn.name.toLowerAscii().strip() == "chaos inoculation":
+          cForced.add(nid)
+          break
+    let cNodes = buildConnectedTree(cat, targetCls, targetAsc, cfg.maxTreePoints, cArch, cGoal, cfg.seed, cForced, cGearMode)
     let cItems = buildGearSet(cat, cArch, cTier, cGoal, cfg.level, false, @[], cGearMode)
     var bestC = BuildCandidate(
       id: "custom_base", archetype: "custom", profile: cGoal,
@@ -3309,12 +3473,24 @@ Uso:
       evaluateInPob(gPobLuaHost, cat, tr, targetCls, targetAsc)
       if tr.valid and tr.treeConnected:
         bestC = tr
+    if cfg.priceRaresTrade and not cfg.offline:
+      var btMap = initTable[string, string]()
+      for b in cat.bases: btMap[b.name.toLowerAscii().strip()] = b.itemType
+      for idx in 0 ..< bestC.items.len:
+        if bestC.items[idx].isUnique: continue
+        let iType = btMap.getOrDefault(bestC.items[idx].base.toLowerAscii().strip(), "")
+        let trPrice = priceRareOnTrade2(bestC.items[idx], iType, resolvedLeague, bestC.gearTier)
+        if trPrice.ok:
+          bestC.items[idx].costEx = trPrice.costEx
+          bestC.items[idx].costSource = "trade2-live"
+          inc gTradeRarePriced
+      bestC.totalCostEx = sumFullCost(bestC)
     bestC.appliedRunes = collectAppliedRunes(bestC)
     writeFile(cfg.outDir / "custom_build.xml", bestC.xml)
     writeFile(cfg.outDir / "custom_build.pob.txt", bestC.exportCode)
     let customRep = %*{
       "engine": "stockfish-poe2-nim",
-      "version": "7.0",
+      "version": "8.0",
       "treeVersion": cat.treeVersion,
       "goal": cGoal,
       "className": bestC.className,
@@ -3339,7 +3515,9 @@ Uso:
       "runesCount": bestC.appliedRunes.len,
       "weaponSet1NodesCount": bestC.weaponSet1Nodes.len,
       "weaponSet2NodesCount": bestC.weaponSet2Nodes.len,
-      "gggEgress": 0
+      "priceRaresTrade": cfg.priceRaresTrade,
+      "tradeRarePricedCount": gTradeRarePriced,
+      "gggEgress": gGggEgress
     }
     writeFile(cfg.outDir / "custom_build_report.json", pretty(customRep))
     let cMd = "# Build Sob Demanda — " & bestC.className & " / " & bestC.ascName & " (`" & bestC.mainSkill.name & "`)\n\n" &
@@ -3348,7 +3526,7 @@ Uso:
       "- **Suportes Ativos:** `" & $bestC.activeSupports.len & "/" & $bestC.supports.len & "` (" & bestC.activeSupports.join(", ") & ")\n" &
       "- **Custo Estimado:** `" & fmt"{bestC.totalCostEx:.1f} Ex`" & " · **XML:** `custom_build.xml` · **Código:** `custom_build.pob.txt`\n"
     writeFile(cfg.outDir / "CUSTOM_BUILD.md", cMd)
-    echo fmt"CUSTOM_BUILD_OK {bestC.className}/{bestC.ascName} | {bestC.mainSkill.name} | DPS={bestC.effectiveDps:.1f} EHP={bestC.totalEhp:.1f} Sup={bestC.activeSupports.len}/{bestC.supports.len} Valid={bestC.valid} Conn={bestC.treeConnected} Cost={bestC.totalCostEx:.1f}Ex"
+    echo fmt"CUSTOM_BUILD_OK {bestC.className}/{bestC.ascName} | {bestC.mainSkill.name} | DPS={bestC.effectiveDps:.1f} EHP={bestC.totalEhp:.1f} Sup={bestC.activeSupports.len}/{bestC.supports.len} Valid={bestC.valid} Conn={bestC.treeConnected} Cost={bestC.totalCostEx:.1f}Ex ggg_egress={gGggEgress} trade_rares_priced={gTradeRarePriced}"
     quit(0)
 
   # 4. Fase 1: Torneio de arquétipos x perfis
@@ -3489,31 +3667,39 @@ Uso:
       echo fmt"SYN {pkg.id}_{prof} | {cls.name}/{asc.name} ({skill.name}#{c.mainActiveSkillIdx}) mode={c.gearMode} valid={c.valid} DPS={c.effectiveDps:.0f} EHP={c.totalEhp:.0f} MHP={c.maxHitPhys:.0f} ES={c.es:.0f} Block={c.blockChance:.0f}% Res={c.fireRes:.0f}/{c.coldRes:.0f}/{c.lightRes:.0f}/{c.chaosRes:.0f} Sup={c.activeSupports.len}/{c.supports.len} Ring3={c.enableRing3}"
       allCands.add(c)
 
-  # 4c. Fase 1C (--deep): Varredura ampla sobre TODAS as 586 active skills do catalogo PoB2 1.0
-  if cfg.deep:
+  # 4c. Fase 1C (--deep / --scan-all-skills): Varredura ampla sobre TODAS as active skills de dano do catalogo PoB2
+  var skillsCatalogDamageTotal = 0
+  for sk in cat.activeSkills:
+    if (not sk.isTrigger) and (not sk.isPersistent) and (sk.isAttack or sk.isSpell or sk.isMinion or sk.isTotem):
+      inc skillsCatalogDamageTotal
+  if cfg.deep or cfg.scanAllSkills:
     var covered = initHashSet[string]()
     for c in allCands: covered.incl(c.mainSkill.name.toLowerAscii().strip())
     var extraSk: seq[SkillInfo] = @[]
     for sk in cat.activeSkills:
       if sk.name.toLowerAscii().strip() in covered: continue
-      if sk.isTrigger or sk.isPersistent or sk.isMinion: continue
-      if sk.baseMultiplierLv20 < 4.0: continue
-      if not (sk.isAttack or sk.isSpell): continue
+      if sk.isTrigger or sk.isPersistent: continue
+      if cfg.scanAllSkills:
+        if not (sk.isAttack or sk.isSpell or sk.isMinion or sk.isTotem): continue
+      else:
+        if sk.isMinion: continue
+        if sk.baseMultiplierLv20 < 4.0: continue
+        if not (sk.isAttack or sk.isSpell): continue
       extraSk.add(sk)
     extraSk.sort(proc(a, b: SkillInfo): int = cmp(b.baseMultiplierLv20, a.baseMultiplierLv20))
-    let scanLim = min(18, extraSk.len)
+    let scanLim = if cfg.scanAllSkills: extraSk.len else: min(36, extraSk.len)
     for xi in 0 ..< scanLim:
       let sk = extraSk[xi]
-      var wType = if sk.isSpell: "Wand" else: "Two Hand Mace"
+      var wType = if sk.isSpell: "Wand" elif sk.isMinion: "Sceptre" else: "Two Hand Mace"
       var oType = if sk.isSpell: "Focus" else: ""
       if sk.weaponTypes.len > 0:
         let wt0 = sk.weaponTypes[0]
         if wt0 in ["Bow", "Crossbow", "Quarterstaff", "Spear", "Two Hand Mace", "One Hand Mace", "Two Hand Sword", "One Hand Sword", "Dagger", "Flail", "Wand", "Staff", "Sceptre", "Talisman"]:
           wType = wt0
           oType = if wt0 == "Bow": "Quiver" elif wt0 == "Wand": "Focus" elif wt0 == "Spear": "Buckler" else: ""
-      let pKind = if sk.isSpell: "spell" elif wType == "Bow": "bow" elif wType == "Crossbow": "crossbow" elif wType == "Quarterstaff": "monk" elif wType == "Spear": "spear" else: "melee"
-      let pAttr = if pKind in ["spell"]: "int" elif pKind in ["bow", "crossbow", "monk", "spear"]: "dex" else: "str"
-      let ascHint = if pAttr == "int": @["Stormweaver", "Lich"] elif pAttr == "dex": @["Ritualist", "Deadeye", "Invoker"] else: @["Titan", "Warbringer"]
+      let pKind = if sk.isMinion: "minion" elif sk.isTotem: "totem" elif sk.isSpell: "spell" elif wType == "Bow": "bow" elif wType == "Crossbow": "crossbow" elif wType == "Quarterstaff": "monk" elif wType == "Spear": "spear" else: "melee"
+      let pAttr = if pKind in ["spell", "minion"]: "int" elif pKind in ["bow", "crossbow", "monk", "spear"]: "dex" else: "str"
+      let ascHint = if pKind == "minion": @["Infernalist", "Lich"] elif pAttr == "int": @["Stormweaver", "Lich"] elif pAttr == "dex": @["Ritualist", "Deadeye", "Invoker"] else: @["Titan", "Warbringer"]
       let eArch = ArchetypeDef(key: "scan_" & $xi, className: "", prefAscs: ascHint, prefSkills: @[sk.name], weaponType: wType, offhandType: oType, primaryKind: pKind, prefAttr: pAttr)
       let (cok, cls, asc) = findClassAndAsc(cat, eArch)
       if not cok: continue
@@ -3527,7 +3713,7 @@ Uso:
       attachEndgameLoadout(cat, anoints, eArch, "damage", ec)
       evaluateInPob(gPobLuaHost, cat, ec, cls, asc)
       allCands.add(ec)
-    echo fmt"SCAN586_OK evaluated={scanLim} candidates_from_catalog={cat.activeSkills.len}"
+    echo fmt"SCAN586_OK evaluated={scanLim} damage_catalog_total={skillsCatalogDamageTotal} total_active_skills={cat.activeSkills.len} scan_all={cfg.scanAllSkills}"
 
   let tP1 = epochTime() - tP1_0
 
@@ -3575,7 +3761,7 @@ Uso:
   let finals = pickChampions(allCands, cfg.budgetEx)
   var champsJson = newJArray()
   var explMd = "# Explicação Técnica das 6 Builds Campeãs — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v7.0 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "`, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
+  explMd.add("Gerado automaticamente pelo **Stockfish PoE 2 v8.0 (Nim puro + PoB2 v0.27.0 headless)** lendo o catálogo completo do jogo (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.bases.len & "` bases, `" & $cat.uniques.len & "` uniques incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias, `" & $anoints.recipes.len & "` anoints e `" & $augs.len & "` runas/soul cores).\n\n")
 
   for ch in finals:
     var c = ch.c
@@ -3651,6 +3837,38 @@ Uso:
         c = tr
       else:
         stderr.writeLine(fmt"WS2_SKIP {ch.key}: valid={tr.valid} conn={tr.treeConnected} pobWs1={tr.pobWeaponSet1Used}/{swapRes.ws1.len} pobWs2={tr.pobWeaponSet2Used}/{swapRes.ws2.len} cost={tr.totalCostEx:.1f}")
+
+    # 6c2. Folga confortavel de Spirit (>= 10) sem sacrificar >2% de DPS nem EHP
+    if c.spiritUnreserved < 10.0 and c.utilityGroups.len > 1:
+      var dropIdx = -1
+      for ui in countdown(c.utilityGroups.len - 1, 0):
+        if c.utilityGroups[ui].isPersistentSpirit:
+          dropIdx = ui
+          break
+      if dropIdx >= 0:
+        var tr = c
+        tr.id = ch.key & "_sphead"
+        tr.utilityGroups.delete(dropIdx)
+        evaluateInPob(gPobLuaHost, cat, tr, info.cls, info.asc)
+        if tr.valid and tr.spiritUnreserved >= 10.0 and tr.effectiveDps >= c.effectiveDps * 0.98 and tr.totalEhp >= c.totalEhp * 0.98:
+          c = tr
+
+    # 6c3. Precificacao ao vivo de raros via Trade2 (--price-rares-trade; default off = 0 chamadas GGG)
+    if cfg.priceRaresTrade and not cfg.offline:
+      var btMap = initTable[string, string]()
+      for b in cat.bases: btMap[b.name.toLowerAscii().strip()] = b.itemType
+      var updatedAny = false
+      for idx in 0 ..< c.items.len:
+        if c.items[idx].isUnique: continue
+        let iType = btMap.getOrDefault(c.items[idx].base.toLowerAscii().strip(), "")
+        let trPrice = priceRareOnTrade2(c.items[idx], iType, resolvedLeague, c.gearTier)
+        if trPrice.ok:
+          c.items[idx].costEx = trPrice.costEx
+          c.items[idx].costSource = "trade2-live"
+          inc gTradeRarePriced
+          updatedAny = true
+      if updatedAny:
+        c.totalCostEx = sumFullCost(c)
 
     # 6d. Sincronizar earnedConfigs mecanicamente ativos + auditoria independente noCfg
     var rawItemTs: seq[string] = @[]
@@ -3787,7 +4005,7 @@ Uso:
     explMd.add(explPt & "\n---\n\n")
     if ch.key == "immortal_dps":
       var imMd = "# Build Invulnerável + Dano Máximo — PoE 2 (`" & cat.treeVersion & "`)\n\n"
-      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v7.0** lendo o catálogo completo do PoB2 `v0.27.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "`, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias).\n\n")
+      imMd.add("> Gerada automaticamente pelo **Stockfish PoE 2 v8.0** lendo o catálogo completo do PoB2 `v0.27.0` (`" & $cat.nodesById.len & "` nós, `" & $cat.activeSkills.len & "` skills, `" & $cat.supportGems.len & "` suportes, `" & $cat.uniques.len & "` únicos incl. `" & $cat.uniqueJewels.len & "` jewels e `" & $cat.uniqueFlasksCharms.len & "` flasks/charms, cobertura `poe.ninja` `" & $ninjaCov.covered & "/" & $ninjaCov.distinctNinja & "` + `" & $pobOnlyUniques & "` PoB-only, `" & $cat.fullStats.itemModsTotal & "` mods em 12 categorias).\n\n")
       imMd.add(explPt & "\n")
       imMd.add("### Equipamentos (`poe.ninja` ao vivo para únicos/óleos + `P2NN-v2` para raros)\n\n")
       imMd.add("| Slot | Item | Base | Origem | Custo (Ex) |\n| :--- | :--- | :--- | :---: | ---: |\n")
@@ -3959,6 +4177,7 @@ Uso:
 
   let report = %*{
     "engine": "stockfish-poe2-nim",
+    "version": "8.0",
     "treeVersion": cat.treeVersion,
     "league": resolvedLeague,
     "budgetEx": cfg.budgetEx,
@@ -3975,12 +4194,17 @@ Uso:
     "ninjaDistinctUniques": ninjaCov.distinctNinja,
     "ninjaCoveredUniques": ninjaCov.covered,
     "ninjaUniquesMerged": ninjaCov.merged,
+    "pobOnlyUniques": pobOnlyUniques,
     "corpusUniquesMerged": corpusUniquesMerged,
     "exPerDivine": round(gExPerDivine, 2),
     "deepMode": cfg.deep,
+    "scanAllSkills": cfg.scanAllSkills,
+    "priceRaresTrade": cfg.priceRaresTrade,
+    "tradeRarePricedCount": gTradeRarePriced,
     "ninjaNote": gNinjaErr,
     "nnueLoaded": gNnue.loaded,
-    "gggEgress": 0,
+    "gggEgress": gGggEgress,
+    "skillsCatalogDamageTotal": skillsCatalogDamageTotal,
     "catalogCounts": {
       "classes": cat.classes.len,
       "nodes": cat.nodesById.len,
@@ -4028,7 +4252,7 @@ Uso:
     "champions": champsJson
   }
   writeFile(cfg.outDir / "champions_report.json", pretty(report))
-  echo fmt"DONE elapsed_s={elapsedS:.3f} evals={gBench.count} eval_mean_ms={meanMs:.2f} eval_p99_ms={p99Ms:.2f} eval_max_ms={maxMs:.2f} ggg_egress=0"
+  echo fmt"DONE elapsed_s={elapsedS:.3f} evals={gBench.count} eval_mean_ms={meanMs:.2f} eval_p99_ms={p99Ms:.2f} eval_max_ms={maxMs:.2f} ggg_egress={gGggEgress} trade_rares_priced={gTradeRarePriced}"
 
 when isMainModule:
   main()

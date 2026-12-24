@@ -1,6 +1,6 @@
 # Build Invulnerável + Dano Máximo — PoE 2 (`1_0`)
 
-> Gerada automaticamente pelo **Stockfish PoE 2 v7.0** lendo o catálogo completo do PoB2 `v0.27.0` (`5443` nós, `587` skills, `657` suportes, `519` únicos incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `507/507`, `10906` mods em 12 categorias).
+> Gerada automaticamente pelo **Stockfish PoE 2 v8.0** lendo o catálogo completo do PoB2 `v0.27.0` (`5443` nós, `587` skills, `657` suportes, `519` únicos incl. `16` jewels e `19` flasks/charms, cobertura `poe.ninja` `507/507` + `12` PoB-only, `10906` mods em 12 categorias).
 
 ### Invulneravel + Dano Maximo — Warrior / Warbringer (`Sunder`)
 
@@ -14,7 +14,7 @@
 - **Como jogar & Custo:** híbrido ágil de médio/curto alcance. Custo estimado: **`4317.7 Ex`**.
 - **Antes vs Depois (vs corpus estudado):** DPS `13631. → 44668.` · EHP `11982. → 25524.` · MaxHit Fís `3877. → 2781.` · Suportes `5 → 5` · Custo `217.3 → 4317.7 Ex`.
 - **Descoberta do Grafo de Sinergias (`imm_warbringer_75block_sunder`):** Turtle Charm (75% Max Block) + Renly's Training (35% Base Block) + Chernobog's Pillar + Lay Siege + Giant's Blood/The Vertex + Sunder.
-- **Loadout completo no XML (v4):** `4` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice, Herald of Ash) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1254.06 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
+- **Loadout completo no XML (v4):** `3` skills auxiliares (Elemental Weakness, Infernal Cry, Herald of Ice) · `1` jewels encaixadas · `5` flasks/charms · `4` `{rune}` aplicados · Anoint aplicado/recomendado: **Spiked Shield (1254.06 Ex, poe.ninja)** · Weapon Set 2: `16/16` pts de troca (`1` armas swap) · `valid=true` `treeConnected=true`.
 
 ### Equipamentos (`poe.ninja` ao vivo para únicos/óleos + `P2NN-v2` para raros)
 
