@@ -69,9 +69,32 @@ nim c -d:release --mm:orc -o:stockfish_builder.exe src/stockfish_builder.nim
 # 4. Atualizar KB com os campeões recriados
 .\train_poe2_nnue.exe --repo-root . --out data
 
-# 5. Suíte standalone (13 testes)
+# 5. Suíte standalone (13 testes) + Simulador de Gameplay Real (7 testes)
 nim c -r --mm:orc tests/test_all.nim
+nim c -r --mm:orc tests/test_gameplay_sim.nim
+
+# 6. Simulador de Gameplay Real (v11.0): audita PoB2 vs Gameplay T15/T4 e gera campeã anti-one-shot
+nim c -d:release --mm:orc -o:gameplay_sim.exe src/gameplay_sim.nim
+.\gameplay_sim.exe --repo-root . --audit-all --optimize --out builds
+.\gameplay_sim.exe --repo-root . --build builds/best_overall.xml
+.\gameplay_sim.exe --repo-root . --audit-all --calibrate-log path/to/Client.txt
 ```
+
+## Simulador de Gameplay Real (`src/gameplay_sim.nim` → `gameplay_sim.exe`, v11.0)
+
+Ferramenta nativa em Nim (`--mm:orc`, zero dependências externas, 0% GPU, `0` chamadas GGG) acoplada ao PoB2 `v0.27.0` headless para medir o abismo entre **“papel do PoB2”** e **combate real** (`dt = 0,10 s`, Mapa T15 Juiced + Boss Pinnacle T4, Monte Carlo determinístico `N = 200` runs por build).
+
+- **Físicas modeladas:** cooldown efetivo (`Hammer of the Gods` `16 s` via regra PoE 2 `1.0`), economia real de mana (`OOM_RISK`), armadilha do Block com `MaxHitPhys < 4.800` (`PAPER_EHP_BLOCK_TRAP` / `ONE_SHOT_PHYS`), cast-lock e dodge roll (minions/DoT/totens mantêm `100%` DPS), fome de cadáveres em arena limpa (`CORPSE_ARENA_STARVATION`), interrupção de ES Recharge (`SLOW_RECOVERY`) e telemetria observacional somente-leitura via `Client.txt` (não altera os parâmetros T15/T4).
+- **Achados reais nas 18 builds (`builds/` + `corpus/`):**
+  - `best_damage` (`Hammer of the Gods`): PoB `383.020 DPS` → Real **`22.751 DPS`** (Fidelidade **`5,9%`**, `COOLDOWN_DPS_MIRAGE`).
+  - `immortal_dps` (`Spark CI`): PoB `6.496 DPS` → Real **`1.941 DPS`** (**OOM `68,6%`**, Fidelidade **`29,9%`**).
+  - `best_budget` (`Ice Strike`): PoB `11.075 DPS` → Real **`7.553 DPS`** (**OOM `29,9%`**, `MHP=2.288`).
+  - `06_xbow_witchhunter_grenade` / `09_totem_warbringer_shockwave`: One-Shot Pinnacle **`25,0%`** / **`34,0%`**.
+  - `best_overall` (`Unearth`): PoB `151.899 DPS` → Real **`50.127 DPS`** (Fidelidade **`33,0%`**, sem gerador de cadáveres, `MHP=4.180`).
+- **Campeã otimizada ([builds/gameplay_real_champion.xml](builds/gameplay_real_champion.xml) / [.pob.txt](builds/gameplay_real_champion.pob.txt)):**
+  - Base `best_overall` (`Witch / Infernalist`, `Unearth`) + `Sacrifice` no Weapon Set 2 (`Spirit=229`, `Unreserved=109`) + reforço de ES/MS (todos os raros `<= 6` mods explícitos) validado no PoB2: **`151.899` Boss Real DPS (`100,0%` fidelidade)**, Vida/ES **`2.314 / 2.342`**, Max Hit Físico **`5.220`** (`> 4.800`), **One-Shot `0,0%`**, **OOM `0,0%`**, **Sobrevivência `100,0%`**, Facilidade **`84,5`**, Score Real **`95,6/100`** (`EXCELENTE NA GAMEPLAY REAL`).
+  - Relatório completo: [builds/RELATORIO_GAMEPLAY_REAL.md](builds/RELATORIO_GAMEPLAY_REAL.md) · Auditoria JSON: [builds/gameplay_audit.json](builds/gameplay_audit.json).
+  - *Nota de custo:* o anoint `Entropic Incarnation` (~`1.510 Ex`) foi mantido por ser superior no score/DPS; troque por um anoint acessível (`Vile Mending` / `Immaterial`) se quiser orçamento reduzido.
 
 ## 6 Campeões Distintos Descobertos (v10.0 `--deep`, 4 workers, PoB2 `v0.27.0`)
 

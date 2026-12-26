@@ -759,6 +759,70 @@ local function eval_build(params)
 	local is_ci = (out.ChaosInoculation == true)
 	local eff_chaos_res = is_ci and 100 or safe_num(out.ChaosResist)
 
+	-- Extensoes aditivas de fisica real de combate (gameplay_sim.nim)
+	local main_skill_name, main_skill_id = "", ""
+	local skill_tags_set = {}
+	local skill_tags = {}
+	if env and env.player and env.player.mainSkill then
+		local ms = env.player.mainSkill
+		local ge_main = ms.activeEffect and ms.activeEffect.grantedEffect
+		if ge_main then
+			main_skill_name = tostring(ge_main.name or "")
+			main_skill_id = tostring(ge_main.id or "")
+			if type(ge_main.skillTypes) == "table" then
+				for k, v in pairs(ge_main.skillTypes) do
+					if v == true then
+						local tk = tostring(k)
+						if not skill_tags_set[tk] then
+							skill_tags_set[tk] = true
+							skill_tags[#skill_tags + 1] = tk
+						end
+					end
+				end
+			end
+		end
+		if type(ms.skillFlags) == "table" then
+			for k, v in pairs(ms.skillFlags) do
+				if v == true then
+					local tk = tostring(k)
+					if not skill_tags_set[tk] then
+						skill_tags_set[tk] = true
+						skill_tags[#skill_tags + 1] = tk
+					end
+				end
+			end
+		end
+	end
+	table.sort(skill_tags)
+
+	local minion_life, minion_speed, minion_avg_dmg = 0, 0, 0
+	if dps_source == "minion" and type(out.Minion) == "table" then
+		minion_life = safe_num(out.Minion.Life)
+		minion_speed = safe_num(out.Minion.Speed or out.Minion.HitSpeed)
+		minion_avg_dmg = safe_num(out.Minion.AverageDamage)
+	end
+
+	local aux_skills_set = {}
+	local aux_skills = {}
+	if build.skillsTab and type(build.skillsTab.socketGroupList) == "table" then
+		for _, grp in ipairs(build.skillsTab.socketGroupList) do
+			if type(grp) == "table" and grp.enabled ~= false and type(grp.gemList) == "table" then
+				for _, gem in ipairs(grp.gemList) do
+					if type(gem) == "table" and gem.enabled ~= false then
+						local gname = tostring(gem.nameSpec or (gem.gemData and gem.gemData.name) or "")
+						local is_sup = (gem.gemData and gem.gemData.grantedEffect and gem.gemData.grantedEffect.support == true) or
+							(gem.skillId and tostring(gem.skillId):find("^Support") ~= nil)
+						if #gname > 0 and not is_sup and not aux_skills_set[gname] then
+							aux_skills_set[gname] = true
+							aux_skills[#aux_skills + 1] = gname
+						end
+					end
+				end
+			end
+		end
+	end
+	table.sort(aux_skills)
+
 	return {
 		ok = true,
 		effectiveDps = eff_dps,
@@ -766,6 +830,9 @@ local function eval_build(params)
 		playerDps = player_dps,
 		minionDps = minion_dps,
 		activeMinions = active_minions,
+		minionLife = minion_life,
+		minionSpeed = minion_speed,
+		minionAvgDamage = minion_avg_dmg,
 		totalEhp = safe_num(out.TotalEHP),
 		life = safe_num(out.Life),
 		es = safe_num(out.EnergyShield),
@@ -787,18 +854,34 @@ local function eval_build(params)
 		spiritUnreserved = safe_num(out.SpiritUnreserved),
 		mana = safe_num(out.Mana),
 		manaUnreserved = safe_num(out.ManaUnreserved),
+		manaCost = safe_num(out.ManaCost),
+		lifeCost = safe_num(out.LifeCost),
+		manaRegen = safe_num(out.ManaRegenRecovery or out.ManaRegen),
+		manaLeechRate = safe_num(out.ManaLeechGainRate),
+		lifeLeechRate = safe_num(out.LifeLeechGainRate),
 		str = safe_num(out.Str),
 		dex = safe_num(out.Dex),
 		int = safe_num(out.Int),
 		moveSpeedMod = safe_num(out.MovementSpeedMod),
 		averageDamage = safe_num(out.AverageDamage),
 		speed = safe_num(out.Speed or out.HitSpeed),
+		cooldown = safe_num(out.SkillCooldown or out.Cooldown),
+		castTime = safe_num(out.Time),
+		aoeRadius = safe_num(out.AreaOfEffectRadiusMetres or out.AreaOfEffectRadius),
+		projectileCount = safe_num(out.ProjectileCount),
+		stunThreshold = safe_num(out.StunThreshold),
 		critChance = safe_num(out.CritChance),
 		critMultiplier = safe_num(out.CritMultiplier),
 		physDmgReduction = safe_num(out.PhysicalDamageReduction),
 		evadeChance = safe_num(out.EvadeChance),
 		lifeRegen = safe_num(out.LifeRegenRecovery or out.LifeRegen),
+		esRegen = safe_num(out.EnergyShieldRegenRecovery or out.EnergyShieldRegen),
 		esRecharge = safe_num(out.EnergyShieldRecharge),
+		esRechargeDelay = safe_num(out.EnergyShieldRechargeDelay),
+		mainSkillName = main_skill_name,
+		mainSkillId = main_skill_id,
+		skillTags = skill_tags,
+		auxSkills = aux_skills,
 		passivePointsUsed = passive_used,
 		ascPointsUsed = asc_used,
 		weaponSet1Used = ws1_used,
