@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="20" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,1755,2254,4739,4748,9642,14666,15408,17973,18845,22314,22691,29695,30346,34006,41965,43736,44871,51184,54447,61027" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemEssenceDrain" skillId="EssenceDrainPlayer" nameSpec="Essence Drain" level="6" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemDespair" skillId="DespairPlayer" nameSpec="Despair" level="6" quality="0" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Campanha Wand
+Volatile Wand
+Item Level: 20
+Quality: 0
+Implicits: 0
++1 to Level of all Spell Skills
+35% increased Spell Damage
+15% increased Cast Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Campanha Focus
+Runeforged Engraved Focus
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
++18% to Cold Resistance
++32 to maximum Energy Shield
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Elmo Campanha
+Runeforged Beaded Circlet
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
++18% to Cold Resistance
++18% to Fire Resistance
++32 to maximum Energy Shield
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Peito Campanha
+Golden Mantle
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
++18% to Cold Resistance
++18% to Lightning Resistance
++32 to maximum Energy Shield
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Luvas Campanha
+Stitched Gloves
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
++18% to Fire Resistance
++18% to Lightning Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Botas Campanha
+Lattice Sandals
+Item Level: 20
+Quality: 0
+Implicits: 0
+15% increased Movement Speed
++38 to maximum Life
++18% to Cold Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Amuleto Campanha
+Bloodstone Amulet
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
+30% increased Mana Regeneration Rate
++14 to all Attributes
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Anel I
+Amethyst Ring
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
++18% to Fire Resistance
+30% increased Mana Regeneration Rate
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Anel II
+Amethyst Ring
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
++18% to Lightning Resistance
+30% increased Mana Regeneration Rate
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Cinto Campanha
+Long Belt
+Item Level: 20
+Quality: 0
+Implicits: 0
++38 to maximum Life
++18% to Cold Resistance
++18% to Fire Resistance
+		</Item>
+		<Item id="11">
+Rarity: MAGIC
+Greater Life Flask
+Greater Life Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Greater Mana Flask
+Greater Mana Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Flask 1" itemId="11"/>
+			<Slot name="Flask 2" itemId="12"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

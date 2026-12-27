@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="40" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,1755,2254,3242,3823,4739,4748,5501,6686,9642,10192,13769,14666,15408,15618,17973,18845,22290,22314,22419,22691,22821,23710,28431,29502,29695,30346,32404,33141,33570,34006,36302,36696,41965,43736,44871,45522,47307,48821,51184,54447,55807,55909,56935,58362,59636,60230,61027" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemEssenceDrain" skillId="EssenceDrainPlayer" nameSpec="Essence Drain" level="10" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemDespair" skillId="DespairPlayer" nameSpec="Despair" level="10" quality="0" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Campanha Wand
+Offering Wand
+Item Level: 40
+Quality: 0
+Implicits: 0
++2 to Level of all Spell Skills
+55% increased Spell Damage
+20% increased Cast Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Campanha Focus
+Runeforged Plumed Focus
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
++30% to Lightning Resistance
++70 to maximum Energy Shield
++30% to Fire Resistance
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Elmo Campanha
+Runeforged Gold Circlet
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
++30% to Lightning Resistance
++30% to Fire Resistance
++70 to maximum Energy Shield
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Peito Campanha
+Altar Robe
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
++30% to Lightning Resistance
++30% to Cold Resistance
++70 to maximum Energy Shield
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Luvas Campanha
+Runeforged Intricate Gloves
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
++30% to Fire Resistance
++30% to Cold Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Botas Campanha
+Feathered Sandals
+Item Level: 40
+Quality: 0
+Implicits: 0
+20% increased Movement Speed
++72 to maximum Life
++30% to Lightning Resistance
++30% to Fire Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Amuleto Campanha
+Corona Amulet
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
+45% increased Mana Regeneration Rate
++21 to all Attributes
++30% to Lightning Resistance
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Anel I
+Refined Breach Ring
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
++30% to Fire Resistance
+45% increased Mana Regeneration Rate
++30% to Lightning Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Anel II
+Refined Breach Ring
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
++30% to Cold Resistance
+45% increased Mana Regeneration Rate
++30% to Lightning Resistance
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Cinto Campanha
+Stalking Belt
+Item Level: 40
+Quality: 0
+Implicits: 0
++72 to maximum Life
++30% to Lightning Resistance
++30% to Fire Resistance
+		</Item>
+		<Item id="11">
+Rarity: MAGIC
+Colossal Life Flask
+Colossal Life Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Colossal Mana Flask
+Colossal Mana Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Flask 1" itemId="11"/>
+			<Slot name="Flask 2" itemId="12"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

@@ -1,0 +1,754 @@
+{
+  "engine": "stockfish-poe2-nim-leveling",
+  "version": "11.0",
+  "pobVersion": "0.27.0",
+  "simRuns": 100,
+  "goal": "leveling",
+  "loadedReadyBuilds": false,
+  "treeVersion": "1_0",
+  "archetypesTested": 10,
+  "evalsTotal": 135,
+  "evalBreakdown": {
+    "baseCheckpoints": 40,
+    "minionCountProbes": 15,
+    "supportRefinementProbes": 80
+  },
+  "elapsedS": 65.72,
+  "gggEgress": 0,
+  "champion": {
+    "className": "Witch",
+    "ascName": "Lich",
+    "mainSkill": "Essence Drain",
+    "avgScore": 78.5,
+    "avgEaseScore": 70.1,
+    "allHardGatesPass": true,
+    "comfortEaseOk": false,
+    "monotonicZeroRespec": true
+  },
+  "stages": [
+    {
+      "stageLevel": 10,
+      "bossName": "Ato 1 — Carrascos / Ogham",
+      "mainSkill": "Essence Drain",
+      "mainSkillReqLevel": 3,
+      "maxGemReqLevel": 3,
+      "maxItemBaseReqLevel": 10,
+      "gemLevel": 4,
+      "gemQuality": 0,
+      "mainSkillCount": 1,
+      "activeMinions": 0,
+      "supports": [
+        "Considered Casting",
+        "Controlled Destruction"
+      ],
+      "supportDetails": [
+        {
+          "name": "Considered Casting",
+          "reqLevel": 1
+        },
+        {
+          "name": "Controlled Destruction",
+          "reqLevel": 1
+        }
+      ],
+      "passivePoints": 10,
+      "ascPoints": 0,
+      "treeNodesTotal": 11,
+      "newNodesAdded": 11,
+      "treeConnected": true,
+      "monotonicZeroRespec": true,
+      "hardGatesPass": true,
+      "comfortEaseOk": false,
+      "maxRareExplicits": 4,
+      "dpsMetric": "CombinedDPS",
+      "pobDps": 40.4,
+      "realBossDps": 40.4,
+      "pobFidelityPct": 100.0,
+      "bossTtkSec": 31.0,
+      "zoneClearSec": 90.1,
+      "life": 370.0,
+      "es": 272.0,
+      "maxHitPhys": 654.0,
+      "maxHitPhysNote": "Physical max hit (independent of PoB2 -60% elemental penalty)",
+      "fireRes": -24.0,
+      "coldRes": 0.0,
+      "lightRes": -36.0,
+      "resPobEndgame": {
+        "penaltyPct": -60,
+        "fire": -24.0,
+        "cold": 0.0,
+        "light": -36.0
+      },
+      "resCampaign": {
+        "penaltyPct": 0,
+        "fire": 36.0,
+        "cold": 60.0,
+        "light": 24.0
+      },
+      "spirit": 0.0,
+      "spiritUnreserved": 0.0,
+      "bossSurvivalPct": 100.0,
+      "oneShotPct": 0.0,
+      "oomPct": 0.0,
+      "easeScore": 68.0,
+      "stageScore": 79.7,
+      "verdictPt": "APROVADA (CAMPANHA SOLIDA)",
+      "xmlFile": "leveling_0_40_lv10.xml",
+      "codeFile": "leveling_0_40_lv10.pob.txt",
+      "exportCodeLen": 1503,
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "base": "Bone Wand",
+          "baseReqLevel": 0,
+          "explicits": 2
+        },
+        {
+          "slot": "Weapon 2",
+          "base": "Antler Focus",
+          "baseReqLevel": 10,
+          "explicits": 3
+        },
+        {
+          "slot": "Helmet",
+          "base": "Wicker Tiara",
+          "baseReqLevel": 10,
+          "explicits": 4
+        },
+        {
+          "slot": "Body Armour",
+          "base": "Feathered Robe",
+          "baseReqLevel": 5,
+          "explicits": 4
+        },
+        {
+          "slot": "Gloves",
+          "base": "Runeforged Rope Cuffs",
+          "baseReqLevel": 5,
+          "explicits": 2
+        },
+        {
+          "slot": "Boots",
+          "base": "Frayed Shoes",
+          "baseReqLevel": 5,
+          "explicits": 3
+        },
+        {
+          "slot": "Amulet",
+          "base": "Amber Amulet",
+          "baseReqLevel": 8,
+          "explicits": 3
+        },
+        {
+          "slot": "Ring 1",
+          "base": "Ruby Ring",
+          "baseReqLevel": 8,
+          "explicits": 3
+        },
+        {
+          "slot": "Ring 2",
+          "base": "Ruby Ring",
+          "baseReqLevel": 8,
+          "explicits": 3
+        },
+        {
+          "slot": "Belt",
+          "base": "Linen Belt",
+          "baseReqLevel": 0,
+          "explicits": 2
+        }
+      ]
+    },
+    {
+      "stageLevel": 20,
+      "bossName": "Fim Ato 1 — Conde Geonor",
+      "mainSkill": "Essence Drain",
+      "mainSkillReqLevel": 3,
+      "maxGemReqLevel": 3,
+      "maxItemBaseReqLevel": 20,
+      "gemLevel": 6,
+      "gemQuality": 0,
+      "mainSkillCount": 1,
+      "activeMinions": 0,
+      "supports": [
+        "Considered Casting",
+        "Controlled Destruction"
+      ],
+      "supportDetails": [
+        {
+          "name": "Considered Casting",
+          "reqLevel": 1
+        },
+        {
+          "name": "Controlled Destruction",
+          "reqLevel": 1
+        }
+      ],
+      "passivePoints": 20,
+      "ascPoints": 0,
+      "treeNodesTotal": 21,
+      "newNodesAdded": 10,
+      "treeConnected": true,
+      "monotonicZeroRespec": true,
+      "hardGatesPass": true,
+      "comfortEaseOk": false,
+      "maxRareExplicits": 4,
+      "dpsMetric": "CombinedDPS",
+      "pobDps": 148.5,
+      "realBossDps": 148.5,
+      "pobFidelityPct": 100.0,
+      "bossTtkSec": 28.3,
+      "zoneClearSec": 68.7,
+      "life": 640.0,
+      "es": 549.0,
+      "maxHitPhys": 1267.0,
+      "maxHitPhysNote": "Physical max hit (independent of PoB2 -60% elemental penalty)",
+      "fireRes": 12.0,
+      "coldRes": 30.0,
+      "lightRes": -6.0,
+      "resPobEndgame": {
+        "penaltyPct": -60,
+        "fire": 12.0,
+        "cold": 30.0,
+        "light": -6.0
+      },
+      "resCampaign": {
+        "penaltyPct": 0,
+        "fire": 72.0,
+        "cold": 75.0,
+        "light": 54.0
+      },
+      "spirit": 0.0,
+      "spiritUnreserved": 0.0,
+      "bossSurvivalPct": 100.0,
+      "oneShotPct": 0.0,
+      "oomPct": 0.0,
+      "easeScore": 70.5,
+      "stageScore": 81.9,
+      "verdictPt": "APROVADA (CAMPANHA SOLIDA)",
+      "xmlFile": "leveling_0_40_lv20.xml",
+      "codeFile": "leveling_0_40_lv20.pob.txt",
+      "exportCodeLen": 1640,
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "base": "Volatile Wand",
+          "baseReqLevel": 16,
+          "explicits": 3
+        },
+        {
+          "slot": "Weapon 2",
+          "base": "Runeforged Engraved Focus",
+          "baseReqLevel": 16,
+          "explicits": 3
+        },
+        {
+          "slot": "Helmet",
+          "base": "Runeforged Beaded Circlet",
+          "baseReqLevel": 16,
+          "explicits": 4
+        },
+        {
+          "slot": "Body Armour",
+          "base": "Golden Mantle",
+          "baseReqLevel": 20,
+          "explicits": 4
+        },
+        {
+          "slot": "Gloves",
+          "base": "Stitched Gloves",
+          "baseReqLevel": 16,
+          "explicits": 3
+        },
+        {
+          "slot": "Boots",
+          "base": "Lattice Sandals",
+          "baseReqLevel": 16,
+          "explicits": 3
+        },
+        {
+          "slot": "Amulet",
+          "base": "Bloodstone Amulet",
+          "baseReqLevel": 18,
+          "explicits": 3
+        },
+        {
+          "slot": "Ring 1",
+          "base": "Amethyst Ring",
+          "baseReqLevel": 20,
+          "explicits": 3
+        },
+        {
+          "slot": "Ring 2",
+          "base": "Amethyst Ring",
+          "baseReqLevel": 20,
+          "explicits": 3
+        },
+        {
+          "slot": "Belt",
+          "base": "Long Belt",
+          "baseReqLevel": 20,
+          "explicits": 3
+        }
+      ]
+    },
+    {
+      "stageLevel": 30,
+      "bossName": "Fim Ato 2 — Jamanra",
+      "mainSkill": "Essence Drain",
+      "mainSkillReqLevel": 3,
+      "maxGemReqLevel": 3,
+      "maxItemBaseReqLevel": 30,
+      "gemLevel": 8,
+      "gemQuality": 0,
+      "mainSkillCount": 1,
+      "activeMinions": 0,
+      "supports": [
+        "Considered Casting",
+        "Controlled Destruction",
+        "Living Lightning II"
+      ],
+      "supportDetails": [
+        {
+          "name": "Considered Casting",
+          "reqLevel": 1
+        },
+        {
+          "name": "Controlled Destruction",
+          "reqLevel": 1
+        },
+        {
+          "name": "Living Lightning II",
+          "reqLevel": 1
+        }
+      ],
+      "passivePoints": 30,
+      "ascPoints": 2,
+      "treeNodesTotal": 34,
+      "newNodesAdded": 13,
+      "treeConnected": true,
+      "monotonicZeroRespec": true,
+      "hardGatesPass": true,
+      "comfortEaseOk": false,
+      "maxRareExplicits": 4,
+      "dpsMetric": "CombinedDPS",
+      "pobDps": 258.3,
+      "realBossDps": 258.3,
+      "pobFidelityPct": 100.0,
+      "bossTtkSec": 38.0,
+      "zoneClearSec": 83.3,
+      "life": 949.0,
+      "es": 713.0,
+      "maxHitPhys": 1755.0,
+      "maxHitPhysNote": "Physical max hit (independent of PoB2 -60% elemental penalty)",
+      "fireRes": 75.0,
+      "coldRes": 12.0,
+      "lightRes": 75.0,
+      "resPobEndgame": {
+        "penaltyPct": -60,
+        "fire": 75.0,
+        "cold": 12.0,
+        "light": 75.0
+      },
+      "resCampaign": {
+        "penaltyPct": -10,
+        "fire": 75.0,
+        "cold": 62.0,
+        "light": 75.0
+      },
+      "spirit": 0.0,
+      "spiritUnreserved": 0.0,
+      "bossSurvivalPct": 100.0,
+      "oneShotPct": 0.0,
+      "oomPct": 0.0,
+      "easeScore": 70.9,
+      "stageScore": 76.2,
+      "verdictPt": "APROVADA (CAMPANHA SOLIDA)",
+      "xmlFile": "leveling_0_40_lv30.xml",
+      "codeFile": "leveling_0_40_lv30.pob.txt",
+      "exportCodeLen": 1759,
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "base": "Galvanic Wand",
+          "baseReqLevel": 25,
+          "explicits": 3
+        },
+        {
+          "slot": "Weapon 2",
+          "base": "Runeforged Crystal Focus",
+          "baseReqLevel": 26,
+          "explicits": 4
+        },
+        {
+          "slot": "Helmet",
+          "base": "Runeforged Chain Tiara",
+          "baseReqLevel": 26,
+          "explicits": 4
+        },
+        {
+          "slot": "Body Armour",
+          "base": "Keth Raiment",
+          "baseReqLevel": 28,
+          "explicits": 4
+        },
+        {
+          "slot": "Gloves",
+          "base": "Runeforged Jewelled Gloves",
+          "baseReqLevel": 26,
+          "explicits": 3
+        },
+        {
+          "slot": "Boots",
+          "base": "Silk Slippers",
+          "baseReqLevel": 27,
+          "explicits": 4
+        },
+        {
+          "slot": "Amulet",
+          "base": "Pearlescent Amulet",
+          "baseReqLevel": 30,
+          "explicits": 4
+        },
+        {
+          "slot": "Ring 1",
+          "base": "Emerald Ring",
+          "baseReqLevel": 26,
+          "explicits": 4
+        },
+        {
+          "slot": "Ring 2",
+          "base": "Emerald Ring",
+          "baseReqLevel": 26,
+          "explicits": 4
+        },
+        {
+          "slot": "Belt",
+          "base": "Plate Belt",
+          "baseReqLevel": 24,
+          "explicits": 3
+        }
+      ]
+    },
+    {
+      "stageLevel": 40,
+      "bossName": "Fim Ato 3 — Doryani",
+      "mainSkill": "Essence Drain",
+      "mainSkillReqLevel": 3,
+      "maxGemReqLevel": 3,
+      "maxItemBaseReqLevel": 40,
+      "gemLevel": 10,
+      "gemQuality": 0,
+      "mainSkillCount": 1,
+      "activeMinions": 0,
+      "supports": [
+        "Considered Casting",
+        "Controlled Destruction",
+        "Living Lightning II"
+      ],
+      "supportDetails": [
+        {
+          "name": "Considered Casting",
+          "reqLevel": 1
+        },
+        {
+          "name": "Controlled Destruction",
+          "reqLevel": 1
+        },
+        {
+          "name": "Living Lightning II",
+          "reqLevel": 1
+        }
+      ],
+      "passivePoints": 42,
+      "ascPoints": 4,
+      "treeNodesTotal": 48,
+      "newNodesAdded": 14,
+      "treeConnected": true,
+      "monotonicZeroRespec": true,
+      "hardGatesPass": true,
+      "comfortEaseOk": false,
+      "maxRareExplicits": 4,
+      "dpsMetric": "CombinedDPS",
+      "pobDps": 498.1,
+      "realBossDps": 498.1,
+      "pobFidelityPct": 100.0,
+      "bossTtkSec": 37.2,
+      "zoneClearSec": 85.7,
+      "life": 1272.0,
+      "es": 923.0,
+      "maxHitPhys": 2405.0,
+      "maxHitPhysNote": "Physical max hit (independent of PoB2 -60% elemental penalty)",
+      "fireRes": 75.0,
+      "coldRes": 30.0,
+      "lightRes": 75.0,
+      "resPobEndgame": {
+        "penaltyPct": -60,
+        "fire": 75.0,
+        "cold": 30.0,
+        "light": 75.0
+      },
+      "resCampaign": {
+        "penaltyPct": -20,
+        "fire": 75.0,
+        "cold": 70.0,
+        "light": 75.0
+      },
+      "spirit": 0.0,
+      "spiritUnreserved": 0.0,
+      "bossSurvivalPct": 100.0,
+      "oneShotPct": 0.0,
+      "oomPct": 0.0,
+      "easeScore": 70.9,
+      "stageScore": 76.7,
+      "verdictPt": "APROVADA (CAMPANHA SOLIDA)",
+      "xmlFile": "leveling_0_40_lv40.xml",
+      "codeFile": "leveling_0_40_lv40.pob.txt",
+      "exportCodeLen": 1839,
+      "items": [
+        {
+          "slot": "Weapon 1",
+          "base": "Offering Wand",
+          "baseReqLevel": 38,
+          "explicits": 3
+        },
+        {
+          "slot": "Weapon 2",
+          "base": "Runeforged Plumed Focus",
+          "baseReqLevel": 36,
+          "explicits": 4
+        },
+        {
+          "slot": "Helmet",
+          "base": "Runeforged Gold Circlet",
+          "baseReqLevel": 40,
+          "explicits": 4
+        },
+        {
+          "slot": "Body Armour",
+          "base": "Altar Robe",
+          "baseReqLevel": 40,
+          "explicits": 4
+        },
+        {
+          "slot": "Gloves",
+          "base": "Runeforged Intricate Gloves",
+          "baseReqLevel": 33,
+          "explicits": 3
+        },
+        {
+          "slot": "Boots",
+          "base": "Feathered Sandals",
+          "baseReqLevel": 33,
+          "explicits": 4
+        },
+        {
+          "slot": "Amulet",
+          "base": "Corona Amulet",
+          "baseReqLevel": 40,
+          "explicits": 4
+        },
+        {
+          "slot": "Ring 1",
+          "base": "Refined Breach Ring",
+          "baseReqLevel": 40,
+          "explicits": 4
+        },
+        {
+          "slot": "Ring 2",
+          "base": "Refined Breach Ring",
+          "baseReqLevel": 40,
+          "explicits": 4
+        },
+        {
+          "slot": "Belt",
+          "base": "Stalking Belt",
+          "baseReqLevel": 40,
+          "explicits": 3
+        }
+      ]
+    }
+  ],
+  "archetypesRanking": [
+    {
+      "className": "Witch",
+      "ascName": "Lich",
+      "mainSkill": "Essence Drain",
+      "avgScore": 78.5,
+      "avgEaseScore": 70.1,
+      "allHardGatesPass": true,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 40.4,
+      "lv20Dps": 148.5,
+      "lv30Dps": 258.3,
+      "lv40Dps": 498.1,
+      "lv40Ttk": 37.2,
+      "lv40Surv": 100.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 70.9
+    },
+    {
+      "className": "Witch",
+      "ascName": "Infernalist",
+      "mainSkill": "Skeletal Sniper",
+      "avgScore": 67.7,
+      "avgEaseScore": 77.0,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 8.1,
+      "lv20Dps": 41.2,
+      "lv30Dps": 187.9,
+      "lv40Dps": 415.2,
+      "lv40Ttk": 44.6,
+      "lv40Surv": 100.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 78.9
+    },
+    {
+      "className": "Witch",
+      "ascName": "Infernalist",
+      "mainSkill": "Skeletal Arsonist",
+      "avgScore": 63.1,
+      "avgEaseScore": 76.3,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 8.1,
+      "lv20Dps": 21.4,
+      "lv30Dps": 151.9,
+      "lv40Dps": 261.5,
+      "lv40Ttk": 70.8,
+      "lv40Surv": 96.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 76.7
+    },
+    {
+      "className": "Sorceress",
+      "ascName": "Stormweaver",
+      "mainSkill": "Arc",
+      "avgScore": 56.3,
+      "avgEaseScore": 60.2,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 25.4,
+      "lv20Dps": 77.0,
+      "lv30Dps": 139.8,
+      "lv40Dps": 237.5,
+      "lv40Ttk": 78.1,
+      "lv40Surv": 53.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 48.9
+    },
+    {
+      "className": "Witch",
+      "ascName": "Blood Mage",
+      "mainSkill": "Bone Cage",
+      "avgScore": 50.0,
+      "avgEaseScore": 53.5,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 16.0,
+      "lv20Dps": 47.3,
+      "lv30Dps": 83.2,
+      "lv40Dps": 246.0,
+      "lv40Ttk": 75.3,
+      "lv40Surv": 81.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 56.5
+    },
+    {
+      "className": "Sorceress",
+      "ascName": "Stormweaver",
+      "mainSkill": "Spark",
+      "avgScore": 49.9,
+      "avgEaseScore": 55.0,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 15.4,
+      "lv20Dps": 46.0,
+      "lv30Dps": 84.4,
+      "lv40Dps": 152.9,
+      "lv40Ttk": 999.0,
+      "lv40Surv": 48.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 48.9
+    },
+    {
+      "className": "Mercenary",
+      "ascName": "Witchhunter",
+      "mainSkill": "Explosive Grenade",
+      "avgScore": 41.1,
+      "avgEaseScore": 55.9,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 5.3,
+      "lv20Dps": 23.6,
+      "lv30Dps": 39.7,
+      "lv40Dps": 110.7,
+      "lv40Ttk": 999.0,
+      "lv40Surv": 85.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 58.7
+    },
+    {
+      "className": "Ranger",
+      "ascName": "Deadeye",
+      "mainSkill": "Lightning Arrow",
+      "avgScore": 39.5,
+      "avgEaseScore": 50.4,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 9.6,
+      "lv20Dps": 49.5,
+      "lv30Dps": 99.1,
+      "lv40Dps": 234.7,
+      "lv40Ttk": 79.1,
+      "lv40Surv": 20.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 51.3
+    },
+    {
+      "className": "Monk",
+      "ascName": "Invoker",
+      "mainSkill": "Ice Strike",
+      "avgScore": 33.4,
+      "avgEaseScore": 38.2,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 10.9,
+      "lv20Dps": 60.2,
+      "lv30Dps": 116.6,
+      "lv40Dps": 571.0,
+      "lv40Ttk": 32.6,
+      "lv40Surv": 57.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 39.1
+    },
+    {
+      "className": "Warrior",
+      "ascName": "Titan",
+      "mainSkill": "Rolling Slam",
+      "avgScore": 31.4,
+      "avgEaseScore": 28.7,
+      "allHardGatesPass": false,
+      "comfortEaseOk": false,
+      "monotonicZeroRespec": true,
+      "lv10Dps": 3.9,
+      "lv20Dps": 17.4,
+      "lv30Dps": 49.3,
+      "lv40Dps": 395.6,
+      "lv40Ttk": 47.0,
+      "lv40Surv": 59.0,
+      "lv40Oom": 0.0,
+      "lv40Ease": 29.2
+    }
+  ]
+}

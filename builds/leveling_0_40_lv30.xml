@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="30" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,1755,2254,3242,3823,4739,4748,9642,10192,13769,14666,15408,17973,18845,22314,22691,22821,23710,29695,30346,33141,33570,34006,41965,43736,44871,45522,51184,54447,55807,55909,59636,60230,61027" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemEssenceDrain" skillId="EssenceDrainPlayer" nameSpec="Essence Drain" level="8" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemDespair" skillId="DespairPlayer" nameSpec="Despair" level="8" quality="0" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Campanha Wand
+Galvanic Wand
+Item Level: 30
+Quality: 0
+Implicits: 0
++1 to Level of all Spell Skills
+45% increased Spell Damage
+17% increased Cast Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Campanha Focus
+Runeforged Crystal Focus
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
++24% to Lightning Resistance
++50 to maximum Energy Shield
++24% to Fire Resistance
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Elmo Campanha
+Runeforged Chain Tiara
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
++24% to Lightning Resistance
++24% to Fire Resistance
++50 to maximum Energy Shield
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Peito Campanha
+Keth Raiment
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
++24% to Lightning Resistance
++24% to Cold Resistance
++50 to maximum Energy Shield
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Luvas Campanha
+Runeforged Jewelled Gloves
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
++24% to Fire Resistance
++24% to Cold Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Botas Campanha
+Silk Slippers
+Item Level: 30
+Quality: 0
+Implicits: 0
+20% increased Movement Speed
++55 to maximum Life
++24% to Lightning Resistance
++24% to Fire Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Amuleto Campanha
+Pearlescent Amulet
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
+40% increased Mana Regeneration Rate
++18 to all Attributes
++24% to Lightning Resistance
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Anel I
+Emerald Ring
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
++24% to Fire Resistance
+40% increased Mana Regeneration Rate
++24% to Lightning Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Anel II
+Emerald Ring
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
++24% to Cold Resistance
+40% increased Mana Regeneration Rate
++24% to Lightning Resistance
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Cinto Campanha
+Plate Belt
+Item Level: 30
+Quality: 0
+Implicits: 0
++55 to maximum Life
++24% to Lightning Resistance
++24% to Fire Resistance
+		</Item>
+		<Item id="11">
+Rarity: MAGIC
+Grand Life Flask
+Grand Life Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Grand Mana Flask
+Grand Mana Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Flask 1" itemId="11"/>
+			<Slot name="Flask 2" itemId="12"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

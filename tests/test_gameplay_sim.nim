@@ -282,3 +282,124 @@ suite "gameplay_sim physical fidelity suite":
     check gp["bossTtkSec"].getFloat(999.0) <= 60.0
     check gp["mapClearSec"].getFloat(999.0) <= 95.0
     check ch["mainSkillCount"].getInt(0) >= 6
+
+  test "Zero-respec leveling 0->40 checkpoints pass real PoE2 campaign constraints":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let repPath = repoRoot / "builds" / "leveling_0_40_report.json"
+    let mdPath = repoRoot / "builds" / "BUILD_LEVELING_0_40.md"
+    let readmePath = repoRoot / "README.md"
+    check fileExists(repPath)
+    check fileExists(mdPath)
+
+    let rep = parseJson(readFile(repPath))
+    check rep["loadedReadyBuilds"].getBool(true) == false
+    check rep["gggEgress"].getInt(-1) == 0
+    check rep["simRuns"].getInt(0) == 100
+    check rep["champion"]["monotonicZeroRespec"].getBool(false)
+    check rep["champion"]["allHardGatesPass"].getBool(false)
+    let stages = rep["stages"]
+    check stages.len == 4
+
+    var prevNodeSet: seq[int] = @[]
+    let lvls = [10, 20, 30, 40]
+    let maxExps = [4, 4, 5, 5]
+    let maxGemLvs = [4, 6, 8, 10]
+    for i, lv in lvls:
+      let xmlPath = repoRoot / "builds" / ("leveling_0_40_lv" & $lv & ".xml")
+      let codePath = repoRoot / "builds" / ("leveling_0_40_lv" & $lv & ".pob.txt")
+      check fileExists(xmlPath)
+      check fileExists(codePath)
+      let xml = readFile(xmlPath)
+      let code = readFile(codePath).strip()
+      check isPobXml(xml)
+      check code.len > 100
+      check isPobXml(decodePobExportCode(code))
+
+      for fp in [xmlPath, codePath]:
+        let norm = readFile(fp).toLowerAscii().replace('\\', '/')
+        check "c:/users/" notin norm
+        check "d:/projetos/" notin norm
+        check "e:/steamlibrary/" notin norm
+
+      # Verifica subconjunto monotonico de nos direto do XML (0 respec!)
+      let parsed = parseBuildDataXml(xml)
+      var curNodes: seq[int] = @[]
+      for nv in parsed["treeSpecs"][0]["nodes"]:
+        curNodes.add(nv.getInt(0))
+      for pn in prevNodeSet:
+        check pn in curNodes
+      prevNodeSet = curNodes
+
+      # Verifica TODOS os <Gem ...> com quality="0" exato e level <= maxGemLvs[i]
+      var gemCount = 0
+      var gPos = 0
+      while true:
+        let gs = xml.find("<Gem ", gPos)
+        if gs < 0: break
+        let ge = xml.find(">", gs)
+        if ge < 0: break
+        let gtag = xml[gs .. ge]
+        inc gemCount
+        let qIdx = gtag.find("quality=\"")
+        check qIdx >= 0
+        if qIdx >= 0:
+          let qEnd = gtag.find("\"", qIdx + 9)
+          check qEnd > qIdx + 9
+          check gtag[qIdx + 9 ..< qEnd] == "0"
+        let lIdx = gtag.find("level=\"")
+        check lIdx >= 0
+        if lIdx >= 0:
+          let lEnd = gtag.find("\"", lIdx + 7)
+          check lEnd > lIdx + 7
+          check parseInt(gtag[lIdx + 7 ..< lEnd]) <= maxGemLvs[i]
+        gPos = ge + 1
+      check gemCount >= 1
+
+      # Verifica ilvl <= stageLevel e <= maxExp explicits
+      var pos = 0
+      while true:
+        let s = xml.find("<Item id=\"", pos)
+        if s < 0: break
+        let e = xml.find("</Item>", s)
+        if e < 0: break
+        let blk = xml[s ..< e]
+        if "Rarity: RARE" in blk:
+          let ls = blk.split('\n')
+          var impIdx = -1; var impCnt = 0
+          for idx, ln in ls:
+            let st = ln.strip()
+            if st.startsWith("Item Level:"):
+              let ilv = parseInt(st[11 .. ^1].strip())
+              check ilv <= lv
+            elif st.startsWith("Implicits:"):
+              impIdx = idx
+              impCnt = parseInt(st[10 .. ^1].strip())
+          if impIdx >= 0:
+            var expCnt = 0
+            for idx in (impIdx + 1 + impCnt) ..< ls.len:
+              let st = ls[idx].strip()
+              if st.len > 0 and not st.startsWith("{rune}") and st != "Corrupted":
+                inc expCnt
+            check expCnt <= maxExps[i]
+        pos = e + 7
+
+      let st = stages[i]
+      check st["stageLevel"].getInt(0) == lv
+      check st["gemLevel"].getInt(99) <= maxGemLvs[i]
+      check st["gemQuality"].getInt(99) == 0
+      check st["mainSkillReqLevel"].getInt(99) <= lv
+      check st["maxGemReqLevel"].getInt(99) <= lv
+      check st["maxItemBaseReqLevel"].getInt(99) <= lv
+      check st["hardGatesPass"].getBool(false) == true
+      for sd in st["supportDetails"]:
+        check sd["reqLevel"].getInt(99) <= lv
+      check st["bossSurvivalPct"].getFloat(0.0) >= 95.0
+      check st["oneShotPct"].getFloat(100.0) <= 5.0
+      check st["bossTtkSec"].getFloat(999.0) <= 45.0
+      check st["oomPct"].getFloat(100.0) <= 10.0
+
+    for fp in [repPath, mdPath, readmePath]:
+      let norm = readFile(fp).toLowerAscii().replace('\\', '/')
+      check "c:/users/" notin norm
+      check "d:/projetos/" notin norm
+      check "e:/steamlibrary/" notin norm

@@ -69,12 +69,15 @@ nim c -d:release --mm:orc -o:stockfish_builder.exe src/stockfish_builder.nim
 # 4. Atualizar KB com os campeões recriados
 .\train_poe2_nnue.exe --repo-root . --out data
 
-# 5. Suíte standalone (13 testes) + Simulador de Gameplay Real (8 testes)
+# 5. Suíte standalone (13 testes) + Simulador de Gameplay Real / Leveling (9 testes)
 nim c -r --mm:orc tests/test_all.nim
 nim c -r --mm:orc tests/test_gameplay_sim.nim
 
 # 6. Criar build INÉDITA do zero guiada por Gameplay Real (0 XML pronto carregado)
 .\stockfish_builder.exe --repo-root . --study data/build_study.json --out builds --goal gameplay_real --deep
+
+# 7. Criar build de LEVELING 0 -> 40 (Zero Respec, SSF, 4 checkpoints PoB2)
+.\stockfish_builder.exe --repo-root . --out builds --goal leveling --offline
 
 # 7. Simulador de Gameplay Real (v11.0): audita PoB2 vs Gameplay T15/T4
 nim c -d:release --mm:orc -o:gameplay_sim.exe src/gameplay_sim.nim
@@ -90,6 +93,15 @@ Sem carregar nenhum XML pronto de `builds/` ou `corpus/` (`loadedReadyBuilds=fal
 - **Campeã inédita:** **`Witch / Infernalist` — `9× Skeletal Sniper` (`ci_es`)** ([builds/ai_created_gameplay_build.xml](builds/ai_created_gameplay_build.xml) · [.pob.txt](builds/ai_created_gameplay_build.pob.txt) · [AI_CREATED_BUILD.md](builds/AI_CREATED_BUILD.md)).
 - **Métricas reais (`N=200`):** PoB2/Real DPS **`33.654` → `33.052` (`98,2%` fidelidade)** · Vida/ES **`1 / 14.927`** (CI real, `ChaosRes=100%`) · **`MaxHitPhys = 14.928`** (`3,1×` o slam Pinnacle) · **One-Shot `0,0%`** · **OOM `0,0%`** · **Sobrevivência `100,0%`** · Facilidade **`80,5`** · Score Real **`90,0/100`** (`EXCELENTE NA GAMEPLAY REAL`).
 - **Custo acessível & Legalidade:** Anoint **`First Teachings of the Keeper` (`82,4 Ex`, `poe.ninja`)**, total **`329,0 Ex`**, `Spirit = 329` (`14` livres, `95,7%` aproveitado), todos os finalistas `MaxExp = 6`, `5/5` suportes ativos.
+
+## Build de Leveling 0 → 40 (`--goal leveling --offline`, Zero Respec, SSF)
+
+Criada do zero testando **10 arquétipos × 4 checkpoints reais da campanha** (`Nv. 10, 20, 30, 40`, **`135` evals PoB2** = `40 base + 15 minionProbes + 80 supportProbes` em `65,72 s`, `0` GGG, `0 Ex` SSF, árvore estritamente monotônica `Nv10 ⊂ Nv20 ⊂ Nv30 ⊂ Nv40`, `gemQuality=0` exato em todas as gemas, `gemLevel <= 4/6/8/10`, `ilvl <= nivel`, `reqLevel <= nivel` em gemas e bases):
+
+- **Campeã:** **`Witch / Lich` — `Essence Drain`** (`+ Despair` a partir do Nv. 20, métrica PoB2 `CombinedDPS`) — [builds/BUILD_LEVELING_0_40.md](builds/BUILD_LEVELING_0_40.md) (`lv10`, `lv20`, `lv30`, `lv40` `.xml`/`.pob.txt`).
+- **Progressão (`100%` sobrevivência, `0%` one-shot, `0%` OOM, `HardPass=true` em todos os 4 atos):** Nv. 10 (`40 DPS`, TTK `31,0 s`, MHP Físico `654`, Res Campanha `36/60/24`) → Nv. 20 Geonor (`149 DPS`, TTK `28,3 s`, MHP Físico `1267`, Res Campanha `72/75/54`) → Nv. 30 Jamanra (`258 DPS`, TTK `38,0 s`, MHP Físico `1755`, Res Campanha `75/62/75`) → Nv. 40 Doryani (`498 DPS`, TTK `37,2 s`, MHP Físico `2405`, Res Campanha `75/70/75`). Score médio: **`78,5/100`** (`Ease = 70,1` informativo; *2ª opção mais fácil:* `Witch / Infernalist Skeletal Sniper`, `Avg = 67,7`, `Ease = 77,0`).
+- **Cobertura 10/10 com DPS > 0:** corrigidos `Quarterstaff` (`type="Staff"`, `subType="Warstaff"`) e `<StatSetIndex>` (`RollingSlamPlayer` -> `statSet=2` `"First Slam"`): `Invoker/Ice Strike` (`11/60/117/571 DPS`, `TTK 32,6 s` Nv. 40) e `Titan/Rolling Slam` (`4/17/49/396 DPS`, `TTK 47,0 s` Nv. 40).
+- *Nota PoB2:* os valores de `Res` no XML seguem a penalidade endgame `-60%` padrão do PoB2; o simulador e o relatório exibem lado a lado `Res Campanha` (Ato 1: `0%`, Ato 2: `-10%`, Ato 3: `-20%`) e `Res PoB2 -60%`. **`Max Hit Físico`** independe da penalidade elemental.
 
 ## Simulador de Gameplay Real (`src/gameplay_sim.nim` → `gameplay_sim.exe`, v11.0)
 

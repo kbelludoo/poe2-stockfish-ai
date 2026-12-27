@@ -239,6 +239,20 @@ local function dump_catalog()
 			local req_int = safe_num(g.reqInt)
 			local max_lvl = safe_num(g.naturalMaxLevel)
 			if max_lvl <= 0 then max_lvl = 20 end
+			local gem_req_lvl = 1
+			if ge and type(ge.levels) == "table" then
+				local min_lv = 999
+				for _, lv_tbl in pairs(ge.levels) do
+					if type(lv_tbl) == "table" and type(lv_tbl.levelRequirement) == "number" and lv_tbl.levelRequirement > 0 and lv_tbl.levelRequirement < min_lv then
+						min_lv = lv_tbl.levelRequirement
+					end
+				end
+				if min_lv < 999 then
+					gem_req_lvl = min_lv
+				end
+			elseif type(g.reqLevel) == "number" and g.reqLevel > 0 then
+				gem_req_lvl = g.reqLevel
+			end
 			if is_sup and not seen_sup[g.grantedEffectId] then
 				seen_sup[g.grantedEffectId] = true
 				local req_tags = {}
@@ -256,6 +270,7 @@ local function dump_catalog()
 					reqStr = req_str,
 					reqDex = req_dex,
 					reqInt = req_int,
+					reqLevel = gem_req_lvl,
 					maxLevel = max_lvl,
 					gemFamily = ge and ge.gemFamily and tostring(ge.gemFamily) or "",
 					requireSkillTypes = req_tags,
@@ -329,6 +344,25 @@ local function dump_catalog()
 							end
 						end
 					end
+					local best_stat_set_idx = 1
+					if ge and type(ge.statSets) == "table" and #ge.statSets > 1 then
+						local function stat_set_no_dmg(ss)
+							if type(ss) == "table" and type(ss.stats) == "table" then
+								for _, sv in ipairs(ss.stats) do
+									if sv == "base_deal_no_damage" then return true end
+								end
+							end
+							return false
+						end
+						if stat_set_no_dmg(ge.statSets[1]) then
+							for ssi = 2, #ge.statSets do
+								if not stat_set_no_dmg(ge.statSets[ssi]) then
+									best_stat_set_idx = ssi
+									break
+								end
+							end
+						end
+					end
 					active_skills[#active_skills + 1] = {
 						name = tostring(g.name),
 						gemId = tostring(gemId),
@@ -339,10 +373,12 @@ local function dump_catalog()
 						reqStr = req_str,
 						reqDex = req_dex,
 						reqInt = req_int,
+						reqLevel = gem_req_lvl,
 						maxLevel = max_lvl,
 						subSkillCount = #sub_ids,
 						bestSubSkillIdx = best_sub_idx,
 						bestSubSkillId = best_sub_id,
+						bestStatSetIdx = best_stat_set_idx,
 						baseMultiplierLv20 = best_mult,
 						isMinion = (tags.minion == true) or (tags.persistent == true and tostring(g.name):find("Skelet") ~= nil),
 						isSpell = (tags.spell == true),
@@ -682,14 +718,20 @@ local function eval_build(params)
 	if not bo_ok then
 		io.stderr:write("EVAL_WARN: " .. tostring(bo_err) .. "\n")
 	end
-	local player_dps = math.max(
-		safe_num(out.FullDPS),
-		safe_num(out.CombinedDPS),
-		safe_num(out.TotalDPS),
-		safe_num(out.TotalDotDPS),
-		safe_num(out.AverageDamage)
-	)
-	local minion_dps = 0
+	local function max_dps_field(tbl, prefix)
+		local keys = { "FullDPS", "CombinedDPS", "TotalDPS", "TotalDotDPS", "AverageDamage" }
+		local best_v, best_k = 0, prefix .. "none"
+		for _, k in ipairs(keys) do
+			local v = safe_num(tbl[k])
+			if v > best_v then
+				best_v = v
+				best_k = prefix .. k
+			end
+		end
+		return best_v, best_k
+	end
+	local player_dps, player_dps_metric = max_dps_field(out, "")
+	local minion_dps, minion_dps_metric = 0, "Minion.none"
 	local active_minions = math.max(0, safe_num(out.ActiveMinionLimit))
 	if active_minions == 0 and build.calcsTab.mainEnv and build.calcsTab.mainEnv.player and build.calcsTab.mainEnv.player.mainSkill then
 		local ms_m = build.calcsTab.mainEnv.player.mainSkill
@@ -700,19 +742,14 @@ local function eval_build(params)
 		end
 	end
 	if type(out.Minion) == "table" then
-		local m = out.Minion
-		local m_one = math.max(
-			safe_num(m.FullDPS),
-			safe_num(m.CombinedDPS),
-			safe_num(m.TotalDPS),
-			safe_num(m.TotalDotDPS),
-			safe_num(m.AverageDamage)
-		)
+		local m_one, m_metric = max_dps_field(out.Minion, "Minion.")
 		local mult = active_minions > 0 and active_minions or 1
 		minion_dps = m_one * mult
+		minion_dps_metric = m_metric
 	end
 	local eff_dps = math.max(player_dps, minion_dps)
 	local dps_source = (minion_dps > player_dps and minion_dps > 0) and "minion" or "player"
+	local dps_metric = (dps_source == "minion") and minion_dps_metric or player_dps_metric
 
 	local ward_unmet = false
 	local env = build.calcsTab.mainEnv
@@ -835,6 +872,7 @@ local function eval_build(params)
 		ok = true,
 		effectiveDps = eff_dps,
 		dpsSource = dps_source,
+		dpsMetric = dps_metric,
 		playerDps = player_dps,
 		minionDps = minion_dps,
 		activeMinions = active_minions,

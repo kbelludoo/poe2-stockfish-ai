@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="10" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,2254,4748,9642,14666,29695,30346,43736,44871,54447,61027" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemEssenceDrain" skillId="EssenceDrainPlayer" nameSpec="Essence Drain" level="4" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="0" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Campanha Wand
+Bone Wand
+Item Level: 10
+Quality: 0
+Implicits: 0
+25% increased Spell Damage
+12% increased Cast Speed
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Campanha Focus
+Antler Focus
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
++12% to Cold Resistance
++18 to maximum Energy Shield
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Elmo Campanha
+Wicker Tiara
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
++12% to Cold Resistance
++12% to Fire Resistance
++18 to maximum Energy Shield
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Peito Campanha
+Feathered Robe
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
++12% to Cold Resistance
++12% to Lightning Resistance
++18 to maximum Energy Shield
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Luvas Campanha
+Runeforged Rope Cuffs
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
++12% to Fire Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Botas Campanha
+Frayed Shoes
+Item Level: 10
+Quality: 0
+Implicits: 0
+10% increased Movement Speed
++22 to maximum Life
++12% to Cold Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Amuleto Campanha
+Amber Amulet
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
+20% increased Mana Regeneration Rate
++11 to all Attributes
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Anel I
+Ruby Ring
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
++12% to Fire Resistance
+20% increased Mana Regeneration Rate
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Anel II
+Ruby Ring
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
++12% to Lightning Resistance
+20% increased Mana Regeneration Rate
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Cinto Campanha
+Linen Belt
+Item Level: 10
+Quality: 0
+Implicits: 0
++22 to maximum Life
++12% to Cold Resistance
+		</Item>
+		<Item id="11">
+Rarity: MAGIC
+Medium Life Flask
+Medium Life Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Medium Mana Flask
+Medium Mana Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Flask 1" itemId="11"/>
+			<Slot name="Flask 2" itemId="12"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

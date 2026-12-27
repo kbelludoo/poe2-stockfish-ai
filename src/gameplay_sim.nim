@@ -108,6 +108,24 @@ type
     gaps*: seq[GameplayGap]
     verdictPt*: string
 
+  CampaignSimResult* = object
+    stageLevel*: int
+    bossName*: string
+    realBossDps*: float
+    pobFidelityPct*: float
+    bossTtkSec*: float
+    zoneClearSec*: float
+    bossSurvivalPct*: float
+    oneShotPct*: float
+    oomPct*: float
+    easeScore*: float
+    stageScore*: float
+    campFireRes*: float
+    campColdRes*: float
+    campLightRes*: float
+    simRuns*: int
+    verdictPt*: string
+
   ClientLogSummary* = object
     found*: bool
     sampleBytes*: int
@@ -785,6 +803,205 @@ proc simulateGameplay*(p: GameplayProfile, seed = 20261226'u64, runs = 200): Gam
     result.verdictPt = "BOA (REQUER AJUSTES PONTUAIS)"
   else:
     result.verdictPt = "PAPEL != GAMEPLAY (REFORMAR)"
+
+proc simulateCampaignStage*(p: GameplayProfile, stageLevel: int, seed = 20261226'u64, runs = 100): CampaignSimResult =
+  ## Simulador tick-a-tick (dt = 0.10 s) calibrado para checkpoints de campanha PoE 2 (Nv. 10, 20, 30, 40).
+  result.stageLevel = stageLevel
+  # PoB2 aplica penalidade endgame (-60% elemental) por padrao em mainOutput;
+  # compensamos para a penalidade REAL da campanha PoE 2 (Ato 1: 0%, Ato 2: -10%, Ato 3: -20%).
+  let (bossNm, bossHpMax, atkDmg, atkCd, elemDmg, elemCd, slamDmg, slamCd, packHp, packDmg, resRefund) =
+    if stageLevel <= 12:
+      ("Ato 1 — Carrascos / Ogham", 1250.0, 52.0, 2.5, 36.0, 6.5, 145.0, 8.2, 160.0, 24.0, 60.0)
+    elif stageLevel <= 22:
+      ("Fim Ato 1 — Conde Geonor", 4200.0, 95.0, 2.5, 72.0, 6.2, 260.0, 8.0, 420.0, 44.0, 60.0)
+    elif stageLevel <= 32:
+      ("Fim Ato 2 — Jamanra", 9800.0, 155.0, 2.4, 120.0, 6.0, 430.0, 7.8, 950.0, 72.0, 50.0)
+    else:
+      ("Fim Ato 3 — Doryani", 18500.0, 240.0, 2.4, 175.0, 5.8, 680.0, 7.5, 1900.0, 115.0, 40.0)
+  result.bossName = bossNm
+  var pc = p
+  pc.fireRes = clampF(p.fireRes + resRefund, -60.0, 75.0)
+  pc.coldRes = clampF(p.coldRes + resRefund, -60.0, 75.0)
+  pc.lightRes = clampF(p.lightRes + resRefund, -60.0, 75.0)
+  let pool = max(1.0, pc.life + pc.es)
+  # Ajusta MaxHit elemental de endgame (-60%) para a resistencia real de campanha
+  proc adjustElemMaxHit(rawMaxHit, oldRes, newRes: float): float =
+    if rawMaxHit <= 0.0: return pool
+    let oldTaken = max(0.05, 1.0 - oldRes / 100.0)
+    let newTaken = max(0.05, 1.0 - newRes / 100.0)
+    rawMaxHit * (oldTaken / newTaken)
+  pc.maxHitFire = adjustElemMaxHit(p.maxHitFire, p.fireRes, pc.fireRes)
+  pc.maxHitCold = adjustElemMaxHit(p.maxHitCold, p.coldRes, pc.coldRes)
+  pc.maxHitLight = adjustElemMaxHit(p.maxHitLight, p.lightRes, pc.lightRes)
+  const dt = 0.10
+  let nRuns = max(10, runs)
+  result.campFireRes = pc.fireRes
+  result.campColdRes = pc.coldRes
+  result.campLightRes = pc.lightRes
+  result.simRuns = nRuns
+  let baseDps = baseCdAdjustedDps(pc)
+  let effManaPool = max(60.0, pc.manaUnreserved)
+  let manaPerSecCost =
+    if pc.isMinion or pc.manaCost <= 0.0: 0.0
+    elif pc.cooldown > 1.5: pc.manaCost / pc.cooldown
+    else: pc.manaCost * max(0.3, pc.speed)
+  let sustainManaPerSec = max(0.0, pc.manaRegen) + max(0.0, pc.manaLeechRate)
+  let passiveRecPerSec = max(0.0, pc.lifeRegen) + max(0.0, pc.esRegen)
+  let leechLifePerSec = max(0.0, pc.lifeLeechRate)
+  let kiteAvoid = if pc.isMinion: 0.62 elif pc.isDot or pc.isTotem: 0.54 elif pc.isRanged: 0.46 else: 0.20
+  let slamDodge = clampF(0.62 + pc.moveSpeedMod * 0.35 - (if pc.isSlam: 0.12 elif pc.isMelee: 0.06 else: 0.0), 0.30, 0.86)
+  let flaskHeal = max(120.0, pc.life * 0.52)
+
+  # Clear de zona de campanha (10 packs)
+  let moveMps = 4.5 * clampF(1.0 + pc.moveSpeedMod, 0.75, 1.80)
+  let cov = if pc.isMinion: 3.2 elif pc.isAoe: 3.4 elif pc.isDot: 2.8 else: 2.0
+  let zoneDps = max(1.0, baseDps * (if manaPerSecCost > sustainManaPerSec * 1.6: 0.65 else: 0.92))
+  let packSec = (packHp * 4.5 / cov) / zoneDps
+  result.zoneClearSec = round1(clampF(10.0 * (packSec + 10.0 / moveMps), 6.0, 240.0))
+
+  # Boss de Ato (N runs Monte Carlo deterministico)
+  var rng = initRng(seed xor uint64(stageLevel * 7919))
+  var surv = 0
+  var oneShots = 0
+  var kills = 0
+  var ttkSum = 0.0
+  var dpsSum = 0.0
+  var oomRatioSum = 0.0
+
+  for _ in 0 ..< nRuns:
+    var curLife = pc.life
+    var curEs = pc.es
+    var curMana = effManaPool
+    var esDelay = 0.0
+    var ghostShrouds = if pc.hasGhostDance: 2 else: 0
+    var lifeFlasks = 3
+    var manaFlasks = 3
+    var dodgeLock = 0.0
+    var minionDisrupt = 0.0
+    var t = 0.0
+    var bossHp = bossHpMax
+    var dmgDone = 0.0
+    var oomTicks = 0
+    var totalTicks = 0
+    var dead = false
+    var diedOneShot = false
+    var atkT = atkCd
+    var elemT = elemCd
+    var slamT = slamCd
+    var flaskT = 0.0
+
+    while t < 90.0 and bossHp > 0.0 and not dead:
+      t += dt
+      inc totalTicks
+      if esDelay > 0.0: esDelay = max(0.0, esDelay - dt)
+      if dodgeLock > 0.0: dodgeLock = max(0.0, dodgeLock - dt)
+      if minionDisrupt > 0.0: minionDisrupt = max(0.0, minionDisrupt - dt)
+      flaskT += dt
+      if flaskT >= 16.0:
+        flaskT = 0.0
+        if lifeFlasks < 3: inc lifeFlasks
+        if manaFlasks < 3: inc manaFlasks
+
+      if curLife < pc.life:
+        curLife = min(pc.life, max(0.0, curLife + (passiveRecPerSec + leechLifePerSec) * dt))
+      if curEs < pc.es and esDelay <= 0.0:
+        curEs = min(pc.es, curEs + pc.esRecharge * dt)
+      if curEs < pc.es and pc.esRegen > 0.0:
+        curEs = min(pc.es, curEs + pc.esRegen * dt)
+
+      curMana = min(effManaPool, curMana + sustainManaPerSec * dt)
+      var canCast = true
+      if manaPerSecCost > 0.0 and dodgeLock <= 0.0:
+        let need = manaPerSecCost * dt
+        if curMana >= need: curMana -= need
+        elif manaFlasks > 0:
+          dec manaFlasks
+          curMana = min(effManaPool, curMana + effManaPool * 0.60)
+        else:
+          canCast = false
+          inc oomTicks
+
+      var dmgMult = 1.0
+      if dodgeLock > 0.0 and not (pc.isMinion or pc.isTotem or pc.isDot):
+        dmgMult = 0.0
+      elif not canCast:
+        dmgMult = (if pc.isMinion: 0.95 else: 0.12)
+      if pc.isMinion and minionDisrupt > 0.0:
+        dmgMult *= 0.65
+      let d = baseDps * dmgMult * dt
+      dmgDone += d
+      bossHp -= d
+
+      atkT -= dt
+      if atkT <= 0.0:
+        atkT = atkCd
+        let h = applyHitToPool(rng, atkDmg, "phys", pc, pool, curLife, curEs, esDelay, ghostShrouds, canDodge = true, dodgeChance = kiteAvoid)
+        if h.oneShot: diedOneShot = true
+      elemT -= dt
+      if elemT <= 0.0:
+        elemT = elemCd
+        for _ in 0 ..< 3:
+          let h = applyHitToPool(rng, elemDmg, "elem", pc, pool, curLife, curEs, esDelay, ghostShrouds, canDodge = true, dodgeChance = kiteAvoid * 0.75)
+          if h.oneShot: diedOneShot = true
+      slamT -= dt
+      if slamT <= 0.0:
+        slamT = slamCd
+        dodgeLock = 0.55
+        if pc.isMinion: minionDisrupt = 0.60
+        let h = applyHitToPool(rng, slamDmg, "phys", pc, pool, curLife, curEs, esDelay, ghostShrouds, canDodge = true, dodgeChance = slamDodge)
+        if h.oneShot: diedOneShot = true
+
+      if curLife < pc.life * 0.50 and lifeFlasks > 0:
+        dec lifeFlasks
+        curLife = min(pc.life, curLife + flaskHeal)
+      if curLife <= 0.0:
+        dead = true
+
+    if not dead: inc surv
+    elif diedOneShot: inc oneShots
+    if bossHp <= 0.0 and not dead:
+      inc kills
+      ttkSum += t
+    dpsSum += (if t > 0.0: dmgDone / t else: 0.0)
+    oomRatioSum += (if totalTicks > 0: float(oomTicks) / float(totalTicks) else: 0.0)
+
+  discard packDmg
+  result.realBossDps = round1(dpsSum / float(nRuns))
+  result.pobFidelityPct = if p.pobDps > 0.0: round1(clampF(100.0 * result.realBossDps / p.pobDps, 0.0, 100.0)) else: 0.0
+  result.bossTtkSec = if kills > 0: round1(ttkSum / float(kills)) else: 999.0
+  result.bossSurvivalPct = round1(100.0 * float(surv) / float(nRuns))
+  result.oneShotPct = round1(100.0 * float(oneShots) / float(nRuns))
+  result.oomPct = round1(100.0 * oomRatioSum / float(nRuns))
+
+  var ease = 48.0
+  if p.isMinion: ease += 26.0
+  elif p.isTotem: ease += 20.0
+  elif p.isDot: ease += 18.0
+  elif p.isRanged: ease += 14.0
+  else: ease += 3.0
+  if p.isSlam: ease -= 8.0
+  ease += clampF(p.moveSpeedMod * 30.0, -4.0, 10.0)
+  ease -= min(22.0, result.oomPct * 0.65)
+  ease -= min(25.0, result.oneShotPct * 0.90)
+  ease -= min(18.0, (100.0 - result.bossSurvivalPct) * 0.55)
+  result.easeScore = round1(clampF(ease, 0.0, 100.0))
+
+  let ttkTerm = if result.bossTtkSec >= 900.0: 0.0 else: clampF((60.0 - result.bossTtkSec) / 50.0 * 30.0, 0.0, 30.0)
+  let survTerm = (result.bossSurvivalPct / 100.0) * 32.0 - result.oneShotPct * 0.40
+  let easeTerm = (result.easeScore / 100.0) * 24.0
+  let fidTerm = (result.pobFidelityPct / 100.0) * 14.0
+  let oomPen = result.oomPct * 0.30
+  result.stageScore = round1(clampF(ttkTerm + survTerm + easeTerm + fidTerm - oomPen, 0.0, 100.0))
+
+  if result.bossSurvivalPct >= 95.0 and result.oneShotPct <= 5.0 and result.bossTtkSec <= 45.0 and result.oomPct <= 10.0:
+    if result.easeScore >= 75.0:
+      result.verdictPt = "EXCELENTE PARA LEVELING"
+    else:
+      result.verdictPt = "APROVADA (CAMPANHA SOLIDA)"
+  elif result.bossSurvivalPct >= 80.0 and result.bossTtkSec <= 75.0:
+    result.verdictPt = "VIAVEL (REQUER CUIDADO)"
+  else:
+    result.verdictPt = "DIFICIL / TRAVA NA CAMPANHA"
 
 # --- Leitor de calibracao Client.txt (somente leitura, ultimos 2 MB) ---
 proc readClientLogTelemetry*(path: string): ClientLogSummary =
