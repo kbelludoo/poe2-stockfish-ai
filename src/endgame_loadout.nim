@@ -111,6 +111,8 @@ proc buildUtilitySkillGroups*(
   of "minion":
     auraQueue.add(("Grim Feast", "Spirit Aura", 30.0))
     auraQueue.add(("Overwhelming Presence", "Spirit Aura", 30.0))
+    if "unearth" in msLow or "detonate dead" in msLow:
+      auraQueue.add(("Sacrifice", "Spirit Aura", 60.0))
   of "spell":
     if "essence drain" in msLow or "contagion" in msLow:
       auraQueue.add(("Withering Presence", "Spirit Aura", 30.0))

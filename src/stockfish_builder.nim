@@ -10,7 +10,7 @@
 ##   5. best_overall — Melhor geral (score composto normalizado)
 
 import std/[os, osproc, json, strutils, strformat, math, random, tables, sets, algorithm, times, deques, parseopt]
-import pob_lua_host, pob_build_xml, poe2_ai_advisor, synergy_graph, endgame_loadout, win32
+import pob_lua_host, pob_build_xml, poe2_ai_advisor, synergy_graph, endgame_loadout, win32, gameplay_sim
 
 type
   BuilderConfig = object
@@ -182,6 +182,7 @@ type
     level: int
     mainSkill: SkillInfo
     mainActiveSkillIdx: int
+    mainSkillCount: int
     supports: seq[SupportInfo]
     nodes: seq[int]
     items: seq[ItemSpec]
@@ -256,6 +257,17 @@ type
     valid: bool
     xml: string
     exportCode: string
+    # Metricas de Gameplay Real (gameplay_sim.nim)
+    gpRealBossDps: float
+    gpFidelityPct: float
+    gpOneShotPct: float
+    gpOomBossPct: float
+    gpBossSurvivalPct: float
+    gpMapClearSec: float
+    gpEaseScore: float
+    gpRealScore: float
+    gpVerdictPt: string
+    gpGapCodes: seq[string]
 
   ArchetypeDef = object
     key: string
@@ -1758,8 +1770,12 @@ proc buildGearSet(cat: Catalog, arch: ArchetypeDef, tier, profile: string, maxLv
   var hMLvl = 0.0
   if arch.primaryKind == "minion":
     hMLvl = float(min(2, lvlBonus))
-    helmMods.add("+" & $int(hMLvl) & " to Level of all Minion Skills")
-  if (not isCi) and defChaos > 0: helmMods.add("+" & $defChaos & "% to Chaos Resistance")
+    let mMod = "+" & $int(hMLvl) & " to Level of all Minion Skills"
+    if helmMods.len >= 6:
+      helmMods[helmMods.high] = mMod
+    else:
+      helmMods.add(mMod)
+  if (not isCi) and defChaos > 0 and helmMods.len < 6: helmMods.add("+" & $defChaos & "% to Chaos Resistance")
   result.add(makeRareItem("Helmet", "Stockfish Crown", helmBase, helmMods, min(capPrice, priceRareWithNnue("helmet", helmBase, (if isCi: 0.0 else: float(fortLife)), (if isCi: 420.0 else: 80.0), (if isArmourFort: 380.0 else: 0.0), 0, float(resV), float(resV), 0, (if isCi: 0.0 else: float(defChaos)), 0, 0, hMLvl, 0, 0, float(attrV)))))
 
   let bodyBase = pickBestBase(cat, "Body Armour", (if isSmith: "str" else: armourAttr), maxLvl)
@@ -2298,7 +2314,7 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
   let mainFullDpsAttr = if c.secondaryGroups.len > 0: " includeInFullDPS=\"true\"" else: ""
   xml.add("\t\t\t<Skill enabled=\"true\" set1=\"true\" set2=\"" & (if c.swapItems.len > 0: "false" else: "true") & "\"" & mainFullDpsAttr & " mainActiveSkill=\"" & $max(1, c.mainActiveSkillIdx) & "\" label=\"Stockfish Main\">\n")
   let ml = min(20, c.mainSkill.maxLevel)
-  xml.add("\t\t\t\t<Gem gemId=\"" & escXml(c.mainSkill.gemId) & "\" skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
+  xml.add("\t\t\t\t<Gem gemId=\"" & escXml(c.mainSkill.gemId) & "\" skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"20\" enabled=\"true\" count=\"" & $max(1, c.mainSkillCount) & "\"/>\n")
   for sup in c.supports:
     let sl = min(20, sup.maxLevel)
     xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sup.gemId) & "\" skillId=\"" & escXml(sup.skillId) & "\" nameSpec=\"" & escXml(sup.name) & "\" level=\"" & $sl & "\" quality=\"20\" enabled=\"true\" count=\"1\"/>\n")
@@ -2468,6 +2484,53 @@ proc evaluateInPob(host: var PobLuaHost, cat: Catalog, c: var BuildCandidate, cl
   c.valid = c.treeConnected and c.effectiveDps > 0.0 and c.totalEhp > 0.0 and
             c.fireRes >= 75.0 and c.coldRes >= 75.0 and c.lightRes >= 75.0 and
             c.spiritUnreserved >= 0.0
+  if c.valid:
+    let gpProf = profileFromEvalJson(j, c.id, "", c.className, c.ascName)
+    let gpRes = simulateGameplay(gpProf, seed = 20261226'u64, runs = 40)
+    c.gpRealBossDps = gpRes.realBossDps
+    c.gpFidelityPct = gpRes.pobFidelityPct
+    c.gpOneShotPct = gpRes.oneShotPct
+    c.gpOomBossPct = gpRes.oomBossPct
+    c.gpBossSurvivalPct = gpRes.bossSurvivalPct
+    c.gpMapClearSec = gpRes.mapClearSec
+    c.gpEaseScore = gpRes.gameplayEaseScore
+    c.gpRealScore = gpRes.gameplayRealScore
+    c.gpVerdictPt = gpRes.verdictPt
+    c.gpGapCodes.setLen(0)
+    for g in gpRes.gaps: c.gpGapCodes.add(g.code)
+  else:
+    c.gpRealScore = -1.0
+    c.gpRealBossDps = 0.0
+    c.gpVerdictPt = "INVALIDA"
+
+proc rareMaxExplicitsGlobal(items: seq[ItemSpec]): int =
+  for it in items:
+    if it.isUnique: continue
+    let info = countRareExplicits(it.rawText)
+    if info.isRare and info.count > result:
+      result = info.count
+
+proc scoreGameplayReal(c: BuildCandidate): float =
+  if not c.valid or not c.treeConnected: return -1.0
+  if c.activeSupports.len < 5 or c.spiritUnreserved < 0.0: return -1.0
+  if rareMaxExplicitsGlobal(c.items) > 6: return -1.0
+  if c.fireRes < 75.0 or c.coldRes < 75.0 or c.lightRes < 75.0: return -1.0
+  var s = c.gpRealScore * 100.0
+  if c.maxHitPhys >= 5200.0: s += 1200.0
+  elif c.maxHitPhys < 4800.0: s -= 1500.0
+  if c.gpOneShotPct <= 1.0: s += 800.0
+  else: s -= c.gpOneShotPct * 120.0
+  if c.gpOomBossPct <= 2.0: s += 800.0
+  else: s -= c.gpOomBossPct * 60.0
+  if c.gpBossSurvivalPct >= 98.0: s += 1000.0
+  else: s -= (100.0 - c.gpBossSurvivalPct) * 35.0
+  if c.gpFidelityPct >= 80.0: s += 600.0
+  elif c.gpFidelityPct < 55.0: s -= 700.0
+  if c.gpEaseScore >= 80.0: s += 600.0
+  if c.chaosRes >= 75.0: s += 400.0
+  if c.anointCostEx > 150.0: s -= min(900.0, (c.anointCostEx - 150.0) * 1.2)
+  if c.totalCostEx > 800.0: s -= min(600.0, (c.totalCostEx - 800.0) * 0.4)
+  s
 
 # ==============================================================================
 # Funcoes Objetivo dos 5 Campeoes
@@ -2701,6 +2764,7 @@ proc refineCandidate(
     of "easiest_play": scoreEasy(c)
     of "best_budget": scoreBudget(c, budgetEx)
     of "immortal_dps": scoreImmortalDps(c)
+    of "gameplay_real": scoreGameplayReal(c)
     else:
       if not c.valid: -1.0
       else:
@@ -2879,6 +2943,10 @@ proc refineCandidate(
   proc appendSpecialAffix(raw: string, modText: string): string =
     var lines = raw.splitLines()
     if modText in lines: return raw
+    if profileKey == "gameplay_real":
+      let info = countRareExplicits(raw)
+      if info.isRare and info.count >= 6:
+        return raw
     if lines.len > 0 and lines[^1] == "Corrupted":
       lines.insert(modText, lines.high)
     else:
@@ -2929,7 +2997,7 @@ proc refineCandidate(
         result.add(SpecialModRec(name: el.getOrDefault("group").getStr(""), modType: el.getOrDefault("type").getStr(""), text: rolled, weightKeys: wks))
       if result.len >= 60: break
 
-  if profileKey in ["best_damage", "best_defense", "best_overall", "immortal_dps", "custom"]:
+  if profileKey in ["best_damage", "best_defense", "best_overall", "immortal_dps", "gameplay_real", "custom"]:
     let itemModPool = buildItemModPool(cat)
     var genRng = initRand(20261224'i64 + int64(cur.level * 13 + cur.mainSkill.name.len * 7))
     var triedKeys = initHashSet[string]()
@@ -3841,6 +3909,471 @@ Uso:
       "- **Custo Estimado:** `" & fmt"{bestC.totalCostEx:.1f} Ex`" & " · **XML:** `custom_build.xml` · **Código:** `custom_build.pob.txt`\n"
     writeFile(cfg.outDir / "CUSTOM_BUILD.md", cMd)
     echo fmt"CUSTOM_BUILD_OK {bestC.className}/{bestC.ascName} | {bestC.mainSkill.name} | DPS={bestC.effectiveDps:.1f} EHP={bestC.totalEhp:.1f} Sup={bestC.activeSupports.len}/{bestC.supports.len} Valid={bestC.valid} Conn={bestC.treeConnected} Cost={bestC.totalCostEx:.1f}Ex ggg_egress={gGggEgress} trade_rares_priced={gTradeRarePriced}"
+    quit(0)
+
+  # 3c. Modo Criacao DO ZERO guiado pelo Simulador de Gameplay Real (--goal gameplay_real)
+  # ZERO carregamento de builds prontas (builds/*.xml ou corpus/*.xml)!
+  if cfg.goal == "gameplay_real":
+    proc findClsAsc(cat: Catalog, clsName, ascName: string): tuple[ok: bool, cls: ClassInfo, asc: AscendInfo] =
+      for cl in cat.classes:
+        if cl.name.toLowerAscii().strip() == clsName.toLowerAscii().strip():
+          for ac in cl.ascendancies:
+            if ac.name.toLowerAscii().strip() == ascName.toLowerAscii().strip():
+              return (true, cl, ac)
+      (false, ClassInfo(), AscendInfo())
+
+    proc findSkillExact(cat: Catalog, skName: string): tuple[ok: bool, sk: SkillInfo] =
+      let ql = skName.toLowerAscii().strip()
+      for sk in cat.activeSkills:
+        if sk.name.toLowerAscii().strip() == ql: return (true, sk)
+      for sk in cat.activeSkills:
+        if ql in sk.name.toLowerAscii() and not sk.isTrigger and not sk.isPersistent:
+          return (true, sk)
+      (false, SkillInfo())
+
+    proc rareMaxExplicits(items: seq[ItemSpec]): int =
+      for it in items:
+        if it.isUnique: continue
+        let info = countRareExplicits(it.rawText)
+        if info.isRare and info.count > result:
+          result = info.count
+
+    proc buildAiSeed(clsN, ascN, skN, pKind, pAttr, wType, oType, gMode: string, seedOff: int64, tag: string): tuple[ok: bool, c: BuildCandidate, arch: ArchetypeDef, cls: ClassInfo, asc: AscendInfo] =
+      let ca = findClsAsc(cat, clsN, ascN)
+      let skf = findSkillExact(cat, skN)
+      if not ca.ok or not skf.ok:
+        return (false, BuildCandidate(), ArchetypeDef(), ClassInfo(), AscendInfo())
+      let arch = ArchetypeDef(
+        key: "gp_" & skN.toLowerAscii().replace(" ", "_"),
+        className: ca.cls.name, prefAscs: @[ca.asc.name],
+        prefSkills: @[skf.sk.name], weaponType: wType, offhandType: oType,
+        primaryKind: pKind, prefAttr: pAttr
+      )
+      var forced: seq[int] = @[]
+      if gMode == "ci_es":
+        for nid, tn in cat.nodesById:
+          if tn.name.toLowerAscii().strip() == "chaos inoculation":
+            forced.add(nid); break
+      var sPool = candidateSupports(cat, skf.sk, pKind, 18)
+      var sups: seq[SupportInfo] = @[]
+      for i in 0 ..< min(5, sPool.len): sups.add(sPool[i])
+      let nodes = buildConnectedTree(cat, ca.cls, ca.asc, cfg.maxTreePoints, arch, "defense", cfg.seed + seedOff, forced, gMode)
+      if nodes.len == 0:
+        return (false, BuildCandidate(), arch, ca.cls, ca.asc)
+      let items = buildGearSet(cat, arch, "endgame", "defense", cfg.level, false, @[], gMode)
+      var cand = BuildCandidate(
+        id: tag, archetype: arch.key, profile: "gameplay_real",
+        classId: ca.cls.id, className: ca.cls.name,
+        ascId: ca.asc.id, ascName: ca.asc.name,
+        level: cfg.level, mainSkill: skf.sk,
+        mainActiveSkillIdx: max(1, skf.sk.bestSubSkillIdx),
+        supports: sups, nodes: nodes, items: items,
+        gearTier: "endgame", gearMode: gMode
+      )
+      attachEndgameLoadout(cat, anoints, arch, "defense", cand)
+      # Preferir anoint acessivel (<= 150 Ex) desde o nascimento da build
+      let aCands = topAnointCandidates(cat, anoints, arch, "defense", "endgame", cand.nodes, 150.0, 4)
+      if aCands.len > 0:
+        for i in 0 ..< cand.items.len:
+          if cand.items[i].slot == "Amulet":
+            cand.items[i].rawText = setAnointOnAmuletRaw(cand.items[i].rawText, aCands[0].name)
+            cand.appliedAnoint = aCands[0].name
+            cand.anointCostEx = aCands[0].costEx
+            cand.anointCostSrc = aCands[0].costSrc
+            break
+      evaluateInPob(gPobLuaHost, cat, cand, ca.cls, ca.asc)
+      cand.totalCostEx = sumFullCost(cand)
+      (true, cand, arch, ca.cls, ca.asc)
+
+    let tGp1_0 = epochTime()
+    let seedSpecs = [
+      ("Witch", "Infernalist", "Skeletal Arsonist", "minion", "int", "Sceptre", "Focus"),
+      ("Witch", "Infernalist", "Skeletal Frost Mage", "minion", "int", "Sceptre", "Focus"),
+      ("Witch", "Infernalist", "Skeletal Sniper", "minion", "int", "Sceptre", "Focus"),
+      ("Witch", "Infernalist", "Skeletal Storm Mage", "minion", "int", "Sceptre", "Focus"),
+      ("Witch", "Infernalist", "Skeletal Reaver", "minion", "int", "Sceptre", "Focus"),
+      ("Witch", "Lich", "Skeletal Arsonist", "minion", "int", "Sceptre", "Focus"),
+      ("Witch", "Lich", "Essence Drain", "spell", "int", "Wand", "Focus"),
+      ("Witch", "Blood Mage", "Exsanguinate", "spell", "int", "Wand", "Focus"),
+      ("Sorceress", "Stormweaver", "Spark", "spell", "int", "Wand", "Focus"),
+      ("Sorceress", "Stormweaver", "Arc", "spell", "int", "Wand", "Focus"),
+      ("Ranger", "Deadeye", "Lightning Arrow", "bow", "dex", "Bow", "Quiver"),
+      ("Ranger", "Deadeye", "Ice Shot", "bow", "dex", "Bow", "Quiver"),
+      ("Ranger", "Deadeye", "Gas Arrow", "bow", "dex", "Bow", "Quiver"),
+      ("Mercenary", "Witchhunter", "Galvanic Shards", "crossbow", "dex", "Crossbow", ""),
+      ("Huntress", "Amazon", "Lightning Spear", "spear", "dex", "Spear", "Buckler"),
+      ("Warrior", "Warbringer", "Shockwave Totem", "totem", "str", "Two Hand Mace", ""),
+      ("Monk", "Invoker", "Ice Strike", "monk", "dex", "Quarterstaff", ""),
+      ("Warrior", "Smith of Kitava", "Sunder", "melee", "str", "Two Hand Mace", ""),
+    ]
+
+    type GpMeta = tuple[c: BuildCandidate, arch: ArchetypeDef, cls: ClassInfo, asc: AscendInfo]
+    var explored: seq[GpMeta] = @[]
+    var sCounter = 0
+    for sp in seedSpecs:
+      let modes = if sp[4] == "int": @["pure_es", "ci_es"] else: @[""]
+      for gm in modes:
+        inc sCounter
+        let built = buildAiSeed(sp[0], sp[1], sp[2], sp[3], sp[4], sp[5], sp[6], gm, int64(71000 + sCounter * 97), "gp_seed_" & $sCounter)
+        if built.ok:
+          explored.add((built.c, built.arch, built.cls, built.asc))
+          let gmLbl = if gm.len > 0: gm else: "std"
+          echo fmt"[GP-SEED {sCounter:2}] {built.c.ascName}/{built.c.mainSkill.name} ({gmLbl}) | Valid={built.c.valid} Sup={built.c.activeSupports.len} PoB={built.c.effectiveDps:.0f} Real={built.c.gpRealBossDps:.0f} MHP={built.c.maxHitPhys:.0f} 1Shot={built.c.gpOneShotPct:.1f}% OOM={built.c.gpOomBossPct:.1f}% Ease={built.c.gpEaseScore:.1f} Score={scoreGameplayReal(built.c):.0f}"
+
+    let tGp1 = epochTime() - tGp1_0
+    let tGp2_0 = epochTime()
+
+    # Seleciona Top 4 distintos (ascendencia + skill) para refinamento profundo do zero
+    explored.sort(proc(a, b: GpMeta): int = cmp(scoreGameplayReal(b.c), scoreGameplayReal(a.c)))
+    var finalists: seq[GpMeta] = @[]
+    var seenPair = initHashSet[string]()
+    for ex in explored:
+      let pk = ex.c.ascName & "|" & ex.c.mainSkill.name
+      if pk in seenPair: continue
+      if not ex.c.valid: continue
+      seenPair.incl(pk)
+      finalists.add(ex)
+      if finalists.len >= 4: break
+
+    var refined: seq[GpMeta] = @[]
+    for fi, fm in finalists:
+      var best = fm.c
+      var bestSc = scoreGameplayReal(best)
+      let muts = refineCandidate(gPobLuaHost, cat, fm.arch, fm.cls, fm.asc, best, "gameplay_real", cfg.budgetEx, 2500.0, max(8, effectiveIters div 5))
+      for mc in muts:
+        let sc = scoreGameplayReal(mc)
+        if sc > bestSc:
+          best = mc; bestSc = sc
+      # 3 sementes alternativas de arvore conectada geradas do zero
+      var forced: seq[int] = @[]
+      if best.gearMode == "ci_es":
+        for nid, tn in cat.nodesById:
+          if tn.name.toLowerAscii().strip() == "chaos inoculation": forced.add(nid); break
+      for sIdx in 1 .. 3:
+        let altNodes = buildConnectedTree(cat, fm.cls, fm.asc, cfg.maxTreePoints, fm.arch, "defense", cfg.seed + int64(85000 + fi * 131 + sIdx * 43), forced, best.gearMode)
+        if altNodes.len > 0:
+          var tr = best
+          tr.id = "gp_tree_" & $fi & "_" & $sIdx
+          tr.nodes = altNodes
+          evaluateInPob(gPobLuaHost, cat, tr, fm.cls, fm.asc)
+          let sc = scoreGameplayReal(tr)
+          if sc > bestSc:
+            best = tr; bestSc = sc
+      # Anoints acessiveis (<= 150 Ex no poe.ninja)
+      let aCands = topAnointCandidates(cat, anoints, fm.arch, "defense", best.gearTier, best.nodes, 150.0, 8)
+      var amuIdx = -1
+      for i in 0 ..< best.items.len:
+        if best.items[i].slot == "Amulet": amuIdx = i; break
+      if amuIdx >= 0 and aCands.len > 0:
+        for ac in aCands:
+          var tr = best
+          tr.id = "gp_an_" & ac.name.replace(" ", "_")
+          tr.items[amuIdx].rawText = setAnointOnAmuletRaw(tr.items[amuIdx].rawText, ac.name)
+          tr.appliedAnoint = ac.name
+          tr.anointCostEx = ac.costEx
+          tr.anointCostSrc = ac.costSrc
+          evaluateInPob(gPobLuaHost, cat, tr, fm.cls, fm.asc)
+          tr.totalCostEx = sumFullCost(tr)
+          let sc = scoreGameplayReal(tr)
+          if sc > bestSc:
+            best = tr; bestSc = sc
+      # Weapon Set 2 real (<= 16 pts)
+      var protIds = initHashSet[int]()
+      for jw in best.jewels: protIds.incl(jw.nodeId)
+      let swapRes = buildWeaponSetSwapTree(cat, fm.cls, fm.asc, fm.arch, "defense", best.nodes, protIds, 16)
+      let swapGearRaw = buildWeaponSet2SwapGear(fm.arch.primaryKind, best.gearTier)
+      if swapRes.ok and swapGearRaw.len > 0:
+        var tr = best
+        tr.id = "gp_ws2_" & $fi
+        tr.nodes = swapRes.merged
+        tr.weaponSet1Nodes = swapRes.ws1
+        tr.weaponSet2Nodes = swapRes.ws2
+        tr.swapItems = @[]
+        for sg in swapGearRaw:
+          tr.swapItems.add(ItemSpec(slot: sg.slot, name: sg.name, base: sg.base, isUnique: false, rawText: sg.rawText, costEx: sg.costEx, costSource: "crafted"))
+        evaluateInPob(gPobLuaHost, cat, tr, fm.cls, fm.asc)
+        if tr.valid and tr.treeConnected and tr.pobWeaponSet1Used == swapRes.ws1.len and tr.pobWeaponSet2Used == swapRes.ws2.len and scoreGameplayReal(tr) >= bestSc - 50.0:
+          best = tr; bestSc = scoreGameplayReal(tr)
+      # Reforco legal (<= 6 explicits) se MHP < 5200 ou OOM > 2%
+      if best.maxHitPhys < 5200.0 or best.gpOomBossPct > 2.0:
+        let fixes = [
+          ("Body Armour", "increased Energy Shield", "130% increased Energy Shield"),
+          ("Helmet", "increased Energy Shield", "100% increased Energy Shield"),
+          ("Weapon 2", "increased Energy Shield", "110% increased Energy Shield"),
+          ("Boots", "increased Movement Speed", "35% increased Movement Speed"),
+          ("Ring 1", "to maximum Energy Shield", "+95 to maximum Energy Shield"),
+          ("Ring 2", "to maximum Energy Shield", "+95 to maximum Energy Shield"),
+          ("Amulet", "to maximum Energy Shield", "+110 to maximum Energy Shield"),
+          ("Ring 1", "Mana Regeneration", "70% increased Mana Regeneration Rate"),
+          ("Ring 2", "Mana Regeneration", "70% increased Mana Regeneration Rate"),
+        ]
+        for (sl, key, modStr) in fixes:
+          if best.maxHitPhys >= 5200.0 and best.gpOomBossPct <= 2.0: break
+          var tr = best
+          tr.id = "gp_fix_" & sl.replace(" ", "_")
+          tr.xml = buildPobXml(tr, cat.treeVersion)
+          let iid = slotItemId(tr.xml, sl)
+          if iid.len == 0: continue
+          for i in 0 ..< tr.items.len:
+            if tr.items[i].slot == sl and not tr.items[i].isUnique:
+              let wrapped = "<Item id=\"1\">\n" & tr.items[i].rawText & "\n</Item>"
+              let updated = replaceModInItem(wrapped, "1", key, modStr)
+              let sIdx = updated.find('\n')
+              let eIdx = updated.rfind("\n</Item>")
+              if sIdx >= 0 and eIdx > sIdx:
+                tr.items[i].rawText = updated[sIdx + 1 ..< eIdx]
+              break
+          evaluateInPob(gPobLuaHost, cat, tr, fm.cls, fm.asc)
+          let sc = scoreGameplayReal(tr)
+          if tr.valid and (sc > bestSc or (tr.maxHitPhys > best.maxHitPhys + 100.0 and tr.effectiveDps >= best.effectiveDps * 0.90) or (tr.gpOomBossPct + 2.0 < best.gpOomBossPct)):
+            best = tr; bestSc = sc
+      # Para builds de minions persistentes, preenche Spirit livre com count=2..12 validado no PoB2!
+      if best.mainSkill.isMinion and best.spiritUnreserved >= 25.0:
+        var bestCnt = max(1, best.mainSkillCount)
+        for cnt in 2 .. 12:
+          var tr = best
+          tr.id = "gp_mcnt_" & $fi & "_" & $cnt
+          tr.mainSkillCount = cnt
+          evaluateInPob(gPobLuaHost, cat, tr, fm.cls, fm.asc)
+          if (not tr.valid) or tr.spiritUnreserved < 0.0:
+            break
+          if tr.effectiveDps > best.effectiveDps * 1.01:
+            best = tr
+            bestSc = scoreGameplayReal(tr)
+            bestCnt = cnt
+        echo fmt"[GP-ARMY] {best.ascName}/{best.mainSkill.name} count={bestCnt} activeMinions={best.activeMinions} PoB={best.effectiveDps:.0f} Real={best.gpRealBossDps:.0f} Spirit={best.spirit:.0f} Unres={best.spiritUnreserved:.0f}"
+      best.appliedRunes = collectAppliedRunes(best)
+      best.totalCostEx = sumFullCost(best)
+      if rareMaxExplicitsGlobal(best.items) <= 6 and scoreGameplayReal(best) > 0.0:
+        refined.add((best, fm.arch, fm.cls, fm.asc))
+      echo fmt"[GP-REF {fi+1}] {best.ascName}/{best.mainSkill.name} ({best.gearMode}) | Count={max(1,best.mainSkillCount)} ActMin={best.activeMinions} Sup={best.activeSupports.len} PoB={best.effectiveDps:.0f} Real={best.gpRealBossDps:.0f} MHP={best.maxHitPhys:.0f} 1Shot={best.gpOneShotPct:.1f}% OOM={best.gpOomBossPct:.1f}% Surv={best.gpBossSurvivalPct:.1f}% Ease={best.gpEaseScore:.1f} Score={scoreGameplayReal(best):.0f} Anoint={best.appliedAnoint}({best.anointCostEx:.1f}Ex) MaxExp={rareMaxExplicitsGlobal(best.items)}"
+
+    let tGp2 = epochTime() - tGp2_0
+    refined.sort(proc(a, b: GpMeta): int = cmp(scoreGameplayReal(b.c), scoreGameplayReal(a.c)))
+    if refined.len == 0:
+      echo "ERRO: nenhum candidato valido em --goal gameplay_real"
+      quit(1)
+
+    var champ = refined[0].c
+    champ.xml = buildPobXml(champ, cat.treeVersion)
+    let evFinal = evalXmlInPoB(champ.xml, "ai_created_gameplay_build")
+    if not evFinal.ok:
+      echo "ERRO eval final: ", evFinal.err
+      quit(1)
+    let profFinal = profileFromEvalJson(evFinal.evalJ, "ai_created_gameplay_build", "builds/ai_created_gameplay_build.xml", champ.className, champ.ascName)
+    let simFinal = simulateGameplay(profFinal, seed = 20261226'u64, runs = 200)
+    let finalCode = if evFinal.exportCode.len > 0 and isPobXml(decodePobExportCode(evFinal.exportCode)): evFinal.exportCode else: ""
+
+    writeFile(cfg.outDir / "ai_created_gameplay_build.xml", champ.xml)
+    writeFile(cfg.outDir / "ai_created_gameplay_build.pob.txt", finalCode)
+
+    # Anti-clone: mede novidade contra XMLs existentes (somente leitura POS-exportacao)
+    var maxNodeJaccard = 0.0
+    var closestName = ""
+    var champNodesSet = initHashSet[int]()
+    for nid in champ.nodes: champNodesSet.incl(nid)
+    for sub in ["corpus", "builds"]:
+      let d = cfg.repoRoot / sub
+      if not dirExists(d): continue
+      for f in walkFiles(d / "*.xml"):
+        let fn = splitFile(f).name
+        if fn == "ai_created_gameplay_build": continue
+        try:
+          let parsed = parseBuildDataXml(readFile(f))
+          let tSpecs = parsed{"treeSpecs"}
+          if tSpecs != nil and tSpecs.kind == JArray and tSpecs.len > 0:
+            var otherSet = initHashSet[int]()
+            for nv in tSpecs[0]{"nodes"}:
+              otherSet.incl(nv.getInt(0))
+            if otherSet.len > 0:
+              var inter = 0
+              for x in champNodesSet:
+                if x in otherSet: inc inter
+              let unionN = champNodesSet.len + otherSet.len - inter
+              let jacc = if unionN > 0: float(inter) / float(unionN) else: 0.0
+              if jacc > maxNodeJaccard:
+                maxNodeJaccard = jacc
+                closestName = sub & "/" & fn
+        except CatchableError:
+          discard
+
+    # Top 10 explorados + relatorio JSON/MD
+    var topArr = newJArray()
+    for idx in 0 ..< min(10, explored.len):
+      let ec = explored[idx].c
+      topArr.add(%*{
+        "ascName": ec.ascName, "className": ec.className, "mainSkill": ec.mainSkill.name,
+        "gearMode": ec.gearMode, "valid": ec.valid, "activeSupports": ec.activeSupports.len,
+        "pobDps": round(ec.effectiveDps, 1), "realBossDps": round(ec.gpRealBossDps, 1),
+        "pobFidelityPct": ec.gpFidelityPct, "maxHitPhys": round(ec.maxHitPhys, 0),
+        "oneShotPct": ec.gpOneShotPct, "oomBossPct": ec.gpOomBossPct,
+        "bossSurvivalPct": ec.gpBossSurvivalPct, "easeScore": ec.gpEaseScore,
+        "gameplayRealScore": ec.gpRealScore, "rankScore": round(scoreGameplayReal(ec), 1),
+        "anoint": ec.appliedAnoint, "anointCostEx": round(ec.anointCostEx, 1),
+        "totalCostEx": round(ec.totalCostEx, 1)
+      })
+    var rareExpJ = newJArray()
+    for it in champ.items:
+      if not it.isUnique:
+        let info = countRareExplicits(it.rawText)
+        rareExpJ.add(%*{"slot": it.slot, "base": it.base, "explicits": info.count, "costEx": round(it.costEx, 1)})
+    var finalArr = newJArray()
+    for rm in refined:
+      let rc = rm.c
+      finalArr.add(%*{
+        "ascName": rc.ascName, "mainSkill": rc.mainSkill.name, "gearMode": rc.gearMode,
+        "count": max(1, rc.mainSkillCount), "activeMinions": rc.activeMinions,
+        "pobDps": round(rc.effectiveDps, 1), "realBossDps": round(rc.gpRealBossDps, 1),
+        "pobFidelityPct": rc.gpFidelityPct, "maxHitPhys": round(rc.maxHitPhys, 0),
+        "oneShotPct": rc.gpOneShotPct, "oomBossPct": rc.gpOomBossPct,
+        "bossSurvivalPct": rc.gpBossSurvivalPct, "easeScore": rc.gpEaseScore,
+        "gameplayRealScore": rc.gpRealScore, "rankScore": round(scoreGameplayReal(rc), 1),
+        "costEx": round(rc.totalCostEx, 1), "maxExp": rareMaxExplicitsGlobal(rc.items),
+        "spirit": round(rc.spirit, 0), "spiritUnreserved": round(rc.spiritUnreserved, 0)
+      })
+    var gapsArr = newJArray()
+    for g in simFinal.gaps:
+      gapsArr.add(%*{"code": g.code, "severity": g.severity, "detailPt": g.detailPt, "fixPt": g.fixPt})
+
+    var sortedMs = gBench.timesMs
+    sortedMs.sort()
+    let meanMs = if sortedMs.len > 0:
+                   var s = 0.0
+                   for x in sortedMs: s += x
+                   s / float(sortedMs.len)
+                 else: 0.0
+    let p99Ms = if sortedMs.len > 0: sortedMs[min(sortedMs.len - 1, max(0, int(ceil(float(sortedMs.len) * 0.99)) - 1))] else: 0.0
+    let maxMs = if sortedMs.len > 0: sortedMs[^1] else: 0.0
+    let elapsedS = epochTime() - tStart
+
+    let gpReport = %*{
+      "engine": "stockfish-poe2-nim-from-scratch",
+      "version": "11.0",
+      "goal": "gameplay_real",
+      "loadedReadyBuilds": false,
+      "treeVersion": cat.treeVersion,
+      "league": resolvedLeague,
+      "seed": cfg.seed,
+      "seedsExplored": explored.len,
+      "finalistsRefined": refined.len,
+      "evalsTotal": gBench.count,
+      "elapsedS": round(elapsedS, 2),
+      "phaseTimingsS": {"catalog": round(tCat, 2), "explore": round(tGp1, 2), "refine": round(tGp2, 2)},
+      "evalMeanMs": round(meanMs, 1),
+      "evalP99Ms": round(p99Ms, 1),
+      "evalMaxMs": round(maxMs, 1),
+      "gggEgress": gGggEgress,
+      "novelty": {
+        "maxTreeNodeJaccard": round(maxNodeJaccard, 3),
+        "closestExistingBuild": closestName
+      },
+      "champion": {
+        "className": champ.className,
+        "ascName": champ.ascName,
+        "mainSkill": champ.mainSkill.name,
+        "mainSkillCount": max(1, champ.mainSkillCount),
+        "activeMinions": champ.activeMinions,
+        "dpsSource": champ.dpsSource,
+        "gearMode": champ.gearMode,
+        "valid": champ.valid,
+        "treeConnected": champ.treeConnected,
+        "treeNodesCount": champ.nodes.len,
+        "ws1NodesCount": champ.weaponSet1Nodes.len,
+        "ws2NodesCount": champ.weaponSet2Nodes.len,
+        "activeSupports": champ.activeSupports,
+        "auxSkills": profFinal.auxSkills,
+        "appliedAnoint": champ.appliedAnoint,
+        "anointCostEx": round(champ.anointCostEx, 1),
+        "anointCostSource": champ.anointCostSrc,
+        "appliedRunes": champ.appliedRunes,
+        "totalCostEx": round(champ.totalCostEx, 1),
+        "rareExplicitsMax": rareMaxExplicits(champ.items),
+        "rareExplicitsByItem": rareExpJ,
+        "exportCodeLen": finalCode.len,
+        "pob": {
+          "dps": round(profFinal.pobDps, 1),
+          "life": round(profFinal.life, 0),
+          "es": round(profFinal.es, 0),
+          "armour": round(profFinal.armour, 0),
+          "evasion": round(profFinal.evasion, 0),
+          "blockChance": round(profFinal.blockChance, 1),
+          "fireRes": round(profFinal.fireRes, 0),
+          "coldRes": round(profFinal.coldRes, 0),
+          "lightRes": round(profFinal.lightRes, 0),
+          "chaosRes": round(profFinal.chaosRes, 0),
+          "chaosInoculation": profFinal.chaosInoculation,
+          "maxHitPhys": round(profFinal.maxHitPhys, 0),
+          "maxHitChaos": round(profFinal.maxHitChaos, 0),
+          "spirit": round(profFinal.spirit, 0),
+          "spiritUnreserved": round(profFinal.spiritUnreserved, 0)
+        },
+        "gameplay": {
+          "runs": simFinal.runs,
+          "realBossDps": simFinal.realBossDps,
+          "pobFidelityPct": simFinal.pobFidelityPct,
+          "bossTtkSec": simFinal.bossTtkSec,
+          "bossSurvivalPct": simFinal.bossSurvivalPct,
+          "oneShotPct": simFinal.oneShotPct,
+          "oomBossPct": simFinal.oomBossPct,
+          "mapClearSec": simFinal.mapClearSec,
+          "recoverySec": simFinal.recoverySec,
+          "gameplayEaseScore": simFinal.gameplayEaseScore,
+          "gameplayRealScore": simFinal.gameplayRealScore,
+          "verdictPt": simFinal.verdictPt,
+          "gaps": gapsArr
+        }
+      },
+      "topExplored": topArr,
+      "finalists": finalArr
+    }
+    writeFile(cfg.outDir / "ai_created_gameplay_report.json", pretty(gpReport))
+
+    var md = "# Build Criada do Zero pela IA — Gameplay Real (PoE 2 `" & cat.treeVersion & "`)\n\n"
+    md.add("Gerada **100% do zero** por `stockfish_builder.exe --goal gameplay_real --deep` (Nim 2.4+ `--mm:orc`, zero deps externas, `0` chamadas GGG, **zero leitura de XML pronto de `builds/` ou `corpus/`**) acoplado ao **PoB2 v0.27.0 headless** e ao **Simulador T15/T4 (`gameplay_sim.nim`)**.\n\n")
+    md.add("## Campeã Inédita Criada do Zero\n\n")
+    md.add("- **Classe / Ascendência:** `" & champ.className & " / " & champ.ascName & "`\n")
+    md.add("- **Skill Principal:** **`" & champ.mainSkill.name & "`** (`" & (if champ.gearMode.len > 0: champ.gearMode else: "std") & "`)\n")
+    md.add("- **Suportes Ativos (5/5 validados no PoB2):** `" & champ.activeSupports.join("`, `") & "`\n")
+    md.add("- **Skills Auxiliares:** `" & profFinal.auxSkills.join("`, `") & "`\n")
+    md.add("- **Anoint acessível:** **`" & champ.appliedAnoint & "`** (`" & fmt"{champ.anointCostEx:.1f} Ex` · fonte: `" & champ.anointCostSrc & "`)\n")
+    md.add("- **Custo Total Estimado:** **`" & fmt"{champ.totalCostEx:.1f} Ex`** · **Liga:** `" & resolvedLeague & "`\n")
+    md.add("- **Árvore Conectada:** `" & $champ.nodes.len & "` nós (`WS1: " & $champ.weaponSet1Nodes.len & "` · `WS2: " & $champ.weaponSet2Nodes.len & "`) · **Novidade (Jaccard máx vs corpus/builds):** **`" & fmt"{maxNodeJaccard:.3f}" & "`** (mais próxima: `" & closestName & "`)\n")
+    md.add("- **Veredito Gameplay Real (`N=200`):** **`" & simFinal.verdictPt & "`**\n\n")
+    md.add("| Métrica | Valor Real (PoB2 + Simulador T15/T4) |\n| :--- | ---: |\n")
+    md.add("| PoB2 DPS → Boss Real DPS | `" & fmt"{profFinal.pobDps:.0f}" & "` → **`" & fmt"{simFinal.realBossDps:.0f}" & "`** (`" & $simFinal.pobFidelityPct & "%` fidelidade) |\n")
+    md.add("| Vida / Energy Shield | **`" & fmt"{profFinal.life:.0f}" & " / " & fmt"{profFinal.es:.0f}" & "`** |\n")
+    md.add("| Resistências (F/C/L/Ch) | **`" & fmt"{profFinal.fireRes:.0f}/{profFinal.coldRes:.0f}/{profFinal.lightRes:.0f}/{profFinal.chaosRes:.0f}" & "`** |\n")
+    md.add("| Max Hit Físico / Caos | **`" & fmt"{profFinal.maxHitPhys:.0f}" & "`** / `" & fmt"{profFinal.maxHitChaos:.0f}" & "` |\n")
+    md.add("| Spirit (total / livre) | **`" & fmt"{profFinal.spirit:.0f}" & "`** / **`" & fmt"{profFinal.spiritUnreserved:.0f}" & "`** |\n")
+    md.add("| One-Shot Pinnacle / OOM Boss | **`" & $simFinal.oneShotPct & "%`** / **`" & $simFinal.oomBossPct & "%`** |\n")
+    md.add("| Sobrevivência Boss T4 / Clear Mapa T15 | **`" & $simFinal.bossSurvivalPct & "%`** / **`" & $simFinal.mapClearSec & " s`** |\n")
+    md.add("| Facilidade / Score Real | **`" & $simFinal.gameplayEaseScore & "`** / **`" & $simFinal.gameplayRealScore & "/100`** |\n")
+    md.add("| Máx. mods explícitos em raros | **`" & $rareMaxExplicits(champ.items) & " / 6`** |\n\n")
+    md.add("## Finalistas Refinados (`GP-REF`)\n\n")
+    md.add("| Ascendência / Skill | Modo | Count | ActMin | PoB DPS | Boss Real | MHP Fís | 1Shot | OOM | Sobrev. | Ease | Score | Custo (Ex) | MaxExp |\n| :--- | :--- | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |\n")
+    for rm in refined:
+      let rc = rm.c
+      md.add("| " & rc.ascName & " (`" & rc.mainSkill.name & "`) | `" & (if rc.gearMode.len > 0: rc.gearMode else: "std") & "` | " & $max(1, rc.mainSkillCount) & " | " & $rc.activeMinions & " | " & $int(round(rc.effectiveDps)) & " | " & $int(round(rc.gpRealBossDps)) & " | " & $int(round(rc.maxHitPhys)) & " | " & $rc.gpOneShotPct & "% | " & $rc.gpOomBossPct & "% | " & $rc.gpBossSurvivalPct & "% | " & $rc.gpEaseScore & " | **" & $rc.gpRealScore & "** | " & fmt"{rc.totalCostEx:.1f}" & " | " & $rareMaxExplicitsGlobal(rc.items) & " |\n")
+    md.add("\n## Detalhamento de Custo dos Itens (Campeã)\n\n")
+    md.add("| Slot | Base | Mods explícitos | Custo (Ex) |\n| :--- | :--- | :---: | ---: |\n")
+    for it in champ.items:
+      let info = countRareExplicits(it.rawText)
+      md.add("| " & it.slot & " | " & it.base & " | " & $info.count & " | " & fmt"{it.costEx:.1f}" & " |\n")
+    md.add("\n## Top 10 Candidatos Explorados do Zero\n\n")
+    md.add("| Ascendência / Skill | Modo | Sup | PoB DPS | Boss Real | MHP Fís | 1Shot | OOM | Sobrev. | Ease | Score | Custo (Ex) |\n| :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
+    for idx in 0 ..< min(10, explored.len):
+      let ec = explored[idx].c
+      md.add("| " & ec.ascName & " (`" & ec.mainSkill.name & "`) | `" & (if ec.gearMode.len > 0: ec.gearMode else: "std") & "` | " & $ec.activeSupports.len & " | " & $int(round(ec.effectiveDps)) & " | " & $int(round(ec.gpRealBossDps)) & " | " & $int(round(ec.maxHitPhys)) & " | " & $ec.gpOneShotPct & "% | " & $ec.gpOomBossPct & "% | " & $ec.gpBossSurvivalPct & "% | " & $ec.gpEaseScore & " | **" & $ec.gpRealScore & "** | " & fmt"{ec.totalCostEx:.1f}" & " |\n")
+    md.add("\n## Como importar agora\n\n")
+    md.add("1. Abra o **Path of Building 2** → **Import/Export Build** → cole `builds/ai_created_gameplay_build.pob.txt` (ou abra `builds/ai_created_gameplay_build.xml`).\n")
+    md.add("2. No **Guia do Exilado**, importe o mesmo arquivo em **Seguir Build** (`Alt+Shift+F` atualiza o filtro dinâmico).\n\n")
+    md.add("## Telemetria da Criação\n\n")
+    md.add("- Candidatos explorados: **`" & $explored.len & "`** · Finalistas refinados: **`" & $refined.len & "`** · Avaliações PoB2+Sim: **`" & $gBench.count & "`**\n")
+    md.add("- Tempo total: **`" & fmt"{elapsedS:.2f} s`" & "** (`catalog=" & fmt"{tCat:.2f}s" & "`, `explore=" & fmt"{tGp1:.2f}s" & "`, `refine=" & fmt"{tGp2:.2f}s" & "`)\n")
+    md.add("- Latência por avaliação: média **`" & fmt"{meanMs:.1f} ms`" & "** · P99 **`" & fmt"{p99Ms:.1f} ms`" & "** · máx **`" & fmt"{maxMs:.1f} ms`" & "**\n")
+    md.add("- Chamadas GGG: **`" & $gGggEgress & "`** · GPU: **`0%`** · Python: **`0`**\n")
+    writeFile(cfg.outDir / "AI_CREATED_BUILD.md", md)
+    echo fmt"AI_CREATED_OK {champ.className}/{champ.ascName} | {champ.mainSkill.name} | PoB={profFinal.pobDps:.0f} Real={simFinal.realBossDps:.0f} Fid={simFinal.pobFidelityPct:.1f}% MHP={profFinal.maxHitPhys:.0f} 1Shot={simFinal.oneShotPct:.1f}% OOM={simFinal.oomBossPct:.1f}% Surv={simFinal.bossSurvivalPct:.1f}% Ease={simFinal.gameplayEaseScore:.1f} Score={simFinal.gameplayRealScore:.1f} Anoint={champ.appliedAnoint}({champ.anointCostEx:.1f}Ex) MaxExp={rareMaxExplicits(champ.items)} Jacc={maxNodeJaccard:.3f} Evals={gBench.count} Time={elapsedS:.2f}s ggg_egress={gGggEgress}"
     quit(0)
 
   # 4. Fase 1: Torneio de arquétipos x perfis

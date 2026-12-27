@@ -608,6 +608,7 @@ proc simulateGameplay*(p: GameplayProfile, seed = 20261226'u64, runs = 200): Gam
     var lifeFlasks = 3
     var manaFlasks = 3
     var dodgeLock = 0.0
+    var minionDisrupt = 0.0
     var rampSec = if p.corpseDependent and not p.hasCorpseGen: 6.0 else: 0.0
     var t = 0.0
     var bossHp = bossMaxHp
@@ -631,6 +632,7 @@ proc simulateGameplay*(p: GameplayProfile, seed = 20261226'u64, runs = 200): Gam
       inc totalTicks
       if esDelay > 0.0: esDelay = max(0.0, esDelay - dt)
       if dodgeLock > 0.0: dodgeLock = max(0.0, dodgeLock - dt)
+      if minionDisrupt > 0.0: minionDisrupt = max(0.0, minionDisrupt - dt)
       if rampSec > 0.0: rampSec = max(0.0, rampSec - dt)
       if p.hasGhostDance and ghostShrouds < 3:
         ghostTimer += dt
@@ -679,6 +681,8 @@ proc simulateGameplay*(p: GameplayProfile, seed = 20261226'u64, runs = 200): Gam
           dmgMult = 0.0
       elif not canCast:
         dmgMult *= (if p.isMinion: 0.95 else: 0.08)
+      if p.isMinion and minionDisrupt > 0.0:
+        dmgMult *= 0.65    # reposicionamento / resummon realista de lacaios apos slam do boss
 
       if dmgMult > 0.15: inc activeDmgTicks
       let d = baseDps * dmgMult * dt
@@ -701,6 +705,8 @@ proc simulateGameplay*(p: GameplayProfile, seed = 20261226'u64, runs = 200): Gam
       if slamTimer <= 0.0:
         slamTimer = 8.0
         dodgeLock = 0.60
+        if p.isMinion:
+          minionDisrupt = 0.70
         let h = applyHitToPool(rngBoss, 4800.0, "phys", p, pool, curLife, curEs, esDelay, ghostShrouds, canDodge = true, dodgeChance = slamDodgeChance)
         if h.oneShot: diedOneShot = true
       chaosTimer -= dt
@@ -771,9 +777,11 @@ proc simulateGameplay*(p: GameplayProfile, seed = 20261226'u64, runs = 200): Gam
   let oomPen = result.oomBossPct * 0.25
   result.gameplayRealScore = round1(clampF(dpsTerm + survTerm + fidTerm + easeTerm - oomPen, 0.0, 100.0))
 
-  if result.oneShotPct <= 5.0 and result.oomBossPct <= 5.0 and result.bossSurvivalPct >= 95.0 and result.pobFidelityPct >= 70.0 and result.gameplayEaseScore >= 80.0:
+  if result.oneShotPct <= 5.0 and result.oomBossPct <= 5.0 and result.bossSurvivalPct >= 95.0 and
+     result.pobFidelityPct >= 70.0 and result.gameplayEaseScore >= 80.0 and
+     result.bossTtkSec <= 60.0 and result.mapClearSec <= 95.0:
     result.verdictPt = "EXCELENTE NA GAMEPLAY REAL"
-  elif result.oneShotPct <= 10.0 and result.bossSurvivalPct >= 80.0 and result.pobFidelityPct >= 55.0:
+  elif result.oneShotPct <= 10.0 and result.bossSurvivalPct >= 80.0 and result.pobFidelityPct >= 55.0 and result.bossTtkSec <= 95.0:
     result.verdictPt = "BOA (REQUER AJUSTES PONTUAIS)"
   else:
     result.verdictPt = "PAPEL != GAMEPLAY (REFORMAR)"
@@ -862,7 +870,7 @@ proc evalXmlInPoB*(xml, label: string): tuple[ok: bool, evalJ: JsonNode, exportC
     return (false, newJObject(), "", e.msg)
 
 # --- Mutadores cirurgicos de XML para --optimize ---
-proc slotItemId(xml, slotName: string): string =
+proc slotItemId*(xml, slotName: string): string =
   let needle = "<Slot name=\"" & slotName & "\" itemId=\""
   let idx = xml.find(needle)
   if idx < 0: return ""
@@ -887,7 +895,7 @@ proc replaceAnointInXml(xml, newNotable: string): string =
   if e < 0: e = xml.len
   xml[0 ..< s] & newNotable & xml[e .. ^1]
 
-proc countRareExplicits(blockTxt: string): tuple[isRare: bool, count: int, lines: seq[string], impEnd: int] =
+proc countRareExplicits*(blockTxt: string): tuple[isRare: bool, count: int, lines: seq[string], impEnd: int] =
   let rawLines = blockTxt.split('\n')
   var impIdx = -1
   var impCnt = 0
@@ -906,10 +914,10 @@ proc countRareExplicits(blockTxt: string): tuple[isRare: bool, count: int, lines
   if result.impEnd >= 0:
     for i in result.impEnd ..< rawLines.len:
       let st = rawLines[i].strip()
-      if st.len > 0 and not st.startsWith("{rune}"):
+      if st.len > 0 and not st.startsWith("{rune}") and st != "Corrupted":
         inc result.count
 
-proc appendModToItem(xml, itemId, modLine: string): string =
+proc appendModToItem*(xml, itemId, modLine: string): string =
   if itemId.len == 0: return xml
   let tag = "<Item id=\"" & itemId & "\">"
   let idx = xml.find(tag)
@@ -934,7 +942,7 @@ proc appendModToItem(xml, itemId, modLine: string): string =
   else:
     trimmedBefore & "\n" & modLine & "\n\t\t" & xml[closeIdx .. ^1]
 
-proc replaceModInItem(xml, itemId, prefixKey, newModLine: string): string =
+proc replaceModInItem*(xml, itemId, prefixKey, newModLine: string): string =
   if itemId.len == 0: return xml
   let tag = "<Item id=\"" & itemId & "\">"
   let idx = xml.find(tag)

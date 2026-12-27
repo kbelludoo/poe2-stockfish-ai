@@ -691,6 +691,14 @@ local function eval_build(params)
 	)
 	local minion_dps = 0
 	local active_minions = math.max(0, safe_num(out.ActiveMinionLimit))
+	if active_minions == 0 and build.calcsTab.mainEnv and build.calcsTab.mainEnv.player and build.calcsTab.mainEnv.player.mainSkill then
+		local ms_m = build.calcsTab.mainEnv.player.mainSkill
+		local src_inst = ms_m.activeEffect and ms_m.activeEffect.srcInstance
+		local gcnt = src_inst and safe_num(src_inst.count) or 0
+		if gcnt > 1 and type(out.Minion) == "table" then
+			active_minions = gcnt
+		end
+	end
 	if type(out.Minion) == "table" then
 		local m = out.Minion
 		local m_one = math.max(

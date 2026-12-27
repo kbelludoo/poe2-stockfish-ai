@@ -190,7 +190,7 @@ suite "gameplay_sim physical fidelity suite":
           var expCnt = 0
           for idx in (impIdx + 1 + impCnt) ..< ls.len:
             let st = ls[idx].strip()
-            if st.len > 0 and not st.startsWith("{rune}"):
+            if st.len > 0 and not st.startsWith("{rune}") and st != "Corrupted":
               inc expCnt
           check expCnt <= 6
       pos = e + 7
@@ -210,3 +210,75 @@ suite "gameplay_sim physical fidelity suite":
     check g["bossSurvivalPct"].getFloat(0.0) >= 95.0
     check g["gameplayEaseScore"].getFloat(0.0) >= 80.0
     check aj["champion"]["pob"]["maxHitPhys"].getFloat(0.0) >= 4800.0
+
+  test "AI-created from-scratch gameplay_real build passes all legal and real-combat invariants":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let xmlPath = repoRoot / "builds" / "ai_created_gameplay_build.xml"
+    let codePath = repoRoot / "builds" / "ai_created_gameplay_build.pob.txt"
+    let repPath = repoRoot / "builds" / "ai_created_gameplay_report.json"
+    let mdPath = repoRoot / "builds" / "AI_CREATED_BUILD.md"
+    let readmePath = repoRoot / "README.md"
+    check fileExists(xmlPath)
+    check fileExists(codePath)
+    check fileExists(repPath)
+    check fileExists(mdPath)
+
+    let xml = readFile(xmlPath)
+    let code = readFile(codePath).strip()
+    check isPobXml(xml)
+    check code.len > 100
+    check isPobXml(decodePobExportCode(code))
+
+    # Todos os raros estritamente <= 6 mods explicitos (ignorando {rune} e marcador Corrupted)
+    var pos = 0
+    while true:
+      let s = xml.find("<Item id=\"", pos)
+      if s < 0: break
+      let e = xml.find("</Item>", s)
+      if e < 0: break
+      let blk = xml[s ..< e]
+      if "Rarity: RARE" in blk:
+        let ls = blk.split('\n')
+        var impIdx = -1
+        var impCnt = 0
+        for idx, ln in ls:
+          let st = ln.strip()
+          if st.startsWith("Implicits:"):
+            impIdx = idx
+            impCnt = parseInt(st[10 .. ^1].strip())
+            break
+        if impIdx >= 0:
+          var expCnt = 0
+          for idx in (impIdx + 1 + impCnt) ..< ls.len:
+            let st = ls[idx].strip()
+            if st.len > 0 and not st.startsWith("{rune}") and st != "Corrupted":
+              inc expCnt
+          check expCnt <= 6
+      pos = e + 7
+
+    for fp in [xmlPath, codePath, repPath, mdPath, readmePath]:
+      let norm = readFile(fp).toLowerAscii().replace('\\', '/')
+      check "c:/users/" notin norm
+      check "d:/projetos/" notin norm
+      check "e:/steamlibrary/" notin norm
+
+    let rep = parseJson(readFile(repPath))
+    check rep["loadedReadyBuilds"].getBool(true) == false
+    check rep["gggEgress"].getInt(-1) == 0
+    let ch = rep["champion"]
+    check ch["valid"].getBool(false)
+    check ch["treeConnected"].getBool(false)
+    check ch["activeSupports"].len == 5
+    check ch["anointCostEx"].getFloat(999.0) <= 150.0
+    check ch["rareExplicitsMax"].getInt(99) <= 6
+    check ch["pob"]["spiritUnreserved"].getFloat(-1.0) >= 0.0
+    check ch["pob"]["maxHitPhys"].getFloat(0.0) >= 4800.0
+    let gp = ch["gameplay"]
+    check gp["oneShotPct"].getFloat(100.0) <= 5.0
+    check gp["oomBossPct"].getFloat(100.0) <= 5.0
+    check gp["bossSurvivalPct"].getFloat(0.0) >= 95.0
+    check gp["pobFidelityPct"].getFloat(0.0) >= 75.0
+    check gp["gameplayEaseScore"].getFloat(0.0) >= 80.0
+    check gp["bossTtkSec"].getFloat(999.0) <= 60.0
+    check gp["mapClearSec"].getFloat(999.0) <= 95.0
+    check ch["mainSkillCount"].getInt(0) >= 6

@@ -69,16 +69,27 @@ nim c -d:release --mm:orc -o:stockfish_builder.exe src/stockfish_builder.nim
 # 4. Atualizar KB com os campeões recriados
 .\train_poe2_nnue.exe --repo-root . --out data
 
-# 5. Suíte standalone (13 testes) + Simulador de Gameplay Real (7 testes)
+# 5. Suíte standalone (13 testes) + Simulador de Gameplay Real (8 testes)
 nim c -r --mm:orc tests/test_all.nim
 nim c -r --mm:orc tests/test_gameplay_sim.nim
 
-# 6. Simulador de Gameplay Real (v11.0): audita PoB2 vs Gameplay T15/T4 e gera campeã anti-one-shot
+# 6. Criar build INÉDITA do zero guiada por Gameplay Real (0 XML pronto carregado)
+.\stockfish_builder.exe --repo-root . --study data/build_study.json --out builds --goal gameplay_real --deep
+
+# 7. Simulador de Gameplay Real (v11.0): audita PoB2 vs Gameplay T15/T4
 nim c -d:release --mm:orc -o:gameplay_sim.exe src/gameplay_sim.nim
 .\gameplay_sim.exe --repo-root . --audit-all --optimize --out builds
 .\gameplay_sim.exe --repo-root . --build builds/best_overall.xml
 .\gameplay_sim.exe --repo-root . --audit-all --calibrate-log path/to/Client.txt
 ```
+
+## Build Criada do Zero pela IA (`--goal gameplay_real --deep`)
+
+Sem carregar nenhum XML pronto de `builds/` ou `corpus/` (`loadedReadyBuilds=false`), o `stockfish_builder.exe` explorou **27 sementes / 17 arquétipos** (`288` avaliações PoB2 + Simulador T15/T4 em `223,24 s`, `gggEgress=0`, `poe.ninja` `22/22`) e descobriu uma skill inédita no corpus/campeãs:
+
+- **Campeã inédita:** **`Witch / Infernalist` — `9× Skeletal Sniper` (`ci_es`)** ([builds/ai_created_gameplay_build.xml](builds/ai_created_gameplay_build.xml) · [.pob.txt](builds/ai_created_gameplay_build.pob.txt) · [AI_CREATED_BUILD.md](builds/AI_CREATED_BUILD.md)).
+- **Métricas reais (`N=200`):** PoB2/Real DPS **`33.654` → `33.052` (`98,2%` fidelidade)** · Vida/ES **`1 / 14.927`** (CI real, `ChaosRes=100%`) · **`MaxHitPhys = 14.928`** (`3,1×` o slam Pinnacle) · **One-Shot `0,0%`** · **OOM `0,0%`** · **Sobrevivência `100,0%`** · Facilidade **`80,5`** · Score Real **`90,0/100`** (`EXCELENTE NA GAMEPLAY REAL`).
+- **Custo acessível & Legalidade:** Anoint **`First Teachings of the Keeper` (`82,4 Ex`, `poe.ninja`)**, total **`329,0 Ex`**, `Spirit = 329` (`14` livres, `95,7%` aproveitado), todos os finalistas `MaxExp = 6`, `5/5` suportes ativos.
 
 ## Simulador de Gameplay Real (`src/gameplay_sim.nim` → `gameplay_sim.exe`, v11.0)
 
