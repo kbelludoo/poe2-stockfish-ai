@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="20" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="20" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,1755,2254,4739,4748,9642,14666,15408,17973,18845,22314,22691,29695,30346,34006,41965,43736,44871,51184,54447,61027" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="1" nodes="517,1755,2254,4739,4748,9642,14666,15408,17973,18845,22314,22691,29695,30346,34006,41965,43736,44871,51184,54447,61027" masteryEffects="">
 			<Sockets/>
 		</Spec>
 	</Tree>
@@ -33,7 +33,7 @@ Implicits: 0
 		<Item id="2">
 Rarity: RARE
 Campanha Focus
-Runeforged Engraved Focus
+Engraved Focus
 Item Level: 20
 Quality: 0
 Implicits: 0
@@ -44,7 +44,7 @@ Implicits: 0
 		<Item id="3">
 Rarity: RARE
 Elmo Campanha
-Runeforged Beaded Circlet
+Beaded Circlet
 Item Level: 20
 Quality: 0
 Implicits: 0
@@ -68,7 +68,7 @@ Implicits: 0
 		<Item id="5">
 Rarity: RARE
 Luvas Campanha
-Stitched Gloves
+Runeforged Stitched Gloves
 Item Level: 20
 Quality: 0
 Implicits: 0

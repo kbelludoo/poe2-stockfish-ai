@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="40" targetVersion="0_1" className="Shadow" ascendClassName="Infiltrator" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="4" ascendClassId="2" nodes="1226,1894,4157,5702,11938,12249,12398,12761,13890,15829,15975,17366,17367,18970,19156,20024,21336,21746,24647,27091,27955,29361,30634,31288,32683,34168,39964,42857,43691,44223,44683,45406,46146,48198,49220,52980,53149,53941,55088,55270,56045,60083,60377,62841,62984,63064,63365,65437" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem skillId="GeyserPlayer" nameSpec="Geyser" level="10" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConcentratedAreaSupport" skillId="SupportConcentratedAreaPlayer" nameSpec="Concentrated Area" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMagnifiedAreaSupportTwo" skillId="SupportMagnifiedAreaPlayerTwo" nameSpec="Magnified Area II" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemZenithSupport" skillId="SupportZenithPlayer" nameSpec="Zenith I" level="1" quality="0" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemIceBiteSupportTwo" skillId="SupportIceBitePlayerTwo" nameSpec="Ice Bite II" level="1" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Boss">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFrostBomb" skillId="FrostBombPlayer" nameSpec="Frost Bomb" level="10" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Boss">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="10" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Boss">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFreezingMark" skillId="FreezingMarkPlayer" nameSpec="Freezing Mark" level="10" quality="0" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Gelid Staff Twink
+Gelid Staff
+Item Level: 40
+Quality: 0
+Implicits: 0
++2 to Level of all Cold Spell Skills
+Gain 23% of Damage as Extra Fire Damage
+Gain 23% of Damage as Extra Lightning Damage
+		</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Ezomyte Peak
+Soldier Greathelm
+Implicits: 0
+(50-100)% increased Armour
++(50-80) to maximum Life
+(3-6) Life Regeneration per second
++(100-160) to Stun Threshold
+(15-25)% increased Area of Effect
+Unwavering Stance
+		</Item>
+		<Item id="3">
+Rarity: UNIQUE
+Doedre&apos;s Tenure
+Stitched Gloves
+Implicits: 0
++(20-30) to maximum Energy Shield
+100% increased Spell Damage
++(10-15) to Intelligence
+Spells have +0.1 seconds to Total Cast Time
+		</Item>
+		<Item id="4">
+Rarity: UNIQUE
+Seven-League Step
+Featherweight Boots
+Implicits: 0
+League: Conquerors of Wraeclast
+40% increased Movement Speed
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Amuleto Twink
+Amber Amulet
+Item Level: 40
+Quality: 0
+Implicits: 1
+Allocates Waters of Life
++72 to maximum Life
++30% to Fire Resistance
+		</Item>
+		<Item id="6">
+Rarity: UNIQUE
+Glowswarm
+Lazuli Ring
+Implicits: 0
++(20-30) to maximum Mana
++(40-60) to maximum Mana
+(20-30)% increased Flask Mana Recovery rate
+Mana Flasks gain (0.3-0.5) charges per Second
+Using a Mana Flask grants Guard equal to 100% of Flask&apos;s recovery amount for 4 seconds
+		</Item>
+		<Item id="7">
+Rarity: UNIQUE
+Glowswarm
+Lazuli Ring
+Implicits: 0
++(20-30) to maximum Mana
++(40-60) to maximum Mana
+(20-30)% increased Flask Mana Recovery rate
+Mana Flasks gain (0.3-0.5) charges per Second
+Using a Mana Flask grants Guard equal to 100% of Flask&apos;s recovery amount for 4 seconds
+		</Item>
+		<Item id="8">
+Rarity: UNIQUE
+Keelhaul
+Linen Belt
+Implicits: 0
+Grants Skill: Level 10 Geyser
+(30-40)% increased Mana Recovery from Flasks
+Has (1-2) Charm Slot
+50% reduced Flask Life Recovery rate
+50% reduced Flask Mana Recovery rate
+Life Flasks gain (1-2) charges per Second
+Mana Flasks gain (1-2) charges per Second
+Trigger Geyser Skill when you use a Flask
+		</Item>
+		<Item id="9">
+Rarity: MAGIC
+Lesser Mana Flask
+Lesser Mana Flask
+Quality: 0
+Implicits: 0
+43% increased Amount Recovered
+16% reduced Charges per use
+		</Item>
+		<Item id="10">
+Rarity: MAGIC
+Colossal Life Flask
+Colossal Life Flask
+Quality: 0
+Implicits: 0
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Gloves" itemId="3"/>
+			<Slot name="Boots" itemId="4"/>
+			<Slot name="Amulet" itemId="5"/>
+			<Slot name="Ring 1" itemId="6"/>
+			<Slot name="Ring 2" itemId="7"/>
+			<Slot name="Belt" itemId="8"/>
+			<Slot name="Flask 1" itemId="9"/>
+			<Slot name="Flask 2" itemId="10"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

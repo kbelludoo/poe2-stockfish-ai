@@ -76,8 +76,8 @@ nim c -r --mm:orc tests/test_gameplay_sim.nim
 # 6. Criar build INÉDITA do zero guiada por Gameplay Real (0 XML pronto carregado)
 .\stockfish_builder.exe --repo-root . --study data/build_study.json --out builds --goal gameplay_real --deep
 
-# 7. Criar build de LEVELING 0 -> 40 (Zero Respec, SSF, 4 checkpoints PoB2)
-.\stockfish_builder.exe --repo-root . --out builds --goal leveling --offline
+# 7. Criar build de LEVELING 0 -> 40 (10 classes / 27 ascendencias SSF + Twink vs Rakin Mobalytics)
+.\stockfish_builder.exe --repo-root . --out builds --goal leveling --leveling-mode both --offline
 
 # 7. Simulador de Gameplay Real (v11.0): audita PoB2 vs Gameplay T15/T4
 nim c -d:release --mm:orc -o:gameplay_sim.exe src/gameplay_sim.nim
@@ -94,14 +94,16 @@ Sem carregar nenhum XML pronto de `builds/` ou `corpus/` (`loadedReadyBuilds=fal
 - **Métricas reais (`N=200`):** PoB2/Real DPS **`33.654` → `33.052` (`98,2%` fidelidade)** · Vida/ES **`1 / 14.927`** (CI real, `ChaosRes=100%`) · **`MaxHitPhys = 14.928`** (`3,1×` o slam Pinnacle) · **One-Shot `0,0%`** · **OOM `0,0%`** · **Sobrevivência `100,0%`** · Facilidade **`80,5`** · Score Real **`90,0/100`** (`EXCELENTE NA GAMEPLAY REAL`).
 - **Custo acessível & Legalidade:** Anoint **`First Teachings of the Keeper` (`82,4 Ex`, `poe.ninja`)**, total **`329,0 Ex`**, `Spirit = 329` (`14` livres, `95,7%` aproveitado), todos os finalistas `MaxExp = 6`, `5/5` suportes ativos.
 
-## Build de Leveling 0 → 40 (`--goal leveling --offline`, Zero Respec, SSF)
+## Build de Leveling 0 → 40 (`--goal leveling --leveling-mode both --offline`, 10/10 Classes, 27/27 Ascendências)
 
-Criada do zero testando **10 arquétipos × 4 checkpoints reais da campanha** (`Nv. 10, 20, 30, 40`, **`135` evals PoB2** = `40 base + 15 minionProbes + 80 supportProbes` em `65,72 s`, `0` GGG, `0 Ex` SSF, árvore estritamente monotônica `Nv10 ⊂ Nv20 ⊂ Nv30 ⊂ Nv40`, `gemQuality=0` exato em todas as gemas, `gemLevel <= 4/6/8/10`, `ilvl <= nivel`, `reqLevel <= nivel` em gemas e bases):
+Criada do zero testando **todas as `10/10` classes e `27/27` ascendências reais** do PoE 2 `1.0` (`Nv. 10, 20, 30, 40`, `0` GGG, `loadedReadyBuilds=false`, árvore estritamente monotônica `Nv10 ⊂ Nv20 ⊂ Nv30 ⊂ Nv40`, `gemQuality=0` exato em todas as gemas, `gemLevel <= 4/6/8/10`, `gemLevelReq = 10/18/26/36`, `ilvl <= nivel`):
 
-- **Campeã:** **`Witch / Lich` — `Essence Drain`** (`+ Despair` a partir do Nv. 20, métrica PoB2 `CombinedDPS`) — [builds/BUILD_LEVELING_0_40.md](builds/BUILD_LEVELING_0_40.md) (`lv10`, `lv20`, `lv30`, `lv40` `.xml`/`.pob.txt`).
-- **Progressão (`100%` sobrevivência, `0%` one-shot, `0%` OOM, `HardPass=true` em todos os 4 atos):** Nv. 10 (`40 DPS`, TTK `31,0 s`, MHP Físico `654`, Res Campanha `36/60/24`) → Nv. 20 Geonor (`149 DPS`, TTK `28,3 s`, MHP Físico `1267`, Res Campanha `72/75/54`) → Nv. 30 Jamanra (`258 DPS`, TTK `38,0 s`, MHP Físico `1755`, Res Campanha `75/62/75`) → Nv. 40 Doryani (`498 DPS`, TTK `37,2 s`, MHP Físico `2405`, Res Campanha `75/70/75`). Score médio: **`78,5/100`** (`Ease = 70,1` informativo; *2ª opção mais fácil:* `Witch / Infernalist Skeletal Sniper`, `Avg = 67,7`, `Ease = 77,0`).
-- **Cobertura 10/10 com DPS > 0:** corrigidos `Quarterstaff` (`type="Staff"`, `subType="Warstaff"`) e `<StatSetIndex>` (`RollingSlamPlayer` -> `statSet=2` `"First Slam"`): `Invoker/Ice Strike` (`11/60/117/571 DPS`, `TTK 32,6 s` Nv. 40) e `Titan/Rolling Slam` (`4/17/49/396 DPS`, `TTK 47,0 s` Nv. 40).
-- *Nota PoB2:* os valores de `Res` no XML seguem a penalidade endgame `-60%` padrão do PoB2; o simulador e o relatório exibem lado a lado `Res Campanha` (Ato 1: `0%`, Ato 2: `-10%`, Ato 3: `-20%`) e `Res PoB2 -60%`. **`Max Hit Físico`** independe da penalidade elemental.
+- **Campeã SSF (`0 Ex`, `219` evals em `71,72 s`):** **`Witch / Infernalist` — `Essence Drain`** (`Avg=78,4/100`, `Spd=49,3`, `HardPass=true`, `Lv40: 498 DPS / TTK 37,2 s / Clear 85,7 s / Surv 99%`) — [builds/BUILD_LEVELING_0_40.md](builds/BUILD_LEVELING_0_40.md) (`lv10`, `lv20`, `lv30`, `lv40` `.xml`/`.pob.txt`).
+  - Todas as `27/27` ascendências fecharam com `Lv40 DPS > 0` (maior DPS bruto SSF Nv. 40: `Warrior / Warbringer Sunder` `1.142 DPS` e `Monk / Acolyte of Chayula Tempest Flurry` `1.140 DPS`).
+- **Benchmark Twink Speedrun (`<= 4 Div`) vs Rakin Mobalytics (`Keelhaul / Geyser`, `132` evals em `41,88 s`):** — [builds/BUILD_LEVELING_TWINK_VS_RAKIN.md](builds/BUILD_LEVELING_TWINK_VS_RAKIN.md) (`leveling_twink_lv*.{xml,pob.txt}`, `leveling_rakin_ref_lv*.xml`).
+  - **Ref. Rakin (`Shadow / Infiltrator`, `Gelid Staff`, sem peito, `4/4` suportes):** `Speedrun=69,4`, `Avg=81,7`, `Hard=false`, `Lv10: 169 DPS / Clear 38,6 s` → `Lv40: 674 DPS (Pulse 33,7 × 20/s) / TTK 27,5 s / Clear 84,4 s / Surv 20,0%` *(PoB2 não simula Guard do `Glowswarm` nem Unwavering Stance de sprint do `Ezomyte Peak`)*.
+  - **IA Twink Campeã (`Sorceress / Stormweaver`, `keel_wand` Wand+Focus + Peito raro):** **`Speedrun=93,7` (`+24,3`)**, **`Avg=95,2` (`+13,5`)**, **`Hard=true`**, `Lv10: 678 DPS / Clear 22,1 s` → **`Lv40: 2.539 DPS (Pulse 126,9 × 20/s, +277%) / TTK 7,3 s / Clear 34,7 s (-49,7 s) / Surv 100,0%`**.
+  - *Nota PoB2:* `Res` nos XMLs segue `-60%` endgame; `Res Campanha` compensa Ato 1 (`0%`), Ato 2 (`-10%`), Ato 3 (`-20%`). **`Max Hit Físico`** independe dessa penalidade elemental.
 
 ## Simulador de Gameplay Real (`src/gameplay_sim.nim` → `gameplay_sim.exe`, v11.0)
 

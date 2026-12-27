@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="10" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="10" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,2254,4748,9642,14666,29695,30346,43736,44871,54447,61027" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="1" nodes="517,2254,4748,9642,14666,29695,30346,43736,44871,54447,61027" masteryEffects="">
 			<Sockets/>
 		</Spec>
 	</Tree>
@@ -19,7 +19,7 @@
 		<Item id="1">
 Rarity: RARE
 Campanha Wand
-Bone Wand
+Attuned Wand
 Item Level: 10
 Quality: 0
 Implicits: 0
@@ -29,7 +29,7 @@ Implicits: 0
 		<Item id="2">
 Rarity: RARE
 Campanha Focus
-Antler Focus
+Runeforged Antler Focus
 Item Level: 10
 Quality: 0
 Implicits: 0
@@ -40,7 +40,7 @@ Implicits: 0
 		<Item id="3">
 Rarity: RARE
 Elmo Campanha
-Wicker Tiara
+Runeforged Wicker Tiara
 Item Level: 10
 Quality: 0
 Implicits: 0
@@ -118,7 +118,7 @@ Implicits: 0
 		<Item id="10">
 Rarity: RARE
 Cinto Campanha
-Linen Belt
+Rawhide Belt
 Item Level: 10
 Quality: 0
 Implicits: 0

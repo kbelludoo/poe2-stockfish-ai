@@ -295,8 +295,12 @@ suite "gameplay_sim physical fidelity suite":
     check rep["loadedReadyBuilds"].getBool(true) == false
     check rep["gggEgress"].getInt(-1) == 0
     check rep["simRuns"].getInt(0) == 100
+    check rep["classesTested"].getInt(0) == 10
+    check rep["ascendanciesTested"].getInt(0) == 27
     check rep["champion"]["monotonicZeroRespec"].getBool(false)
     check rep["champion"]["allHardGatesPass"].getBool(false)
+    for ar in rep["archetypesRanking"]:
+      check ar["lv40Dps"].getFloat(0.0) > 0.0
     let stages = rep["stages"]
     check stages.len == 4
 
@@ -397,6 +401,123 @@ suite "gameplay_sim physical fidelity suite":
       check st["oneShotPct"].getFloat(100.0) <= 5.0
       check st["bossTtkSec"].getFloat(999.0) <= 45.0
       check st["oomPct"].getFloat(100.0) <= 10.0
+
+    for fp in [repPath, mdPath, readmePath]:
+      let norm = readFile(fp).toLowerAscii().replace('\\', '/')
+      check "c:/users/" notin norm
+      check "d:/projetos/" notin norm
+      check "e:/steamlibrary/" notin norm
+
+  test "Twink speedrun 0->40 covers 10 classes and benchmarks cleanly against Rakin Mobalytics":
+    let repoRoot = currentSourcePath().parentDir().parentDir()
+    let repPath = repoRoot / "builds" / "leveling_twink_report.json"
+    let mdPath = repoRoot / "builds" / "BUILD_LEVELING_TWINK_VS_RAKIN.md"
+    let readmePath = repoRoot / "README.md"
+    check fileExists(repPath)
+    check fileExists(mdPath)
+
+    let rep = parseJson(readFile(repPath))
+    check rep["loadedReadyBuilds"].getBool(true) == false
+    check rep["gggEgress"].getInt(-1) == 0
+    check rep["simRuns"].getInt(0) == 100
+    check rep["classesTested"].getInt(0) == 10
+    let rakin = rep["rakinReference"]
+    check rakin["stages"].len == 4
+    for rs in rakin["stages"]:
+      check rs["realBossDps"].getFloat(0.0) > 0.0
+      check rs["pobDps"].getFloat(0.0) > 0.0
+    check rakin["stages"][3]["geyserPulseAvg"].getFloat(0.0) > 0.0
+    check rakin["stages"][3]["supports"].len == 4
+
+    let tw = rep["aiTwinkChampion"]
+    check tw["allHardGatesPass"].getBool(false)
+    check tw["monotonicZeroRespec"].getBool(false)
+    check tw["stages"].len == 4
+
+    var prevNodeSet: seq[int] = @[]
+    let lvls = [10, 20, 30, 40]
+    let maxExps = [4, 4, 5, 5]
+    let maxGemLvs = [4, 6, 8, 10]
+    for i, lv in lvls:
+      let xmlPath = repoRoot / "builds" / ("leveling_twink_lv" & $lv & ".xml")
+      let codePath = repoRoot / "builds" / ("leveling_twink_lv" & $lv & ".pob.txt")
+      let rakinXml = repoRoot / "builds" / ("leveling_rakin_ref_lv" & $lv & ".xml")
+      check fileExists(xmlPath)
+      check fileExists(codePath)
+      check fileExists(rakinXml)
+      let xml = readFile(xmlPath)
+      let code = readFile(codePath).strip()
+      check isPobXml(xml)
+      check isPobXml(readFile(rakinXml))
+      check code.len > 100
+      check isPobXml(decodePobExportCode(code))
+
+      for fp in [xmlPath, codePath, rakinXml]:
+        let norm = readFile(fp).toLowerAscii().replace('\\', '/')
+        check "c:/users/" notin norm
+        check "d:/projetos/" notin norm
+        check "e:/steamlibrary/" notin norm
+
+      let parsed = parseBuildDataXml(xml)
+      var curNodes: seq[int] = @[]
+      for nv in parsed["treeSpecs"][0]["nodes"]:
+        curNodes.add(nv.getInt(0))
+      for pn in prevNodeSet:
+        check pn in curNodes
+      prevNodeSet = curNodes
+
+      var gemCount = 0
+      var gPos = 0
+      while true:
+        let gs = xml.find("<Gem ", gPos)
+        if gs < 0: break
+        let ge = xml.find(">", gs)
+        if ge < 0: break
+        let gtag = xml[gs .. ge]
+        inc gemCount
+        let qIdx = gtag.find("quality=\"")
+        check qIdx >= 0
+        if qIdx >= 0:
+          let qEnd = gtag.find("\"", qIdx + 9)
+          check gtag[qIdx + 9 ..< qEnd] == "0"
+        let lIdx = gtag.find("level=\"")
+        check lIdx >= 0
+        if lIdx >= 0:
+          let lEnd = gtag.find("\"", lIdx + 7)
+          check parseInt(gtag[lIdx + 7 ..< lEnd]) <= maxGemLvs[i]
+        gPos = ge + 1
+      check gemCount >= 1
+
+      var pos = 0
+      while true:
+        let s = xml.find("<Item id=\"", pos)
+        if s < 0: break
+        let e = xml.find("</Item>", s)
+        if e < 0: break
+        let blk = xml[s ..< e]
+        if "Rarity: RARE" in blk:
+          let ls = blk.split('\n')
+          var impIdx = -1; var impCnt = 0
+          for idx, ln in ls:
+            let st = ln.strip()
+            if st.startsWith("Item Level:"):
+              check parseInt(st[11 .. ^1].strip()) <= lv
+            elif st.startsWith("Implicits:"):
+              impIdx = idx
+              impCnt = parseInt(st[10 .. ^1].strip())
+          if impIdx >= 0:
+            var expCnt = 0
+            for idx in (impIdx + 1 + impCnt) ..< ls.len:
+              let st = ls[idx].strip()
+              if st.len > 0 and not st.startsWith("{rune}") and st != "Corrupted":
+                inc expCnt
+            check expCnt <= maxExps[i]
+        pos = e + 7
+
+      let st = tw["stages"][i]
+      check st["maxGemReqLevel"].getInt(99) <= lv
+      check st["maxItemBaseReqLevel"].getInt(99) <= lv
+      check st["hardGatesPass"].getBool(false)
 
     for fp in [repPath, mdPath, readmePath]:
       let norm = readFile(fp).toLowerAscii().replace('\\', '/')

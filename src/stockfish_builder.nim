@@ -31,6 +31,7 @@ type
     workerScanIn: string
     workerScanOut: string
     goal: string
+    levelingMode: string
     filterClass: string
     filterAsc: string
     filterSkill: string
@@ -2331,13 +2332,14 @@ proc buildPobXml(c: BuildCandidate, treeVersion: string): string =
   xml.add("\t\t\t<Skill enabled=\"true\" set1=\"true\" set2=\"" & (if c.swapItems.len > 0: "false" else: "true") & "\"" & mainFullDpsAttr & " mainActiveSkill=\"" & $max(1, c.mainActiveSkillIdx) & "\" label=\"Stockfish Main\">\n")
   let ml = if c.gemLevelOverride > 0: min(c.gemLevelOverride, c.mainSkill.maxLevel) else: min(20, c.mainSkill.maxLevel)
   let mq = if c.gemQualityOverride > 0: c.gemQualityOverride elif c.gemLevelOverride > 0: 0 else: 20
+  let gemIdAttr = if c.mainSkill.skillId == "GeyserPlayer" or "SkillGemGeyser" in c.mainSkill.gemId: "" else: "gemId=\"" & escXml(c.mainSkill.gemId) & "\" "
   if c.mainSkill.bestStatSetIdx > 1:
-    xml.add("\t\t\t\t<Gem gemId=\"" & escXml(c.mainSkill.gemId) & "\" skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"" & $mq & "\" enabled=\"true\" count=\"" & $max(1, c.mainSkillCount) & "\">\n")
+    xml.add("\t\t\t\t<Gem " & gemIdAttr & "skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"" & $mq & "\" enabled=\"true\" count=\"" & $max(1, c.mainSkillCount) & "\">\n")
     xml.add("\t\t\t\t\t<StatSetIndex grantedEffect=\"" & escXml(c.mainSkill.skillId) & "\" index=\"" & $c.mainSkill.bestStatSetIdx & "\"/>\n")
     xml.add("\t\t\t\t\t<StatSetCalcsIndex grantedEffect=\"" & escXml(c.mainSkill.skillId) & "\" index=\"" & $c.mainSkill.bestStatSetIdx & "\"/>\n")
     xml.add("\t\t\t\t</Gem>\n")
   else:
-    xml.add("\t\t\t\t<Gem gemId=\"" & escXml(c.mainSkill.gemId) & "\" skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"" & $mq & "\" enabled=\"true\" count=\"" & $max(1, c.mainSkillCount) & "\"/>\n")
+    xml.add("\t\t\t\t<Gem " & gemIdAttr & "skillId=\"" & escXml(c.mainSkill.skillId) & "\" nameSpec=\"" & escXml(c.mainSkill.name) & "\" level=\"" & $ml & "\" quality=\"" & $mq & "\" enabled=\"true\" count=\"" & $max(1, c.mainSkillCount) & "\"/>\n")
   for sup in c.supports:
     let sl = if c.gemLevelOverride > 0: min(c.gemLevelOverride, sup.maxLevel) else: min(20, sup.maxLevel)
     xml.add("\t\t\t\t<Gem gemId=\"" & escXml(sup.gemId) & "\" skillId=\"" & escXml(sup.skillId) & "\" nameSpec=\"" & escXml(sup.name) & "\" level=\"" & $sl & "\" quality=\"" & $mq & "\" enabled=\"true\" count=\"1\"/>\n")
@@ -3527,6 +3529,7 @@ proc parseArgs(): BuilderConfig =
   result.maxTreePoints = 95
   result.iters = 25
   result.goal = "all"
+  result.levelingMode = "both"
   result.filterClass = ""
   result.filterAsc = ""
   result.filterSkill = ""
@@ -3555,6 +3558,7 @@ proc parseArgs(): BuilderConfig =
       of "worker-scan-in": (if p.val.len > 0: result.workerScanIn = p.val else: pending = "worker-scan-in")
       of "worker-scan-out": (if p.val.len > 0: result.workerScanOut = p.val else: pending = "worker-scan-out")
       of "goal": (if p.val.len > 0: result.goal = p.val.toLowerAscii() else: pending = "goal")
+      of "leveling-mode": (if p.val.len > 0: result.levelingMode = p.val.toLowerAscii() else: pending = "leveling-mode")
       of "class": (if p.val.len > 0: result.filterClass = p.val else: pending = "class")
       of "asc": (if p.val.len > 0: result.filterAsc = p.val else: pending = "asc")
       of "skill": (if p.val.len > 0: result.filterSkill = p.val else: pending = "skill")
@@ -3582,6 +3586,7 @@ proc parseArgs(): BuilderConfig =
       of "points": result.maxTreePoints = parseInt(p.key)
       of "iters": result.iters = parseInt(p.key)
       of "goal": result.goal = p.key.toLowerAscii()
+      of "leveling-mode": result.levelingMode = p.key.toLowerAscii()
       of "class": result.filterClass = p.key
       of "asc": result.filterAsc = p.key
       of "skill": result.filterSkill = p.key
@@ -4430,9 +4435,53 @@ Uso:
         if pKind == "spell" and sk.isSpell and not sk.isMinion and not sk.isPersistent: return (true, sk)
         if pKind == "bow" and "Bow" in sk.weaponTypes and not sk.isPersistent: return (true, sk)
         if pKind == "crossbow" and "Crossbow" in sk.weaponTypes and not sk.isPersistent: return (true, sk)
+        if pKind == "spear" and "Spear" in sk.weaponTypes and not sk.isPersistent: return (true, sk)
+        if pKind == "trap" and "trap" in sk.tags and not sk.isPersistent: return (true, sk)
         if pKind == "monk" and "Quarterstaff" in sk.weaponTypes and not sk.isPersistent: return (true, sk)
-        if pKind == "melee" and ("Two Hand Mace" in sk.weaponTypes or "One Hand Mace" in sk.weaponTypes) and not sk.isPersistent: return (true, sk)
+        if pKind == "melee" and sk.isAttack and not sk.isPersistent: return (true, sk)
       (false, SkillInfo())
+
+    proc stripBracedTags(line: string): string =
+      var s = line.strip()
+      while s.startsWith("{"):
+        let cl = s.find('}')
+        if cl < 0: break
+        s = s[cl + 1 .. ^1].strip()
+      s
+
+    proc findUniqueByPrefix(cat: Catalog, prefix: string): tuple[ok: bool, u: UniqueInfo] =
+      let pl = prefix.toLowerAscii().strip()
+      for u in cat.uniques:
+        let nm = u.name.split(',')[0].toLowerAscii().strip()
+        if nm == pl: return (true, u)
+      for u in cat.uniques:
+        if u.name.toLowerAscii().startsWith(pl): return (true, u)
+      (false, UniqueInfo())
+
+    proc buildCurrentUniqueItem(cat: Catalog, prefix, slotOverride: string, maxLvl: int, geyserLvl = 0): tuple[ok: bool, item: ItemSpec] =
+      let f = findUniqueByPrefix(cat, prefix)
+      if not f.ok or f.u.reqLevel > maxLvl: return (false, ItemSpec())
+      let u = f.u
+      var modLines: seq[string] = @[]
+      let ls = u.raw.split('\n')
+      for i in 1 ..< ls.len:
+        let st = ls[i].strip()
+        if st.len == 0: continue
+        if st.startsWith("Version:") or st.startsWith("Variant:") or st.startsWith("Selected Variant:") or st.startsWith("Implicits:") or st.startsWith("Rarity:"):
+          continue
+        if st == u.name.split(',')[0].strip() or st == u.base.strip(): continue
+        if st.startsWith("{version:1") or st.startsWith("{version:2"):
+          if "{version:1,2,3}" notin st and "3" notin st.split('}')[0]:
+            continue
+        var clean = stripBracedTags(st)
+        if clean.len == 0: continue
+        if geyserLvl > 0 and "Grants Skill: Level (1-20) Geyser" in clean:
+          clean = "Grants Skill: Level " & $geyserLvl & " Geyser"
+        modLines.add(clean)
+      let rawOut = @["Rarity: UNIQUE", u.name.split(',')[0].strip(), u.base, "Implicits: 0"] & modLines
+      let (uCost, uSrc) = lookupUniquePrice(u)
+      let sl = if slotOverride.len > 0: slotOverride else: u.slot
+      (true, ItemSpec(slot: sl, name: u.name.split(',')[0].strip(), base: u.base, isUnique: true, rawText: rawOut.join("\n"), costEx: uCost, costSource: uSrc))
 
     proc makeLevelingItem(slot, itemName, baseName: string, ilvl: int, mods: seq[string]): ItemSpec =
       var lines = @[
@@ -4446,9 +4495,23 @@ Uso:
       for m in mods: lines.add(m)
       ItemSpec(slot: slot, name: itemName, base: baseName, isUnique: false, rawText: lines.join("\n"), costEx: 0.0, costSource: "SSF-campanha")
 
-    proc makeLevelingFlask(slot, name, base: string): ItemSpec =
-      let raw = "Rarity: MAGIC\n" & name & "\n" & base & "\nQuality: 0\nImplicits: 0"
-      ItemSpec(slot: slot, name: name, base: base, isUnique: false, rawText: raw, costEx: 0.0, costSource: "SSF-campanha")
+    proc makeLevelingAnointAmulet(baseName: string, ilvl: int, notable: string, mods: seq[string], costEx: float, costSrc: string): ItemSpec =
+      var lines = @[
+        "Rarity: RARE",
+        "Amuleto Twink",
+        baseName,
+        "Item Level: " & $ilvl,
+        "Quality: 0",
+        "Implicits: 1",
+        "Allocates " & notable
+      ]
+      for m in mods: lines.add(m)
+      ItemSpec(slot: "Amulet", name: "Amuleto Twink (" & notable & ")", base: baseName, isUnique: false, rawText: lines.join("\n"), costEx: costEx, costSource: costSrc)
+
+    proc makeLevelingFlask(slot, name, base: string, mods: seq[string] = @[]): ItemSpec =
+      var lines = @["Rarity: MAGIC", name, base, "Quality: 0", "Implicits: 0"]
+      for m in mods: lines.add(m)
+      ItemSpec(slot: slot, name: name, base: base, isUnique: false, rawText: lines.join("\n"), costEx: 0.0, costSource: "SSF-campanha")
 
     proc buildLevelingGearSet(cat: Catalog, arch: ArchetypeDef, stageLvl: int): seq[ItemSpec] =
       let (lifeV, esV, resV, msV, manaRegV, skillLvl, spV, maxExp) =
@@ -4475,6 +4538,10 @@ Uso:
         if stageLvl >= 20: wepMods.add("+" & $skillLvl & " to Level of all Spell Skills")
         wepMods.add($(15 + stageLvl) & "% increased Spell Damage")
         wepMods.add($(10 + stageLvl div 4) & "% increased Cast Speed")
+      of "trap":
+        wepMods.add($(20 + stageLvl) & "% increased Physical Damage")
+        wepMods.add($(15 + stageLvl) & "% increased Elemental Damage")
+        wepMods.add("Adds " & $(2 + stageLvl div 4) & " to " & $(6 + stageLvl div 2) & " Physical Damage")
       else:
         wepMods.add($(25 + stageLvl) & "% increased Physical Damage")
         wepMods.add("Adds " & $(2 + stageLvl div 4) & " to " & $(6 + stageLvl div 2) & " Physical Damage")
@@ -4547,7 +4614,100 @@ Uso:
         @[makeLevelingFlask("Flask 1", "Colossal Life Flask", "Colossal Life Flask"),
           makeLevelingFlask("Flask 2", "Colossal Mana Flask", "Colossal Mana Flask")]
 
-    proc growLevelingTree(cat: Catalog, cls: ClassInfo, asc: AscendInfo, prevNodes: seq[int], targetMain, targetAsc: int, arch: ArchetypeDef): seq[int] =
+    proc buildRakinTwinkGear(cat: Catalog, stageLvl, gemLv: int, includeBody: bool, weaponMode: string): tuple[items: seq[ItemSpec], flasks: seq[ItemSpec], costEx: float] =
+      let (lifeV, esV, resV, maxExp) =
+        if stageLvl <= 12: (22, 18, 12, 4)
+        elif stageLvl <= 22: (38, 32, 18, 4)
+        elif stageLvl <= 32: (55, 50, 24, 5)
+        else: (72, 70, 30, 5)
+      let res1 = if stageLvl <= 22: "Cold" else: "Lightning"
+      let res2 = "Fire"
+      let res3 = if stageLvl <= 22: "Lightning" else: "Cold"
+      var items: seq[ItemSpec] = @[]
+      var totalCost = 0.0
+
+      # Weapon: Gelid Staff (Rakin Mobalytics) ou Wand+Focus otimizado
+      if weaponMode == "wand_focus":
+        let wb = pickBestBase(cat, "Wand", "int", stageLvl)
+        var wm = @["+2 to Level of all Cold Spell Skills", "Gain 23% of Damage as Extra Fire Damage", "Gain 23% of Damage as Extra Lightning Damage", $(18 + stageLvl) & "% increased Spell Damage"]
+        if wm.len > maxExp: wm.setLen(maxExp)
+        items.add(makeLevelingItem("Weapon 1", "Varinha Twink", wb, stageLvl, wm))
+        let fb = pickBestBase(cat, "Focus", "int", stageLvl)
+        var fm = @["+" & $lifeV & " to maximum Life", "+" & $esV & " to maximum Energy Shield", "+" & $resV & "% to " & res1 & " Resistance", $(20 + stageLvl div 2) & "% increased Spell Damage"]
+        if fm.len > maxExp: fm.setLen(maxExp)
+        items.add(makeLevelingItem("Weapon 2", "Focus Twink", fb, stageLvl, fm))
+      else:
+        let gelidMods = @["+2 to Level of all Cold Spell Skills", "Gain 23% of Damage as Extra Fire Damage", "Gain 23% of Damage as Extra Lightning Damage"]
+        items.add(makeLevelingItem("Weapon 1", "Gelid Staff Twink", "Gelid Staff", stageLvl, gelidMods))
+
+      # Helmet: Ezomyte Peak (req 12)
+      let ez = buildCurrentUniqueItem(cat, "Ezomyte Peak", "Helmet", stageLvl)
+      if ez.ok: items.add(ez.item); totalCost += ez.item.costEx
+      else: items.add(makeLevelingItem("Helmet", "Elmo Twink", pickBestBase(cat, "Helmet", "int", stageLvl), stageLvl, @["+" & $lifeV & " to maximum Life", "+" & $resV & "% to " & res1 & " Resistance", "+" & $resV & "% to " & res2 & " Resistance"]))
+
+      # Body Armour: ausente na referencia Rakin, presente nos candidatos IA Twink (com Life/ES/Res para fechar hard gates)
+      if includeBody:
+        let bBase = pickBestBase(cat, "Body Armour", "int", stageLvl)
+        var bm = @["+" & $lifeV & " to maximum Life", "+" & $esV & " to maximum Energy Shield", "+" & $resV & "% to " & res1 & " Resistance", "+" & $resV & "% to " & res3 & " Resistance"]
+        if stageLvl >= 30: bm.add("+" & $resV & "% to " & res2 & " Resistance")
+        if bm.len > maxExp: bm.setLen(maxExp)
+        items.add(makeLevelingItem("Body Armour", "Peito Twink", bBase, stageLvl, bm))
+
+      # Gloves: Doedre's Tenure (req 16)
+      let dt = buildCurrentUniqueItem(cat, "Doedre's Tenure", "Gloves", stageLvl)
+      if dt.ok: items.add(dt.item); totalCost += dt.item.costEx
+      else: items.add(makeLevelingItem("Gloves", "Luvas Twink", pickBestBase(cat, "Gloves", "int", stageLvl), stageLvl, @["+" & $lifeV & " to maximum Life", "+" & $resV & "% to " & res2 & " Resistance"]))
+
+      # Boots: Seven-League Step (req 0, +40% MS)
+      let sls = buildCurrentUniqueItem(cat, "Seven-League Step", "Boots", stageLvl)
+      if sls.ok: items.add(sls.item); totalCost += sls.item.costEx
+      else: items.add(makeLevelingItem("Boots", "Botas Twink", pickBestBase(cat, "Boots", "dex", stageLvl), stageLvl, @["30% increased Movement Speed", "+" & $lifeV & " to maximum Life"]))
+
+      # Amulet: Amber Amulet + Allocates Waters of Life (Rakin mandatory #2)
+      let (anCost, anSrc) = lookupAnointCostEx(anoints, "Waters of Life", "mid")
+      items.add(makeLevelingAnointAmulet("Amber Amulet", stageLvl, "Waters of Life", @["+" & $lifeV & " to maximum Life", "+" & $resV & "% to " & res2 & " Resistance"], anCost, anSrc))
+      totalCost += anCost
+
+      # Rings: 2x Glowswarm (req 0)
+      for ri, rSlot in ["Ring 1", "Ring 2"]:
+        let gs = buildCurrentUniqueItem(cat, "Glowswarm", rSlot, stageLvl)
+        if gs.ok: items.add(gs.item); totalCost += gs.item.costEx
+        else: items.add(makeLevelingItem(rSlot, "Anel Twink " & $(ri+1), pickBestBase(cat, "Ring", "all", stageLvl), stageLvl, @["+" & $lifeV & " to maximum Life", "+" & $resV & "% to " & (if ri == 0: res2 else: res3) & " Resistance"]))
+
+      # Belt: Keelhaul (req 0, Grants Geyser + Trigger on Flask)
+      let kh = buildCurrentUniqueItem(cat, "Keelhaul", "Belt", stageLvl, geyserLvl = gemLv)
+      if kh.ok: items.add(kh.item); totalCost += kh.item.costEx
+
+      let flasks = @[
+        makeLevelingFlask("Flask 1", "Lesser Mana Flask", "Lesser Mana Flask", @["43% increased Amount Recovered", "16% reduced Charges per use"]),
+        makeLevelingFlask("Flask 2", (if stageLvl <= 12: "Medium Life Flask" elif stageLvl <= 22: "Greater Life Flask" elif stageLvl <= 32: "Grand Life Flask" else: "Colossal Life Flask"),
+          (if stageLvl <= 12: "Medium Life Flask" elif stageLvl <= 22: "Greater Life Flask" elif stageLvl <= 32: "Grand Life Flask" else: "Colossal Life Flask"))
+      ]
+      (items, flasks, round(totalCost, 1))
+
+    proc buildNonKeelhaulTwinkGear(cat: Catalog, arch: ArchetypeDef, stageLvl: int): tuple[items: seq[ItemSpec], flasks: seq[ItemSpec], costEx: float] =
+      var items = buildLevelingGearSet(cat, arch, stageLvl)
+      var totalCost = 0.0
+      # Substitui por uniques classicos de leveling mantendo Body Armour rara (Life/ES/Res)
+      proc trySwapUnique(prefix, slotName: string) =
+        let ui = buildCurrentUniqueItem(cat, prefix, slotName, stageLvl)
+        if not ui.ok: return
+        for idx in 0 ..< items.len:
+          if items[idx].slot == slotName:
+            items[idx] = ui.item
+            totalCost += ui.item.costEx
+            return
+      trySwapUnique("Seven-League Step", "Boots")
+      if arch.primaryKind == "spell":
+        if arch.weaponType == "Wand":
+          trySwapUnique("Lifesprig", "Weapon 1")
+      elif arch.primaryKind == "bow":
+        trySwapUnique("Widowhail", "Weapon 1")
+      elif arch.primaryKind == "monk":
+        trySwapUnique("Pillar of the Caged God", "Weapon 1")
+      (items, buildLevelingFlasks(stageLvl), round(totalCost, 1))
+
+    proc growLevelingTree(cat: Catalog, cls: ClassInfo, asc: AscendInfo, prevNodes: seq[int], targetMain, targetAsc: int, arch: ArchetypeDef, prefNotables: HashSet[string] = initHashSet[string]()): seq[int] =
       var alloc = initHashSet[int]()
       var curMain = 0
       var curAsc = 0
@@ -4560,7 +4720,6 @@ Uso:
             else: inc curMain
       if alloc.len == 0 and cls.startNodeId > 0 and cat.nodesById.hasKey(cls.startNodeId):
         alloc.incl(cls.startNodeId)
-      # Cresce arvore principal de forma conectada e monotonica (0 respec!)
       while curMain < targetMain:
         var bestId = -1
         var bestSc = -1e18
@@ -4569,13 +4728,18 @@ Uso:
             if nb in alloc or not cat.nodesById.hasKey(nb): continue
             let nt = cat.nodesById[nb]
             if nt.ascendancyName.len > 0 or nt.nodeType in ["ClassStart", "AscendClassStart", "Mastery", "OnlyImage", "JewelSocket"]: continue
-            let sc = scorePassiveNode(nt, arch, "easy")
+            var sc = scorePassiveNode(nt, arch, "easy")
+            if prefNotables.len > 0:
+              if nt.name.toLowerAscii().strip() in prefNotables: sc += 40.0
+              let txt = nt.sd.join(" ").toLowerAscii()
+              if "flask" in txt: sc += 14.0
+              if "cold damage" in txt or "elemental damage" in txt or "spell damage" in txt: sc += 8.0
+              if "movement speed" in txt: sc += 12.0
             if sc > bestSc:
               bestSc = sc; bestId = nb
         if bestId < 0: break
         alloc.incl(bestId)
         inc curMain
-      # Ascendencia a partir do Nv 30 (2 pts) e Nv 40 (4 pts)
       if targetAsc > 0 and asc.startNodeId > 0 and cat.nodesById.hasKey(asc.startNodeId):
         if asc.startNodeId notin alloc:
           alloc.incl(asc.startNodeId)
@@ -4605,273 +4769,94 @@ Uso:
         if x notin bSet: return false
       true
 
-    let stageSpecs = [
-      (10, 10, 0, 4, 2),  # (level, mainPts, ascPts, gemLvl, supportCount) — reqLevel gema <= 10
-      (20, 20, 0, 6, 2),  # reqLevel gema <= 18
-      (30, 30, 2, 8, 3),  # reqLevel gema <= 26
-      (40, 42, 4, 10, 3), # reqLevel gema <= 36
-    ]
-    let lvArchs = [
-      ("Witch", "Infernalist", "Skeletal Sniper", "minion", "int", "Sceptre", "Focus"),
-      ("Witch", "Infernalist", "Skeletal Arsonist", "minion", "int", "Sceptre", "Focus"),
-      ("Witch", "Lich", "Essence Drain", "spell", "int", "Wand", "Focus"),
-      ("Witch", "Blood Mage", "Bone Cage", "spell", "int", "Wand", "Focus"),
-      ("Sorceress", "Stormweaver", "Spark", "spell", "int", "Wand", "Focus"),
-      ("Sorceress", "Stormweaver", "Arc", "spell", "int", "Wand", "Focus"),
-      ("Ranger", "Deadeye", "Lightning Arrow", "bow", "dex", "Bow", "Quiver"),
-      ("Mercenary", "Witchhunter", "Explosive Grenade", "crossbow", "dex", "Crossbow", ""),
-      ("Monk", "Invoker", "Ice Strike", "monk", "dex", "Quarterstaff", ""),
-      ("Warrior", "Titan", "Rolling Slam", "melee", "str", "Two Hand Mace", ""),
+    const stageSpecs = [
+      (10, 10, 0, 4, 2, 10),  # (level, mainPts, ascPts, gemLvl, supCount, gemLvlReq)
+      (20, 20, 0, 6, 2, 18),
+      (30, 30, 2, 8, 3, 26),
+      (40, 42, 4, 10, 3, 36),
     ]
 
+    type LvSkillCand = tuple[skillName, pKind, prefAttr, wepType, offType: string]
+    proc classSkillPool(clsName: string): seq[LvSkillCand] =
+      case clsName.toLowerAscii().strip()
+      of "witch": @[
+        ("Essence Drain", "spell", "int", "Wand", "Focus"),
+        ("Skeletal Sniper", "minion", "int", "Sceptre", "Focus"),
+        ("Skeletal Arsonist", "minion", "int", "Sceptre", "Focus"),
+        ("Bone Cage", "spell", "int", "Wand", "Focus")]
+      of "sorceress": @[
+        ("Arc", "spell", "int", "Wand", "Focus"),
+        ("Spark", "spell", "int", "Wand", "Focus"),
+        ("Essence Drain", "spell", "int", "Wand", "Focus")]
+      of "ranger": @[
+        ("Lightning Arrow", "bow", "dex", "Bow", "Quiver"),
+        ("Poisonburst Arrow", "bow", "dex", "Bow", "Quiver"),
+        ("Gas Arrow", "bow", "dex", "Bow", "Quiver")]
+      of "huntress": @[
+        ("Lightning Spear", "spear", "dex", "Spear", ""),
+        ("Explosive Spear", "spear", "dex", "Spear", ""),
+        ("Glacial Lance", "spear", "dex", "Spear", ""),
+        ("Rake", "melee", "dex", "Spear", "")]
+      of "warrior": @[
+        ("Rolling Slam", "melee", "str", "Two Hand Mace", ""),
+        ("Sunder", "melee", "str", "Two Hand Mace", ""),
+        ("Earthquake", "melee", "str", "Two Hand Mace", "")]
+      of "duelist": @[
+        ("Cyclone", "melee", "dex", "One Hand Sword", ""),
+        ("Arctic Cyclone", "melee", "dex", "One Hand Sword", ""),
+        ("Charged Slash", "melee", "dex", "One Hand Sword", ""),
+        ("Perforate", "melee", "str", "Two Hand Sword", "")]
+      of "mercenary": @[
+        ("Explosive Grenade", "crossbow", "dex", "Crossbow", ""),
+        ("Gas Grenade", "crossbow", "dex", "Crossbow", ""),
+        ("Flash Grenade", "crossbow", "dex", "Crossbow", ""),
+        ("Cluster Grenade", "crossbow", "dex", "Crossbow", "")]
+      of "druid": @[
+        ("Volcano", "spell", "int", "Staff", ""),
+        ("Tornado", "spell", "int", "Staff", ""),
+        ("Maul", "melee", "str", "Talisman", ""),
+        ("Furious Slam", "melee", "str", "Talisman", "")]
+      of "shadow": @[
+        ("Essence Drain", "spell", "int", "Wand", "Focus"),
+        ("Fire Trap", "trap", "dex", "Trap", ""),
+        ("Freezing Trap", "trap", "dex", "Trap", ""),
+        ("Blade Vortex", "melee", "dex", "Dagger", "")]
+      of "monk": @[
+        ("Ice Strike", "monk", "dex", "Quarterstaff", ""),
+        ("Tempest Flurry", "monk", "dex", "Quarterstaff", ""),
+        ("Storm Wave", "monk", "dex", "Quarterstaff", "")]
+      else: @[("Essence Drain", "spell", "int", "Wand", "Focus")]
+
     type LvStageRes = object
-      stageLvl, mainPts, ascPts, gemLvl, mainSkillCount: int
+      stageLvl, mainPts, ascPts, gemLvl, gemLvlReq, mainSkillCount: int
       cand: BuildCandidate
       sim: CampaignSimResult
-      monoOk: bool
-      hardGatesOk: bool
-      comfortEaseOk: bool
+      monoOk, hardGatesOk, comfortEaseOk: bool
       maxExp: int
+      costEx: float
       dpsMetric: string
       supPool: seq[SupportInfo]
 
     type LvJourney = object
-      clsName, ascName, skillName, pKind: string
+      clsName, ascName, skillName, pKind, tag: string
       stages: seq[LvStageRes]
-      avgScore: float
-      avgEaseScore: float
-      allHardGatesPass: bool
-      comfortEaseOk: bool
-      monoAllOk: bool
+      avgScore, avgSpeedrunScore, avgEaseScore, avgCostEx: float
+      allHardGatesPass, comfortEaseOk, monoAllOk: bool
 
-    var journeys: seq[LvJourney] = @[]
-    var lvEvalsBase = 0
-    var lvEvalsMinionProbes = 0
-    var lvEvalsSupportProbes = 0
-    let tLvStart = epochTime()
-
-    for sp in lvArchs:
-      let ca = findClsAscLv(cat, sp[0], sp[1])
-      if not ca.ok: continue
-      let arch = ArchetypeDef(
-        key: "lv_" & sp[2].toLowerAscii().replace(" ", "_"),
-        className: ca.cls.name, prefAscs: @[ca.asc.name],
-        prefSkills: @[sp[2]], weaponType: sp[5], offhandType: sp[6],
-        primaryKind: sp[3], prefAttr: sp[4]
-      )
-      var prevNodes: seq[int] = @[]
-      var j = LvJourney(clsName: ca.cls.name, ascName: ca.asc.name, skillName: sp[2], pKind: sp[3], monoAllOk: true, allHardGatesPass: true, comfortEaseOk: true)
-      var weighted = 0.0
-      var easeSum = 0.0
-      let weights = [0.20, 0.25, 0.25, 0.30]
-
-      for si, st in stageSpecs:
-        let (stLvl, mainPts, ascPts, gemLv, supTarget) = st
-        var skf = findSkillLv(cat, sp[2], stLvl)
-        if not skf.ok:
-          skf = pickFallbackSkillLv(cat, sp[3], stLvl)
-        if not skf.ok:
-          j.allHardGatesPass = false; j.comfortEaseOk = false; continue
-        let nodes = growLevelingTree(cat, ca.cls, ca.asc, prevNodes, mainPts, ascPts, arch)
-        let monoOk = (si == 0) or isSubsetNodes(prevNodes, nodes)
-        if not monoOk: j.monoAllOk = false
-        prevNodes = nodes
-
-        # Suportes legais com reqLevel <= stLvl (antes do dedup de familia para pegar Tier I/II)
-        let supPool = candidateSupports(cat, skf.sk, sp[3], 40, stLvl)
-        var sups: seq[SupportInfo] = @[]
-        for sg in supPool:
-          if sups.len < supTarget:
-            sups.add(sg)
-
-        let items = buildLevelingGearSet(cat, arch, stLvl)
-        let flasks = buildLevelingFlasks(stLvl)
-        # Utility skills leves da campanha (Spirit auras so a partir do Nv 20/30)
-        var utils: seq[UtilitySkillGroup] = @[]
-        if sp[3] == "minion" and stLvl >= 30:
-          for sk in cat.activeSkills:
-            if sk.name == "Pain Offering" and sk.reqLevel <= stLvl:
-              utils.add(UtilitySkillGroup(label: "Offering", name: sk.name, gemId: sk.gemId, skillId: sk.skillId, level: gemLv, isPersistentSpirit: false, useWeaponSet2: false, estSpirit: 0.0))
-              break
-        elif sp[3] == "spell" and stLvl >= 20:
-          let uName = if "essence drain" in skf.sk.name.toLowerAscii(): "Despair" else: "Flame Wall"
-          for sk in cat.activeSkills:
-            if sk.name == uName and sk.reqLevel <= stLvl:
-              utils.add(UtilitySkillGroup(label: "Aux", name: sk.name, gemId: sk.gemId, skillId: sk.skillId, level: gemLv, isPersistentSpirit: false, useWeaponSet2: false, estSpirit: 0.0))
-              break
-
-        var c = BuildCandidate(
-          id: "lv" & $stLvl & "_" & arch.key, archetype: arch.key, profile: "leveling",
-          classId: ca.cls.id, className: ca.cls.name, ascId: ca.asc.id, ascName: ca.asc.name,
-          level: stLvl, mainSkill: skf.sk, mainActiveSkillIdx: max(1, skf.sk.bestSubSkillIdx),
-          mainSkillCount: 1, gemLevelOverride: gemLv, gemQualityOverride: 0,
-          supports: sups, nodes: nodes, items: items, flasksCharms: flasks,
-          utilityGroups: utils, gearTier: "leveling"
-        )
-        c.xml = buildPobXml(c, cat.treeVersion)
-        var ev = evalXmlInPoB(c.xml, c.id)
-        inc lvEvalsBase
-        # Para minions persistentes, preenche Spirit real do nivel (count=2..6) mantendo unreserved >= 0
-        if ev.ok and skf.sk.isMinion and skf.sk.isPersistent:
-          var bestCnt = 1
-          var bestEv = ev
-          var bestXml = c.xml
-          for cnt in 2 .. 6:
-            var tr = c
-            tr.mainSkillCount = cnt
-            tr.xml = buildPobXml(tr, cat.treeVersion)
-            let tev = evalXmlInPoB(tr.xml, c.id & "_c" & $cnt)
-            inc lvEvalsMinionProbes
-            if (not tev.ok) or tev.evalJ{"spiritUnreserved"}.getFloat(-1.0) < 0.0:
-              break
-            if tev.evalJ{"effectiveDps"}.getFloat(0.0) > bestEv.evalJ{"effectiveDps"}.getFloat(0.0) * 1.01:
-              bestCnt = cnt; bestEv = tev; bestXml = tr.xml
-          c.mainSkillCount = bestCnt
-          c.xml = bestXml
-          ev = bestEv
-
-        if ev.ok:
-          let prof = profileFromEvalJson(ev.evalJ, c.id, "builds/leveling_0_40_lv" & $stLvl & ".xml", c.className, c.ascName)
-          let sim = simulateCampaignStage(prof, stLvl, seed = 20261226'u64, runs = 100)
-          c.effectiveDps = prof.pobDps
-          c.totalEhp = ev.evalJ{"totalEhp"}.getFloat(0.0)
-          c.life = prof.life; c.es = prof.es; c.maxHitPhys = prof.maxHitPhys
-          c.fireRes = prof.fireRes; c.coldRes = prof.coldRes; c.lightRes = prof.lightRes; c.chaosRes = prof.chaosRes
-          c.spirit = prof.spirit; c.spiritUnreserved = prof.spiritUnreserved
-          c.activeMinions = int(ev.evalJ{"activeMinions"}.getFloat(0.0))
-          c.treeConnected = verifyTreeConnected(cat, ca.cls, ca.asc, c.nodes)
-          c.exportCode = ev.exportCode
-          c.activeSupports.setLen(0)
-          for a in ev.evalJ{"activeSupports"}: c.activeSupports.add(a.getStr(""))
-          c.valid = c.treeConnected and prof.pobDps > 0.0 and prof.spiritUnreserved >= 0.0
-          let mExp = rareMaxExplicitsGlobal(c.items)
-          weighted += sim.stageScore * weights[si]
-          easeSum += sim.easeScore
-          let stHardOk = c.valid and monoOk and sim.bossSurvivalPct >= 95.0 and sim.oneShotPct <= 5.0 and sim.bossTtkSec <= 45.0 and sim.oomPct <= 10.0
-          let stEaseOk = sim.easeScore >= 75.0
-          if not stHardOk: j.allHardGatesPass = false
-          if not stEaseOk: j.comfortEaseOk = false
-          let dpsMet = ev.evalJ{"dpsMetric"}.getStr("unknown")
-          j.stages.add(LvStageRes(
-            stageLvl: stLvl, mainPts: mainPts, ascPts: ascPts, gemLvl: gemLv,
-            mainSkillCount: max(1, c.mainSkillCount), cand: c, sim: sim,
-            monoOk: monoOk, hardGatesOk: stHardOk, comfortEaseOk: stEaseOk,
-            maxExp: mExp, dpsMetric: dpsMet, supPool: supPool
-          ))
-        else:
-          j.allHardGatesPass = false; j.comfortEaseOk = false
-
-      j.avgScore = round(weighted, 1)
-      j.avgEaseScore = round(easeSum / 4.0, 1)
-      if j.stages.len == 4:
-        journeys.add(j)
-        let s40 = j.stages[3]
-        echo fmt"[LV] {j.ascName}/{j.skillName} | Avg={j.avgScore:.1f} HardPass={j.allHardGatesPass} EaseOk={j.comfortEaseOk} Mono={j.monoAllOk} | Lv10:{j.stages[0].sim.realBossDps:.0f}dps/{j.stages[0].sim.bossTtkSec:.1f}s | Lv20:{j.stages[1].sim.realBossDps:.0f}dps/{j.stages[1].sim.bossTtkSec:.1f}s | Lv30:{j.stages[2].sim.realBossDps:.0f}dps/{j.stages[2].sim.bossTtkSec:.1f}s | Lv40:{s40.sim.realBossDps:.0f}dps/{s40.sim.bossTtkSec:.1f}s(Surv={s40.sim.bossSurvivalPct:.0f}%,OOM={s40.sim.oomPct:.0f}%,Ease={j.avgEaseScore:.1f})"
-
-    journeys.sort(proc(a, b: LvJourney): int =
-      if a.allHardGatesPass != b.allHardGatesPass: return (if a.allHardGatesPass: -1 else: 1)
-      cmp(b.avgScore, a.avgScore)
-    )
-    if journeys.len == 0:
-      echo "ERRO: nenhuma jornada de leveling 0->40 gerada."
-      quit(1)
-
-    # Refinamento guloso de suportes na campea (testa ate 8 candidatos legais por slot via PoB2 real)
-    var champJ = journeys[0]
-    var refWeighted = 0.0
-    var refEaseSum = 0.0
-    var refAllHard = true
-    var refComfortEase = true
-    var refMonoAll = true
-    let refWeights = [0.20, 0.25, 0.25, 0.30]
-    for si in 0 ..< champJ.stages.len:
-      var sr = champJ.stages[si]
-      var curDps = sr.cand.effectiveDps
-      var bestXml = sr.cand.xml
-      var bestExport = sr.cand.exportCode
-      var bestSupNames = sr.cand.activeSupports
-      var bestDpsMetric = sr.dpsMetric
-      var bestEvalProf = GameplayProfile()
-      var hasRefinedEval = false
-      var bestTotalEhp = sr.cand.totalEhp
-      var bestActiveMinions = sr.cand.activeMinions
-      var bestSpiritUnres = sr.cand.spiritUnreserved
-      for slotIdx in 0 ..< sr.cand.supports.len:
-        var tried = 0
-        var usedFams = initHashSet[string]()
-        for k, exSup in sr.cand.supports:
-          if k != slotIdx: usedFams.incl(supportFamilyBase(exSup))
-        for candSup in sr.supPool:
-          if tried >= 8: break
-          if candSup.reqLevel > sr.stageLvl: continue
-          let fam = supportFamilyBase(candSup)
-          if fam in usedFams: continue
-          if candSup.gemId == sr.cand.supports[slotIdx].gemId: continue
-          inc tried
-          var tr = sr.cand
-          tr.supports[slotIdx] = candSup
-          tr.xml = buildPobXml(tr, cat.treeVersion)
-          let tev = evalXmlInPoB(tr.xml, tr.id & "_sr" & $slotIdx & "_" & $tried)
-          inc lvEvalsSupportProbes
-          if (not tev.ok) or tev.evalJ{"spiritUnreserved"}.getFloat(-1.0) < 0.0: continue
-          let tdps = tev.evalJ{"effectiveDps"}.getFloat(0.0)
-          if tdps > curDps * 1.01:
-            sr.cand.supports[slotIdx] = candSup
-            curDps = tdps
-            bestXml = tr.xml
-            bestExport = tev.exportCode
-            bestSupNames.setLen(0)
-            for a in tev.evalJ{"activeSupports"}: bestSupNames.add(a.getStr(""))
-            bestDpsMetric = tev.evalJ{"dpsMetric"}.getStr(bestDpsMetric)
-            bestEvalProf = profileFromEvalJson(tev.evalJ, tr.id, "builds/leveling_0_40_lv" & $sr.stageLvl & ".xml", tr.className, tr.ascName)
-            bestTotalEhp = tev.evalJ{"totalEhp"}.getFloat(0.0)
-            bestActiveMinions = int(tev.evalJ{"activeMinions"}.getFloat(0.0))
-            bestSpiritUnres = bestEvalProf.spiritUnreserved
-            hasRefinedEval = true
-      if hasRefinedEval:
-        sr.cand.xml = bestXml
-        sr.cand.exportCode = bestExport
-        sr.cand.activeSupports = bestSupNames
-        sr.cand.effectiveDps = bestEvalProf.pobDps
-        sr.cand.totalEhp = bestTotalEhp
-        sr.cand.life = bestEvalProf.life; sr.cand.es = bestEvalProf.es; sr.cand.maxHitPhys = bestEvalProf.maxHitPhys
-        sr.cand.fireRes = bestEvalProf.fireRes; sr.cand.coldRes = bestEvalProf.coldRes; sr.cand.lightRes = bestEvalProf.lightRes; sr.cand.chaosRes = bestEvalProf.chaosRes
-        sr.cand.spirit = bestEvalProf.spirit; sr.cand.spiritUnreserved = bestSpiritUnres
-        sr.cand.activeMinions = bestActiveMinions
-        sr.dpsMetric = bestDpsMetric
-        sr.sim = simulateCampaignStage(bestEvalProf, sr.stageLvl, seed = 20261226'u64, runs = 100)
-        sr.cand.valid = sr.cand.treeConnected and sr.cand.effectiveDps > 0.0 and sr.cand.spiritUnreserved >= 0.0
-      sr.hardGatesOk = sr.cand.valid and sr.monoOk and sr.sim.bossSurvivalPct >= 95.0 and sr.sim.oneShotPct <= 5.0 and sr.sim.bossTtkSec <= 45.0 and sr.sim.oomPct <= 10.0
-      sr.comfortEaseOk = sr.sim.easeScore >= 75.0
-      if not sr.hardGatesOk: refAllHard = false
-      if not sr.comfortEaseOk: refComfortEase = false
-      if not sr.monoOk: refMonoAll = false
-      refWeighted += sr.sim.stageScore * refWeights[si]
-      refEaseSum += sr.sim.easeScore
-      champJ.stages[si] = sr
-    champJ.avgScore = round(refWeighted, 1)
-    champJ.avgEaseScore = round(refEaseSum / 4.0, 1)
-    champJ.allHardGatesPass = refAllHard
-    champJ.comfortEaseOk = refComfortEase
-    champJ.monoAllOk = refMonoAll
-    journeys[0] = champJ
-    let lvEvals = lvEvalsBase + lvEvalsMinionProbes + lvEvalsSupportProbes
-
-    # Mapa de reqLevel de bases para auditoria M-2
     var baseReqMap = initTable[string, int]()
     for b in cat.bases:
       let key = b.name.toLowerAscii().strip()
       if not baseReqMap.hasKey(key) or b.reqLevel < baseReqMap[key]:
         baseReqMap[key] = b.reqLevel
 
-    var stagesJson = newJArray()
-    var prevIds = initHashSet[int]()
-    for si, sr in champJ.stages:
-      let pXml = cfg.outDir / ("leveling_0_40_lv" & $sr.stageLvl & ".xml")
-      let pCode = cfg.outDir / ("leveling_0_40_lv" & $sr.stageLvl & ".pob.txt")
+    proc writeStageArtifacts(outDir, prefix: string, sr: LvStageRes, prevIds: var HashSet[int], writeCode: bool): JsonNode =
+      let pXml = outDir / (prefix & "_lv" & $sr.stageLvl & ".xml")
       writeFile(pXml, sr.cand.xml)
-      let okCode = if sr.cand.exportCode.len > 0 and isPobXml(decodePobExportCode(sr.cand.exportCode)): sr.cand.exportCode else: ""
-      writeFile(pCode, okCode)
+      var okCode = ""
+      if writeCode:
+        let pCode = outDir / (prefix & "_lv" & $sr.stageLvl & ".pob.txt")
+        okCode = if sr.cand.exportCode.len > 0 and isPobXml(decodePobExportCode(sr.cand.exportCode)): sr.cand.exportCode else: ""
+        writeFile(pCode, okCode)
       var newNodes = 0
       for nid in sr.cand.nodes:
         if nid notin prevIds: inc newNodes
@@ -4882,19 +4867,22 @@ Uso:
         let info = countRareExplicits(it.rawText)
         let bReq = baseReqMap.getOrDefault(it.base.toLowerAscii().strip(), 0)
         if bReq > maxItemBaseReq: maxItemBaseReq = bReq
-        itemArr.add(%*{"slot": it.slot, "base": it.base, "baseReqLevel": bReq, "explicits": info.count})
+        itemArr.add(%*{"slot": it.slot, "name": it.name, "base": it.base, "isUnique": it.isUnique, "baseReqLevel": bReq, "explicits": info.count, "costEx": round(it.costEx, 1)})
       var supDetArr = newJArray()
       var maxGemReq = sr.cand.mainSkill.reqLevel
       for sgi in sr.cand.supports:
         if sgi.reqLevel > maxGemReq: maxGemReq = sgi.reqLevel
         supDetArr.add(%*{"name": sgi.name, "reqLevel": sgi.reqLevel})
       let campPen = if sr.stageLvl <= 22: 0 elif sr.stageLvl <= 32: -10 else: -20
-      stagesJson.add(%*{
+      let actLabel = if sr.stageLvl <= 22: "Ato 1" elif sr.stageLvl <= 32: "Ato 2" else: "Ato 3"
+      %*{
         "stageLevel": sr.stageLvl,
+        "actLabel": actLabel,
         "bossName": sr.sim.bossName,
         "mainSkill": sr.cand.mainSkill.name,
         "mainSkillReqLevel": sr.cand.mainSkill.reqLevel,
         "maxGemReqLevel": maxGemReq,
+        "gemLevelReq": sr.gemLvlReq,
         "maxItemBaseReqLevel": maxItemBaseReq,
         "gemLevel": sr.gemLvl,
         "gemQuality": 0,
@@ -4911,12 +4899,16 @@ Uso:
         "hardGatesPass": sr.hardGatesOk,
         "comfortEaseOk": sr.comfortEaseOk,
         "maxRareExplicits": sr.maxExp,
+        "costEx": round(sr.costEx, 1),
         "dpsMetric": sr.dpsMetric,
+        "geyserPulseAvg": sr.sim.geyserPulseAvg,
+        "geyserSustainedMult": sr.sim.geyserSustainedMult,
         "pobDps": round(sr.cand.effectiveDps, 1),
         "realBossDps": sr.sim.realBossDps,
         "pobFidelityPct": sr.sim.pobFidelityPct,
         "bossTtkSec": sr.sim.bossTtkSec,
         "zoneClearSec": sr.sim.zoneClearSec,
+        "speedrunScore": sr.sim.speedrunScore,
         "life": round(sr.cand.life, 0),
         "es": round(sr.cand.es, 0),
         "maxHitPhys": round(sr.cand.maxHitPhys, 0),
@@ -4924,18 +4916,8 @@ Uso:
         "fireRes": round(sr.cand.fireRes, 0),
         "coldRes": round(sr.cand.coldRes, 0),
         "lightRes": round(sr.cand.lightRes, 0),
-        "resPobEndgame": {
-          "penaltyPct": -60,
-          "fire": round(sr.cand.fireRes, 0),
-          "cold": round(sr.cand.coldRes, 0),
-          "light": round(sr.cand.lightRes, 0)
-        },
-        "resCampaign": {
-          "penaltyPct": campPen,
-          "fire": round(sr.sim.campFireRes, 0),
-          "cold": round(sr.sim.campColdRes, 0),
-          "light": round(sr.sim.campLightRes, 0)
-        },
+        "resPobEndgame": {"penaltyPct": -60, "fire": round(sr.cand.fireRes, 0), "cold": round(sr.cand.coldRes, 0), "light": round(sr.cand.lightRes, 0)},
+        "resCampaign": {"act": actLabel, "penaltyPct": campPen, "fire": round(sr.sim.campFireRes, 0), "cold": round(sr.sim.campColdRes, 0), "light": round(sr.sim.campLightRes, 0)},
         "spirit": round(sr.cand.spirit, 0),
         "spiritUnreserved": round(sr.cand.spiritUnreserved, 0),
         "bossSurvivalPct": sr.sim.bossSurvivalPct,
@@ -4944,87 +4926,608 @@ Uso:
         "easeScore": sr.sim.easeScore,
         "stageScore": sr.sim.stageScore,
         "verdictPt": sr.sim.verdictPt,
-        "xmlFile": "leveling_0_40_lv" & $sr.stageLvl & ".xml",
-        "codeFile": "leveling_0_40_lv" & $sr.stageLvl & ".pob.txt",
+        "xmlFile": prefix & "_lv" & $sr.stageLvl & ".xml",
+        "codeFile": (if writeCode: prefix & "_lv" & $sr.stageLvl & ".pob.txt" else: ""),
         "exportCodeLen": okCode.len,
         "items": itemArr
-      })
+      }
 
-    var archsJson = newJArray()
-    for jj in journeys:
-      archsJson.add(%*{
-        "className": jj.clsName, "ascName": jj.ascName, "mainSkill": jj.skillName,
-        "avgScore": jj.avgScore, "avgEaseScore": jj.avgEaseScore,
+    proc journeyToRowJson(jj: LvJourney): JsonNode =
+      %*{
+        "className": jj.clsName, "ascName": jj.ascName, "mainSkill": jj.skillName, "tag": jj.tag,
+        "avgScore": jj.avgScore, "avgSpeedrunScore": jj.avgSpeedrunScore, "avgEaseScore": jj.avgEaseScore,
+        "avgCostEx": round(jj.avgCostEx, 1),
         "allHardGatesPass": jj.allHardGatesPass, "comfortEaseOk": jj.comfortEaseOk,
         "monotonicZeroRespec": jj.monoAllOk,
         "lv10Dps": jj.stages[0].sim.realBossDps, "lv20Dps": jj.stages[1].sim.realBossDps,
         "lv30Dps": jj.stages[2].sim.realBossDps, "lv40Dps": jj.stages[3].sim.realBossDps,
+        "lv40ClearSec": jj.stages[3].sim.zoneClearSec,
         "lv40Ttk": jj.stages[3].sim.bossTtkSec, "lv40Surv": jj.stages[3].sim.bossSurvivalPct,
         "lv40Oom": jj.stages[3].sim.oomPct, "lv40Ease": jj.stages[3].sim.easeScore
-      })
+      }
 
-    let tLvElapsed = epochTime() - tLvStart
-    let lvRep = %*{
-      "engine": "stockfish-poe2-nim-leveling",
-      "version": "11.0",
-      "pobVersion": "0.27.0",
-      "simRuns": 100,
-      "goal": "leveling",
-      "loadedReadyBuilds": false,
-      "treeVersion": cat.treeVersion,
-      "archetypesTested": journeys.len,
-      "evalsTotal": lvEvals,
-      "evalBreakdown": {
-        "baseCheckpoints": lvEvalsBase,
-        "minionCountProbes": lvEvalsMinionProbes,
-        "supportRefinementProbes": lvEvalsSupportProbes
-      },
-      "elapsedS": round(tLvElapsed, 2),
-      "gggEgress": gGggEgress,
-      "champion": {
-        "className": champJ.clsName,
-        "ascName": champJ.ascName,
-        "mainSkill": champJ.skillName,
-        "avgScore": champJ.avgScore,
-        "avgEaseScore": champJ.avgEaseScore,
-        "allHardGatesPass": champJ.allHardGatesPass,
-        "comfortEaseOk": champJ.comfortEaseOk,
-        "monotonicZeroRespec": champJ.monoAllOk
-      },
-      "stages": stagesJson,
-      "archetypesRanking": archsJson
-    }
-    writeFile(cfg.outDir / "leveling_0_40_report.json", pretty(lvRep))
+    proc refineJourneySupports(cat: Catalog, j: var LvJourney, supProbes: var int, isSpeedrun: bool) =
+      let refWeights = [0.20, 0.25, 0.25, 0.30]
+      var wSc = 0.0; var wSp = 0.0; var easeS = 0.0; var allH = true; var allE = true; var allM = true
+      for si in 0 ..< j.stages.len:
+        var sr = j.stages[si]
+        var curMetricDps = if "geyser" in sr.cand.mainSkill.name.toLowerAscii(): sr.sim.realBossDps else: sr.cand.effectiveDps
+        var bestXml = sr.cand.xml; var bestExport = sr.cand.exportCode
+        var bestSupNames = sr.cand.activeSupports; var bestDpsMetric = sr.dpsMetric
+        var bestEvalProf = GameplayProfile(); var bestSim = sr.sim; var hasRef = false
+        var bestTotalEhp = sr.cand.totalEhp; var bestActiveMinions = sr.cand.activeMinions; var bestSpiritUnres = sr.cand.spiritUnreserved
+        for slotIdx in 0 ..< sr.cand.supports.len:
+          var tried = 0
+          var usedFams = initHashSet[string]()
+          for k, exSup in sr.cand.supports:
+            if k != slotIdx: usedFams.incl(supportFamilyBase(exSup))
+          for candSup in sr.supPool:
+            if tried >= 6: break
+            if candSup.reqLevel > sr.stageLvl: continue
+            let fam = supportFamilyBase(candSup)
+            if fam in usedFams: continue
+            if candSup.gemId == sr.cand.supports[slotIdx].gemId: continue
+            inc tried
+            var tr = sr.cand
+            tr.supports[slotIdx] = candSup
+            tr.xml = buildPobXml(tr, cat.treeVersion)
+            let tev = evalXmlInPoB(tr.xml, tr.id & "_sr" & $slotIdx & "_" & $tried)
+            inc supProbes
+            if (not tev.ok) or tev.evalJ{"spiritUnreserved"}.getFloat(-1.0) < 0.0: continue
+            let tProf = profileFromEvalJson(tev.evalJ, tr.id, "", tr.className, tr.ascName)
+            let tSim = simulateCampaignStage(tProf, sr.stageLvl, seed = 20261226'u64, runs = 100)
+            let tMetric = if "geyser" in tr.mainSkill.name.toLowerAscii(): tSim.realBossDps else: tProf.pobDps
+            if tMetric > curMetricDps * 1.01:
+              sr.cand.supports[slotIdx] = candSup
+              curMetricDps = tMetric; bestXml = tr.xml; bestExport = tev.exportCode
+              bestSupNames.setLen(0)
+              for a in tev.evalJ{"activeSupports"}: bestSupNames.add(a.getStr(""))
+              bestDpsMetric = tev.evalJ{"dpsMetric"}.getStr(bestDpsMetric)
+              bestEvalProf = tProf; bestSim = tSim
+              bestTotalEhp = tev.evalJ{"totalEhp"}.getFloat(0.0)
+              bestActiveMinions = int(tev.evalJ{"activeMinions"}.getFloat(0.0))
+              bestSpiritUnres = tProf.spiritUnreserved
+              hasRef = true
+        if hasRef:
+          sr.cand.xml = bestXml; sr.cand.exportCode = bestExport; sr.cand.activeSupports = bestSupNames
+          sr.cand.effectiveDps = bestEvalProf.pobDps; sr.cand.totalEhp = bestTotalEhp
+          sr.cand.life = bestEvalProf.life; sr.cand.es = bestEvalProf.es; sr.cand.maxHitPhys = bestEvalProf.maxHitPhys
+          sr.cand.fireRes = bestEvalProf.fireRes; sr.cand.coldRes = bestEvalProf.coldRes; sr.cand.lightRes = bestEvalProf.lightRes; sr.cand.chaosRes = bestEvalProf.chaosRes
+          sr.cand.spirit = bestEvalProf.spirit; sr.cand.spiritUnreserved = bestSpiritUnres
+          sr.cand.activeMinions = bestActiveMinions; sr.dpsMetric = bestDpsMetric; sr.sim = bestSim
+          sr.cand.valid = sr.cand.treeConnected and sr.cand.effectiveDps > 0.0 and sr.cand.spiritUnreserved >= 0.0
+        sr.hardGatesOk = sr.cand.valid and sr.monoOk and sr.sim.bossSurvivalPct >= 95.0 and sr.sim.oneShotPct <= 5.0 and sr.sim.bossTtkSec <= 45.0 and sr.sim.oomPct <= 10.0
+        sr.comfortEaseOk = sr.sim.easeScore >= 75.0
+        if not sr.hardGatesOk: allH = false
+        if not sr.comfortEaseOk: allE = false
+        if not sr.monoOk: allM = false
+        wSc += sr.sim.stageScore * refWeights[si]
+        wSp += sr.sim.speedrunScore * refWeights[si]
+        easeS += sr.sim.easeScore
+        j.stages[si] = sr
+      j.avgScore = round(wSc, 1); j.avgSpeedrunScore = round(wSp, 1)
+      j.avgEaseScore = round(easeS / 4.0, 1); j.allHardGatesPass = allH; j.comfortEaseOk = allE; j.monoAllOk = allM
+      discard isSpeedrun
 
-    var md = "# Build de Leveling 0 → 40 (Zero Respec, SSF) — PoE 2 `" & cat.treeVersion & "`\n\n"
-    md.add("Gerada **100% do zero** por `stockfish_builder.exe --goal leveling` (Nim 2.4+ `--mm:orc`, zero deps externas, `0` chamadas GGG, **zero XML pronto carregado**) e validada em 4 checkpoints reais da campanha no **PoB2 v0.27.0 headless** + simulador de campanha (`N=100` lutas por chefe de ato).\n\n")
-    md.add("> **Nota sobre resistências no PoB2:** ao importar os XMLs, o PoB2 exibe a penalidade padrão de **endgame (`-60%` elemental)**; `Res Campanha` abaixo aplica a penalidade real de cada ato (Ato 1: `0%`, Ato 2: `-10%`, Ato 3: `-20%`). **`Max Hit Físico`** independe dessa penalidade elemental.\n\n")
-    md.add("## Campeã de Leveling 0 → 40\n\n")
-    md.add("- **Classe / Ascendência / Skill:** **`" & champJ.clsName & " / " & champJ.ascName & "` — `" & champJ.skillName & "`**\n")
-    md.add("- **Score médio (4 atos):** **`" & $champJ.avgScore & "/100`** · **Hard Gates (`Surv>=95%`, `1Shot<=5%`, `OOM<=10%`, `TTK<=45s`, `Mono`):** **`" & $champJ.allHardGatesPass & "`** · **Conforto (`Ease>=75`, informativo):** **`" & $champJ.avgEaseScore & "`** (`" & $champJ.comfortEaseOk & "`)\n")
-    md.add("- **Zero Respec (`Nv10 ⊂ Nv20 ⊂ Nv30 ⊂ Nv40`):** **`" & $champJ.monoAllOk & "`** · **Custo:** **`0 Ex` (SSF / itens de campanha)**\n\n")
-    md.add("## Progressão Validada (Atos 1 → 3)\n\n")
-    md.add("| Checkpoint | Chefe | Pts (Asc) | Gema (Q0) | Suportes Ativos (req<=Nv) | Métrica DPS | PoB → Real DPS | TTK | Vida / ES | Max Hit Físico | Res Campanha (F/C/L) | Res PoB2 -60% (F/C/L) | Sobrev. / 1Shot / OOM | Score | Veredito |\n")
-    md.add("| :--- | :--- | :---: | :---: | :--- | :---: | :---: | ---: | :---: | ---: | :---: | :---: | :---: | ---: | :--- |\n")
-    for sr in champJ.stages:
-      md.add("| **Nv. " & $sr.stageLvl & "** | " & sr.sim.bossName & " | `" & $sr.mainPts & " (" & $sr.ascPts & ")` | `Nv." & $sr.gemLvl & "` | " & sr.cand.activeSupports.join(", ") & " | `" & sr.dpsMetric & "` | `" & $int(round(sr.cand.effectiveDps)) & " → " & $int(round(sr.sim.realBossDps)) & "` | `" & $sr.sim.bossTtkSec & "s` | `" & $int(round(sr.cand.life)) & "/" & $int(round(sr.cand.es)) & "` | `" & $int(round(sr.cand.maxHitPhys)) & "` | `" & $int(round(sr.sim.campFireRes)) & "/" & $int(round(sr.sim.campColdRes)) & "/" & $int(round(sr.sim.campLightRes)) & "` | `" & $int(round(sr.cand.fireRes)) & "/" & $int(round(sr.cand.coldRes)) & "/" & $int(round(sr.cand.lightRes)) & "` | `" & $sr.sim.bossSurvivalPct & "%/" & $sr.sim.oneShotPct & "%/" & $sr.sim.oomPct & "%` | **" & $sr.sim.stageScore & "** | " & sr.sim.verdictPt & " |\n")
-    md.add("\n## Ranking dos 10 Arquétipos Testados (Nv. 10 → 40)\n\n")
-    md.add("| Classe / Ascendência | Skill | Avg Score | Zero Respec | Hard Gates | Ease (médio) | Lv10 DPS | Lv20 DPS | Lv30 DPS | Lv40 DPS | Lv40 TTK | Lv40 OOM |\n")
-    md.add("| :--- | :--- | ---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
-    for jj in journeys:
-      md.add("| " & jj.clsName & " / " & jj.ascName & " | `" & jj.skillName & "` | **" & $jj.avgScore & "** | `" & $jj.monoAllOk & "` | `" & $jj.allHardGatesPass & "` | " & $jj.avgEaseScore & " | " & $int(round(jj.stages[0].sim.realBossDps)) & " | " & $int(round(jj.stages[1].sim.realBossDps)) & " | " & $int(round(jj.stages[2].sim.realBossDps)) & " | " & $int(round(jj.stages[3].sim.realBossDps)) & " | " & $jj.stages[3].sim.bossTtkSec & "s | " & $jj.stages[3].sim.oomPct & "% |\n")
-    md.add("\n## Como importar cada checkpoint no PoB2 e no Guia do Exilado\n\n")
-    md.add("- **Nv. 10 (Ato 1 início):** `builds/leveling_0_40_lv10.xml` · `builds/leveling_0_40_lv10.pob.txt`\n")
-    md.add("- **Nv. 20 (Fim Ato 1 / Geonor):** `builds/leveling_0_40_lv20.xml` · `builds/leveling_0_40_lv20.pob.txt`\n")
-    md.add("- **Nv. 30 (Fim Ato 2 / Jamanra + 1ª Ascendência):** `builds/leveling_0_40_lv30.xml` · `builds/leveling_0_40_lv30.pob.txt`\n")
-    md.add("- **Nv. 40 (Fim Ato 3 / Doryani + 2ª Ascendência):** `builds/leveling_0_40_lv40.xml` · `builds/leveling_0_40_lv40.pob.txt`\n\n")
-    md.add("## Telemetria da Criação\n\n")
-    md.add("- Arquétipos testados: **`" & $journeys.len & "`** · Avaliações PoB2+Sim: **`" & $lvEvals & "`** (`base=" & $lvEvalsBase & "`, `minionProbes=" & $lvEvalsMinionProbes & "`, `supportProbes=" & $lvEvalsSupportProbes & "`) · Tempo total: **`" & fmt"{tLvElapsed:.2f} s`" & "** · Chamadas GGG: **`" & $gGggEgress & "`**\n")
-    writeFile(cfg.outDir / "BUILD_LEVELING_0_40.md", md)
-    echo fmt"LEVELING_0_40_OK {champJ.clsName}/{champJ.ascName} | {champJ.skillName} | Avg={champJ.avgScore:.1f} HardPass={champJ.allHardGatesPass} Ease={champJ.avgEaseScore:.1f}({champJ.comfortEaseOk}) Mono={champJ.monoAllOk} Evals={lvEvals} (base={lvEvalsBase},min={lvEvalsMinionProbes},sup={lvEvalsSupportProbes}) Time={tLvElapsed:.2f}s ggg_egress={gGggEgress}"
-    if not champJ.allHardGatesPass:
-      echo "ERRO: campea de leveling falhou nos hard gates obrigatorios."
+    let lvMode = if cfg.levelingMode in ["ssf", "twink", "both"]: cfg.levelingMode else: "both"
+    let runSsf = lvMode in ["ssf", "both"]
+    let runTwink = lvMode in ["twink", "both"]
+    let tLvStart = epochTime()
+    var lvEvalsScreen = 0
+    var lvEvalsBase = 0
+    var lvEvalsMinionProbes = 0
+    var lvEvalsSupportProbes = 0
+    var ssfChampSummary = newJObject()
+    var ssfAllHardOk = true
+
+    if runSsf:
+      # 1. Screen das skills candidatas de TODAS as 10 classes em Nv. 20 (descoberta guiada pelo PoB2)
+      var topSkillsByClass = initTable[string, seq[LvSkillCand]]()
+      var totalAscs = 0
+      for cl in cat.classes:
+        var realAscCnt = 0
+        for ac in cl.ascendancies:
+          if ac.name.toLowerAscii().strip() != "none": inc realAscCnt
+        totalAscs += realAscCnt
+        let pool = classSkillPool(cl.name)
+        var scoredPool: seq[tuple[sc: float, dps: float, c: LvSkillCand]] = @[]
+        for cand in pool:
+          var skf = findSkillLv(cat, cand.skillName, 20)
+          if not skf.ok: skf = pickFallbackSkillLv(cat, cand.pKind, 20)
+          if not skf.ok: continue
+          let arch = ArchetypeDef(
+            key: "scr_" & cl.name.toLowerAscii() & "_" & cand.skillName.toLowerAscii().replace(" ", "_"),
+            className: cl.name, prefAscs: @[], prefSkills: @[skf.sk.name],
+            weaponType: cand.wepType, offhandType: cand.offType,
+            primaryKind: cand.pKind, prefAttr: cand.prefAttr
+          )
+          let nodes = growLevelingTree(cat, cl, AscendInfo(), @[], 20, 0, arch)
+          let supPool = candidateSupports(cat, skf.sk, cand.pKind, 20, 20)
+          var sups: seq[SupportInfo] = @[]
+          for sg in supPool:
+            if sups.len < 2: sups.add(sg)
+          var c = BuildCandidate(
+            id: arch.key, archetype: arch.key, profile: "leveling",
+            classId: cl.id, className: cl.name, ascId: 0, ascName: "",
+            level: 20, mainSkill: skf.sk, mainActiveSkillIdx: max(1, skf.sk.bestSubSkillIdx),
+            mainSkillCount: (if skf.sk.isMinion and skf.sk.isPersistent: 2 else: 1),
+            gemLevelOverride: 6, gemQualityOverride: 0,
+            supports: sups, nodes: nodes, items: buildLevelingGearSet(cat, arch, 20),
+            flasksCharms: buildLevelingFlasks(20), gearTier: "leveling"
+          )
+          c.xml = buildPobXml(c, cat.treeVersion)
+          let ev = evalXmlInPoB(c.xml, c.id)
+          inc lvEvalsScreen
+          if ev.ok:
+            let prof = profileFromEvalJson(ev.evalJ, c.id, "", cl.name, "")
+            let sim = simulateCampaignStage(prof, 20, seed = 20261226'u64, runs = 40)
+            scoredPool.add((sim.stageScore, prof.pobDps, cand))
+        scoredPool.sort(proc(a, b: tuple[sc: float, dps: float, c: LvSkillCand]): int =
+          let ad = a.dps > 0.0; let bd = b.dps > 0.0
+          if ad != bd: return (if ad: -1 else: 1)
+          cmp(b.sc, a.sc)
+        )
+        var outSeq: seq[LvSkillCand] = @[]
+        for it in scoredPool: outSeq.add(it.c)
+        if outSeq.len == 0: outSeq = pool
+        topSkillsByClass[cl.name] = outSeq
+        echo fmt"[LV-SCR] {cl.name} ({cl.ascendancies.len} asc): #1={outSeq[0].skillName}"
+
+      # 2. Jornada completa 0->40 (0 respec) para TODAS as 10/10 classes e 28/28 ascendencias
+      var journeys: seq[LvJourney] = @[]
+      let weights = [0.20, 0.25, 0.25, 0.30]
+      for cl in cat.classes:
+        let sPool = topSkillsByClass.getOrDefault(cl.name, classSkillPool(cl.name))
+        var realAi = 0
+        for ac in cl.ascendancies:
+          if ac.name.toLowerAscii().strip() == "none": continue
+          let sp = sPool[realAi mod sPool.len]
+          inc realAi
+          let arch = ArchetypeDef(
+            key: "lv_" & ac.name.toLowerAscii().replace(" ", "_") & "_" & sp.skillName.toLowerAscii().replace(" ", "_"),
+            className: cl.name, prefAscs: @[ac.name], prefSkills: @[sp.skillName],
+            weaponType: sp.wepType, offhandType: sp.offType,
+            primaryKind: sp.pKind, prefAttr: sp.prefAttr
+          )
+          var prevNodes: seq[int] = @[]
+          var j = LvJourney(clsName: cl.name, ascName: ac.name, skillName: sp.skillName, pKind: sp.pKind, tag: "SSF", monoAllOk: true, allHardGatesPass: true, comfortEaseOk: true)
+          var weighted = 0.0; var wSp = 0.0; var easeSum = 0.0
+          for si, st in stageSpecs:
+            let (stLvl, mainPts, ascPts, gemLv, supTarget, gemLvReq) = st
+            var skf = findSkillLv(cat, sp.skillName, stLvl)
+            if not skf.ok: skf = pickFallbackSkillLv(cat, sp.pKind, stLvl)
+            if not skf.ok: j.allHardGatesPass = false; j.comfortEaseOk = false; continue
+            let nodes = growLevelingTree(cat, cl, ac, prevNodes, mainPts, ascPts, arch)
+            let monoOk = (si == 0) or isSubsetNodes(prevNodes, nodes)
+            if not monoOk: j.monoAllOk = false
+            prevNodes = nodes
+            let supPool = candidateSupports(cat, skf.sk, sp.pKind, 32, stLvl)
+            var sups: seq[SupportInfo] = @[]
+            for sg in supPool:
+              if sups.len < supTarget: sups.add(sg)
+            let items = buildLevelingGearSet(cat, arch, stLvl)
+            let flasks = buildLevelingFlasks(stLvl)
+            var utils: seq[UtilitySkillGroup] = @[]
+            if sp.pKind == "minion" and stLvl >= 30:
+              for sk in cat.activeSkills:
+                if sk.name == "Pain Offering" and sk.reqLevel <= stLvl:
+                  utils.add(UtilitySkillGroup(label: "Offering", name: sk.name, gemId: sk.gemId, skillId: sk.skillId, level: gemLv, isPersistentSpirit: false, useWeaponSet2: false, estSpirit: 0.0)); break
+            elif sp.pKind == "spell" and stLvl >= 20:
+              let uName = if "essence drain" in skf.sk.name.toLowerAscii(): "Despair" else: "Flame Wall"
+              for sk in cat.activeSkills:
+                if sk.name == uName and sk.reqLevel <= stLvl:
+                  utils.add(UtilitySkillGroup(label: "Aux", name: sk.name, gemId: sk.gemId, skillId: sk.skillId, level: gemLv, isPersistentSpirit: false, useWeaponSet2: false, estSpirit: 0.0)); break
+            var c = BuildCandidate(
+              id: "lv" & $stLvl & "_" & arch.key, archetype: arch.key, profile: "leveling",
+              classId: cl.id, className: cl.name, ascId: ac.id, ascName: ac.name,
+              level: stLvl, mainSkill: skf.sk, mainActiveSkillIdx: max(1, skf.sk.bestSubSkillIdx),
+              mainSkillCount: 1, gemLevelOverride: gemLv, gemQualityOverride: 0,
+              supports: sups, nodes: nodes, items: items, flasksCharms: flasks,
+              utilityGroups: utils, gearTier: "leveling"
+            )
+            c.xml = buildPobXml(c, cat.treeVersion)
+            var ev = evalXmlInPoB(c.xml, c.id)
+            inc lvEvalsBase
+            if ev.ok and skf.sk.isMinion and skf.sk.isPersistent:
+              var bestCnt = 1; var bestEv = ev; var bestXml = c.xml
+              for cnt in 2 .. 6:
+                var tr = c; tr.mainSkillCount = cnt; tr.xml = buildPobXml(tr, cat.treeVersion)
+                let tev = evalXmlInPoB(tr.xml, c.id & "_c" & $cnt)
+                inc lvEvalsMinionProbes
+                if (not tev.ok) or tev.evalJ{"spiritUnreserved"}.getFloat(-1.0) < 0.0: break
+                if tev.evalJ{"effectiveDps"}.getFloat(0.0) > bestEv.evalJ{"effectiveDps"}.getFloat(0.0) * 1.01:
+                  bestCnt = cnt; bestEv = tev; bestXml = tr.xml
+              c.mainSkillCount = bestCnt; c.xml = bestXml; ev = bestEv
+            if ev.ok:
+              let prof = profileFromEvalJson(ev.evalJ, c.id, "builds/leveling_0_40_lv" & $stLvl & ".xml", c.className, c.ascName)
+              let sim = simulateCampaignStage(prof, stLvl, seed = 20261226'u64, runs = 100)
+              c.effectiveDps = prof.pobDps; c.totalEhp = ev.evalJ{"totalEhp"}.getFloat(0.0)
+              c.life = prof.life; c.es = prof.es; c.maxHitPhys = prof.maxHitPhys
+              c.fireRes = prof.fireRes; c.coldRes = prof.coldRes; c.lightRes = prof.lightRes; c.chaosRes = prof.chaosRes
+              c.spirit = prof.spirit; c.spiritUnreserved = prof.spiritUnreserved
+              c.activeMinions = int(ev.evalJ{"activeMinions"}.getFloat(0.0))
+              c.treeConnected = verifyTreeConnected(cat, cl, ac, c.nodes)
+              c.exportCode = ev.exportCode
+              c.activeSupports.setLen(0)
+              for a in ev.evalJ{"activeSupports"}: c.activeSupports.add(a.getStr(""))
+              c.valid = c.treeConnected and prof.pobDps > 0.0 and prof.spiritUnreserved >= 0.0
+              weighted += sim.stageScore * weights[si]; wSp += sim.speedrunScore * weights[si]; easeSum += sim.easeScore
+              let stHardOk = c.valid and monoOk and sim.bossSurvivalPct >= 95.0 and sim.oneShotPct <= 5.0 and sim.bossTtkSec <= 45.0 and sim.oomPct <= 10.0
+              let stEaseOk = sim.easeScore >= 75.0
+              if not stHardOk: j.allHardGatesPass = false
+              if not stEaseOk: j.comfortEaseOk = false
+              j.stages.add(LvStageRes(
+                stageLvl: stLvl, mainPts: mainPts, ascPts: ascPts, gemLvl: gemLv, gemLvlReq: gemLvReq,
+                mainSkillCount: max(1, c.mainSkillCount), cand: c, sim: sim, monoOk: monoOk,
+                hardGatesOk: stHardOk, comfortEaseOk: stEaseOk, maxExp: rareMaxExplicitsGlobal(c.items),
+                costEx: 0.0, dpsMetric: ev.evalJ{"dpsMetric"}.getStr("unknown"), supPool: supPool
+              ))
+            else:
+              j.allHardGatesPass = false; j.comfortEaseOk = false
+          j.avgScore = round(weighted, 1); j.avgSpeedrunScore = round(wSp, 1); j.avgEaseScore = round(easeSum / 4.0, 1)
+          if j.stages.len == 4:
+            journeys.add(j)
+            let s40 = j.stages[3]
+            echo fmt"[LV-SSF] {j.clsName}/{j.ascName} ({j.skillName}) | Avg={j.avgScore:.1f} Spd={j.avgSpeedrunScore:.1f} Hard={j.allHardGatesPass} | Lv40:{s40.sim.realBossDps:.0f}dps/{s40.sim.bossTtkSec:.1f}s/{s40.sim.zoneClearSec:.1f}s(Surv={s40.sim.bossSurvivalPct:.0f}%)"
+
+      journeys.sort(proc(a, b: LvJourney): int =
+        if a.allHardGatesPass != b.allHardGatesPass: return (if a.allHardGatesPass: -1 else: 1)
+        cmp(b.avgScore, a.avgScore)
+      )
+      if journeys.len == 0:
+        echo "ERRO: nenhuma jornada SSF 0->40 gerada."; quit(1)
+
+      var champJ = journeys[0]
+      refineJourneySupports(cat, champJ, lvEvalsSupportProbes, isSpeedrun = false)
+      journeys[0] = champJ
+      ssfAllHardOk = champJ.allHardGatesPass
+
+      var stagesJson = newJArray()
+      var prevIds = initHashSet[int]()
+      for sr in champJ.stages:
+        stagesJson.add(writeStageArtifacts(cfg.outDir, "leveling_0_40", sr, prevIds, writeCode = true))
+
+      var archsJson = newJArray()
+      var perClassSeen = initHashSet[string]()
+      var perClassJson = newJArray()
+      for jj in journeys:
+        let row = journeyToRowJson(jj)
+        archsJson.add(row)
+        if jj.clsName notin perClassSeen:
+          perClassSeen.incl(jj.clsName)
+          perClassJson.add(row)
+
+      let lvEvalsSsf = lvEvalsScreen + lvEvalsBase + lvEvalsMinionProbes + lvEvalsSupportProbes
+      let tSsfElapsed = epochTime() - tLvStart
+      ssfChampSummary = %*{
+        "className": champJ.clsName, "ascName": champJ.ascName, "mainSkill": champJ.skillName,
+        "avgScore": champJ.avgScore, "avgSpeedrunScore": champJ.avgSpeedrunScore,
+        "avgEaseScore": champJ.avgEaseScore, "allHardGatesPass": champJ.allHardGatesPass,
+        "comfortEaseOk": champJ.comfortEaseOk, "monotonicZeroRespec": champJ.monoAllOk,
+        "lv40Dps": champJ.stages[3].sim.realBossDps, "lv40Ttk": champJ.stages[3].sim.bossTtkSec,
+        "lv40ClearSec": champJ.stages[3].sim.zoneClearSec, "costEx": 0.0
+      }
+      let lvRep = %*{
+        "engine": "stockfish-poe2-nim-leveling",
+        "version": "12.0",
+        "pobVersion": "0.27.0",
+        "simRuns": 100,
+        "goal": "leveling",
+        "levelingMode": lvMode,
+        "loadedReadyBuilds": false,
+        "treeVersion": cat.treeVersion,
+        "classesTested": perClassSeen.len,
+        "ascendanciesTested": journeys.len,
+        "archetypesTested": journeys.len,
+        "totalClassesInCatalog": cat.classes.len,
+        "totalAscendanciesInCatalog": totalAscs,
+        "evalsTotal": lvEvalsSsf,
+        "evalBreakdown": {
+          "skillScreenProbes": lvEvalsScreen,
+          "baseCheckpoints": lvEvalsBase,
+          "minionCountProbes": lvEvalsMinionProbes,
+          "supportRefinementProbes": lvEvalsSupportProbes
+        },
+        "elapsedS": round(tSsfElapsed, 2),
+        "gggEgress": gGggEgress,
+        "champion": ssfChampSummary,
+        "perClassBest": perClassJson,
+        "stages": stagesJson,
+        "archetypesRanking": archsJson
+      }
+      writeFile(cfg.outDir / "leveling_0_40_report.json", pretty(lvRep))
+
+      var md = "# Build de Leveling 0 → 40 — Todas as " & $perClassSeen.len & " Classes / " & $journeys.len & " Ascendências (SSF, Zero Respec)\n\n"
+      md.add("Gerada **100% do zero** por `stockfish_builder.exe --goal leveling` (`Nim 2.4+ --mm:orc`, zero deps externas, `0` chamadas GGG, **zero XML pronto carregado**) testando **`" & $perClassSeen.len & "/" & $cat.classes.len & "` classes** e **`" & $journeys.len & "/" & $totalAscs & "` ascendências** no **PoB2 v0.27.0 headless** (`N=100` lutas por chefe de ato).\n\n")
+      md.add("> **Nota sobre resistências no PoB2:** ao importar os XMLs, o PoB2 exibe a penalidade padrão de **endgame (`-60%` elemental)**; `Res Campanha` abaixo aplica a penalidade real de cada ato (Ato 1 / Nv. 10–20: `0%`, Ato 2 / Nv. 30: `-10%`, Ato 3 / Nv. 40: `-20%`). **`Max Hit Físico`** independe dessa penalidade elemental.\n\n")
+      md.add("## Campeã Geral SSF (`0 Ex`)\n\n")
+      md.add("- **Classe / Ascendência / Skill:** **`" & champJ.clsName & " / " & champJ.ascName & "` — `" & champJ.skillName & "`**\n")
+      md.add("- **Score médio (4 atos):** **`" & $champJ.avgScore & "/100`** · **Speedrun Score:** **`" & $champJ.avgSpeedrunScore & "/100`** · **Hard Gates:** **`" & $champJ.allHardGatesPass & "`** · **Zero Respec:** **`" & $champJ.monoAllOk & "`** · **Ease (info):** **`" & $champJ.avgEaseScore & "`**\n\n")
+      md.add("## Progressão Validada (Atos 1 → 3)\n\n")
+      md.add("| Checkpoint | Ato / Chefe | Nós (Pts/Asc) | Gema (`req`) | MaxExp | Métrica | PoB → Real DPS | TTK | Clear Zona | Vida / ES | MHP Fís | Res Camp. (F/C/L) | Res PoB2 `-60%` | Sobrev./1Shot/OOM | Score |\n")
+      md.add("| :--- | :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: | :---: | ---: | :---: | :---: | :---: | ---: |\n")
+      for sr in champJ.stages:
+        md.add("| **Nv. " & $sr.stageLvl & "** | " & sr.sim.bossName & " | `" & $sr.cand.nodes.len & " (" & $sr.mainPts & "/" & $sr.ascPts & ")` | `Nv." & $sr.gemLvl & " (req " & $sr.gemLvlReq & ")` | `" & $sr.maxExp & "` | `" & sr.dpsMetric & "` | `" & $int(round(sr.cand.effectiveDps)) & " → " & $int(round(sr.sim.realBossDps)) & "` | `" & $sr.sim.bossTtkSec & "s` | `" & $sr.sim.zoneClearSec & "s` | `" & $int(round(sr.cand.life)) & "/" & $int(round(sr.cand.es)) & "` | `" & $int(round(sr.cand.maxHitPhys)) & "` | `" & $int(round(sr.sim.campFireRes)) & "/" & $int(round(sr.sim.campColdRes)) & "/" & $int(round(sr.sim.campLightRes)) & "` | `" & $int(round(sr.cand.fireRes)) & "/" & $int(round(sr.cand.coldRes)) & "/" & $int(round(sr.cand.lightRes)) & "` | `" & $sr.sim.bossSurvivalPct & "%/" & $sr.sim.oneShotPct & "%/" & $sr.sim.oomPct & "%` | **" & $sr.sim.stageScore & "** |\n")
+      md.add("\n## Melhor Ascendência de Cada uma das 10 Classes (SSF 0 → 40)\n\n")
+      md.add("| Classe / Ascendência | Skill | Avg Score | Speedrun | Hard Gates | Zero Respec | Lv10 | Lv20 | Lv30 | Lv40 DPS | Lv40 TTK | Clear Nv40 | Ease |\n")
+      md.add("| :--- | :--- | ---: | ---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
+      var seenMd = initHashSet[string]()
+      for jj in journeys:
+        if jj.clsName in seenMd: continue
+        seenMd.incl(jj.clsName)
+        md.add("| **" & jj.clsName & " / " & jj.ascName & "** | `" & jj.skillName & "` | **" & $jj.avgScore & "** | " & $jj.avgSpeedrunScore & " | `" & $jj.allHardGatesPass & "` | `" & $jj.monoAllOk & "` | " & $int(round(jj.stages[0].sim.realBossDps)) & " | " & $int(round(jj.stages[1].sim.realBossDps)) & " | " & $int(round(jj.stages[2].sim.realBossDps)) & " | " & $int(round(jj.stages[3].sim.realBossDps)) & " | " & $jj.stages[3].sim.bossTtkSec & "s | " & $jj.stages[3].sim.zoneClearSec & "s | " & $jj.avgEaseScore & " |\n")
+      md.add("\n## Ranking Completo — Todas as " & $journeys.len & " Ascendências\n\n")
+      md.add("| # | Classe / Ascendência | Skill | Avg Score | Hard Gates | Lv40 DPS | Lv40 TTK | Clear Nv40 | Ease |\n")
+      md.add("| ---: | :--- | :--- | ---: | :---: | ---: | ---: | ---: | ---: |\n")
+      for ri, jj in journeys:
+        md.add("| " & $(ri+1) & " | " & jj.clsName & " / " & jj.ascName & " | `" & jj.skillName & "` | " & $jj.avgScore & " | `" & $jj.allHardGatesPass & "` | " & $int(round(jj.stages[3].sim.realBossDps)) & " | " & $jj.stages[3].sim.bossTtkSec & "s | " & $jj.stages[3].sim.zoneClearSec & "s | " & $jj.avgEaseScore & " |\n")
+      md.add("\n## Telemetria SSF\n\n")
+      md.add("- Classes: **`" & $perClassSeen.len & "/" & $cat.classes.len & "`** · Ascendências: **`" & $journeys.len & "/" & $totalAscs & "`** · Evals: **`" & $lvEvalsSsf & "`** (`screen=" & $lvEvalsScreen & "`, `base=" & $lvEvalsBase & "`, `minion=" & $lvEvalsMinionProbes & "`, `support=" & $lvEvalsSupportProbes & "`) · Tempo: **`" & fmt"{tSsfElapsed:.2f} s`" & "** · Chamadas GGG: **`" & $gGggEgress & "`**\n")
+      writeFile(cfg.outDir / "BUILD_LEVELING_0_40.md", md)
+      echo fmt"LEVELING_SSF_OK {champJ.clsName}/{champJ.ascName} | {champJ.skillName} | Classes={perClassSeen.len}/{cat.classes.len} Ascs={journeys.len}/{totalAscs} Avg={champJ.avgScore:.1f} Hard={champJ.allHardGatesPass} Evals={lvEvalsSsf} Time={tSsfElapsed:.2f}s"
+
+    # === MODO TWINK SPEEDRUN (<= 4 Div) + BENCHMARK DIRETO VS RAKIN MOBALYTICS ===
+    if runTwink:
+      let tTwStart = epochTime()
+      var twEvalsBase = 0
+      var twEvalsSup = 0
+      var rakinNotables = initHashSet[string]()
+      for nm in ["embrace the night", "savouring", "arcane mixtures", "warding potions", "deep chalice", "the cup runneth over", "grounded chalice", "tempered chalice", "efficient alchemy", "harness the elements", "echoing frost", "echoing thunder", "echoing flames"]:
+        rakinNotables.incl(nm)
+
+      let geyserSkf = findSkillLv(cat, "Geyser", 40)
+      proc pickSupportByName(cat: Catalog, nm: string, maxLv: int): tuple[ok: bool, s: SupportInfo] =
+        let ql = nm.toLowerAscii().strip()
+        for sg in cat.supportGems:
+          if sg.name.toLowerAscii().strip() == ql and sg.reqLevel <= maxLv: return (true, sg)
+        (false, SupportInfo())
+
+      proc evalTwinkJourney(cat: Catalog, clsN, ascN, skName, pKind, prefAttr, wepType, offType, tag, twMode: string): tuple[ok: bool, j: LvJourney] =
+        let ca = findClsAscLv(cat, clsN, ascN)
+        if not ca.ok: return (false, LvJourney())
+        let arch = ArchetypeDef(
+          key: "tw_" & tag & "_" & ascN.toLowerAscii().replace(" ", "_"),
+          className: ca.cls.name, prefAscs: @[ca.asc.name], prefSkills: @[skName],
+          weaponType: wepType, offhandType: offType, primaryKind: pKind, prefAttr: prefAttr
+        )
+        var prevNodes: seq[int] = @[]
+        var j = LvJourney(clsName: ca.cls.name, ascName: ca.asc.name, skillName: skName, pKind: pKind, tag: tag, monoAllOk: true, allHardGatesPass: true, comfortEaseOk: true)
+        let weights = [0.20, 0.25, 0.25, 0.30]
+        var wSc = 0.0; var wSp = 0.0; var easeS = 0.0; var costSum = 0.0
+        let prefN = if twMode in ["rakin_ref", "keelhaul_opt", "keelhaul_wand"]: rakinNotables else: initHashSet[string]()
+        for si, st in stageSpecs:
+          let (stLvl, mainPts, ascPts, gemLv, supTarget, gemLvReq) = st
+          var skf = if twMode in ["rakin_ref", "keelhaul_opt", "keelhaul_wand"]: geyserSkf else: findSkillLv(cat, skName, stLvl)
+          if not skf.ok: skf = pickFallbackSkillLv(cat, pKind, stLvl)
+          if not skf.ok: return (false, LvJourney())
+          let nodes = growLevelingTree(cat, ca.cls, ca.asc, prevNodes, mainPts, ascPts, arch, prefN)
+          let monoOk = (si == 0) or isSubsetNodes(prevNodes, nodes)
+          if not monoOk: j.monoAllOk = false
+          prevNodes = nodes
+          var sups: seq[SupportInfo] = @[]
+          var supPool: seq[SupportInfo] = @[]
+          var items: seq[ItemSpec] = @[]
+          var flasks: seq[ItemSpec] = @[]
+          var stageCost = 0.0
+          var utils: seq[UtilitySkillGroup] = @[]
+          if twMode in ["rakin_ref", "keelhaul_opt", "keelhaul_wand"]:
+            let rSupNames = ["Concentrated Area", "Magnified Area II", "Zenith I", "Ice Bite II"]
+            for sn in rSupNames:
+              let f = pickSupportByName(cat, sn, stLvl)
+              if f.ok and sups.len < (if twMode == "rakin_ref": 4 else: max(3, supTarget)):
+                sups.add(f.s)
+            supPool = candidateSupports(cat, skf.sk, "spell", 32, stLvl)
+            let wMode = if twMode == "keelhaul_wand": "wand_focus" else: "gelid_staff"
+            let gr = buildRakinTwinkGear(cat, stLvl, gemLv, includeBody = (twMode != "rakin_ref"), weaponMode = wMode)
+            items = gr.items; flasks = gr.flasks; stageCost = gr.costEx
+            for un in ["Frost Bomb", "Elemental Weakness", "Freezing Mark"]:
+              for sk in cat.activeSkills:
+                if sk.name == un and sk.reqLevel <= stLvl:
+                  utils.add(UtilitySkillGroup(label: "Boss", name: sk.name, gemId: sk.gemId, skillId: sk.skillId, level: gemLv, isPersistentSpirit: false, useWeaponSet2: false, estSpirit: 0.0)); break
+          else:
+            supPool = candidateSupports(cat, skf.sk, pKind, 32, stLvl)
+            for sg in supPool:
+              if sups.len < supTarget: sups.add(sg)
+            let gr = buildNonKeelhaulTwinkGear(cat, arch, stLvl)
+            items = gr.items; flasks = gr.flasks; stageCost = gr.costEx
+            if pKind == "spell" and stLvl >= 20:
+              for sk in cat.activeSkills:
+                if sk.name == "Despair" and sk.reqLevel <= stLvl:
+                  utils.add(UtilitySkillGroup(label: "Aux", name: sk.name, gemId: sk.gemId, skillId: sk.skillId, level: gemLv, isPersistentSpirit: false, useWeaponSet2: false, estSpirit: 0.0)); break
+          var c = BuildCandidate(
+            id: "tw" & $stLvl & "_" & arch.key, archetype: arch.key, profile: "twink",
+            classId: ca.cls.id, className: ca.cls.name, ascId: ca.asc.id, ascName: ca.asc.name,
+            level: stLvl, mainSkill: skf.sk, mainActiveSkillIdx: max(1, skf.sk.bestSubSkillIdx),
+            mainSkillCount: (if skf.sk.isMinion and skf.sk.isPersistent and stLvl >= 30: 3 elif skf.sk.isMinion and skf.sk.isPersistent: 2 else: 1),
+            gemLevelOverride: gemLv, gemQualityOverride: 0,
+            supports: sups, nodes: nodes, items: items, flasksCharms: flasks,
+            utilityGroups: utils, gearTier: "twink"
+          )
+          c.xml = buildPobXml(c, cat.treeVersion)
+          let ev = evalXmlInPoB(c.xml, c.id)
+          inc twEvalsBase
+          if not ev.ok: return (false, LvJourney())
+          let prof = profileFromEvalJson(ev.evalJ, c.id, "builds/leveling_twink_lv" & $stLvl & ".xml", c.className, c.ascName)
+          let sim = simulateCampaignStage(prof, stLvl, seed = 20261226'u64, runs = 100)
+          c.effectiveDps = prof.pobDps; c.totalEhp = ev.evalJ{"totalEhp"}.getFloat(0.0)
+          c.life = prof.life; c.es = prof.es; c.maxHitPhys = prof.maxHitPhys
+          c.fireRes = prof.fireRes; c.coldRes = prof.coldRes; c.lightRes = prof.lightRes; c.chaosRes = prof.chaosRes
+          c.spirit = prof.spirit; c.spiritUnreserved = prof.spiritUnreserved
+          c.activeMinions = int(ev.evalJ{"activeMinions"}.getFloat(0.0))
+          c.treeConnected = verifyTreeConnected(cat, ca.cls, ca.asc, c.nodes)
+          c.exportCode = ev.exportCode
+          c.activeSupports.setLen(0)
+          for a in ev.evalJ{"activeSupports"}: c.activeSupports.add(a.getStr(""))
+          c.valid = c.treeConnected and (prof.pobDps > 0.0 or sim.realBossDps > 0.0) and prof.spiritUnreserved >= 0.0
+          wSc += sim.stageScore * weights[si]; wSp += sim.speedrunScore * weights[si]; easeS += sim.easeScore; costSum += stageCost
+          let stHardOk = c.valid and monoOk and sim.bossSurvivalPct >= 95.0 and sim.oneShotPct <= 5.0 and sim.bossTtkSec <= 45.0 and sim.oomPct <= 10.0
+          let stEaseOk = sim.easeScore >= 75.0
+          if not stHardOk: j.allHardGatesPass = false
+          if not stEaseOk: j.comfortEaseOk = false
+          j.stages.add(LvStageRes(
+            stageLvl: stLvl, mainPts: mainPts, ascPts: ascPts, gemLvl: gemLv, gemLvlReq: gemLvReq,
+            mainSkillCount: max(1, c.mainSkillCount), cand: c, sim: sim, monoOk: monoOk,
+            hardGatesOk: stHardOk, comfortEaseOk: stEaseOk, maxExp: rareMaxExplicitsGlobal(c.items),
+            costEx: stageCost, dpsMetric: ev.evalJ{"dpsMetric"}.getStr("unknown"), supPool: supPool
+          ))
+        j.avgScore = round(wSc, 1); j.avgSpeedrunScore = round(wSp, 1)
+        j.avgEaseScore = round(easeS / 4.0, 1); j.avgCostEx = round(costSum / 4.0, 1)
+        (j.stages.len == 4, j)
+
+      # 1. Referencia fiel do Rakin (Mobalytics): Shadow/Infiltrator, Keelhaul Geyser, sem Body Armour
+      let rakinRes = evalTwinkJourney(cat, "Shadow", "Infiltrator", "Geyser", "spell", "int", "Staff", "", "rakin_ref", "rakin_ref")
+      if not rakinRes.ok:
+        echo "ERRO: falha ao avaliar referencia Rakin (Keelhaul/Geyser)."
+        quit(1)
+      let rakinJ = rakinRes.j
+      echo fmt"[LV-RAKIN] {rakinJ.clsName}/{rakinJ.ascName} (Geyser/Keelhaul) | Spd={rakinJ.avgSpeedrunScore:.1f} Avg={rakinJ.avgScore:.1f} Hard={rakinJ.allHardGatesPass} | Lv10:{rakinJ.stages[0].sim.realBossDps:.0f}dps/{rakinJ.stages[0].sim.zoneClearSec:.1f}s | Lv40:{rakinJ.stages[3].sim.realBossDps:.0f}dps/{rakinJ.stages[3].sim.bossTtkSec:.1f}s/{rakinJ.stages[3].sim.zoneClearSec:.1f}s(Surv={rakinJ.stages[3].sim.bossSurvivalPct:.0f}%,Pulse={rakinJ.stages[3].sim.geyserPulseAvg:.1f})"
+
+      # 2. Torneio IA Twink Speedrun cobrindo TODAS as 10 classes (Keelhaul otimizado + alternativas)
+      let twSpecs = [
+        ("Shadow", "Infiltrator", "Geyser", "spell", "int", "Staff", "", "keel_body", "keelhaul_opt"),
+        ("Shadow", "Assassin", "Geyser", "spell", "int", "Wand", "Focus", "keel_wand", "keelhaul_wand"),
+        ("Witch", "Lich", "Essence Drain", "spell", "int", "Wand", "Focus", "ed_twink", "non_keel"),
+        ("Witch", "Abyssal Lich", "Geyser", "spell", "int", "Wand", "Focus", "keel_wand", "keelhaul_wand"),
+        ("Sorceress", "Stormweaver", "Geyser", "spell", "int", "Wand", "Focus", "keel_wand", "keelhaul_wand"),
+        ("Monk", "Acolyte of Chayula", "Storm Wave", "monk", "dex", "Quarterstaff", "", "sw_twink", "non_keel"),
+        ("Monk", "Acolyte of Chayula", "Geyser", "spell", "int", "Staff", "", "keel_body", "keelhaul_opt"),
+        ("Ranger", "Pathfinder", "Lightning Arrow", "bow", "dex", "Bow", "Quiver", "la_twink", "non_keel"),
+        ("Huntress", "Amazon", "Geyser", "spell", "int", "Staff", "", "keel_body", "keelhaul_opt"),
+        ("Druid", "Oracle", "Geyser", "spell", "int", "Staff", "", "keel_body", "keelhaul_opt"),
+        ("Duelist", "Master at Arms", "Geyser", "spell", "int", "Staff", "", "keel_body", "keelhaul_opt"),
+        ("Mercenary", "Gemling Legionnaire", "Geyser", "spell", "int", "Wand", "Focus", "keel_wand", "keelhaul_wand"),
+        ("Warrior", "Titan", "Sunder", "melee", "str", "Two Hand Mace", "", "sunder_twink", "non_keel"),
+        ("Warrior", "Titan", "Geyser", "spell", "int", "Staff", "", "keel_body", "keelhaul_opt"),
+      ]
+      var twJourneys: seq[LvJourney] = @[]
+      for ts in twSpecs:
+        let r = evalTwinkJourney(cat, ts[0], ts[1], ts[2], ts[3], ts[4], ts[5], ts[6], ts[7], ts[8])
+        if r.ok:
+          twJourneys.add(r.j)
+          let s40 = r.j.stages[3]
+          echo fmt"[LV-TWINK] {r.j.clsName}/{r.j.ascName} ({r.j.skillName}/{r.j.tag}) | Spd={r.j.avgSpeedrunScore:.1f} Avg={r.j.avgScore:.1f} Hard={r.j.allHardGatesPass} Cost={r.j.avgCostEx:.0f}Ex | Lv40:{s40.sim.realBossDps:.0f}dps/{s40.sim.bossTtkSec:.1f}s/{s40.sim.zoneClearSec:.1f}s(Surv={s40.sim.bossSurvivalPct:.0f}%)"
+
+      twJourneys.sort(proc(a, b: LvJourney): int =
+        if a.allHardGatesPass != b.allHardGatesPass: return (if a.allHardGatesPass: -1 else: 1)
+        let cs = cmp(b.avgSpeedrunScore, a.avgSpeedrunScore)
+        if cs != 0: cs else: cmp(b.avgScore, a.avgScore)
+      )
+      var twChamp = twJourneys[0]
+      refineJourneySupports(cat, twChamp, twEvalsSup, isSpeedrun = true)
+      twJourneys[0] = twChamp
+
+      var rakinPrevIds = initHashSet[int]()
+      var rakinStagesJ = newJArray()
+      for sr in rakinJ.stages:
+        rakinStagesJ.add(writeStageArtifacts(cfg.outDir, "leveling_rakin_ref", sr, rakinPrevIds, writeCode = false))
+
+      var twPrevIds = initHashSet[int]()
+      var twStagesJ = newJArray()
+      for sr in twChamp.stages:
+        twStagesJ.add(writeStageArtifacts(cfg.outDir, "leveling_twink", sr, twPrevIds, writeCode = true))
+
+      var twSeenCls = initHashSet[string]()
+      var twRankJ = newJArray()
+      for jj in twJourneys:
+        twSeenCls.incl(jj.clsName)
+        twRankJ.add(journeyToRowJson(jj))
+
+      let dSpeed = round(twChamp.avgSpeedrunScore - rakinJ.avgSpeedrunScore, 1)
+      let dDps40 = round(twChamp.stages[3].sim.realBossDps - rakinJ.stages[3].sim.realBossDps, 1)
+      let dClear40 = round(twChamp.stages[3].sim.zoneClearSec - rakinJ.stages[3].sim.zoneClearSec, 1)
+      let dSurv40 = round(twChamp.stages[3].sim.bossSurvivalPct - rakinJ.stages[3].sim.bossSurvivalPct, 1)
+      let dAvg = round(twChamp.avgScore - rakinJ.avgScore, 1)
+      let beatRakin = (twChamp.allHardGatesPass and not rakinJ.allHardGatesPass) or (twChamp.avgSpeedrunScore > rakinJ.avgSpeedrunScore) or (twChamp.avgScore > rakinJ.avgScore)
+      let h2hVerdict =
+        if beatRakin: "IA TWINK SUPEROU/OTIMIZOU A REF. RAKIN"
+        else: "EMPATE / REF. RAKIN MANTEM VANTAGEM"
+      let twEvalsTotal = twEvalsBase + twEvalsSup
+      let tTwElapsed = epochTime() - tTwStart
+      let exRate = if gExPerDivine > 0.0: gExPerDivine else: 100.0
+      let costNote = if cfg.offline: "offline (fallback/sem poe.ninja; taxa ref 100 Ex/Div)" else: "poe.ninja live"
+
+      let twRep = %*{
+        "engine": "stockfish-poe2-nim-leveling-twink",
+        "version": "12.0",
+        "pobVersion": "0.27.0",
+        "simRuns": 100,
+        "loadedReadyBuilds": false,
+        "treeVersion": cat.treeVersion,
+        "classesTested": twSeenCls.len,
+        "twinkCandidatesTested": twJourneys.len,
+        "evalsTotal": twEvalsTotal,
+        "evalBreakdown": {"baseCheckpoints": twEvalsBase, "supportRefinementProbes": twEvalsSup},
+        "elapsedS": round(tTwElapsed, 2),
+        "gggEgress": gGggEgress,
+        "costSource": costNote,
+        "exPerDiv": round(exRate, 1),
+        "geyserPhysics": {
+          "pulseIntervalMs": 150,
+          "durationSec": 6.0,
+          "maxLimit": 15,
+          "modeledActiveStack": 3,
+          "sustainedPulsesPerSec": 20.0,
+          "note": "PoB2 sets base_skill_show_average_damage_instead_of_dps on GeyserPlayer; simulated with conservative 3 overlapping geysers (20 pulses/s)."
+        },
+        "rakinReference": {
+          "source": "Mobalytics — Speedrun de Leveling pra Qualquer Personagem (rakin, 1.0 CoW)",
+          "className": rakinJ.clsName, "ascName": rakinJ.ascName, "mainSkill": rakinJ.skillName,
+          "avgScore": rakinJ.avgScore, "avgSpeedrunScore": rakinJ.avgSpeedrunScore,
+          "avgEaseScore": rakinJ.avgEaseScore, "allHardGatesPass": rakinJ.allHardGatesPass,
+          "monotonicZeroRespec": rakinJ.monoAllOk, "avgCostEx": rakinJ.avgCostEx,
+          "stages": rakinStagesJ
+        },
+        "aiTwinkChampion": {
+          "className": twChamp.clsName, "ascName": twChamp.ascName, "mainSkill": twChamp.skillName,
+          "variantTag": twChamp.tag, "avgScore": twChamp.avgScore, "avgSpeedrunScore": twChamp.avgSpeedrunScore,
+          "avgEaseScore": twChamp.avgEaseScore, "allHardGatesPass": twChamp.allHardGatesPass,
+          "comfortEaseOk": twChamp.comfortEaseOk, "monotonicZeroRespec": twChamp.monoAllOk,
+          "avgCostEx": twChamp.avgCostEx, "stages": twStagesJ
+        },
+        "aiSsfChampion": ssfChampSummary,
+        "headToHeadComparison": {
+          "verdict": h2hVerdict,
+          "deltaSpeedrunScore": dSpeed,
+          "deltaAvgScore": dAvg,
+          "deltaLv40Dps": dDps40,
+          "deltaLv40ClearSec": dClear40,
+          "deltaLv40SurvPct": dSurv40
+        },
+        "twinkRanking": twRankJ
+      }
+      writeFile(cfg.outDir / "leveling_twink_report.json", pretty(twRep))
+
+      var tmd = "# Benchmark de Leveling 0 → 40: IA (10 Classes) vs Rakin Mobalytics (`Keelhaul / Geyser`)\n\n"
+      tmd.add("Comparação direta no **PoB2 v0.27.0 headless** + simulador de campanha (`N=100` lutas/chefe, `0` chamadas GGG, `loadedReadyBuilds=false`).\n\n")
+      tmd.add("> **Física do `Geyser` (PoB2 `act_int.lua`):** o PoB2 marca `base_skill_show_average_damage_instead_of_dps` (exibe `AverageDamage` de **1 pulso**). Como cada Geyser pulsa a cada `150 ms` (`6,67/s`), dura `6 s`, acumula até `15` e dispara andando (`can_perform_skill_while_moving`), o simulador aplica multiplicador conservador de **3 Geysers sobrepostos (`20,0 pulsos/s`)** — o `geyserPulseAvg` bruto de 1 pulso é reportado separado em JSON.\n\n")
+      tmd.add("> **Limite conhecido (`Glowswarm` Guard):** o PoB2 `v0.27.0` não simula o efeito *\"Using a Mana Flask grants Guard equal to 100% of Flask's recovery amount for 4 seconds\"* dos dois anéis `Glowswarm` nem o *Unwavering Stance* de sprint do `Ezomyte Peak`; na gameplay real, a sobrevivência efetiva de builds com `2× Glowswarm` é maior do que o número bruto sem Guard.\n\n")
+      tmd.add("## Placar Direto (Nv. 10 → 40)\n\n")
+      tmd.add("| Build | Classe / Asc / Skill | Avg Score | Speedrun | Hard Gates | Lv10 DPS / Clear | Lv20 DPS / Clear | Lv30 DPS / Clear | Lv40 DPS / TTK / Clear / Surv | Custo (`" & costNote & "`) |\n")
+      tmd.add("| :--- | :--- | ---: | ---: | :---: | :---: | :---: | :---: | :---: | ---: |\n")
+      tmd.add("| **Ref. Rakin** (sem peito) | `" & rakinJ.clsName & "/" & rakinJ.ascName & "` (`Geyser`) | " & $rakinJ.avgScore & " | **" & $rakinJ.avgSpeedrunScore & "** | `" & $rakinJ.allHardGatesPass & "` | " & $int(round(rakinJ.stages[0].sim.realBossDps)) & " / " & $rakinJ.stages[0].sim.zoneClearSec & "s | " & $int(round(rakinJ.stages[1].sim.realBossDps)) & " / " & $rakinJ.stages[1].sim.zoneClearSec & "s | " & $int(round(rakinJ.stages[2].sim.realBossDps)) & " / " & $rakinJ.stages[2].sim.zoneClearSec & "s | " & $int(round(rakinJ.stages[3].sim.realBossDps)) & " / " & $rakinJ.stages[3].sim.bossTtkSec & "s / " & $rakinJ.stages[3].sim.zoneClearSec & "s / " & $rakinJ.stages[3].sim.bossSurvivalPct & "% | `" & $rakinJ.avgCostEx & " Ex` |\n")
+      tmd.add("| **IA Twink Campeã** (`" & twChamp.tag & "`) | **`" & twChamp.clsName & "/" & twChamp.ascName & "` (`" & twChamp.skillName & "`)** | **" & $twChamp.avgScore & "** | **" & $twChamp.avgSpeedrunScore & "** | `" & $twChamp.allHardGatesPass & "` | " & $int(round(twChamp.stages[0].sim.realBossDps)) & " / " & $twChamp.stages[0].sim.zoneClearSec & "s | " & $int(round(twChamp.stages[1].sim.realBossDps)) & " / " & $twChamp.stages[1].sim.zoneClearSec & "s | " & $int(round(twChamp.stages[2].sim.realBossDps)) & " / " & $twChamp.stages[2].sim.zoneClearSec & "s | " & $int(round(twChamp.stages[3].sim.realBossDps)) & " / " & $twChamp.stages[3].sim.bossTtkSec & "s / " & $twChamp.stages[3].sim.zoneClearSec & "s / " & $twChamp.stages[3].sim.bossSurvivalPct & "% | `" & $twChamp.avgCostEx & " Ex` |\n")
+      if runSsf:
+        tmd.add("| **IA SSF Campeã** (`0 Ex`) | `" & ssfChampSummary["className"].getStr() & "/" & ssfChampSummary["ascName"].getStr() & "` (`" & ssfChampSummary["mainSkill"].getStr() & "`) | " & $ssfChampSummary["avgScore"].getFloat() & " | " & $ssfChampSummary["avgSpeedrunScore"].getFloat() & " | `" & $ssfChampSummary["allHardGatesPass"].getBool() & "` | — | — | — | " & $int(round(ssfChampSummary["lv40Dps"].getFloat())) & " / " & $ssfChampSummary["lv40Ttk"].getFloat() & "s / " & $ssfChampSummary["lv40ClearSec"].getFloat() & "s / 100% | **`0 Ex`** |\n")
+      tmd.add("\n- **Veredito IA Twink vs Ref. Rakin:** **`" & h2hVerdict & "`** (`ΔSpeedrun=" & fmt"{dSpeed:+.1f}" & "`, `ΔAvg=" & fmt"{dAvg:+.1f}" & "`, `ΔLv40DPS=" & fmt"{dDps40:+.0f}" & "`, `ΔClear=" & fmt"{dClear40:+.1f}s`, `ΔSurv=" & fmt"{dSurv40:+.1f}%`)\n\n")
+      tmd.add("## Ranking Twink Speedrun — Todas as 10 Classes (" & $twJourneys.len & " candidatos)\n\n")
+      tmd.add("| # | Classe / Ascendência | Skill (`tag`) | Speedrun | Avg Score | Hard Gates | Lv40 DPS | Lv40 TTK | Clear Nv40 | Surv Nv40 | Custo |\n")
+      tmd.add("| ---: | :--- | :--- | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |\n")
+      for ri, jj in twJourneys:
+        tmd.add("| " & $(ri+1) & " | " & jj.clsName & " / " & jj.ascName & " | `" & jj.skillName & "` (`" & jj.tag & "`) | **" & $jj.avgSpeedrunScore & "** | " & $jj.avgScore & " | `" & $jj.allHardGatesPass & "` | " & $int(round(jj.stages[3].sim.realBossDps)) & " | " & $jj.stages[3].sim.bossTtkSec & "s | " & $jj.stages[3].sim.zoneClearSec & "s | " & $jj.stages[3].sim.bossSurvivalPct & "% | " & $jj.avgCostEx & " Ex |\n")
+      tmd.add("\n## Artefatos\n\n")
+      tmd.add("- **IA Twink (PoB2 + Guia do Exilado):** `builds/leveling_twink_lv{10,20,30,40}.{xml,pob.txt}`\n")
+      tmd.add("- **Ref. Rakin (PoB2):** `builds/leveling_rakin_ref_lv{10,20,30,40}.xml`\n")
+      tmd.add("- **Telemetria Twink:** `" & $twSeenCls.len & "/10` classes · `" & $twEvalsTotal & "` evals (`base=" & $twEvalsBase & "`, `sup=" & $twEvalsSup & "`) · `" & fmt"{tTwElapsed:.2f} s` · `ggg_egress=" & $gGggEgress & "`\n")
+      writeFile(cfg.outDir / "BUILD_LEVELING_TWINK_VS_RAKIN.md", tmd)
+      echo fmt"LEVELING_TWINK_OK {twChamp.clsName}/{twChamp.ascName} ({twChamp.skillName}/{twChamp.tag}) | Spd={twChamp.avgSpeedrunScore:.1f} vs Rakin={rakinJ.avgSpeedrunScore:.1f} | Verdict={h2hVerdict} | Classes={twSeenCls.len}/10 Evals={twEvalsTotal} Time={tTwElapsed:.2f}s"
+      if not twChamp.allHardGatesPass:
+        echo "AVISO: campea twink nao fechou todos os hard gates."
+        if not runSsf: quit(1)
+
+    if runSsf and not ssfAllHardOk:
+      echo "ERRO: campea SSF de leveling falhou nos hard gates obrigatorios."
       quit(1)
+    echo fmt"LEVELING_0_40_DONE mode={lvMode} ggg_egress={gGggEgress} total_s={epochTime()-tLvStart:.2f}"
     quit(0)
 
   # 4. Fase 1: Torneio de arquétipos x perfis

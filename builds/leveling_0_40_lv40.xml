@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-	<Build level="40" targetVersion="0_1" className="Witch" ascendClassName="Lich" mainSocketGroup="1" viewMode="TREE"/>
+	<Build level="40" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" viewMode="TREE"/>
 	<Tree activeSpec="1">
-		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="3" nodes="517,1755,2254,3242,3823,4739,4748,5501,6686,9642,10192,13769,14666,15408,15618,17973,18845,22290,22314,22419,22691,22821,23710,28431,29502,29695,30346,32404,33141,33570,34006,36302,36696,41965,43736,44871,45522,47307,48821,51184,54447,55807,55909,56935,58362,59636,60230,61027" masteryEffects="">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="1" nodes="517,1755,2254,3242,3823,4739,4748,5501,6686,7793,8854,9642,10192,13769,14666,15408,15618,17973,18348,18845,22290,22314,22419,22691,22821,29502,29695,30346,32404,32699,34006,36302,41965,43736,44871,45522,46644,47307,48821,51184,54447,55807,55909,56935,58362,59636,60230,61027" masteryEffects="">
 			<Sockets/>
 		</Spec>
 	</Tree>
@@ -81,7 +81,7 @@ Implicits: 0
 		<Item id="6">
 Rarity: RARE
 Botas Campanha
-Feathered Sandals
+Runeforged Feathered Sandals
 Item Level: 40
 Quality: 0
 Implicits: 0
@@ -105,7 +105,7 @@ Implicits: 0
 		<Item id="8">
 Rarity: RARE
 Anel I
-Refined Breach Ring
+Breach Ring
 Item Level: 40
 Quality: 0
 Implicits: 0
@@ -117,7 +117,7 @@ Implicits: 0
 		<Item id="9">
 Rarity: RARE
 Anel II
-Refined Breach Ring
+Breach Ring
 Item Level: 40
 Quality: 0
 Implicits: 0
@@ -129,7 +129,7 @@ Implicits: 0
 		<Item id="10">
 Rarity: RARE
 Cinto Campanha
-Stalking Belt
+Mail Belt
 Item Level: 40
 Quality: 0
 Implicits: 0

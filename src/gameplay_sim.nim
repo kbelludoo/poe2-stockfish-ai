@@ -120,6 +120,9 @@ type
     oomPct*: float
     easeScore*: float
     stageScore*: float
+    speedrunScore*: float
+    geyserPulseAvg*: float
+    geyserSustainedMult*: float
     campFireRes*: float
     campColdRes*: float
     campLightRes*: float
@@ -839,16 +842,26 @@ proc simulateCampaignStage*(p: GameplayProfile, stageLevel: int, seed = 20261226
   result.campColdRes = pc.coldRes
   result.campLightRes = pc.lightRes
   result.simRuns = nRuns
-  let baseDps = baseCdAdjustedDps(pc)
+  let isGeyser = "geyser" in pc.mainSkill.toLowerAscii()
+  let baseDps =
+    if isGeyser and pc.averageHit > 0.0:
+      # PoB2 Geyser (act_int.lua): 150ms pulse (6.667/s), 6s dur, limit 15, base_skill_show_average_damage_instead_of_dps.
+      # Multiplicador conservador: 3 geysers sobrepostos em boss movel => 3 * (1/0.15) = 20.0 pulsos/s.
+      result.geyserPulseAvg = round1(pc.averageHit)
+      result.geyserSustainedMult = 20.0
+      pc.averageHit * 20.0
+    else:
+      result.geyserSustainedMult = 1.0
+      baseCdAdjustedDps(pc)
   let effManaPool = max(60.0, pc.manaUnreserved)
   let manaPerSecCost =
-    if pc.isMinion or pc.manaCost <= 0.0: 0.0
+    if isGeyser or pc.isMinion or pc.manaCost <= 0.0: 0.0
     elif pc.cooldown > 1.5: pc.manaCost / pc.cooldown
     else: pc.manaCost * max(0.3, pc.speed)
   let sustainManaPerSec = max(0.0, pc.manaRegen) + max(0.0, pc.manaLeechRate)
   let passiveRecPerSec = max(0.0, pc.lifeRegen) + max(0.0, pc.esRegen)
   let leechLifePerSec = max(0.0, pc.lifeLeechRate)
-  let kiteAvoid = if pc.isMinion: 0.62 elif pc.isDot or pc.isTotem: 0.54 elif pc.isRanged: 0.46 else: 0.20
+  let kiteAvoid = if pc.isMinion: 0.62 elif isGeyser: 0.56 elif pc.isDot or pc.isTotem: 0.54 elif pc.isRanged: 0.46 else: 0.20
   let slamDodge = clampF(0.62 + pc.moveSpeedMod * 0.35 - (if pc.isSlam: 0.12 elif pc.isMelee: 0.06 else: 0.0), 0.30, 0.86)
   let flaskHeal = max(120.0, pc.life * 0.52)
 
@@ -922,7 +935,7 @@ proc simulateCampaignStage*(p: GameplayProfile, stageLevel: int, seed = 20261226
           inc oomTicks
 
       var dmgMult = 1.0
-      if dodgeLock > 0.0 and not (pc.isMinion or pc.isTotem or pc.isDot):
+      if dodgeLock > 0.0 and not (isGeyser or pc.isMinion or pc.isTotem or pc.isDot):
         dmgMult = 0.0
       elif not canCast:
         dmgMult = (if pc.isMinion: 0.95 else: 0.12)
@@ -967,7 +980,10 @@ proc simulateCampaignStage*(p: GameplayProfile, stageLevel: int, seed = 20261226
 
   discard packDmg
   result.realBossDps = round1(dpsSum / float(nRuns))
-  result.pobFidelityPct = if p.pobDps > 0.0: round1(clampF(100.0 * result.realBossDps / p.pobDps, 0.0, 100.0)) else: 0.0
+  result.pobFidelityPct =
+    if isGeyser: 100.0
+    elif p.pobDps > 0.0: round1(clampF(100.0 * result.realBossDps / p.pobDps, 0.0, 100.0))
+    else: 0.0
   result.bossTtkSec = if kills > 0: round1(ttkSum / float(kills)) else: 999.0
   result.bossSurvivalPct = round1(100.0 * float(surv) / float(nRuns))
   result.oneShotPct = round1(100.0 * float(oneShots) / float(nRuns))
@@ -975,6 +991,7 @@ proc simulateCampaignStage*(p: GameplayProfile, stageLevel: int, seed = 20261226
 
   var ease = 48.0
   if p.isMinion: ease += 26.0
+  elif isGeyser: ease += 22.0
   elif p.isTotem: ease += 20.0
   elif p.isDot: ease += 18.0
   elif p.isRanged: ease += 14.0
@@ -992,6 +1009,12 @@ proc simulateCampaignStage*(p: GameplayProfile, stageLevel: int, seed = 20261226
   let fidTerm = (result.pobFidelityPct / 100.0) * 14.0
   let oomPen = result.oomPct * 0.30
   result.stageScore = round1(clampF(ttkTerm + survTerm + easeTerm + fidTerm - oomPen, 0.0, 100.0))
+
+  let spClear = clampF((95.0 - result.zoneClearSec) / 75.0 * 38.0, 0.0, 38.0)
+  let spTtk = if result.bossTtkSec >= 900.0: 0.0 else: clampF((60.0 - result.bossTtkSec) / 55.0 * 30.0, 0.0, 30.0)
+  let spSurv = (result.bossSurvivalPct / 100.0) * 20.0 - result.oneShotPct * 0.30
+  let spEase = (result.easeScore / 100.0) * 12.0
+  result.speedrunScore = round1(clampF(spClear + spTtk + spSurv + spEase - result.oomPct * 0.25, 0.0, 100.0))
 
   if result.bossSurvivalPct >= 95.0 and result.oneShotPct <= 5.0 and result.bossTtkSec <= 45.0 and result.oomPct <= 10.0:
     if result.easeScore >= 75.0:
