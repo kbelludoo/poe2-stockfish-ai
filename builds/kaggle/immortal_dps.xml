@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Sorceress" ascendClassName="Stormweaver" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="7" ascendClassId="1" nodes="327,517,703,1603,2254,3251,3628,4059,4203,4748,5188,5335,5594,7246,7338,8540,8569,8867,9485,9510,9642,9652,10131,10382,10552,10881,11838,12249,12661,12761,12882,14446,14666,15408,15975,16695,17366,17367,17602,17973,18895,18970,19156,19355,21227,21336,22613,22691,22710,23046,24647,25557,25618,26268,27671,28229,29240,29361,29695,30061,30346,30634,31630,31908,31950,32664,32681,33112,34006,36290,36450,36623,37974,38578,39204,41029,41654,42736,43736,44871,44917,45111,45230,46034,47976,48198,48736,49046,50107,50485,50755,50881,51040,52971,52980,53941,55420,55668,56045,56216,56349,58329,58779,59214,59651,59798,59799,60685,61196,61403,61926,62230,62841,62984,63064,64474,64789,65413,65437" masteryEffects="">
+			<WeaponSet1 nodes="703,5335,7338,10552,12661,17366,18895,18970,21336,22691,29361,37974,44917,52980,59798,59799"/>
+			<WeaponSet2 nodes="5594,8540,22710,26268,28229,30061,31908,41654,45111,45230,50107,50485,50881,55420,59214,59651"/>
+			<Sockets>
+				<Socket nodeId="22613" itemId="11"/>
+			</Sockets>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="false" includeInFullDPS="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSpark" skillId="SparkPlayer" nameSpec="Spark" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemDeadlyCurrentSupport" skillId="SupportDeadlyCurrentPlayer" nameSpec="Coursing Current" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" includeInFullDPS="true" mainActiveSkill="1" label="Cast on Critical -&gt; Comet">
+				<Gem gemId="Metadata/Items/Gems/SkillGemCastOnCriticalStrike" skillId="MetaCastOnCritPlayer" nameSpec="Cast on Critical" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemComet" skillId="CometPlayer" nameSpec="Comet" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemLivingLightningSupportTwo" skillId="SupportLivingLightningPlayerTwo" nameSpec="Living Lightning II" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Curse">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Exposure">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFrostBomb" skillId="FrostBombPlayer" nameSpec="Frost Bomb" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemGrimFeast" skillId="GrimFeastPlayer" nameSpec="Grim Feast" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Stockfish Wand
+Dueling Wand
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
++4 to Level of all Spell Skills
+114% increased Spell Damage
+30% increased Cast Speed
+Gain 14% of Damage as Extra Lightning Damage
++95 to maximum Mana
+{rune}Gain 5% of Damage as Extra Lightning Damage
+{rune}Gain 5% of Damage as Extra Cold Damage
++5 to Level of all Projectile Skills
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Stockfish Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++144 to maximum Energy Shield
++42% to Fire Resistance
++42% to Cold Resistance
++2 to Level of all Spell Skills
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Stockfish Crown
+Ancestral Tiara
+Item Level: 82
+Quality: 20
+Implicits: 0
++165 to maximum Energy Shield
+95% increased Energy Shield
+24% faster start of Energy Shield Recharge
++42% to Fire Resistance
++42% to Cold Resistance
++34 to Intelligence
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Stockfish Vestment
+Feathered Raiment
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
++220 to maximum Energy Shield
+110% increased Energy Shield
+25% faster start of Energy Shield Recharge
++62 to Spirit
++42% to Fire Resistance
++42% to Lightning Resistance
+{rune}+45 to maximum Energy Shield
+{rune}+20% increased Energy Shield
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Stockfish Grips
+Sirenscale Gloves
+Item Level: 82
+Quality: 20
+Implicits: 0
++135 to maximum Energy Shield
+85% increased Energy Shield
++42% to Cold Resistance
++42% to Lightning Resistance
+14% increased Cast Speed
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Stockfish Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++135 to maximum Energy Shield
+85% increased Energy Shield
++42% to Fire Resistance
++42% to Cold Resistance
++42% to Lightning Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Stockfish Talisman
+Enriched Crimson Amulet
+Item Level: 82
+Quality: 20
+Implicits: 1
+Allocates Eldritch Will
++65 to maximum Energy Shield
+45% increased maximum Energy Shield
++62 to Spirit
++34 to all Attributes
++3 to Level of all Spell Skills
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Stockfish Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++55 to maximum Energy Shield
++42% to Fire Resistance
++42% to Lightning Resistance
+Adds 12 to 24 Physical Damage to Attacks
++34 to Intelligence
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Stockfish Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++55 to maximum Energy Shield
++42% to Cold Resistance
++42% to Lightning Resistance
+Adds 12 to 24 Physical Damage to Attacks
++34 to Strength
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Stockfish Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++65 to maximum Energy Shield
++42% to Fire Resistance
++42% to Cold Resistance
++42% to Lightning Resistance
+20% increased Flask Charges gained
+		</Item>
+		<Item id="11">
+Rarity: RARE
+Stockfish CI Jewel 1
+Sapphire
+Item Level: 82
+Implicits: 0
+15% increased maximum Energy Shield
+12% faster start of Energy Shield Recharge
+14% increased Spell Damage
+10% increased Block Chance
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Seething Ultimate Life Flask of Recovery
+Ultimate Life Flask
+Quality: 20
+Implicits: 0
+50% increased Amount Recovered
+Instant Recovery
+		</Item>
+		<Item id="13">
+Rarity: MAGIC
+Ample Ultimate Mana Flask
+Ultimate Mana Flask
+Quality: 20
+Implicits: 0
+40% increased Charges
+		</Item>
+		<Item id="14">
+Rarity: MAGIC
+Thawing Charm
+Thawing Charm
+Implicits: 0
+Used when you become Frozen
+		</Item>
+		<Item id="15">
+Rarity: MAGIC
+Staunching Charm
+Staunching Charm
+Implicits: 0
+Used when you start Bleeding
+		</Item>
+		<Item id="16">
+Rarity: MAGIC
+Stone Charm
+Stone Charm
+Implicits: 0
+Used when you become Stunned
++25% to Stun Threshold
+		</Item>
+		<Item id="17">
+Rarity: RARE
+Stockfish Swap Wand
+Dueling Wand
+Item Level: 82
+Quality: 20
+Implicits: 0
++4 to Level of all Spell Skills
+24% increased Cast Speed
+34% increased Skill Effect Duration
+		</Item>
+		<Item id="18">
+Rarity: RARE
+Stockfish Swap Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++60 to maximum Energy Shield
+20% increased Area of Effect
+34% increased Skill Effect Duration
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Jewel 22613" itemId="11"/>
+			<Slot name="Flask 1" itemId="12"/>
+			<Slot name="Flask 2" itemId="13"/>
+			<Slot name="Charm 1" itemId="14"/>
+			<Slot name="Charm 2" itemId="15"/>
+			<Slot name="Charm 3" itemId="16"/>
+			<Slot name="Weapon 1 Swap" itemId="17"/>
+			<Slot name="Weapon 2 Swap" itemId="18"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>
