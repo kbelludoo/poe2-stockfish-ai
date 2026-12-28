@@ -4,6 +4,8 @@
 
 import std/[os, strutils, json]
 import win32
+when not defined(windows):
+  import std/dynlib
 
 const
   LUA_GLOBALSINDEX = -10002'i32
@@ -69,8 +71,20 @@ type
 var
   gPobLuaHost*: PobLuaHost
 
+when defined(windows):
+  proc loadLibCompat(path: string): HINSTANCE = LoadLibraryW(newWideCString(path))
+  proc symCompat(h: HINSTANCE, name: cstring): pointer = GetProcAddress(h, name)
+else:
+  proc loadLibCompat(path: string): HINSTANCE = cast[HINSTANCE](loadLib(path))
+  proc symCompat(h: HINSTANCE, name: cstring): pointer = cast[LibHandle](h).symAddr($name)
+
 proc findPob2Installation*(): PobStatus =
   var dirs: seq[string]
+  let envDir = getEnv("POB2_DIR")
+  if envDir.len > 0: dirs.add(envDir)
+  dirs.add(getCurrentDir() / "pob2")
+  dirs.add(getAppDir() / "pob2")
+  dirs.add(getAppDir() / ".." / "pob2")
   for envK in ["APPDATA", "LOCALAPPDATA", "ProgramFiles", "ProgramFiles(x86)"]:
     let v = getEnv(envK)
     if v.len > 0:
@@ -84,6 +98,14 @@ proc findPob2Installation*(): PobStatus =
 
 proc findLua51Dll*(pobDir: string): string =
   if pobDir.len == 0: return ""
+  when not defined(windows):
+    let envLib = getEnv("LUAJIT_LIB")
+    if envLib.len > 0 and fileExists(envLib): return envLib
+    for c in [pobDir / "libluajit-5.1.so", "/usr/lib/x86_64-linux-gnu/libluajit-5.1.so",
+              "/usr/lib/libluajit-5.1.so", "/usr/local/lib/libluajit-5.1.so",
+              "/usr/lib/x86_64-linux-gnu/liblua5.1.so", "/usr/lib/liblua5.1.so"]:
+      if fileExists(c): return c
+    return ""
   for c in [pobDir / "lua51.dll", pobDir / "runtime" / "lua51.dll", pobDir / "x64" / "lua51.dll"]:
     if fileExists(c): return c
   ""
@@ -202,11 +224,18 @@ proc shutdownPobLuaHost*(h: var PobLuaHost) =
   if h.L != nil and h.fnClose != nil:
     h.fnClose(h.L)
     h.L = nil
-  if h.dllHandle != nil:
-    discard FreeLibrary(h.dllHandle)
-    h.dllHandle = nil
-  for dh in h.depHandles:
-    if dh != nil: discard FreeLibrary(dh)
+  when defined(windows):
+    if h.dllHandle != nil:
+      discard FreeLibrary(h.dllHandle)
+      h.dllHandle = nil
+    for dh in h.depHandles:
+      if dh != nil: discard FreeLibrary(dh)
+  else:
+    if h.dllHandle != nil:
+      unloadLib(cast[LibHandle](h.dllHandle))
+      h.dllHandle = nil
+    for dh in h.depHandles:
+      if dh != nil: unloadLib(cast[LibHandle](dh))
   h.depHandles.setLen(0)
   h.loaded = false
   h.booted = false
@@ -220,7 +249,8 @@ proc resolveLayout(pobDir: string): tuple[prog, runtime, luaMods, luaDll: string
   let prog = if fileExists(pobDir / "Launch.lua"): pobDir
              elif dirExists(pobDir / "src") and fileExists(pobDir / "src" / "Launch.lua"): pobDir / "src"
              else: pobDir
-  let mods = if dirExists(rt / "lua"): rt / "lua"
+  let mods = if dirExists(pobDir / "lua"): pobDir / "lua"
+             elif dirExists(rt / "lua"): rt / "lua"
              elif dirExists(prog / "lua"): prog / "lua"
              else: prog
   (prog, rt, mods, dll)
@@ -240,37 +270,46 @@ proc bootPobLuaHost*(h: var PobLuaHost, pobDir, repoRoot: string): bool =
   h.luaModulesPath = lay.luaMods
   h.luaDllPath = lay.luaDll
 
-  discard SetDllDirectoryW(newWideCString(h.runtimePath))
-  for dep in ["zlib1.dll", "libcurl.dll", "lcurl.dll"]:
-    let dp = h.runtimePath / dep
-    if fileExists(dp):
-      let dh = LoadLibraryW(newWideCString(dp))
+  when defined(windows):
+    discard SetDllDirectoryW(newWideCString(h.runtimePath))
+    for dep in ["zlib1.dll", "libcurl.dll", "lcurl.dll"]:
+      let dp = h.runtimePath / dep
+      if fileExists(dp):
+        let dh = loadLibCompat(dp)
+        if dh != nil:
+          h.depHandles.add(dh)
+          if dep == "zlib1.dll":
+            h.fnCompress2 = cast[ZlibCompress2Fn](symCompat(dh, "compress2"))
+            h.fnUncompress = cast[ZlibUncompressFn](symCompat(dh, "uncompress"))
+  else:
+    for zp in ["/usr/lib/x86_64-linux-gnu/libz.so.1", "/usr/lib/libz.so.1", "libz.so.1"]:
+      let dh = loadLibCompat(zp)
       if dh != nil:
         h.depHandles.add(dh)
-        if dep == "zlib1.dll":
-          h.fnCompress2 = cast[ZlibCompress2Fn](GetProcAddress(dh, "compress2"))
-          h.fnUncompress = cast[ZlibUncompressFn](GetProcAddress(dh, "uncompress"))
+        h.fnCompress2 = cast[ZlibCompress2Fn](symCompat(dh, "compress2"))
+        h.fnUncompress = cast[ZlibUncompressFn](symCompat(dh, "uncompress"))
+        break
 
-  let modH = LoadLibraryW(newWideCString(h.luaDllPath))
+  let modH = loadLibCompat(h.luaDllPath)
   if modH == nil:
-    h.lastError = "LoadLibraryW falhou: " & $GetLastError()
+    h.lastError = "loadLib falhou: " & h.luaDllPath
     return false
   h.dllHandle = modH
-  h.fnNewState = cast[LuaNewStateFn](GetProcAddress(modH, "luaL_newstate"))
-  h.fnClose = cast[LuaCloseFn](GetProcAddress(modH, "lua_close"))
-  h.fnOpenLibs = cast[LuaOpenLibsFn](GetProcAddress(modH, "luaL_openlibs"))
-  h.fnLoadBuffer = cast[LuaLoadBufferFn](GetProcAddress(modH, "luaL_loadbuffer"))
-  h.fnLoadString = cast[LuaLoadStringFn](GetProcAddress(modH, "luaL_loadstring"))
-  h.fnPCall = cast[LuaPCallFn](GetProcAddress(modH, "lua_pcall"))
-  h.fnGetField = cast[LuaGetFieldFn](GetProcAddress(modH, "lua_getfield"))
-  h.fnSetField = cast[LuaSetFieldFn](GetProcAddress(modH, "lua_setfield"))
-  h.fnPushLString = cast[LuaPushLStringFn](GetProcAddress(modH, "lua_pushlstring"))
-  h.fnPushString = cast[LuaPushStringFn](GetProcAddress(modH, "lua_pushstring"))
-  h.fnPushNil = cast[LuaPushNilFn](GetProcAddress(modH, "lua_pushnil"))
-  h.fnPushCClosure = cast[LuaPushCClosureFn](GetProcAddress(modH, "lua_pushcclosure"))
-  h.fnToLString = cast[LuaToLStringFn](GetProcAddress(modH, "lua_tolstring"))
-  h.fnGetTop = cast[LuaGetTopFn](GetProcAddress(modH, "lua_gettop"))
-  h.fnSetTop = cast[LuaSetTopFn](GetProcAddress(modH, "lua_settop"))
+  h.fnNewState = cast[LuaNewStateFn](symCompat(modH, "luaL_newstate"))
+  h.fnClose = cast[LuaCloseFn](symCompat(modH, "lua_close"))
+  h.fnOpenLibs = cast[LuaOpenLibsFn](symCompat(modH, "luaL_openlibs"))
+  h.fnLoadBuffer = cast[LuaLoadBufferFn](symCompat(modH, "luaL_loadbuffer"))
+  h.fnLoadString = cast[LuaLoadStringFn](symCompat(modH, "luaL_loadstring"))
+  h.fnPCall = cast[LuaPCallFn](symCompat(modH, "lua_pcall"))
+  h.fnGetField = cast[LuaGetFieldFn](symCompat(modH, "lua_getfield"))
+  h.fnSetField = cast[LuaSetFieldFn](symCompat(modH, "lua_setfield"))
+  h.fnPushLString = cast[LuaPushLStringFn](symCompat(modH, "lua_pushlstring"))
+  h.fnPushString = cast[LuaPushStringFn](symCompat(modH, "lua_pushstring"))
+  h.fnPushNil = cast[LuaPushNilFn](symCompat(modH, "lua_pushnil"))
+  h.fnPushCClosure = cast[LuaPushCClosureFn](symCompat(modH, "lua_pushcclosure"))
+  h.fnToLString = cast[LuaToLStringFn](symCompat(modH, "lua_tolstring"))
+  h.fnGetTop = cast[LuaGetTopFn](symCompat(modH, "lua_gettop"))
+  h.fnSetTop = cast[LuaSetTopFn](symCompat(modH, "lua_settop"))
 
   if h.fnNewState == nil or h.fnOpenLibs == nil or h.fnLoadBuffer == nil or
      h.fnLoadString == nil or h.fnPCall == nil or h.fnGetField == nil or
@@ -304,7 +343,7 @@ proc bootPobLuaHost*(h: var PobLuaHost, pobDir, repoRoot: string): bool =
     "POE2VALUE_POB_PROGRAM = \"" & luaQuoteStr(src) & "\"\n" &
     "POE2VALUE_SIMPLEGRAPHIC_DEF = \"" & luaQuoteStr(toPosixPath(defPath)) & "\"\n" &
     "package.path = table.concat({ \"" & luaQuoteStr(src) & "/?.lua\", \"" & luaQuoteStr(src) & "/?/init.lua\", \"" & luaQuoteStr(mods) & "/?.lua\", \"" & luaQuoteStr(mods) & "/?/init.lua\", package.path }, \";\")\n" &
-    "package.cpath = table.concat({ \"" & luaQuoteStr(rt) & "/?.dll\", package.cpath }, \";\")\n" &
+    "package.cpath = table.concat({ \"" & luaQuoteStr(mods) & "/?.so\", \"" & luaQuoteStr(rt) & "/?.so\", \"" & luaQuoteStr(rt) & "/?.dll\", package.cpath }, \";\")\n" &
     "arg = { [0] = \"" & luaQuoteStr(toPosixPath(wrapperPath)) & "\" }\n" &
     "io.stdout:setvbuf(\"no\")\n" &
     "io.stdout = io.stderr\n" &
