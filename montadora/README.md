@@ -1,0 +1,56 @@
+# Montadora de builds PoE2 (estado em 2026-12-29, ~19h30 BRT)
+
+IA que monta build completa — classe, ascendência, passivas, itens,
+gemas e suportes — itens primeiro por sinergia, classe depois,
+3 perfis obrigatórios (tank, DPS, fácil de jogar), MAP-Elites com
+cota por âncora, campeãs validadas no PoB2 headless. Tudo em Nim.
+Sem limite de custo; build honesta, só mais quebrada.
+
+## Números provados (PoB)
+
+- Teto: **576.810 DPS / 29.410 EHP** — Sorceress/Chronomancer,
+  The Black Insignia (etapa 17). Na régua padronizada: 221.158.
+- Tank: **505.539 DPS / 205.746 EHP** — Witch/Blood Mage.
+- Régua honesta (config padronizada): nosso topo 460.840 DPS
+  (Titan Oil Barrage); única externa ≥1M: Blood Mage Coiling
+  Bolts 1.102.569/231.171. Mediana nossa já supera a mediana real.
+- Dataset v19: 11.900 receitas, 11.581 rotuladas, dim 7.410.
+  Inclui 58 builds públicas pobb.in (catálogo Lifeline MIT).
+
+## Etapa 18 (em andamento neste push)
+
+- OOM do treinador Kaggle corrigido por desenho: treinador CPU
+  esparso novo (`examples/receita_eval_cpu_esparso.nim`), sem grafo
+  nem cópia densa (nnz médio 240, esparso 21,8 MB).
+- Julgadora retreinada no v19, ensemble 5 redes dim 7.410:
+  holdout DPS erro mediano 9,7–13,3%, Spearman 0,986–0,988;
+  EHP 6,2–6,9%, Spearman 0,937–0,941.
+- Coleta pobb.in ampliada dentro do permitido: robots.txt
+  desautoriza /api/, /pob/, /*/raw, /*/json, /*/xml — não há
+  listagem para varrer. Entraram só IDs publicados em código
+  público: +20 PoE2 novas (58 descartadas não-PoE2, 3 falhas) e
+  6 builds de links públicos do YouTube, 1 req/2 s, UA
+  identificado. Fontes declaradas nos `fontes.tsv` locais.
+- Reconstruções do vídeo top10 meta 1.0: 5 feitas (Sandblast,
+  Tornado, Thunderous Impact, Cyclone, Gas Arrow) com doador da
+  ascendência + gema principal trocada; 5 fora por skill ausente
+  no catálogo local (Gloomswarm, Instant Snipe, Radiant Fire,
+  Squire, Doom Blast não é skill principal).
+- Evolução MAP-Elites etapa 18 rodando (30.000 conjuntos, seed 3);
+  validação PoB nas duas réguas + dataset v20 ao fechar.
+
+## Como rodar
+
+Dependências: Nim 2.4.4, torchnim (github.com/kbelludoo/torchnim)
+para `examples/`, PoB2 Community headless para validar/medir.
+
+- Treinar julgadora: `receita_eval_cpu_esparso --data=receitas-v19.bin
+  --epochs=250 --seed-offset=I --out=pesos-netI.bin` (5 processos)
+  + `merge_pesos`.
+- Evoluir: ver `etapa18/comando-evolucao.md`.
+- Codificar dataset: `tools/codificar_receita.nim`.
+- Validar/medir no PoB: `tools/validar_build_pob.nim`,
+  `tools/medir_builds_reais.nim` (original + padronizada).
+
+Datasets, pesos e XMLs de campeãs ficam fora do GitHub
+(binário/grande); relatórios em `relatorios/`.
