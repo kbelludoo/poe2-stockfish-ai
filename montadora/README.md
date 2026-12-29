@@ -17,7 +17,7 @@ Sem limite de custo; build honesta, só mais quebrada.
 - Dataset v19: 11.900 receitas, 11.581 rotuladas, dim 7.410.
   Inclui 58 builds públicas pobb.in (catálogo Lifeline MIT).
 
-## Etapa 18 (em andamento neste push)
+## Etapa 18 (fechada; ver relatorios/relatorio-montadora-etapa18.md)
 
 - OOM do treinador Kaggle corrigido por desenho: treinador CPU
   esparso novo (`examples/receita_eval_cpu_esparso.nim`), sem grafo
@@ -36,8 +36,11 @@ Sem limite de custo; build honesta, só mais quebrada.
   ascendência + gema principal trocada; 5 fora por skill ausente
   no catálogo local (Gloomswarm, Instant Snipe, Radiant Fire,
   Squire, Doom Blast não é skill principal).
-- Evolução MAP-Elites etapa 18 rodando (30.000 conjuntos, seed 3);
-  validação PoB nas duas réguas + dataset v20 ao fechar.
+- Evolução etapa 18 fechada: 276/324 células, 270/276 ok no PoB;
+  campeã original 1.469.312 DPS (Twister, config herdada; pad 55.965),
+  topo padronizado 407.702, EHP máximo 249.103. Erro mediano das
+  campeãs 53,7% DPS — julgadora ainda explorável na cauda.
+- Dataset v20: 12.207 receitas, 11.859 rotuladas, dim 8.994.
 
 ## Como rodar
 
