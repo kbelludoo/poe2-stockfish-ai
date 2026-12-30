@@ -10,7 +10,7 @@
 ##   5. best_overall — Melhor geral (score composto normalizado)
 
 import std/[os, osproc, json, strutils, strformat, math, random, tables, sets, algorithm, times, deques, parseopt]
-import pob_lua_host, pob_build_xml, poe2_ai_advisor, synergy_graph, endgame_loadout, win32, gameplay_sim
+import pob_lua_host, pob_build_xml, poe2_ai_advisor, synergy_graph, endgame_loadout, win32, gameplay_sim, experiment_memory
 
 type
   BuilderConfig = object
@@ -25,6 +25,7 @@ type
     iters: int
     offline: bool
     deep: bool
+    noLearning: bool
     priceRaresTrade: bool
     scanAllSkills: bool
     workers: int
@@ -353,6 +354,8 @@ var
   gNinjaLoaded = false
   gNinjaErr = ""
   gBench: EvalBench
+  gJournal: ExperimentJournal
+  gJournalFailed: bool
   gStudy: StudyPriors
   gGggEgress = 0
   gTradeRarePriced = 0
@@ -2412,7 +2415,28 @@ proc computeEaseScore(c: BuildCandidate): float =
   if c.spiritUnreserved >= 0.0: e += 4.0
   clamp(e, 5.0, 100.0)
 
+proc scoreGameplayReal(c: BuildCandidate): float
+
 proc evaluateInPob(host: var PobLuaHost, cat: Catalog, c: var BuildCandidate, cls: ClassInfo, asc: AscendInfo) =
+  var evalError = ""
+  defer:
+    if gJournal.dir.len > 0:
+      try:
+        gJournal.record(%*{
+          "candidateId": c.id, "profile": c.profile, "treeVersion": cat.treeVersion,
+          "className": c.className, "ascendancy": c.ascName, "skill": c.mainSkill.name,
+          "gearMode": c.gearMode, "objectiveScore": scoreGameplayReal(c),
+          "timestampUtc": now().utc.format("yyyy-MM-dd'T'HH:mm:ss'Z'"),
+          "xml": c.xml, "evaluated": c.evaluated, "valid": c.valid, "error": evalError,
+          "treeConnected": c.treeConnected, "effectiveDps": c.effectiveDps,
+          "ehp": c.totalEhp, "maxHitPhys": c.maxHitPhys, "costEx": c.totalCostEx,
+          "gameplayScore": c.gpRealScore, "simulatedBossDps": c.gpRealBossDps,
+          "oneShotPct": c.gpOneShotPct, "oomPct": c.gpOomBossPct,
+          "survivalPct": c.gpBossSurvivalPct, "gapCodes": c.gpGapCodes
+        })
+      except CatchableError as e:
+        gJournalFailed = true
+        stderr.writeLine("EXPERIMENT_RECORD_ERROR " & e.msg)
   c.totalCostEx = sumFullCost(c)
   if c.weaponSet1Nodes.len > 0 or c.weaponSet2Nodes.len > 0:
     var w1Set = initHashSet[int]()
@@ -2435,12 +2459,14 @@ proc evaluateInPob(host: var PobLuaHost, cat: Catalog, c: var BuildCandidate, cl
   inc gBench.count
   gBench.timesMs.add(ms)
   if not rpc.ok:
+    evalError = rpc.error
     stderr.writeLine("EVAL_RPC_ERR " & c.id & ": " & rpc.error)
     c.evaluated = false
     c.valid = false
     return
   let j = parseJson(rpc.rawJson)
   if not j.getOrDefault("ok").getBool(false):
+    evalError = j.getOrDefault("error").getStr("?")
     stderr.writeLine("EVAL_LUA_ERR " & c.id & ": " & j.getOrDefault("error").getStr("?"))
     c.evaluated = false
     c.valid = false
@@ -3552,6 +3578,7 @@ proc parseArgs(): BuilderConfig =
       of "help", "h": result.showHelp = true
       of "offline": result.offline = true
       of "deep": result.deep = true
+      of "no-learning": result.noLearning = true
       of "price-rares-trade": result.priceRaresTrade = true
       of "scan-all-skills": result.scanAllSkills = true
       of "workers": (if p.val.len > 0: result.workers = max(1, parseInt(p.val)) else: pending = "workers")
@@ -3607,7 +3634,7 @@ Uso:
   stockfish_builder.exe [--repo-root DIR] [--out DIR] [--league NAME]
                         [--budget-ex 50] [--level 90] [--points 95]
                         [--iters 25] [--deep] [--scan-all-skills]
-                        [--price-rares-trade] [--offline] [--seed S]
+                        [--price-rares-trade] [--offline] [--seed S] [--no-learning]
                         [--class NAME] [--asc NAME] [--skill NAME]
                         [--goal all|damage|defense|immortal|budget|easy|overall]
                         [--tier budget|mid|endgame]"""
@@ -3618,6 +3645,17 @@ Uso:
     effectiveIters = 60
   let tStart = epochTime()
   createDir(cfg.outDir)
+  gJournal = startJournal(cfg.outDir / "experiments", %*{
+    "schema": 1, "goal": cfg.goal, "seed": cfg.seed, "level": cfg.level,
+    "points": cfg.maxTreePoints, "budgetEx": cfg.budgetEx, "iters": effectiveIters,
+    "deep": cfg.deep, "offline": cfg.offline, "league": cfg.league,
+    "class": cfg.filterClass, "ascendancy": cfg.filterAsc, "skill": cfg.filterSkill,
+    "tier": cfg.filterTier, "levelingMode": cfg.levelingMode,
+    "scanAllSkills": cfg.scanAllSkills, "workers": cfg.workers,
+    "priceRaresTrade": cfg.priceRaresTrade,
+    "simulationSeed": 20261226, "simulationRuns": 40
+  })
+  echo "EXPERIMENT_DIR=" & gJournal.dir
 
   # 1. NNUE de preco (P2NN v2) + Priors do estudo causal (build_study.json)
   let nnuePath = cfg.repoRoot / "data" / "poe2_nnue.poe2nn"
@@ -3651,6 +3689,20 @@ Uso:
   let ninjaCov = mergeNinjaUniques(cat, cfg.repoRoot, cfg.offline)
   let anoints = loadAnointDb(cfg.repoRoot)
   let augs = loadAugmentsDb(cfg.repoRoot)
+  var learningInputs: seq[string] = @[]
+  for folder in ["src", "lua", "corpus"]:
+    let dir = cfg.repoRoot / folder
+    if dirExists(dir):
+      for kind, path in walkDir(dir):
+        if kind == pcFile: learningInputs.add(path)
+  for name in ["build_study.json", "poe2_nnue.poe2nn", "ninja_uniques_overlay.json", "anoints.json", "augments.json"]:
+    learningInputs.add(cfg.repoRoot / "data" / name)
+  learningInputs.sort()
+  let learningFingerprint = fingerprintFiles(learningInputs)
+  writeFile(gJournal.dir / "provenance.json", $(%*{
+    "fingerprint": learningFingerprint, "treeVersion": cat.treeVersion,
+    "learningEnabled": not cfg.noLearning
+  }))
   if cfg.workerScanIn.len == 0 and cfg.exportDbPath.len > 0:
     exportFullGameDb(cat, anoints, augs, cfg.repoRoot, cfg.exportDbPath)
   let tCat = epochTime() - tCat0
@@ -4065,6 +4117,31 @@ Uso:
       finalists.add(ex)
       if finalists.len >= 4: break
 
+    # Preserve the current-search choices and reserve one extra slot for history.
+    let priors = if cfg.noLearning: initTable[string, LearnedPrior]()
+                 else: loadPriors(cfg.outDir / "experiments", gJournal.context,
+                                  learningFingerprint, cat.treeVersion, gJournal.dir)
+    var choices: seq[PriorChoice] = @[]
+    for ex in explored:
+      let pair = ex.c.ascName & "|" & ex.c.mainSkill.name
+      let key = candidateKey(ex.c.ascName, ex.c.mainSkill.name, ex.c.gearMode)
+      choices.add(PriorChoice(key: key, eligible: pair notin seenPair and
+        ex.c.valid and scoreGameplayReal(ex.c) >= 0))
+    let learnedIndex = chooseHistorical(choices, priors)
+    if learnedIndex >= 0:
+      let learned = explored[learnedIndex]
+      let learnedScore = priors[choices[learnedIndex].key].meanScore
+      let learnedRuns = priors[choices[learnedIndex].key].runs
+      finalists.add(learned)
+      echo fmt"[GP-LEARNED] {learned.c.ascName}/{learned.c.mainSkill.name} mode={learned.c.gearMode} mean_objective={learnedScore:.1f} runs={learnedRuns}"
+      writeFile(gJournal.dir / "learning.json", pretty(%*{
+        "ascendancy": learned.c.ascName, "skill": learned.c.mainSkill.name,
+        "gearMode": learned.c.gearMode, "meanObjectiveScore": learnedScore,
+        "sourceRuns": learnedRuns
+      }))
+    else:
+      echo "[GP-LEARNED] no eligible historical candidate"
+
     var refined: seq[GpMeta] = @[]
     for fi, fm in finalists:
       var best = fm.c
@@ -4403,6 +4480,7 @@ Uso:
     md.add("- Latência por avaliação: média **`" & fmt"{meanMs:.1f} ms`" & "** · P99 **`" & fmt"{p99Ms:.1f} ms`" & "** · máx **`" & fmt"{maxMs:.1f} ms`" & "**\n")
     md.add("- Chamadas GGG: **`" & $gGggEgress & "`** · GPU: **`0%`** · Python: **`0`**\n")
     writeFile(cfg.outDir / "AI_CREATED_BUILD.md", md)
+    if not gJournalFailed: gJournal.markCompleted()
     echo fmt"AI_CREATED_OK {champ.className}/{champ.ascName} | {champ.mainSkill.name} | PoB={profFinal.pobDps:.0f} Real={simFinal.realBossDps:.0f} Fid={simFinal.pobFidelityPct:.1f}% MHP={profFinal.maxHitPhys:.0f} 1Shot={simFinal.oneShotPct:.1f}% OOM={simFinal.oomBossPct:.1f}% Surv={simFinal.bossSurvivalPct:.1f}% Ease={simFinal.gameplayEaseScore:.1f} Score={simFinal.gameplayRealScore:.1f} Anoint={champ.appliedAnoint}({champ.anointCostEx:.1f}Ex) MaxExp={rareMaxExplicits(champ.items)} Jacc={maxNodeJaccard:.3f} Evals={gBench.count} Time={elapsedS:.2f}s ggg_egress={gGggEgress}"
     quit(0)
 
@@ -6402,5 +6480,9 @@ Uso:
   writeFile(cfg.outDir / "champions_report.json", pretty(report))
   echo fmt"DONE elapsed_s={elapsedS:.3f} evals={gBench.count} eval_mean_ms={meanMs:.2f} eval_p99_ms={p99Ms:.2f} eval_max_ms={maxMs:.2f} ggg_egress={gGggEgress} trade_rares_priced={gTradeRarePriced}"
 
-when isMainModule:
+when defined(montarZero):
+  include montar_zero
+elif defined(montarZeroUnicos):
+  include montar_zero_unicos
+elif isMainModule:
   main()
