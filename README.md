@@ -155,3 +155,4 @@ Não conversa e **não substitui a montadora nem a julgadora/PoB**:
 build completa continua conferida do jeito de sempre. Aprende com
 recorde novo via `aprender`. Teste: `tests/test_mini_ia.nim`.
 **Log da mini IA:** cada aprendizado anexa uma linha legível em `mini_ia.log` (`ts= entradas= ajuste= resultado= pesos=<hex ternário>`), pra IA/programador ler depois; ao abrir com `miniIaComLog()` ela retoma os pesos da última linha válida e não perde o que coletou. Zerar: apagar o arquivo ou `zerarLog()`.
+**Ligada no loop:** `src/mini_ia_loop.nim` conecta a mini IA ao ciclo de lotes da montadora etapa16 — cada lote aprende com sinal real do arquivo MAP-Elites (células+substituições subiram = `resultado=bom`, igual = estagnou/`ruim`) e grava `mini_ia.log` em produção. Limite: o ajuste sugerido ainda não muda lote/workers da busca (observa e aprende; aplicar é fatia separada). Teste: `tests/test_mini_ia_loop.nim`.
