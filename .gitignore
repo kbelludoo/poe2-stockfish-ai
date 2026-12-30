@@ -13,3 +13,6 @@ nimcache/
 Thumbs.db
 .vscode/
 .idea/
+
+# Log local da mini IA (aprendizado da maquina, nao versionar)
+mini_ia.log
