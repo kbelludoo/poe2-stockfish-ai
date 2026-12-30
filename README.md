@@ -141,3 +141,17 @@ Ferramenta nativa em Nim (`--mm:orc`, zero dependências externas, 0% GPU, `0` c
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
+
+## Mini IA da montadora (ajusta a busca, não julga)
+
+`src/mini_ia.nim`: mini IA especialista somente neste programa,
+pesos ternários -1/0/+1 (1,58 bit, 5 por byte). Lê medidas
+internas da busca (recorde de DPS completo, segundos por rodada,
+rodadas sem melhora, candidatos vivos, núcleos) e ajusta o
+orçamento da próxima rodada dentro de limite com número: workers
+(1–8), iterações (20–120), candidatos promovidos (4–16) e
+gerações genéticas (1–5), nos regimes econômica/padrão/profunda.
+Não conversa e **não substitui a montadora nem a julgadora/PoB**:
+build completa continua conferida do jeito de sempre. Aprende com
+recorde novo via `aprender`. Teste: `tests/test_mini_ia.nim`.
+**Log da mini IA:** cada aprendizado anexa uma linha legível em `mini_ia.log` (`ts= entradas= ajuste= resultado= pesos=<hex ternário>`), pra IA/programador ler depois; ao abrir com `miniIaComLog()` ela retoma os pesos da última linha válida e não perde o que coletou. Zerar: apagar o arquivo ou `zerarLog()`.
