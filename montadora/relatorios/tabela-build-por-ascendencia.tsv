@@ -1,0 +1,28 @@
+classe	ascendencia	ref_id	ref_skill	ref_dps	ref_ehp	ref_spirit_corrigido	nossa_id	nossa_skill	nossa_dps	nossa_ehp	nossa_spirit_corrigido	distancia_pct	faixa	nossa_arquivo	estado
+Ranger	Deadeye	dsD5B-Shtuxh	Bonestorm	46274	5136	2	deadeye-g1-012	Bonestorm	53558	5136	2	15.7	acima	deadeye-g1-012.xml	comparavel
+Ranger	Pathfinder	2BnEondhbMyR	Shattering Concoction	446343	5629	143	pathfinder-g2-014	Shattering Concoction	852991	5629	143	91.1	acima	pathfinder-g2-014.xml	comparavel
+Huntress	Amazon	Th9QxsMSDuLw	Ice Strike	44813	2591	43	amazon-g2-013	Ice Strike	46190	2591	43	3.1	acima	amazon-g2-013.xml	comparavel
+Huntress	Spirit Walker	QjGswnB0uMw3	Companion: Starlit Harvester	101974	5731	83	spirit-walker-g1-005	Companion: Starlit Harvester	101974	5731	83	0.0	empate	spirit-walker-g1-005.xml	comparavel
+Huntress	Ritualist	Z-Y5RgB2CDO0	Ice Shot	24287	23658	17	ritualist-g1-016	Ice Shot	32642	23658	17	34.4	acima	ritualist-g1-016.xml	comparavel
+Warrior	Titan	-zasbQAOwuvq	His Scattering Calamity	578059	10531	10	titan-g1-004	His Scattering Calamity	778056	9061	10	34.6	acima	titan-g1-004.xml	comparavel
+Warrior	Warbringer	Q-I7zDUt-5XA	Ice Fragments	295197	12646	0	warbringer-g2-009	Ice Fragments	327625	12646	45	11.0	acima	warbringer-g2-009.xml	comparavel
+Warrior	Smith of Kitava	6kk-MdFtT_wT	Bone Cage	53150	15470	186	smith-of-kitava-g2-009	Bone Cage	84408	12558	138	58.8	acima	smith-of-kitava-g2-009.xml	comparavel
+Duelist	Master at Arms	6ImYyg2jThvP	Eviscerate	21922	9532	0	master-at-arms-g2-004	Eviscerate	27444	14060	0	25.2	acima	master-at-arms-g2-004.xml	comparavel
+Duelist	Knight						knight-g2-006	Shield Wall	1367	31828	3			knight-g2-006.xml	sem_referencia
+Mercenary	Tactician														sem_referencia_e_nao_entregue
+Mercenary	Witchhunter	2_w0lCGKSNgF	Galvanic Rounds	279023	11973	40	witchhunter-g2-001	Galvanic Rounds	486401	11973	40	74.3	acima	witchhunter-g2-001.xml	comparavel
+Mercenary	Gemling Legionnaire	adaw0EHKkiFk	Arc	1196698	9653	19	gemling-legionnaire-g1-012	Arc	1298820	11344	59	8.5	acima	gemling-legionnaire-g1-012.xml	comparavel
+Druid	Oracle	hzKQsR2Y5Ht2	Thrashing Vines	1062	699	101	oracle-g2-007	Thrashing Vines	1933	1131	101	82.0	acima	oracle-g2-007.xml	comparavel
+Druid	Shaman	S6AEF5Q7kcOr	Spark	335926	15387	41	shaman-g2-015	Spark	335926	15387	77	0.0	empate	shaman-g2-015.xml	comparavel
+Witch	Infernalist	96fcU9blFak2	Arohongui's Bloodmoon	284362	10019	17	infernalist-g2-008	Arohongui's Bloodmoon	409042	9452	9	43.8	acima	infernalist-g2-008.xml	comparavel
+Witch	Blood Mage	G-_QWnF5ZzEV	Perfect Strike	14321242	10212	8	perfect2-g4-015	Perfect Strike	20750712	119901	15	44.9	acima	perfect2-g4-015.xml	comparavel
+Witch	Lich	YzgmeE8cGZtg	Spiral Volley	31317	20504	5	lich-g2-007	Spiral Volley	43478	17236	5	38.8	acima	lich-g2-007.xml	comparavel
+Witch	Abyssal Lich														sem_referencia_e_nao_entregue
+Sorceress	Stormweaver	c2oP9ShIWk2A	Comet	236428	17417	5	stormweaver-g2-005	Comet	336831	17417	5	42.5	acima	stormweaver-g2-005.xml	comparavel
+Sorceress	Chronomancer	s8sXEAuw2z9C	Flameblast	326948	11201	25	chronomancer-g1-012	Flameblast	326948	18913	25	0.0	empate	chronomancer-g1-012.xml	comparavel
+Sorceress	Disciple of Varashta	vz2Mm_5dvyH7	Navira, the Last Mirage	32896	19408	37	disciple-of-varashta-g2-008	Navira, the Last Mirage	33782	18822	73	2.7	acima	disciple-of-varashta-g2-008.xml	comparavel
+Shadow	Assassin														sem_referencia_e_nao_entregue
+Shadow	Infiltrator						infiltrator-g2-004	Gas Arrow	394360	11938	174			infiltrator-g2-004.xml	sem_referencia
+Monk	Martial Artist	vdObLGtT-Fx1	Whirling Assault	10916	28778	0	martial-artist-g2-004	Whirling Assault	11260	22812	0	3.2	acima	martial-artist-g2-004.xml	comparavel
+Monk	Invoker	gjk0Q6BdY1kr	Comet	345931	14220	3	invoker-g1-014	Comet	367287	17174	29	6.2	acima	invoker-g1-014.xml	comparavel
+Monk	Acolyte of Chayula	IeTbp2miZFm5	Dark Consequences	10188143	18792	3	acolyte-of-chayula-g2-014	Dark Consequences	10188143	18792	30	0.0	empate	acolyte-of-chayula-g2-014.xml	comparavel

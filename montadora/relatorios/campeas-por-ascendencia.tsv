@@ -1,0 +1,999 @@
+id	semente	geracao	pai	operadores	mudancas	classe	ascendencia	skill	dps_pad	ehp_pad	spirit_corrigido	spirit_medido	correcao_spirit	pred_dps	erro_pred_pct	arquivo
+acolyte-of-chayula-g2-014	acolyte-of-chayula	2	acolyte-of-chayula-g1-011.xml	suporte:Spell Cascade->Slow Potency+grupo-off:3	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	30	30	0	58382	99.4	acolyte-of-chayula-g2-014.xml
+acolyte-of-chayula-g2-009	acolyte-of-chayula	2	acolyte-of-chayula-g1-005.xml	suporte:Spell Cascade->Morrigan&apos;s Insight	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	73	73	0	64883	99.4	acolyte-of-chayula-g2-009.xml
+acolyte-of-chayula-g1-011	acolyte-of-chayula	1	semente.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	3	0	61876	99.4	acolyte-of-chayula-g1-011.xml
+acolyte-of-chayula-g1-009	acolyte-of-chayula	1	semente.xml	grupo-off:3	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	30	30	0	66600	99.3	acolyte-of-chayula-g1-009.xml
+acolyte-of-chayula-g1-013	acolyte-of-chayula	1	semente.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	3	0	67696	99.3	acolyte-of-chayula-g1-013.xml
+acolyte-of-chayula-g1-005	acolyte-of-chayula	1	semente.xml	grupo-off:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	73	73	0	67788	99.3	acolyte-of-chayula-g1-005.xml
+acolyte-of-chayula-g1-008	acolyte-of-chayula	1	semente.xml	suporte:Spell Cascade->Arcane Tempo	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	3	0	65438	99.4	acolyte-of-chayula-g1-008.xml
+acolyte-of-chayula-g2-016	acolyte-of-chayula	2	acolyte-of-chayula-g1-005.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	3	0	68667	99.3	acolyte-of-chayula-g2-016.xml
+acolyte-of-chayula-g2-015	acolyte-of-chayula	2	acolyte-of-chayula-g1-011.xml	grupo-off:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	73	73	0	61384	99.4	acolyte-of-chayula-g2-015.xml
+acolyte-of-chayula-g2-005	acolyte-of-chayula	2	acolyte-of-chayula-g1-009.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	30	30	0	65660	99.4	acolyte-of-chayula-g2-005.xml
+acolyte-of-chayula-g1-007	acolyte-of-chayula	1	semente.xml	nos:1+grupo-off:2	3	Monk	Acolyte of Chayula	Dark Consequences	9440600	18792	3	3	0	58309	99.4	acolyte-of-chayula-g1-007.xml
+acolyte-of-chayula-g2-013	acolyte-of-chayula	2	acolyte-of-chayula-g1-011.xml	nos:3+suporte:Withering Touch->Magnified Effect	7	Monk	Acolyte of Chayula	Dark Consequences	9440600	17291	3	3	0	52825	99.4	acolyte-of-chayula-g2-013.xml
+acolyte-of-chayula-g1-004	acolyte-of-chayula	1	semente.xml	grupo-off:2+suporte:Overabundance II->Concentrated Area+item:Charm 2<-celula-witch-blood-mage-dps-faixa3.xml	3	Monk	Acolyte of Chayula	Dark Consequences	8829727	18792	3	3	0	92020	99.0	acolyte-of-chayula-g1-004.xml
+acolyte-of-chayula-g1-010	acolyte-of-chayula	1	semente.xml	item:Charm 2<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:3	7	Monk	Acolyte of Chayula	Dark Consequences	8752476	18344	3	3	0	51169	99.4	acolyte-of-chayula-g1-010.xml
+acolyte-of-chayula-g2-010	acolyte-of-chayula	2	acolyte-of-chayula-g1-009.xml	grupo-off:4+nos:3	7	Monk	Acolyte of Chayula	Dark Consequences	8714709	18344	100	100	0	53157	99.4	acolyte-of-chayula-g2-010.xml
+acolyte-of-chayula-g2-008	acolyte-of-chayula	2	acolyte-of-chayula-g1-013.xml	nos:4	8	Monk	Acolyte of Chayula	Dark Consequences	8445372	18792	3	3	0	50772	99.4	acolyte-of-chayula-g2-008.xml
+acolyte-of-chayula-g1-016	acolyte-of-chayula	1	semente.xml	suporte:Withering Touch->Slow Potency+nos:2+grupo-off:3	6	Monk	Acolyte of Chayula	Dark Consequences	8110272	18792	30	30	0	44707	99.4	acolyte-of-chayula-g1-016.xml
+acolyte-of-chayula-g1-006	acolyte-of-chayula	1	semente.xml	item:Ring 1<-celula-monk-invoker-dps-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	7846671	17156	3	3	0	69211	99.1	acolyte-of-chayula-g1-006.xml
+acolyte-of-chayula-g2-006	acolyte-of-chayula	2	acolyte-of-chayula-g1-013.xml	grupo-on:2+nos:4	9	Monk	Acolyte of Chayula	Dark Consequences	7825701	18344	3	3	0	56677	99.3	acolyte-of-chayula-g2-006.xml
+acolyte-of-chayula-g2-001	acolyte-of-chayula	2	acolyte-of-chayula-g1-009.xml	nos:4	8	Monk	Acolyte of Chayula	Dark Consequences	7762656	16924	30	30	0	90565	98.8	acolyte-of-chayula-g2-001.xml
+acolyte-of-chayula-g1-003	acolyte-of-chayula	1	semente.xml	item:Ring 2<-celula-monk-invoker-facil-faixa0.xml+nos:3	7	Monk	Acolyte of Chayula	Dark Consequences	7667564	16391	3	3	0	91919	98.8	acolyte-of-chayula-g1-003.xml
+acolyte-of-chayula-g2-004	acolyte-of-chayula	2	acolyte-of-chayula-g1-013.xml	nos:4	8	Monk	Acolyte of Chayula	Dark Consequences	7526718	17918	3	3	0	88686	98.8	acolyte-of-chayula-g2-004.xml
+acolyte-of-chayula-g2-003	acolyte-of-chayula	2	acolyte-of-chayula-g1-013.xml	nos:2+suporte:Overabundance II->Withering Touch+nos:1	7	Monk	Acolyte of Chayula	Dark Consequences	6553776	18344	3	3	0	88381	98.7	acolyte-of-chayula-g2-003.xml
+acolyte-of-chayula-g2-011	acolyte-of-chayula	2	acolyte-of-chayula-g1-009.xml	grupo-on:3+nos:8	17	Monk	Acolyte of Chayula	Dark Consequences	6205302	17292	3	3	0	66220	98.9	acolyte-of-chayula-g2-011.xml
+acolyte-of-chayula-g2-012	acolyte-of-chayula	2	acolyte-of-chayula-g1-009.xml	item:Amulet<-celula-huntress-ritualist-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	4178954	15257	30	30	0	57656	98.6	acolyte-of-chayula-g2-012.xml
+acolyte-of-chayula-g2-002	acolyte-of-chayula	2	acolyte-of-chayula-g1-009.xml	item:Weapon 2<-celula-druid-oracle-dps-faixa1.xml+item:Amulet<-celula-mercenary-tactician-facil-faixa0.xml+nos:1	4	Monk	Acolyte of Chayula	Dark Consequences	3241224	12372	267	267	0	89086	97.3	acolyte-of-chayula-g2-002.xml
+acolyte-of-chayula-g2-007	acolyte-of-chayula	2	acolyte-of-chayula-g1-009.xml	item:Helmet<-celula-witch-blood-mage-dps-faixa3.xml+suporte:Overabundance II->Fork	2	Monk	Acolyte of Chayula	Dark Consequences	3095515	18792	30	30	0	62395	98.0	acolyte-of-chayula-g2-007.xml
+acolyte-of-chayula-g1-014	acolyte-of-chayula	1	semente.xml	item:Weapon 1<-celula-monk-invoker-tank-faixa0.xml+item:Weapon 1<-celula-monk-invoker-tank-faixa0.xml	2	Monk	Acolyte of Chayula	Dark Consequences	1545832	18792	3	3	0	38460	97.5	acolyte-of-chayula-g1-014.xml
+acolyte-of-chayula-g1-012	acolyte-of-chayula	1	semente.xml	suporte:Doedre&apos;s Undoing->Precision I+nos:2	5	Monk	Acolyte of Chayula	Doom Blast	1351295	18792	3	3	0	68315	94.9	acolyte-of-chayula-g1-012.xml
+acolyte-of-chayula-g1-002	acolyte-of-chayula	1	semente.xml	nos:2+nos:5	14	Monk	Acolyte of Chayula	Dark Consequences	1346772	6602	-6	-6	0	97209	92.8	acolyte-of-chayula-g1-002.xml
+acolyte-of-chayula-g1-015	acolyte-of-chayula	1	semente.xml	nos:3+nos:2	10	Monk	Acolyte of Chayula	Dark Consequences	1346772	6725	-6	-6	0	63770	95.3	acolyte-of-chayula-g1-015.xml
+acolyte-of-chayula-g1-001	acolyte-of-chayula	1	semente.xml	nos:5+item:Body Armour<-celula-monk-invoker-facil-faixa0.xml	11	Monk	Acolyte of Chayula	Dark Consequences	1346772	8479	-6	-6	0	93159	93.1	acolyte-of-chayula-g1-001.xml
+amazon-g2-013	amazon	2	amazon-g1-014.xml	nos:1	2	Huntress	Amazon	Ice Strike	46190	2591	43	-57	100	44237	4.2	amazon-g2-013.xml
+amazon-g2-009	amazon	2	amazon-g1-006.xml	suporte:Bullseye->Rapid Attacks II	1	Huntress	Amazon	Ice Strike	45971	2834	43	-57	100	47871	4.1	amazon-g2-009.xml
+amazon-g2-007	amazon	2	amazon-g1-006.xml	item:Charm 3<-campea-anterior.xml	1	Huntress	Amazon	Ice Strike	45748	2834	43	-57	100	46703	2.1	amazon-g2-007.xml
+amazon-g2-011	amazon	2	amazon-g1-006.xml	grupo-on:9	1	Huntress	Amazon	Ice Strike	45748	2834	43	-57	100	47382	3.6	amazon-g2-011.xml
+amazon-g1-006	amazon	1	semente.xml	item:Helmet<-campea-anterior.xml+grupo-off:9+suporte:Martial Tempo->Slow Potency	3	Huntress	Amazon	Ice Strike	45748	2834	43	-57	100	47834	4.6	amazon-g1-006.xml
+amazon-g2-004	amazon	2	amazon-g1-006.xml	item:Body Armour<-celula-huntress-ritualist-tank-faixa3.xml+item:Weapon 1 Swap<-celula-mercenary-tactician-tank-faixa2.xml	2	Huntress	Amazon	Ice Strike	45748	4992	43	-57	100	59476	30.0	amazon-g2-004.xml
+amazon-g1-014	amazon	1	semente.xml	item:Charm 1<-celula-monk-invoker-tank-faixa0.xml	1	Huntress	Amazon	Ice Strike	44813	2591	43	-57	100	43041	4.0	amazon-g1-014.xml
+amazon-g2-010	amazon	2	amazon-g1-009.xml	grupo-off:5+item:Weapon 1 Swap<-celula-monk-invoker-facil-faixa0.xml	2	Huntress	Amazon	Ice Strike	44813	2591	43	-57	100	42969	4.1	amazon-g2-010.xml
+amazon-g2-015	amazon	2	amazon-g1-009.xml	grupo-off:10+item:Charm 2<-celula-druid-oracle-facil-faixa2.xml	2	Huntress	Amazon	Ice Strike	44813	2591	73	-27	100	45392	1.3	amazon-g2-015.xml
+amazon-g1-009	amazon	1	semente.xml	grupo-off:8	1	Huntress	Amazon	Ice Strike	44813	2591	43	-57	100	42416	5.3	amazon-g1-009.xml
+amazon-g2-005	amazon	2	amazon-g1-009.xml	grupo-off:3	1	Huntress	Amazon	Ice Strike	44813	2591	43	-57	100	42471	5.2	amazon-g2-005.xml
+amazon-g2-006	amazon	2	amazon-g1-009.xml	grupo-on:8+item:Weapon 1 Swap<-celula-monk-invoker-facil-faixa0.xml	2	Huntress	Amazon	Ice Strike	44813	2591	43	-57	100	42667	4.8	amazon-g2-006.xml
+amazon-g2-014	amazon	2	amazon-g1-006.xml	suporte:Bullseye->Pierce III	1	Huntress	Amazon	Ice Strike	41792	2834	43	-57	100	48208	15.4	amazon-g2-014.xml
+amazon-g1-008	amazon	1	semente.xml	suporte:Martial Tempo->Withering Touch+suporte:Withering Touch->Eternal Mark	2	Huntress	Amazon	Ice Strike	41640	2591	43	-57	100	42177	1.3	amazon-g1-008.xml
+amazon-g2-012	amazon	2	amazon-g1-008.xml	item:Charm 2<-celula-monk-invoker-tank-faixa0.xml	1	Huntress	Amazon	Ice Strike	41640	2591	43	-57	100	41968	0.8	amazon-g2-012.xml
+amazon-g1-012	amazon	1	semente.xml	suporte:Primal Armament->Elemental Armament III	1	Huntress	Amazon	Ice Strike	38411	2591	43	-57	100	42613	10.9	amazon-g1-012.xml
+amazon-g2-016	amazon	2	amazon-g1-009.xml	grupo-on:8+suporte:Primal Armament->Charge Profusion II	2	Huntress	Amazon	Ice Strike	38411	2591	43	-57	100	42258	10.0	amazon-g2-016.xml
+amazon-g1-013	amazon	1	semente.xml	grupo-off:3+nos:3	7	Huntress	Amazon	Ice Strike	35120	2492	43	-57	100	38918	10.8	amazon-g1-013.xml
+amazon-g1-016	amazon	1	semente.xml	suporte:Martial Tempo->Cannibalism I+nos:4	9	Huntress	Amazon	Ice Strike	33964	2492	43	-57	100	40426	19.0	amazon-g1-016.xml
+amazon-g1-015	amazon	1	semente.xml	nos:2	4	Huntress	Amazon	Ice Strike	33748	2218	43	-57	100	39055	15.7	amazon-g1-015.xml
+amazon-g1-010	amazon	1	semente.xml	item:Weapon 1 Swap<-semente-perfect-strike.xml+nos:8	17	Huntress	Amazon	Ice Strike	28193	2117	43	-57	100	39163	38.9	amazon-g1-010.xml
+amazon-g1-007	amazon	1	semente.xml	nos:2	4	Huntress	Amazon	Ice Strike	25479	2136	43	-57	100	35198	38.1	amazon-g1-007.xml
+amazon-g2-008	amazon	2	amazon-g1-006.xml	nos:3	6	Huntress	Amazon	Ice Strike	9415	1255	43	-57	100	41619	342.0	amazon-g2-008.xml
+amazon-g1-005	amazon	1	semente.xml	grupo-off:6+nos:4	9	Huntress	Amazon	Ice Strike	8875	1055	43	-57	100	35265	297.4	amazon-g1-005.xml
+amazon-g1-011	amazon	1	semente.xml	nos:3+suporte:Martial Tempo->Chain II	7	Huntress	Amazon	Ice Strike	8525	1055	43	-57	100	36111	323.6	amazon-g1-011.xml
+amazon-g1-001	amazon	1	semente.xml	suporte:Primal Armament->Vorana&apos;s Siege+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+item:Helmet<-celula-monk-invoker-tank-faixa0.xml	3	Huntress	Amazon	Ice Strike	0	2850	43	-57	100	60181	0.0	amazon-g1-001.xml
+amazon-g2-002	amazon	2	amazon-g1-006.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Huntress	Amazon	Ice Strike	0	2682	43	-57	100	62100	0.0	amazon-g2-002.xml
+amazon-g1-003	amazon	1	semente.xml	item:Weapon 1<-celula-monk-invoker-facil-faixa0.xml+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	2	Huntress	Amazon	Ice Strike	0	2493	43	-57	100	58160	0.0	amazon-g1-003.xml
+amazon-g2-001	amazon	2	amazon-g1-006.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Huntress	Amazon	Ice Strike	0	2682	43	-57	100	62100	0.0	amazon-g2-001.xml
+amazon-g1-002	amazon	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Huntress	Amazon	Ice Strike	0	2493	43	-57	100	58160	0.0	amazon-g1-002.xml
+amazon-g2-003	amazon	2	amazon-g1-014.xml	item:Amulet<-celula-monk-invoker-facil-faixa0.xml+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+suporte:Bullseye->Blind II	3	Huntress	Amazon	Ice Strike	0	2759	62	-38	100	58694	0.0	amazon-g2-003.xml
+amazon-g1-004	amazon	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Huntress	Amazon	Ice Strike	0	2493	43	-57	100	54400	0.0	amazon-g1-004.xml
+perfect2-g4-015	perfect2	4	perfect2-g3-016.xml	item:Ring 1<-celula-monk-invoker-facil-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	20750712	119901	15	-85	100	163067	99.2	perfect2-g4-015.xml
+perfect2-g5-035	perfect2	5	perfect2-g4-015.xml	item:Charm 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	20750712	119901	15	-85	100	162370	99.2	perfect2-g5-035.xml
+perfect2-g5-048	perfect2	5	perfect2-g4-015.xml	grupo-off:13	1	Witch	Blood Mage	Perfect Strike	20750712	119901	15	-85	100	163067	99.2	perfect2-g5-048.xml
+perfect2-g3-016	perfect2	3	perfect2-g1-043.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	169115	99.2	perfect2-g3-016.xml
+perfect2-g4-014	perfect2	4	perfect2-g3-016.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	161276	99.2	perfect2-g4-014.xml
+perfect2-g4-040	perfect2	4	perfect2-g3-016.xml	item:Charm 2<-celula-ranger-deadeye-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	185911	99.1	perfect2-g4-040.xml
+perfect2-g5-015	perfect2	5	perfect2-g3-016.xml	item:Charm 2<-celula-mercenary-tactician-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	185911	99.1	perfect2-g5-015.xml
+perfect2-g5-029	perfect2	5	perfect2-g3-016.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	161276	99.2	perfect2-g5-029.xml
+perfect2-g5-040	perfect2	5	perfect2-g3-016.xml	item:Belt<-celula-witch-blood-mage-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	20527405	109915	141	41	100	129832	99.4	perfect2-g5-040.xml
+perfect2-g1-043	perfect2	1	perfect-g3-057.xml	grupo-off:8	1	Witch	Blood Mage	Perfect Strike	20287060	124887	15	-85	100	171255	99.2	perfect2-g1-043.xml
+perfect2-g3-018	perfect2	3	perfect2-g1-043.xml	grupo-off:12+grupo-on:12	2	Witch	Blood Mage	Perfect Strike	20287060	124887	15	-85	100	171255	99.2	perfect2-g3-018.xml
+perfect2-g3-023	perfect2	3	perfect2-g1-043.xml	grupo-off:3	1	Witch	Blood Mage	Perfect Strike	20287060	124887	15	-85	100	171878	99.2	perfect2-g3-023.xml
+perfect2-g3-043	perfect2	3	perfect2-g1-043.xml	grupo-off:6	1	Witch	Blood Mage	Perfect Strike	20287060	124887	45	-55	100	167999	99.2	perfect2-g3-043.xml
+perfect2-g5-032	perfect2	5	perfect2-g4-015.xml	suporte:Inexorable Critical II->Concoct II	1	Witch	Blood Mage	Perfect Strike	20051867	119901	15	-85	100	162475	99.2	perfect2-g5-032.xml
+perfect2-g5-037	perfect2	5	perfect2-g3-016.xml	suporte:Inexorable Critical II->Slow Potency	1	Witch	Blood Mage	Perfect Strike	19836084	124887	15	-85	100	170410	99.1	perfect2-g5-037.xml
+perfect2-g5-025	perfect2	5	perfect2-g4-025.xml	item:Ring 2<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	18969038	12684	8	-92	100	168041	99.1	perfect2-g5-025.xml
+perfect2-g1-013	perfect2	1	perfect-g3-034.xml	grupo-off:13	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155544	99.2	perfect2-g1-013.xml
+perfect2-g2-013	perfect2	2	perfect2-g1-013.xml	grupo-off:8	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	167025	99.1	perfect2-g2-013.xml
+perfect2-g2-014	perfect2	2	perfect2-g1-013.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155544	99.2	perfect2-g2-014.xml
+perfect2-g2-029	perfect2	2	perfect2-g1-013.xml	grupo-on:13+grupo-off:2	2	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155377	99.2	perfect2-g2-029.xml
+perfect2-g2-034	perfect2	2	perfect2-g1-013.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155544	99.2	perfect2-g2-034.xml
+perfect2-g2-020	perfect2	2	perfect2-g1-013.xml	item:Boots<-celula-monk-invoker-dps-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	166133	99.1	perfect2-g2-020.xml
+perfect2-g3-015	perfect2	3	perfect2-g2-020.xml	item:Charm 2<-celula-huntress-ritualist-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	179484	99.0	perfect2-g3-015.xml
+perfect2-g3-028	perfect2	3	perfect2-g2-020.xml	grupo-off:1+grupo-off:6	2	Witch	Blood Mage	Perfect Strike	18883750	12121	38	-62	100	159187	99.2	perfect2-g3-028.xml
+perfect2-g4-019	perfect2	4	perfect2-g3-015.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	179484	99.0	perfect2-g4-019.xml
+perfect2-g4-023	perfect2	4	perfect2-g3-015.xml	grupo-off:12	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	179484	99.0	perfect2-g4-023.xml
+perfect2-g4-025	perfect2	4	perfect2-g3-015.xml	item:Charm 1<-celula-witch-blood-mage-dps-faixa1.xml+item:Ring 2<-celula-monk-invoker-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	18723347	13689	8	-92	100	165449	99.1	perfect2-g4-025.xml
+perfect2-g5-023	perfect2	5	perfect2-g4-025.xml	grupo-off:2+item:Boots<-celula-monk-invoker-facil-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	18723347	13689	8	-92	100	165459	99.1	perfect2-g5-023.xml
+perfect2-g5-024	perfect2	5	perfect2-g4-025.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18723347	13689	8	-92	100	165449	99.1	perfect2-g5-024.xml
+perfect2-g5-018	perfect2	5	perfect2-g4-025.xml	grupo-off:11+suporte:Inexorable Critical II->Atziri&apos;s Impatience	2	Witch	Blood Mage	Perfect Strike	18488410	13689	8	-92	100	165682	99.1	perfect2-g5-018.xml
+perfect2-g2-021	perfect2	2	perfect2-g1-043.xml	nos:2+item:Body Armour<-celula-ranger-deadeye-dps-faixa1.xml	5	Witch	Blood Mage	Perfect Strike	17306616	119901	15	-85	100	161760	99.1	perfect2-g2-021.xml
+perfect2-g4-032	perfect2	4	perfect2-g3-020.xml	suporte:Inexorable Critical II->Pinpoint Critical	1	Witch	Blood Mage	Perfect Strike	16686203	114897	15	-85	100	185139	98.9	perfect2-g4-032.xml
+perfect2-g5-028	perfect2	5	perfect2-g4-032.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	16686203	114897	15	-85	100	185077	98.9	perfect2-g5-028.xml
+perfect2-g5-033	perfect2	5	perfect2-g4-032.xml	grupo-off:12	1	Witch	Blood Mage	Perfect Strike	16686203	114897	15	-85	100	185139	98.9	perfect2-g5-033.xml
+perfect2-g3-020	perfect2	3	perfect2-g2-021.xml	item:Belt<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	16686109	114897	15	-85	100	186786	98.9	perfect2-g3-020.xml
+perfect2-g4-029	perfect2	4	perfect2-g3-020.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	16686109	114897	15	-85	100	176696	98.9	perfect2-g4-029.xml
+perfect2-g5-047	perfect2	5	perfect2-g4-032.xml	suporte:Pinpoint Critical->Ricochet II+grupo-off:2	2	Witch	Blood Mage	Perfect Strike	16603346	114897	15	-85	100	184551	98.9	perfect2-g5-047.xml
+perfect2-g2-037	perfect2	2	perfect2-g1-043.xml	suporte:Inexorable Critical II->Ice Bite+nos:2+item:Ring 2<-celula-monk-invoker-facil-faixa0.xml	6	Witch	Blood Mage	Perfect Strike	16332773	124909	15	-85	100	151612	99.1	perfect2-g2-037.xml
+perfect2-g5-042	perfect2	5	perfect2-g4-015.xml	suporte:Bleed III->Cannibalism II	1	Witch	Blood Mage	Perfect Strike	16180626	119901	15	-85	100	166127	99.0	perfect2-g5-042.xml
+perfect2-g3-030	perfect2	3	perfect2-g2-042.xml	item:Ring 1<-celula-monk-invoker-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	15951063	9267	8	-92	100	130069	99.2	perfect2-g3-030.xml
+perfect2-g3-026	perfect2	3	perfect2-g2-021.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	15786983	119901	15	-85	100	143626	99.1	perfect2-g3-026.xml
+perfect2-g2-042	perfect2	2	perfect2-g1-042.xml	suporte:Deep Cuts II->Zerphi&apos;s Infamy	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	134788	99.1	perfect2-g2-042.xml
+perfect2-g3-013	perfect2	3	perfect2-g2-042.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	134696	99.1	perfect2-g3-013.xml
+perfect2-g3-038	perfect2	3	perfect2-g2-042.xml	grupo-off:8	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	145250	99.1	perfect2-g3-038.xml
+perfect2-g4-013	perfect2	4	perfect2-g2-042.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	134696	99.1	perfect2-g4-013.xml
+perfect2-g2-032	perfect2	2	perfect2-g1-043.xml	suporte:Swift Affliction->Cannibalism	1	Witch	Blood Mage	Perfect Strike	15753366	124887	15	-85	100	161795	99.0	perfect2-g2-032.xml
+perfect2-g1-027	perfect2	1	perfect-g3-034.xml	suporte:Bleed III->Concoct II	1	Witch	Blood Mage	Perfect Strike	15708811	10212	8	-92	100	155544	99.0	perfect2-g1-027.xml
+perfect2-g1-032	perfect2	1	perfect-g3-034.xml	suporte:Bleed III->Reinforced Totems II	1	Witch	Blood Mage	Perfect Strike	15708811	10212	8	-92	100	155544	99.0	perfect2-g1-032.xml
+perfect2-g2-028	perfect2	2	perfect2-g1-032.xml	grupo-off:7	1	Witch	Blood Mage	Perfect Strike	15708811	10212	58	-42	100	156154	99.0	perfect2-g2-028.xml
+perfect2-g4-033	perfect2	4	perfect2-g2-042.xml	grupo-off:13+suporte:Inexorable Critical II->Deep Freeze	2	Witch	Blood Mage	Perfect Strike	15613561	10212	8	-92	100	131351	99.2	perfect2-g4-033.xml
+perfect2-g2-036	perfect2	2	perfect2-g1-043.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	15278379	119911	15	-85	100	166985	98.9	perfect2-g2-036.xml
+perfect2-g5-043	perfect2	5	perfect2-g3-016.xml	grupo-off:10+grupo-off:5	2	Witch	Blood Mage	Perfect Strike	15242856	124887	15	-85	100	185329	98.8	perfect2-g5-043.xml
+perfect2-g2-030	perfect2	2	perfect2-g1-013.xml	item:Flask 1<-celula-mercenary-tactician-facil-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	14996292	10212	8	-92	100	156708	99.0	perfect2-g2-030.xml
+perfect2-g5-022	perfect2	5	perfect2-g3-016.xml	suporte:Deep Cuts II->Short Fuse II	1	Witch	Blood Mage	Perfect Strike	14987668	124887	15	-85	100	164565	98.9	perfect2-g5-022.xml
+perfect2-g3-040	perfect2	3	perfect2-g2-020.xml	item:Flask 1<-celula-huntress-ritualist-facil-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	14953659	12121	8	-92	100	165911	98.9	perfect2-g3-040.xml
+perfect2-g1-047	perfect2	1	campea-anterior.xml	suporte:Rageforged II->Primal Armament	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	163856	98.9	perfect2-g1-047.xml
+perfect2-g2-018	perfect2	2	perfect2-g1-047.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	163775	98.9	perfect2-g2-018.xml
+perfect2-g3-039	perfect2	3	perfect2-g1-047.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	151532	99.0	perfect2-g3-039.xml
+perfect2-g3-045	perfect2	3	perfect2-g1-047.xml	item:Charm 3<-celula-monk-invoker-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	168473	98.9	perfect2-g3-045.xml
+perfect2-g3-048	perfect2	3	perfect2-g1-047.xml	grupo-off:3	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	163314	98.9	perfect2-g3-048.xml
+perfect2-g4-039	perfect2	4	perfect2-g1-047.xml	grupo-on:6	1	Witch	Blood Mage	Perfect Strike	14950965	8854	70	-30	100	167347	98.9	perfect2-g4-039.xml
+perfect2-g4-048	perfect2	4	perfect2-g1-047.xml	grupo-off:10	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	168841	98.9	perfect2-g4-048.xml
+perfect2-g5-019	perfect2	5	perfect2-g1-047.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	151532	99.0	perfect2-g5-019.xml
+perfect2-g5-034	perfect2	5	perfect2-g1-047.xml	grupo-on:6	1	Witch	Blood Mage	Perfect Strike	14950965	8854	70	-30	100	167347	98.9	perfect2-g5-034.xml
+perfect2-g5-039	perfect2	5	perfect2-g1-047.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	151532	99.0	perfect2-g5-039.xml
+perfect2-g5-045	perfect2	5	perfect2-g1-047.xml	item:Body Armour<-celula-monk-invoker-facil-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	14950965	16683	57	-43	100	171584	98.9	perfect2-g5-045.xml
+perfect2-g4-035	perfect2	4	perfect2-g1-047.xml	item:Ring 1<-celula-ranger-deadeye-dps-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	14745019	8182	100	0	100	159642	98.9	perfect2-g4-035.xml
+perfect2-g5-020	perfect2	5	perfect2-g1-047.xml	item:Ring 1<-celula-druid-oracle-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	14745019	8182	100	0	100	159642	98.9	perfect2-g5-020.xml
+perfect2-g4-012	perfect2	4	perfect2-g3-020.xml	item:Amulet<-celula-monk-invoker-facil-faixa0.xml+item:Charm 2<-celula-huntress-ritualist-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	14697059	109905	77	-23	100	223837	98.5	perfect2-g4-012.xml
+perfect2-g2-039	perfect2	2	perfect2-g1-047.xml	grupo-on:6+suporte:Inexorable Critical II->Shocking Leap	2	Witch	Blood Mage	Perfect Strike	14672537	8854	70	-30	100	169689	98.8	perfect2-g2-039.xml
+perfect2-g3-035	perfect2	3	perfect2-g1-047.xml	item:Body Armour<-celula-witch-blood-mage-facil-faixa1.xml+suporte:Inexorable Critical II->Blind II	2	Witch	Blood Mage	Perfect Strike	14672537	5239	57	-43	100	132775	99.1	perfect2-g3-035.xml
+perfect2-g2-022	perfect2	2	perfect2-g1-032.xml	suporte:Deep Cuts II->Swift Affliction II	1	Witch	Blood Mage	Perfect Strike	14640632	10212	8	-92	100	144581	99.0	perfect2-g2-022.xml
+perfect2-g2-027	perfect2	2	perfect2-g1-013.xml	suporte:Concentrated Area->Coursing Current	1	Witch	Blood Mage	Perfect Strike	14567503	10212	8	-92	100	136912	99.1	perfect2-g2-027.xml
+perfect2-g1-042	perfect2	1	perfect-g3-034.xml	suporte:Concentrated Area->Rage III	1	Witch	Blood Mage	Perfect Strike	14378043	10212	8	-92	100	138792	99.0	perfect2-g1-042.xml
+perfect2-g2-038	perfect2	2	perfect2-g1-042.xml	grupo-off:6+grupo-off:7	2	Witch	Blood Mage	Perfect Strike	14378043	10212	88	-12	100	136242	99.1	perfect2-g2-038.xml
+perfect2-g2-048	perfect2	2	perfect2-g1-042.xml	grupo-off:12+grupo-off:10	2	Witch	Blood Mage	Perfect Strike	14378043	10212	8	-92	100	144358	99.0	perfect2-g2-048.xml
+perfect2-g1-040	perfect2	1	semente-perfect-strike.xml	item:Boots<-celula-monk-invoker-dps-faixa0.xml+item:Belt<-dark-consequences-v2.xml+nos:1	4	Witch	Blood Mage	Perfect Strike	14283039	9726	8	-92	100	133709	99.1	perfect2-g1-040.xml
+perfect2-g4-027	perfect2	4	perfect2-g3-016.xml	suporte:Swift Affliction->Overreach	1	Witch	Blood Mage	Perfect Strike	14093500	124887	15	-85	100	164468	98.8	perfect2-g4-027.xml
+perfect2-g4-020	perfect2	4	perfect2-g1-047.xml	item:Belt<-celula-mercenary-tactician-tank-faixa2.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	14006122	7226	100	0	100	117884	99.2	perfect2-g4-020.xml
+perfect2-g4-028	perfect2	4	perfect2-g2-042.xml	grupo-off:8+grupo-off:3+nos:1	4	Witch	Blood Mage	Perfect Strike	13556179	10212	8	-92	100	146310	98.9	perfect2-g4-028.xml
+perfect2-g3-017	perfect2	3	perfect2-g2-042.xml	suporte:Bleed III->Clarity	1	Witch	Blood Mage	Perfect Strike	13297402	10212	8	-92	100	133168	99.0	perfect2-g3-017.xml
+perfect2-g4-047	perfect2	4	perfect2-g3-020.xml	suporte:Swift Affliction->Ritualistic Curse	1	Witch	Blood Mage	Perfect Strike	12934109	114897	15	-85	100	182023	98.6	perfect2-g4-047.xml
+perfect2-g2-046	perfect2	2	perfect2-g1-047.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	12784977	8854	100	0	100	161913	98.7	perfect2-g2-046.xml
+perfect2-g4-018	perfect2	4	perfect2-g3-020.xml	grupo-off:5	1	Witch	Blood Mage	Perfect Strike	12764902	114897	15	-85	100	203972	98.4	perfect2-g4-018.xml
+perfect2-g4-041	perfect2	4	perfect2-g1-047.xml	nos:2	4	Witch	Blood Mage	Perfect Strike	12705758	7018	100	0	100	155475	98.8	perfect2-g4-041.xml
+perfect2-g1-041	perfect2	1	campea-anterior.xml	nos:1+item:Weapon 1 Swap<-celula-mercenary-tactician-tank-faixa2.xml+grupo-off:2	4	Witch	Blood Mage	Perfect Strike	12643613	8883	100	0	100	143602	98.9	perfect2-g1-041.xml
+perfect2-g1-044	perfect2	1	campea-anterior.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	12643613	8854	100	0	100	147433	98.8	perfect2-g1-044.xml
+perfect2-g4-017	perfect2	4	perfect2-g1-047.xml	suporte:Inexorable Critical II->Lightning Exposure+suporte:Primal Armament->Echoing Cry	2	Witch	Blood Mage	Perfect Strike	12408323	8854	100	0	100	169554	98.6	perfect2-g4-017.xml
+perfect2-g1-028	perfect2	1	campea-anterior.xml	grupo-off:13+suporte:Bleed III->Primal Armament	2	Witch	Blood Mage	Perfect Strike	12156302	8854	100	0	100	158303	98.7	perfect2-g1-028.xml
+perfect2-g3-022	perfect2	3	perfect2-g1-047.xml	suporte:Bleed III->Overabundance II	1	Witch	Blood Mage	Perfect Strike	12156302	8854	100	0	100	163856	98.7	perfect2-g3-022.xml
+perfect2-g5-017	perfect2	5	perfect2-g1-047.xml	suporte:Bleed III->Cold Mastery+item:Body Armour<-celula-mercenary-tactician-tank-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	12156302	16683	57	-43	100	171584	98.6	perfect2-g5-017.xml
+perfect2-g3-027	perfect2	3	perfect2-g2-042.xml	suporte:Rage III->Echoing Cry+nos:3+grupo-off:3	8	Witch	Blood Mage	Perfect Strike	11854203	10212	8	-92	100	135449	98.9	perfect2-g3-027.xml
+perfect2-g3-037	perfect2	3	perfect2-g2-042.xml	suporte:Zerphi&apos;s Infamy->Elemental Armament II+item:Amulet<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	11377371	8854	70	-30	100	149997	98.7	perfect2-g3-037.xml
+perfect2-g2-033	perfect2	2	perfect2-g1-042.xml	grupo-off:5+grupo-off:10	2	Witch	Blood Mage	Perfect Strike	11014702	10212	8	-92	100	157536	98.6	perfect2-g2-033.xml
+perfect2-g2-017	perfect2	2	perfect2-g1-047.xml	suporte:Deep Cuts II->Heightened Charges+grupo-off:1	2	Witch	Blood Mage	Perfect Strike	10942274	8854	100	0	100	154182	98.6	perfect2-g2-017.xml
+perfect2-g3-047	perfect2	3	perfect2-g1-047.xml	suporte:Deep Cuts II->Holy Descent	1	Witch	Blood Mage	Perfect Strike	10942274	8854	100	0	100	159176	98.5	perfect2-g3-047.xml
+perfect2-g5-044	perfect2	5	perfect2-g1-047.xml	grupo-on:6+suporte:Deep Cuts II->Eonyr&apos;s Thunder	2	Witch	Blood Mage	Perfect Strike	10942274	8854	70	-30	100	162019	98.5	perfect2-g5-044.xml
+perfect2-g5-038	perfect2	5	perfect2-g4-032.xml	grupo-off:5+item:Ring 2<-celula-mercenary-tactician-dps-faixa1.xml+suporte:Bleed III->Imminent Doom	3	Witch	Blood Mage	Perfect Strike	10845415	114918	15	-85	100	195046	98.2	perfect2-g5-038.xml
+perfect2-g1-036	perfect2	1	campea-anterior.xml	nos:3+item:Ring 2<-celula-druid-oracle-facil-faixa2.xml	7	Witch	Blood Mage	Perfect Strike	10718537	10331	100	0	100	150403	98.6	perfect2-g1-036.xml
+perfect2-g2-026	perfect2	2	perfect2-g1-042.xml	nos:4	8	Witch	Blood Mage	Perfect Strike	10665806	9582	8	-92	100	132450	98.8	perfect2-g2-026.xml
+perfect2-g1-030	perfect2	1	perfect-strike-tank.xml	item:Flask 2<-celula-mercenary-tactician-facil-faixa0.xml+grupo-on:4	2	Witch	Blood Mage	Perfect Strike	10603138	109917	57	-43	100	171214	98.4	perfect2-g1-030.xml
+perfect2-g1-039	perfect2	1	perfect-strike-tank.xml	grupo-on:4	1	Witch	Blood Mage	Perfect Strike	10603138	109917	57	-43	100	184881	98.3	perfect2-g1-039.xml
+perfect2-g1-024	perfect2	1	perfect-strike-tank.xml	grupo-on:4+suporte:Inexorable Critical II->Deep Cuts II	2	Witch	Blood Mage	Perfect Strike	10583488	109917	57	-43	100	184176	98.3	perfect2-g1-024.xml
+perfect2-g1-048	perfect2	1	semente-perfect-strike.xml	grupo-off:1+suporte:Deep Cuts II->Concoct II	2	Witch	Blood Mage	Perfect Strike	10476138	10212	8	-92	100	128615	98.8	perfect2-g1-048.xml
+perfect2-g4-043	perfect2	4	perfect2-g3-016.xml	grupo-off:11+item:Weapon 1 Swap<-celula-monk-invoker-tank-faixa0.xml+grupo-off:4	3	Witch	Blood Mage	Perfect Strike	10454448	124887	70	-30	100	177125	98.3	perfect2-g4-043.xml
+perfect2-g1-018	perfect2	1	perfect-g3-034.xml	grupo-off:4	1	Witch	Blood Mage	Perfect Strike	9663077	10212	63	-37	100	156648	98.4	perfect2-g1-018.xml
+perfect2-g5-027	perfect2	5	perfect2-g3-016.xml	suporte:Concoct II->Lightning Mastery+suporte:Inexorable Critical II->Clarity	2	Witch	Blood Mage	Perfect Strike	9632109	124887	15	-85	100	161587	98.3	perfect2-g5-027.xml
+perfect2-g5-013	perfect2	5	perfect2-g4-025.xml	grupo-off:4+item:Belt<-celula-druid-oracle-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	9259308	12758	63	-37	100	196225	97.9	perfect2-g5-013.xml
+perfect2-g2-047	perfect2	2	perfect2-g1-013.xml	suporte:Concoct II->Multishot I	1	Witch	Blood Mage	Perfect Strike	9215462	10212	8	-92	100	140451	98.5	perfect2-g2-047.xml
+perfect2-g4-022	perfect2	4	perfect2-g3-015.xml	suporte:Concoct II->Concentrated Area	1	Witch	Blood Mage	Perfect Strike	9189526	12121	8	-92	100	177941	98.1	perfect2-g4-022.xml
+perfect2-g4-042	perfect2	4	perfect2-g3-015.xml	suporte:Concoct II->Knockback	1	Witch	Blood Mage	Perfect Strike	9189526	12121	8	-92	100	177941	98.1	perfect2-g4-042.xml
+perfect2-g1-023	perfect2	1	perfect-g3-057.xml	grupo-off:5+nos:4	9	Witch	Blood Mage	Perfect Strike	9056945	119901	15	-85	100	167438	98.2	perfect2-g1-023.xml
+perfect2-g3-019	perfect2	3	perfect2-g2-021.xml	grupo-on:8+nos:4	9	Witch	Blood Mage	Perfect Strike	8803255	114910	15	-85	100	142585	98.4	perfect2-g3-019.xml
+perfect2-g5-030	perfect2	5	perfect2-g3-016.xml	item:Gloves<-celula-monk-invoker-tank-faixa0.xml+item:Gloves<-celula-witch-blood-mage-facil-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	8189302	128395	15	-85	100	158711	98.1	perfect2-g5-030.xml
+perfect2-g4-045	perfect2	4	perfect2-g2-042.xml	item:Ring 2<-celula-monk-invoker-facil-faixa0.xml+nos:2+grupo-off:4	6	Witch	Blood Mage	Perfect Strike	8162772	12646	63	-37	100	131368	98.4	perfect2-g4-045.xml
+perfect2-g2-015	perfect2	2	perfect2-g1-043.xml	item:Gloves<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	8102080	128395	15	-85	100	160644	98.0	perfect2-g2-015.xml
+perfect2-g4-037	perfect2	4	perfect2-g2-042.xml	suporte:Concoct II->Pinpoint Critical+grupo-off:1	2	Witch	Blood Mage	Perfect Strike	7867392	10212	8	-92	100	128818	98.4	perfect2-g4-037.xml
+perfect2-g3-025	perfect2	3	perfect2-g1-047.xml	item:Belt<-celula-monk-invoker-facil-faixa0.xml+suporte:Concoct II->Fire Mastery	2	Witch	Blood Mage	Perfect Strike	7640687	7226	100	0	100	126289	98.3	perfect2-g3-025.xml
+perfect2-g4-038	perfect2	4	perfect2-g1-047.xml	grupo-off:4	1	Witch	Blood Mage	Perfect Strike	7628824	8854	155	55	100	164910	97.8	perfect2-g4-038.xml
+perfect2-g2-023	perfect2	2	perfect2-g1-042.xml	grupo-off:13+grupo-off:4	2	Witch	Blood Mage	Perfect Strike	7337671	10212	63	-37	100	139488	98.1	perfect2-g2-023.xml
+perfect2-g3-042	perfect2	3	perfect2-g1-047.xml	suporte:Concoct II->Rapid Casting I	1	Witch	Blood Mage	Perfect Strike	7279485	8854	100	0	100	157735	97.8	perfect2-g3-042.xml
+perfect2-g1-035	perfect2	1	semente-perfect-strike.xml	item:Helmet<-celula-druid-oracle-facil-faixa2.xml+item:Charm 3<-celula-mercenary-tactician-dps-faixa1.xml+grupo-off:4	3	Witch	Blood Mage	Perfect Strike	7275215	11440	63	-37	100	110231	98.5	perfect2-g1-035.xml
+perfect2-g1-022	perfect2	1	semente-perfect-strike.xml	suporte:Concoct II->Spell Cascade	1	Witch	Blood Mage	Perfect Strike	6968995	10212	8	-92	100	135229	98.1	perfect2-g1-022.xml
+perfect2-g1-033	perfect2	1	semente-perfect-strike.xml	grupo-off:12+suporte:Concoct II->Eonyr&apos;s Thunder	2	Witch	Blood Mage	Perfect Strike	6968995	10212	8	-92	100	133642	98.1	perfect2-g1-033.xml
+perfect2-g2-043	perfect2	2	perfect2-g1-043.xml	grupo-off:12+nos:4	9	Witch	Blood Mage	Perfect Strike	6422692	114910	15	-85	100	179705	97.2	perfect2-g2-043.xml
+perfect2-g1-020	perfect2	1	perfect-g3-057.xml	item:Gloves<-celula-ranger-deadeye-facil-faixa0.xml+item:Flask 1<-celula-ranger-deadeye-facil-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	6416498	128395	15	-85	100	156188	97.6	perfect2-g1-020.xml
+perfect2-g5-014	perfect2	5	perfect2-g4-015.xml	grupo-on:8+nos:4+suporte:Deep Cuts II->Ricochet III	10	Witch	Blood Mage	Perfect Strike	6405802	114897	15	-85	100	127965	98.0	perfect2-g5-014.xml
+perfect2-g5-046	perfect2	5	perfect2-g4-032.xml	nos:2+nos:3	10	Witch	Blood Mage	Perfect Strike	6303017	109902	15	-85	100	175330	97.2	perfect2-g5-046.xml
+perfect2-g1-015	perfect2	1	perfect-strike-tank.xml	item:Charm 3<-celula-huntress-ritualist-dps-faixa1.xml+nos:1	3	Witch	Blood Mage	Perfect Strike	5557942	109913	112	12	100	194752	96.5	perfect2-g1-015.xml
+perfect2-g1-019	perfect2	1	perfect-strike-tank.xml	grupo-on:6	1	Witch	Blood Mage	Perfect Strike	5445709	109917	82	-18	100	191060	96.5	perfect2-g1-019.xml
+perfect2-g1-038	perfect2	1	perfect-strike-tank.xml	grupo-off:12	1	Witch	Blood Mage	Perfect Strike	5445709	109917	112	12	100	187435	96.6	perfect2-g1-038.xml
+perfect2-g1-045	perfect2	1	perfect-g3-034.xml	item:Gloves<-celula-monk-invoker-dps-faixa0.xml+suporte:Deep Cuts II->Reach	2	Witch	Blood Mage	Perfect Strike	5136731	12011	8	-92	100	129228	97.5	perfect2-g1-045.xml
+perfect2-g1-017	perfect2	1	perfect-strike-tank.xml	suporte:Bleed III->Zenith II	1	Witch	Blood Mage	Perfect Strike	4715394	109917	112	12	100	185842	96.1	perfect2-g1-017.xml
+perfect2-g1-025	perfect2	1	perfect-strike-tank.xml	item:Flask 2<-celula-monk-invoker-tank-faixa0.xml+suporte:Deep Cuts II->Cursed Ground	2	Witch	Blood Mage	Perfect Strike	4118786	109917	112	12	100	167844	95.9	perfect2-g1-025.xml
+perfect2-g3-046	perfect2	3	perfect2-g2-021.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	3547874	114901	15	-85	100	164371	95.4	perfect2-g3-046.xml
+perfect2-g5-041	perfect2	5	perfect2-g4-032.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	3467213	104922	15	-85	100	171543	95.1	perfect2-g5-041.xml
+perfect2-g5-021	perfect2	5	perfect2-g4-015.xml	nos:6	12	Witch	Blood Mage	Perfect Strike	3060844	109916	15	-85	100	147019	95.2	perfect2-g5-021.xml
+perfect2-g1-046	perfect2	1	perfect-g3-057.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	3027180	114901	15	-85	100	157956	94.8	perfect2-g1-046.xml
+perfect2-g4-031	perfect2	4	perfect2-g3-016.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	3027180	114901	15	-85	100	148841	95.1	perfect2-g4-031.xml
+perfect2-g2-019	perfect2	2	perfect2-g1-013.xml	grupo-on:13+nos:4	9	Witch	Blood Mage	Perfect Strike	2944515	9697	8	-92	100	137773	95.3	perfect2-g2-019.xml
+perfect2-g4-026	perfect2	4	perfect2-g3-015.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	2808242	11506	8	-92	100	145918	94.8	perfect2-g4-026.xml
+perfect2-g4-036	perfect2	4	perfect2-g3-015.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	2808242	11506	8	-92	100	168440	94.0	perfect2-g4-036.xml
+perfect2-g2-040	perfect2	2	perfect2-g1-013.xml	item:Flask 1<-celula-ranger-deadeye-facil-faixa2.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	2549705	9683	8	-92	100	144633	94.3	perfect2-g2-040.xml
+perfect2-g4-046	perfect2	4	perfect2-g2-042.xml	nos:9+item:Helmet<-celula-monk-invoker-tank-faixa0.xml	19	Witch	Blood Mage	Perfect Strike	2340473	52531	8	-92	100	105074	95.5	perfect2-g4-046.xml
+perfect2-g2-041	perfect2	2	perfect2-g1-047.xml	nos:3+grupo-on:6	7	Witch	Blood Mage	Perfect Strike	2249009	8456	70	-30	100	164065	92.7	perfect2-g2-041.xml
+perfect2-g2-016	perfect2	2	perfect2-g1-047.xml	nos:8+grupo-off:7+nos:2	21	Witch	Blood Mage	Perfect Strike	2242314	6760	150	50	100	125814	94.4	perfect2-g2-016.xml
+perfect2-g3-034	perfect2	3	perfect2-g1-047.xml	grupo-on:8+nos:4	9	Witch	Blood Mage	Perfect Strike	2242314	8506	100	0	100	144762	93.5	perfect2-g3-034.xml
+perfect2-g5-016	perfect2	5	perfect2-g1-047.xml	nos:4+grupo-off:2	9	Witch	Blood Mage	Perfect Strike	2242314	8504	100	0	100	146710	93.5	perfect2-g5-016.xml
+perfect2-g1-031	perfect2	1	semente-perfect-strike.xml	nos:1+nos:4	10	Witch	Blood Mage	Perfect Strike	2235308	9683	8	-92	100	110063	95.1	perfect2-g1-031.xml
+perfect2-g5-026	perfect2	5	perfect2-g4-015.xml	nos:3+nos:2	10	Witch	Blood Mage	Perfect Strike	2055092	109906	15	-85	100	134390	93.5	perfect2-g5-026.xml
+perfect2-g5-031	perfect2	5	perfect2-g4-015.xml	nos:2	4	Witch	Blood Mage	Perfect Strike	2055092	109906	15	-85	100	153334	92.5	perfect2-g5-031.xml
+perfect2-g4-030	perfect2	4	perfect2-g3-020.xml	item:Belt<-celula-monk-invoker-dps-faixa0.xml+nos:3+item:Charm 3<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	8	Witch	Blood Mage	Perfect Strike	2052264	107437	15	-85	100	136914	93.3	perfect2-g4-030.xml
+perfect2-g4-044	perfect2	4	perfect2-g3-020.xml	grupo-on:8+nos:1+nos:5	13	Witch	Blood Mage	Perfect Strike	2040691	104917	15	-85	100	172535	91.5	perfect2-g4-044.xml
+perfect2-g2-044	perfect2	2	perfect2-g1-043.xml	grupo-on:8+nos:2	5	Witch	Blood Mage	Perfect Strike	2031976	109920	15	-85	100	154319	92.4	perfect2-g2-044.xml
+perfect2-g3-041	perfect2	3	perfect2-g2-021.xml	nos:6	12	Witch	Blood Mage	Perfect Strike	2031976	109920	15	-85	100	134107	93.4	perfect2-g3-041.xml
+perfect2-g3-031	perfect2	3	perfect2-g2-020.xml	nos:6	12	Witch	Blood Mage	Perfect Strike	1902312	9482	8	-92	100	122954	93.5	perfect2-g3-031.xml
+perfect2-g3-036	perfect2	3	perfect2-g2-020.xml	nos:9	18	Witch	Blood Mage	Perfect Strike	1902312	11268	8	-92	100	115147	93.9	perfect2-g3-036.xml
+perfect2-g5-036	perfect2	5	perfect2-g4-025.xml	nos:9	18	Witch	Blood Mage	Perfect Strike	1881225	12726	8	-92	100	125653	93.3	perfect2-g5-036.xml
+perfect2-g3-021	perfect2	3	perfect2-g2-020.xml	nos:9+item:Amulet<-celula-ranger-deadeye-facil-faixa0.xml+item:Amulet<-celula-ranger-deadeye-facil-faixa2.xml	20	Witch	Blood Mage	Perfect Strike	1665390	10953	70	-30	100	128582	92.3	perfect2-g3-021.xml
+perfect2-g3-033	perfect2	3	perfect2-g2-042.xml	grupo-off:3+nos:3	7	Witch	Blood Mage	Perfect Strike	1599344	9522	8	-92	100	126493	92.1	perfect2-g3-033.xml
+perfect2-g4-021	perfect2	4	perfect2-g2-042.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	1599344	9554	8	-92	100	120808	92.4	perfect2-g4-021.xml
+perfect2-g2-024	perfect2	2	perfect2-g1-047.xml	grupo-on:8+nos:7	15	Witch	Blood Mage	Perfect Strike	1515612	8328	100	0	100	100376	93.4	perfect2-g2-024.xml
+perfect2-g2-031	perfect2	2	perfect2-g1-047.xml	nos:5	10	Witch	Blood Mage	Perfect Strike	1515612	8328	100	0	100	136756	91.0	perfect2-g2-031.xml
+perfect2-g4-016	perfect2	4	perfect2-g1-047.xml	nos:8+nos:3	22	Witch	Blood Mage	Perfect Strike	1515612	6723	100	0	100	108920	92.8	perfect2-g4-016.xml
+perfect2-g2-045	perfect2	2	perfect2-g1-032.xml	item:Weapon 1 Swap<-celula-monk-invoker-dps-faixa0.xml+nos:4	9	Witch	Blood Mage	Perfect Strike	1422771	9683	8	-92	100	147216	89.7	perfect2-g2-045.xml
+perfect2-g3-032	perfect2	3	perfect2-g2-020.xml	suporte:Concoct II->Nova Projectiles+nos:3	7	Witch	Blood Mage	Perfect Strike	1368748	9611	8	-92	100	169394	87.6	perfect2-g3-032.xml
+perfect2-g1-026	perfect2	1	campea-anterior.xml	nos:8+item:Boots<-celula-mercenary-tactician-tank-faixa2.xml	17	Witch	Blood Mage	Perfect Strike	1313314	9833	100	0	100	127089	90.3	perfect2-g1-026.xml
+perfect2-g1-021	perfect2	1	perfect-strike-tank.xml	nos:3+nos:1+grupo-on:4	9	Witch	Blood Mage	Perfect Strike	1105845	99923	57	-43	100	154606	86.0	perfect2-g1-021.xml
+perfect2-g1-037	perfect2	1	perfect-g3-057.xml	suporte:Bleed III->Garukhan&apos;s Resolve+suporte:Garukhan&apos;s Resolve->Crater+nos:3	8	Witch	Blood Mage	Perfect Strike	1102178	114901	15	-85	100	148466	86.5	perfect2-g1-037.xml
+perfect2-g5-004	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	253883	119895	100	0	100	289915	14.2	perfect2-g5-004.xml
+perfect2-g5-005	perfect2	5	perfect2-g4-015.xml	grupo-off:12+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	253883	119895	100	0	100	289915	14.2	perfect2-g5-005.xml
+perfect2-g5-012	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+grupo-off:3	2	Witch	Blood Mage	Perfect Strike	253883	119895	100	0	100	251574	0.9	perfect2-g5-012.xml
+perfect2-g5-011	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:1	3	Witch	Blood Mage	Perfect Strike	222694	119895	100	0	100	254338	14.2	perfect2-g5-011.xml
+perfect2-g4-001	perfect2	4	perfect2-g3-016.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159570	124886	100	0	100	308833	93.5	perfect2-g4-001.xml
+perfect2-g4-002	perfect2	4	perfect2-g3-016.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159570	124886	100	0	100	308833	93.5	perfect2-g4-002.xml
+perfect2-g5-001	perfect2	5	perfect2-g3-016.xml	grupo-on:8+grupo-off:8+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	3	Witch	Blood Mage	Perfect Strike	159570	124886	100	0	100	308833	93.5	perfect2-g5-001.xml
+perfect2-g1-005	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	293826	84.7	perfect2-g1-005.xml
+perfect2-g1-009	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	256796	61.4	perfect2-g1-009.xml
+perfect2-g2-003	perfect2	2	perfect2-g1-043.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	263303	65.5	perfect2-g2-003.xml
+perfect2-g2-004	perfect2	2	perfect2-g1-043.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	263303	65.5	perfect2-g2-004.xml
+perfect2-g3-001	perfect2	3	perfect2-g1-043.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	314669	97.8	perfect2-g3-001.xml
+perfect2-g3-002	perfect2	3	perfect2-g1-043.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+grupo-on:7	2	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	313362	96.9	perfect2-g3-002.xml
+perfect2-g3-012	perfect2	3	perfect2-g1-043.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	251036	57.8	perfect2-g3-012.xml
+perfect2-g2-006	perfect2	2	perfect2-g1-043.xml	suporte:Inexorable Critical II->Cooldown Recovery I+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	155619	124886	100	0	100	262233	68.5	perfect2-g2-006.xml
+perfect2-g1-012	perfect2	1	perfect-g3-034.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml+grupo-off:7	2	Witch	Blood Mage	Perfect Strike	150368	9212	143	43	100	250113	66.3	perfect2-g1-012.xml
+perfect2-g2-009	perfect2	2	perfect2-g1-013.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	9212	143	43	100	247796	64.8	perfect2-g2-009.xml
+perfect2-g2-011	perfect2	2	perfect2-g1-013.xml	item:Body Armour<-celula-mercenary-tactician-facil-faixa0.xml+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	150368	9606	100	0	100	237290	57.8	perfect2-g2-011.xml
+perfect2-g3-005	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+grupo-off:12	2	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	324721	116.0	perfect2-g3-005.xml
+perfect2-g3-008	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	267720	78.0	perfect2-g3-008.xml
+perfect2-g3-009	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	267720	78.0	perfect2-g3-009.xml
+perfect2-g3-010	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	267720	78.0	perfect2-g3-010.xml
+perfect2-g4-003	perfect2	4	perfect2-g3-015.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	336087	123.5	perfect2-g4-003.xml
+perfect2-g4-006	perfect2	4	perfect2-g3-015.xml	grupo-off:11+grupo-on:13+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	3	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	295922	96.8	perfect2-g4-006.xml
+perfect2-g1-003	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+suporte:Inexorable Critical II->Cold Attunement	2	Witch	Blood Mage	Perfect Strike	146906	124886	100	0	100	303279	106.4	perfect2-g1-003.xml
+perfect2-g4-007	perfect2	4	perfect2-g3-016.xml	grupo-off:5+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	143011	124886	100	0	100	280908	96.4	perfect2-g4-007.xml
+perfect2-g2-001	perfect2	2	perfect2-g1-032.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	125005	9212	143	43	100	313116	150.5	perfect2-g2-001.xml
+perfect2-g2-002	perfect2	2	perfect2-g1-032.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	125005	9212	143	43	100	313116	150.5	perfect2-g2-002.xml
+perfect2-g2-010	perfect2	2	perfect2-g1-032.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	125005	9212	143	43	100	247796	98.2	perfect2-g2-010.xml
+perfect2-g5-002	perfect2	5	perfect2-g4-025.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	119631	12384	143	43	100	334675	179.8	perfect2-g5-002.xml
+perfect2-g5-006	perfect2	5	perfect2-g4-025.xml	grupo-off:7+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	119631	12384	143	43	100	280758	134.7	perfect2-g5-006.xml
+perfect2-g2-035	perfect2	2	perfect2-g1-042.xml	item:Weapon 1<-celula-ranger-deadeye-dps-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	115312	9212	143	43	100	130653	13.3	perfect2-g2-035.xml
+perfect2-g3-006	perfect2	3	perfect2-g1-047.xml	grupo-off:3+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	115290	8164	205	105	100	328316	184.8	perfect2-g3-006.xml
+perfect2-g4-004	perfect2	4	perfect2-g1-047.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	115290	8164	205	105	100	329102	185.5	perfect2-g4-004.xml
+perfect2-g2-007	perfect2	2	perfect2-g1-042.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	115120	9212	143	43	100	276411	140.1	perfect2-g2-007.xml
+perfect2-g2-008	perfect2	2	perfect2-g1-042.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	115120	9212	143	43	100	276411	140.1	perfect2-g2-008.xml
+perfect2-g2-025	perfect2	2	perfect2-g1-047.xml	item:Weapon 1<-celula-mercenary-tactician-facil-faixa0.xml+item:Flask 2<-celula-monk-invoker-dps-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	114661	8164	205	105	100	121152	5.7	perfect2-g2-025.xml
+perfect2-g4-008	perfect2	4	perfect2-g3-020.xml	nos:1+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+suporte:Inexorable Critical II->Abundant Remnants II	4	Witch	Blood Mage	Perfect Strike	106241	109915	100	0	100	267125	151.4	perfect2-g4-008.xml
+perfect2-g3-011	perfect2	3	perfect2-g1-047.xml	suporte:Primal Armament->Potent Exposure+nos:1+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	4	Witch	Blood Mage	Perfect Strike	97310	8164	205	105	100	264413	171.7	perfect2-g3-011.xml
+perfect2-g1-011	perfect2	1	campea-anterior.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	96949	8164	205	105	100	254570	162.6	perfect2-g1-011.xml
+perfect2-g1-001	perfect2	1	campea-anterior.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+item:Belt<-celula-ranger-deadeye-dps-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	95942	9654	205	105	100	400990	318.0	perfect2-g1-001.xml
+perfect2-g3-003	perfect2	3	perfect2-g2-020.xml	grupo-off:3+suporte:Concoct II->Swift Affliction+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	3	Witch	Blood Mage	Perfect Strike	93886	10949	143	43	100	334524	256.3	perfect2-g3-003.xml
+perfect2-g5-009	perfect2	5	perfect2-g3-016.xml	grupo-off:1+grupo-off:4+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	3	Witch	Blood Mage	Perfect Strike	80701	124886	100	0	100	258674	220.5	perfect2-g5-009.xml
+perfect2-g4-009	perfect2	4	perfect2-g3-016.xml	suporte:Concoct II->Ice Bite II+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	76724	124886	100	0	100	254520	231.7	perfect2-g4-009.xml
+perfect2-g2-005	perfect2	2	perfect2-g1-043.xml	suporte:Concoct II->Arcane Tempo+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	76531	124886	100	0	100	260305	240.1	perfect2-g2-005.xml
+perfect2-g3-007	perfect2	3	perfect2-g1-047.xml	item:Gloves<-dark-consequences-v2.xml+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	60407	8168	205	105	100	294097	386.9	perfect2-g3-007.xml
+perfect2-g1-007	perfect2	1	perfect-g3-034.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:3	7	Witch	Blood Mage	Perfect Strike	50646	8770	143	43	100	290568	473.7	perfect2-g1-007.xml
+perfect2-g1-006	perfect2	1	perfect-g3-034.xml	nos:4+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	9	Witch	Blood Mage	Perfect Strike	50410	8686	143	43	100	311210	517.4	perfect2-g1-006.xml
+perfect2-g3-004	perfect2	3	perfect2-g1-043.xml	nos:2+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	5	Witch	Blood Mage	Perfect Strike	48459	109917	100	0	100	295232	509.2	perfect2-g3-004.xml
+perfect2-g4-010	perfect2	4	perfect2-g3-016.xml	nos:1+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	3	Witch	Blood Mage	Perfect Strike	48459	109917	100	0	100	245866	407.4	perfect2-g4-010.xml
+perfect2-g4-005	perfect2	4	perfect2-g3-015.xml	nos:2+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:1	7	Witch	Blood Mage	Perfect Strike	45124	10340	143	43	100	315208	598.5	perfect2-g4-005.xml
+perfect2-g4-011	perfect2	4	perfect2-g3-015.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+nos:3	7	Witch	Blood Mage	Perfect Strike	45124	10340	143	43	100	240531	433.0	perfect2-g4-011.xml
+perfect2-g1-002	perfect2	1	perfect-strike-tank.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	42437	109915	162	62	100	362479	754.2	perfect2-g1-002.xml
+perfect2-g1-004	perfect2	1	perfect-strike-tank.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	42437	109915	162	62	100	296956	599.8	perfect2-g1-004.xml
+perfect2-g5-003	perfect2	5	perfect2-g4-025.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+nos:1	3	Witch	Blood Mage	Perfect Strike	39984	11731	143	43	100	326602	716.8	perfect2-g5-003.xml
+perfect2-g1-010	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:3	7	Witch	Blood Mage	Perfect Strike	35015	109913	100	0	100	249781	613.4	perfect2-g1-010.xml
+perfect2-g5-010	perfect2	5	perfect2-g4-025.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+grupo-off:2+nos:4	10	Witch	Blood Mage	Perfect Strike	26259	9432	143	43	100	274132	944.0	perfect2-g5-010.xml
+perfect2-g2-012	perfect2	2	perfect2-g1-047.xml	nos:4+nos:1+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	11	Witch	Blood Mage	Perfect Strike	26146	7699	205	105	100	257658	885.5	perfect2-g2-012.xml
+perfect2-g1-008	perfect2	1	perfect-g3-057.xml	item:Weapon 1 Swap<-celula-monk-invoker-facil-faixa0.xml+nos:2+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	6	Witch	Blood Mage	Perfect Strike	0	119908	15	-85	100	255738	0.0	perfect2-g1-008.xml
+perfect2-g5-007	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+item:Weapon 1 Swap<-celula-monk-invoker-facil-faixa0.xml+item:Body Armour<-celula-monk-invoker-tank-faixa0.xml	3	Witch	Blood Mage	Perfect Strike	0	14520	15	-85	100	251207	0.0	perfect2-g5-007.xml
+perfect2-g5-008	perfect2	5	perfect2-g1-047.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+item:Weapon 1 Swap<-celula-mercenary-tactician-tank-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	0	8178	100	0	100	282979	0.0	perfect2-g5-008.xml
+chronomancer-g1-012	chronomancer	1	semente.xml	item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	1	Sorceress	Chronomancer	Flameblast	326948	18913	25	-75	100	19709	94.0	chronomancer-g1-012.xml
+chronomancer-g2-012	chronomancer	2	chronomancer-g1-011.xml	item:Boots<-celula-mercenary-tactician-tank-faixa2.xml+item:Flask 2<-dark-consequences-v2.xml	2	Sorceress	Chronomancer	Flameblast	326948	8430	25	-75	100	19792	93.9	chronomancer-g2-012.xml
+chronomancer-g1-016	chronomancer	1	semente.xml	grupo-on:17	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19154	94.1	chronomancer-g1-016.xml
+chronomancer-g2-004	chronomancer	2	chronomancer-g1-012.xml	suporte:Frostfire->Concentrated Area+item:Helmet<-semente-perfect-strike.xml	2	Sorceress	Chronomancer	Flameblast	326948	18913	25	-75	100	22806	93.0	chronomancer-g2-004.xml
+chronomancer-g2-013	chronomancer	2	chronomancer-g1-012.xml	nos:1	2	Sorceress	Chronomancer	Flameblast	326948	18913	25	-75	100	20068	93.9	chronomancer-g2-013.xml
+chronomancer-g1-011	chronomancer	1	semente.xml	grupo-on:17	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19154	94.1	chronomancer-g1-011.xml
+chronomancer-g1-006	chronomancer	1	semente.xml	grupo-on:6	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19154	94.1	chronomancer-g1-006.xml
+chronomancer-g1-008	chronomancer	1	semente.xml	nos:9+suporte:Searing Flame III->Raging Cry	19	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	18435	94.4	chronomancer-g1-008.xml
+chronomancer-g1-009	chronomancer	1	semente.xml	suporte:Searing Flame III->Window of Opportunity II+nos:8	17	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	17525	94.6	chronomancer-g1-009.xml
+chronomancer-g1-015	chronomancer	1	semente.xml	grupo-off:2	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19120	94.2	chronomancer-g1-015.xml
+chronomancer-g2-008	chronomancer	2	chronomancer-g1-012.xml	nos:7+suporte:Searing Flame III->Rageforged II	15	Sorceress	Chronomancer	Flameblast	326948	18913	25	-75	100	18119	94.5	chronomancer-g2-008.xml
+chronomancer-g2-009	chronomancer	2	chronomancer-g1-011.xml	suporte:Momentum->Ratha&apos;s Assault	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19214	94.1	chronomancer-g2-009.xml
+chronomancer-g2-007	chronomancer	2	chronomancer-g1-012.xml	item:Ring 1<-celula-mercenary-tactician-tank-faixa2.xml	1	Sorceress	Chronomancer	Flameblast	326948	18913	25	-75	100	20283	93.8	chronomancer-g2-007.xml
+chronomancer-g1-014	chronomancer	1	semente.xml	suporte:Frostfire->Pursuit	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19034	94.2	chronomancer-g1-014.xml
+chronomancer-g1-013	chronomancer	1	semente.xml	nos:3	6	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	18998	94.2	chronomancer-g1-013.xml
+chronomancer-g2-010	chronomancer	2	chronomancer-g1-011.xml	grupo-off:5+nos:2	5	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19063	94.2	chronomancer-g2-010.xml
+chronomancer-g2-006	chronomancer	2	chronomancer-g1-006.xml	grupo-on:17	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19154	94.1	chronomancer-g2-006.xml
+chronomancer-g2-014	chronomancer	2	chronomancer-g1-011.xml	suporte:Momentum->Mysticism II	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19116	94.2	chronomancer-g2-014.xml
+chronomancer-g1-010	chronomancer	1	semente.xml	grupo-off:10+nos:4	9	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19416	94.1	chronomancer-g1-010.xml
+chronomancer-g2-011	chronomancer	2	chronomancer-g1-016.xml	grupo-on:6	1	Sorceress	Chronomancer	Flameblast	326948	11201	25	-75	100	19154	94.1	chronomancer-g2-011.xml
+chronomancer-g1-005	chronomancer	1	semente.xml	grupo-off:20	1	Sorceress	Chronomancer	Flameblast	280589	11201	25	-75	100	18854	93.3	chronomancer-g1-005.xml
+chronomancer-g2-015	chronomancer	2	chronomancer-g1-012.xml	grupo-off:13	1	Sorceress	Chronomancer	Flameblast	168354	18913	25	-75	100	19576	88.4	chronomancer-g2-015.xml
+chronomancer-g2-005	chronomancer	2	chronomancer-g1-012.xml	grupo-off:13+nos:2	5	Sorceress	Chronomancer	Flameblast	168354	18913	25	-75	100	19055	88.7	chronomancer-g2-005.xml
+chronomancer-g2-016	chronomancer	2	chronomancer-g1-012.xml	grupo-on:6+grupo-off:13	2	Sorceress	Chronomancer	Flameblast	168354	18913	25	-75	100	19576	88.4	chronomancer-g2-016.xml
+chronomancer-g1-007	chronomancer	1	semente.xml	item:Weapon 1 Swap<-celula-huntress-ritualist-tank-faixa3.xml	1	Sorceress	Chronomancer	Flameblast	60011	11549	25	-75	100	14802	75.3	chronomancer-g1-007.xml
+chronomancer-g2-003	chronomancer	2	chronomancer-g1-011.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+item:Amulet<-celula-monk-invoker-tank-faixa0.xml+nos:3	8	Sorceress	Chronomancer	Flameblast	54826	11642	47	-53	100	29326	46.5	chronomancer-g2-003.xml
+chronomancer-g1-001	chronomancer	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Sorceress	Chronomancer	Flameblast	47257	11201	25	-75	100	29598	37.4	chronomancer-g1-001.xml
+chronomancer-g1-002	chronomancer	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Sorceress	Chronomancer	Flameblast	47257	11201	25	-75	100	29598	37.4	chronomancer-g1-002.xml
+chronomancer-g2-002	chronomancer	2	chronomancer-g1-011.xml	suporte:Zenith II->Ancestral Inferno+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Sorceress	Chronomancer	Flameblast	47257	11201	25	-75	100	29598	37.4	chronomancer-g2-002.xml
+chronomancer-g2-001	chronomancer	2	chronomancer-g1-012.xml	nos:3+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	7	Sorceress	Chronomancer	Flameblast	47257	18913	25	-75	100	29115	38.4	chronomancer-g2-001.xml
+chronomancer-g1-003	chronomancer	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Sorceress	Chronomancer	Flameblast	47257	11201	25	-75	100	29598	37.4	chronomancer-g1-003.xml
+chronomancer-g1-004	chronomancer	1	semente.xml	nos:1+item:Weapon 1 Swap<-celula-mercenary-tactician-facil-faixa0.xml	3	Sorceress	Chronomancer	Flameblast	47257	11201	25	-75	100	23908	49.4	chronomancer-g1-004.xml
+deadeye-g1-012	deadeye	1	semente.xml	item:Weapon 1 Swap<-celula-monk-invoker-facil-faixa0.xml	1	Ranger	Deadeye	Bonestorm	53558	5136	2	-98	100	21165	60.5	deadeye-g1-012.xml
+deadeye-g1-004	deadeye	1	semente.xml	item:Gloves<-celula-ranger-deadeye-dps-faixa3.xml	1	Ranger	Deadeye	Bonestorm	50622	5899	2	-98	100	40201	20.6	deadeye-g1-004.xml
+deadeye-g2-005	deadeye	2	deadeye-g1-004.xml	grupo-off:11	1	Ranger	Deadeye	Bonestorm	50622	5899	2	-98	100	40586	19.8	deadeye-g2-005.xml
+deadeye-g2-011	deadeye	2	deadeye-g1-004.xml	grupo-on:7	1	Ranger	Deadeye	Bonestorm	50622	5899	-58	-158	100	40201	20.6	deadeye-g2-011.xml
+deadeye-g2-006	deadeye	2	deadeye-g1-004.xml	grupo-on:7	1	Ranger	Deadeye	Bonestorm	50622	5899	-58	-158	100	40201	20.6	deadeye-g2-006.xml
+deadeye-g2-015	deadeye	2	deadeye-g1-004.xml	grupo-off:11	1	Ranger	Deadeye	Bonestorm	50622	5899	2	-98	100	40586	19.8	deadeye-g2-015.xml
+deadeye-g2-012	deadeye	2	deadeye-g1-004.xml	item:Flask 1<-celula-mercenary-tactician-tank-faixa2.xml	1	Ranger	Deadeye	Bonestorm	50622	5899	2	-98	100	39817	21.3	deadeye-g2-012.xml
+deadeye-g1-009	deadeye	1	semente.xml	suporte:Overabundance->Blind+item:Weapon 2<-celula-ranger-deadeye-tank-faixa2.xml	2	Ranger	Deadeye	Bonestorm	46274	5136	2	-98	100	22148	52.1	deadeye-g1-009.xml
+deadeye-g1-006	deadeye	1	semente.xml	grupo-on:7	1	Ranger	Deadeye	Bonestorm	46274	5136	-58	-158	100	23828	48.5	deadeye-g1-006.xml
+deadeye-g1-015	deadeye	1	semente.xml	grupo-off:5	1	Ranger	Deadeye	Bonestorm	46274	5136	2	-98	100	21284	54.0	deadeye-g1-015.xml
+deadeye-g1-007	deadeye	1	semente.xml	item:Weapon 2 Swap<-celula-ranger-deadeye-tank-faixa2.xml+item:Flask 1<-celula-mercenary-tactician-tank-faixa2.xml	2	Ranger	Deadeye	Bonestorm	46274	5136	2	-98	100	22628	51.1	deadeye-g1-007.xml
+deadeye-g1-016	deadeye	1	semente.xml	grupo-on:7	1	Ranger	Deadeye	Bonestorm	46274	5136	-58	-158	100	23828	48.5	deadeye-g1-016.xml
+deadeye-g1-014	deadeye	1	semente.xml	suporte:Energy Retention->Overcharge+grupo-off:9	2	Ranger	Deadeye	Bonestorm	46274	5136	32	-68	100	23434	49.4	deadeye-g1-014.xml
+deadeye-g2-016	deadeye	2	deadeye-g1-015.xml	grupo-on:5	1	Ranger	Deadeye	Bonestorm	46274	5136	2	-98	100	23828	48.5	deadeye-g2-016.xml
+deadeye-g1-011	deadeye	1	semente.xml	grupo-on:7	1	Ranger	Deadeye	Bonestorm	46274	5136	-58	-158	100	23828	48.5	deadeye-g1-011.xml
+deadeye-g1-003	deadeye	1	semente.xml	item:Gloves<-celula-ranger-deadeye-dps-faixa2.xml+nos:1+item:Flask 2<-celula-druid-oracle-dps-faixa2.xml	4	Ranger	Deadeye	Bonestorm	46137	5899	2	-98	100	39413	14.6	deadeye-g1-003.xml
+deadeye-g2-007	deadeye	2	deadeye-g1-004.xml	item:Ring 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+grupo-on:7	2	Ranger	Deadeye	Bonestorm	42442	5899	-58	-158	100	34924	17.7	deadeye-g2-007.xml
+deadeye-g2-009	deadeye	2	deadeye-g1-012.xml	suporte:Overabundance->Deep Cuts II+grupo-off:3+suporte:Energy Retention->Raging Cry	3	Ranger	Deadeye	Bonestorm	42414	5136	2	-98	100	20875	50.8	deadeye-g2-009.xml
+deadeye-g2-014	deadeye	2	deadeye-g1-015.xml	suporte:Overabundance->Projectile Acceleration III+nos:2	5	Ranger	Deadeye	Bonestorm	40981	4273	2	-98	100	23459	42.8	deadeye-g2-014.xml
+deadeye-g1-013	deadeye	1	semente.xml	nos:1	2	Ranger	Deadeye	Bonestorm	40981	5122	2	-98	100	23634	42.3	deadeye-g1-013.xml
+deadeye-g2-008	deadeye	2	deadeye-g1-004.xml	nos:4	8	Ranger	Deadeye	Bonestorm	39024	5336	2	-98	100	30620	21.5	deadeye-g2-008.xml
+deadeye-g1-002	deadeye	1	semente.xml	nos:1+item:Gloves<-celula-ranger-deadeye-dps-faixa3.xml	3	Ranger	Deadeye	Bonestorm	32830	4235	2	-98	100	40513	23.4	deadeye-g1-002.xml
+deadeye-g2-001	deadeye	2	deadeye-g1-004.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Ranger	Deadeye	Bonestorm	18271	5899	2	-98	100	85036	365.4	deadeye-g2-001.xml
+deadeye-g1-001	deadeye	1	semente.xml	item:Weapon 1 Swap<-celula-ranger-deadeye-tank-faixa2.xml+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	2	Ranger	Deadeye	Bonestorm	16397	5136	2	-98	100	62621	281.9	deadeye-g1-001.xml
+deadeye-g2-010	deadeye	2	deadeye-g1-004.xml	grupo-off:3+nos:3	7	Ranger	Deadeye	Bonestorm	9591	1612	2	-98	100	29902	211.8	deadeye-g2-010.xml
+deadeye-g1-010	deadeye	1	semente.xml	grupo-off:10+nos:9+nos:3	25	Ranger	Deadeye	Bonestorm	8801	1163	2	-98	100	18853	114.2	deadeye-g1-010.xml
+deadeye-g2-013	deadeye	2	deadeye-g1-015.xml	nos:4	8	Ranger	Deadeye	Bonestorm	8357	968	2	-98	100	14456	73.0	deadeye-g2-013.xml
+deadeye-g2-003	deadeye	2	deadeye-g1-004.xml	suporte:Energy Retention->Concoct II+grupo-off:1+item:Weapon 2<-celula-huntress-ritualist-facil-faixa2.xml	3	Ranger	Deadeye	Punch	11	6709	102	2	100	55500	504445.5	deadeye-g2-003.xml
+deadeye-g2-002	deadeye	2	deadeye-g1-004.xml	suporte:Energy Retention->Cannibalism I+item:Weapon 1<-celula-monk-invoker-dps-faixa0.xml+grupo-off:1	3	Ranger	Deadeye	Punch	9	5899	-12	-112	100	56028	622433.3	deadeye-g2-002.xml
+deadeye-g2-004	deadeye	2	deadeye-g1-004.xml	grupo-off:8+grupo-off:1	2	Ranger	Deadeye	Punch	8	5899	2	-98	100	56792	709800.0	deadeye-g2-004.xml
+deadeye-g1-005	deadeye	1	semente.xml	grupo-off:1+suporte:Impetus->Overcharge+nos:3	8	Ranger	Deadeye	Punch	1	1232	2	-98	100	31777	3177600.0	deadeye-g1-005.xml
+deadeye-g1-008	deadeye	1	semente.xml	nos:3+grupo-off:1+nos:3	13	Ranger	Deadeye	Punch	1	1228	2	-98	100	22937	2293600.0	deadeye-g1-008.xml
+disciple-of-varashta-g2-008	disciple-of-varashta	2	disciple-of-varashta-g1-009.xml	nos:2	4	Sorceress	Disciple of Varashta	Navira, the Last Mirage	33782	18822	73	-27	100	42742	26.5	disciple-of-varashta-g2-008.xml
+disciple-of-varashta-g2-009	disciple-of-varashta	2	disciple-of-varashta-g1-009.xml	suporte:Muster->Cold Exposure+item:Flask 1<-celula-ranger-deadeye-dps-faixa2.xml	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	18822	73	-27	100	42675	29.7	disciple-of-varashta-g2-009.xml
+disciple-of-varashta-g2-016	disciple-of-varashta	2	disciple-of-varashta-g1-009.xml	grupo-on:3	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	19408	73	-27	100	42248	28.4	disciple-of-varashta-g2-016.xml
+disciple-of-varashta-g1-006	disciple-of-varashta	1	semente.xml	item:Boots<-celula-monk-invoker-facil-faixa0.xml	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	24709	37	-63	100	40832	24.1	disciple-of-varashta-g1-006.xml
+disciple-of-varashta-g2-004	disciple-of-varashta	2	disciple-of-varashta-g1-006.xml	item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	27541	18	-82	100	54191	64.7	disciple-of-varashta-g2-004.xml
+disciple-of-varashta-g2-013	disciple-of-varashta	2	disciple-of-varashta-g1-006.xml	nos:2	4	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	21250	37	-63	100	43226	31.4	disciple-of-varashta-g2-013.xml
+disciple-of-varashta-g2-010	disciple-of-varashta	2	disciple-of-varashta-g1-006.xml	grupo-off:12	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	24709	37	-63	100	40832	24.1	disciple-of-varashta-g2-010.xml
+disciple-of-varashta-g1-016	disciple-of-varashta	1	semente.xml	suporte:Frost Nexus->Overabundance+nos:1	3	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	15498	37	-63	100	42153	28.1	disciple-of-varashta-g1-016.xml
+disciple-of-varashta-g1-009	disciple-of-varashta	1	semente.xml	grupo-off:3+grupo-off:8	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	18822	73	-27	100	42248	28.4	disciple-of-varashta-g1-009.xml
+disciple-of-varashta-g1-008	disciple-of-varashta	1	semente.xml	suporte:Muster->Precision	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	19408	27	-73	100	42160	28.2	disciple-of-varashta-g1-008.xml
+disciple-of-varashta-g1-010	disciple-of-varashta	1	semente.xml	item:Belt<-celula-witch-blood-mage-dps-faixa1.xml	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	16046	119	19	100	32867	0.1	disciple-of-varashta-g1-010.xml
+disciple-of-varashta-g1-014	disciple-of-varashta	1	semente.xml	item:Belt<-celula-monk-invoker-dps-faixa0.xml+suporte:Encroaching Ground->Pursuit	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	16571	37	-63	100	34114	3.7	disciple-of-varashta-g1-014.xml
+disciple-of-varashta-g1-011	disciple-of-varashta	1	semente.xml	nos:1	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	19408	37	-63	100	42626	29.6	disciple-of-varashta-g1-011.xml
+disciple-of-varashta-g2-012	disciple-of-varashta	2	disciple-of-varashta-g1-016.xml	item:Ring 2<-celula-monk-invoker-dps-faixa0.xml	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	15632	37	-63	100	43512	32.3	disciple-of-varashta-g2-012.xml
+disciple-of-varashta-g2-011	disciple-of-varashta	2	disciple-of-varashta-g1-009.xml	grupo-on:3	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	19408	73	-27	100	42248	28.4	disciple-of-varashta-g2-011.xml
+disciple-of-varashta-g1-015	disciple-of-varashta	1	semente.xml	nos:1	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	19408	37	-63	100	42086	27.9	disciple-of-varashta-g1-015.xml
+disciple-of-varashta-g2-015	disciple-of-varashta	2	disciple-of-varashta-g1-008.xml	grupo-off:3	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	32896	18822	27	-73	100	42160	28.2	disciple-of-varashta-g2-015.xml
+disciple-of-varashta-g2-006	disciple-of-varashta	2	disciple-of-varashta-g1-009.xml	grupo-on:8+nos:4	9	Sorceress	Disciple of Varashta	Navira, the Last Mirage	27648	18100	10	-90	100	44832	62.2	disciple-of-varashta-g2-006.xml
+disciple-of-varashta-g2-005	disciple-of-varashta	2	disciple-of-varashta-g1-009.xml	grupo-off:6+item:Flask 2<-celula-monk-invoker-facil-faixa0.xml	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	27321	18822	73	-27	100	41963	53.6	disciple-of-varashta-g2-005.xml
+disciple-of-varashta-g1-007	disciple-of-varashta	1	semente.xml	nos:2	4	Sorceress	Disciple of Varashta	Navira, the Last Mirage	26922	18487	37	-63	100	44493	65.3	disciple-of-varashta-g1-007.xml
+disciple-of-varashta-g1-012	disciple-of-varashta	1	semente.xml	suporte:Bidding II->Projectile Acceleration III+nos:2	5	Sorceress	Disciple of Varashta	Navira, the Last Mirage	25986	15498	37	-63	100	45221	74.0	disciple-of-varashta-g1-012.xml
+disciple-of-varashta-g2-003	disciple-of-varashta	2	disciple-of-varashta-g1-008.xml	nos:6+item:Charm 2<-celula-monk-invoker-facil-faixa0.xml+item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	14	Sorceress	Disciple of Varashta	Navira, the Last Mirage	22468	19604	60	-40	100	59193	163.5	disciple-of-varashta-g2-003.xml
+disciple-of-varashta-g2-001	disciple-of-varashta	2	disciple-of-varashta-g1-016.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	18153	14494	-68	-168	100	64478	255.2	disciple-of-varashta-g2-001.xml
+disciple-of-varashta-g2-002	disciple-of-varashta	2	disciple-of-varashta-g1-016.xml	item:Gloves<-celula-monk-invoker-facil-faixa0.xml+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	18153	16015	-68	-168	100	62111	242.2	disciple-of-varashta-g2-002.xml
+disciple-of-varashta-g2-007	disciple-of-varashta	2	disciple-of-varashta-g1-006.xml	item:Body Armour<-dark-consequences-v2.xml+item:Weapon 1<-celula-mercenary-tactician-tank-faixa2.xml	2	Sorceress	Disciple of Varashta	Navira, the Last Mirage	18153	25906	-84	-184	100	42659	135.0	disciple-of-varashta-g2-007.xml
+disciple-of-varashta-g1-004	disciple-of-varashta	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	18153	17658	-68	-168	100	65678	261.8	disciple-of-varashta-g1-004.xml
+disciple-of-varashta-g1-003	disciple-of-varashta	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Sorceress	Disciple of Varashta	Navira, the Last Mirage	18153	17658	-68	-168	100	65678	261.8	disciple-of-varashta-g1-003.xml
+disciple-of-varashta-g1-001	disciple-of-varashta	1	semente.xml	suporte:Bidding II->Imminent Doom+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml+nos:5	12	Sorceress	Disciple of Varashta	Navira, the Last Mirage	14716	15765	-68	-168	100	68920	368.3	disciple-of-varashta-g1-001.xml
+disciple-of-varashta-g1-013	disciple-of-varashta	1	semente.xml	grupo-off:7+nos:7+nos:1	17	Sorceress	Disciple of Varashta	Navira, the Last Mirage	11686	11852	87	-13	100	40358	245.4	disciple-of-varashta-g1-013.xml
+disciple-of-varashta-g2-014	disciple-of-varashta	2	disciple-of-varashta-g1-016.xml	suporte:Bidding II->Magnified Area II+nos:9	19	Sorceress	Disciple of Varashta	Navira, the Last Mirage	8989	11852	63	-37	100	37360	315.6	disciple-of-varashta-g2-014.xml
+disciple-of-varashta-g1-005	disciple-of-varashta	1	semente.xml	grupo-off:6+nos:4	9	Sorceress	Disciple of Varashta	Navira, the Last Mirage	7790	11852	63	-37	100	37370	379.7	disciple-of-varashta-g1-005.xml
+disciple-of-varashta-g1-002	disciple-of-varashta	1	semente.xml	nos:9+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+item:Charm 3<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	20	Sorceress	Disciple of Varashta	Navira, the Last Mirage	5629	11225	-46	-146	100	65004	1054.8	disciple-of-varashta-g1-002.xml
+gemling-legionnaire-g1-012	gemling-legionnaire	1	semente.xml	suporte:Rakiata&apos;s Flow->Remnant Potency I+item:Gloves<-celula-druid-oracle-dps-faixa2.xml+grupo-off:4	3	Mercenary	Gemling Legionnaire	Arc	1298820	11344	59	-41	100	242782	81.3	gemling-legionnaire-g1-012.xml
+gemling-legionnaire-g2-010	gemling-legionnaire	2	gemling-legionnaire-g1-012.xml	grupo-off:7	1	Mercenary	Gemling Legionnaire	Arc	1298820	11344	59	-41	100	239664	81.5	gemling-legionnaire-g2-010.xml
+gemling-legionnaire-g2-014	gemling-legionnaire	2	gemling-legionnaire-g1-013.xml	suporte:Rakiata&apos;s Flow->Swift Affliction	1	Mercenary	Gemling Legionnaire	Arc	1198560	9653	59	-41	100	283727	76.3	gemling-legionnaire-g2-014.xml
+gemling-legionnaire-g2-009	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	suporte:Rakiata&apos;s Flow->Considered Casting	1	Mercenary	Gemling Legionnaire	Arc	1196698	9569	19	-81	100	243176	79.7	gemling-legionnaire-g2-009.xml
+gemling-legionnaire-g1-013	gemling-legionnaire	1	semente.xml	grupo-off:4	1	Mercenary	Gemling Legionnaire	Arc	1196698	9653	59	-41	100	272694	77.2	gemling-legionnaire-g1-013.xml
+gemling-legionnaire-g2-005	gemling-legionnaire	2	gemling-legionnaire-g1-016.xml	grupo-off:15	1	Mercenary	Gemling Legionnaire	Arc	1196698	9653	19	-81	100	256411	78.6	gemling-legionnaire-g2-005.xml
+gemling-legionnaire-g2-011	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	grupo-on:13	1	Mercenary	Gemling Legionnaire	Arc	1196698	9581	19	-81	100	265632	77.8	gemling-legionnaire-g2-011.xml
+gemling-legionnaire-g2-006	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	grupo-on:13	1	Mercenary	Gemling Legionnaire	Arc	1196698	9581	19	-81	100	265632	77.8	gemling-legionnaire-g2-006.xml
+gemling-legionnaire-g1-009	gemling-legionnaire	1	semente.xml	grupo-off:11+grupo-off:13	2	Mercenary	Gemling Legionnaire	Arc	1196698	9569	19	-81	100	242868	79.7	gemling-legionnaire-g1-009.xml
+gemling-legionnaire-g1-016	gemling-legionnaire	1	semente.xml	suporte:Sione&apos;s Temper->Reinforced Totems II	1	Mercenary	Gemling Legionnaire	Arc	1196698	9653	19	-81	100	256411	78.6	gemling-legionnaire-g1-016.xml
+gemling-legionnaire-g2-015	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	grupo-off:2	1	Mercenary	Gemling Legionnaire	Arc	1196698	9569	73	-27	100	243175	79.7	gemling-legionnaire-g2-015.xml
+gemling-legionnaire-g1-005	gemling-legionnaire	1	semente.xml	grupo-off:2+item:Flask 2<-celula-mercenary-tactician-facil-faixa0.xml	2	Mercenary	Gemling Legionnaire	Arc	1196698	9653	73	-27	100	238889	80.0	gemling-legionnaire-g1-005.xml
+gemling-legionnaire-g1-008	gemling-legionnaire	1	semente.xml	suporte:Urgent Totems III->Fork	1	Mercenary	Gemling Legionnaire	Arc	1137166	9581	19	-81	100	258400	77.3	gemling-legionnaire-g1-008.xml
+gemling-legionnaire-g1-006	gemling-legionnaire	1	semente.xml	item:Ring 2<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Mercenary	Gemling Legionnaire	Arc	948086	9657	19	-81	100	242641	74.4	gemling-legionnaire-g1-006.xml
+gemling-legionnaire-g2-007	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	item:Ring 2<-celula-ranger-deadeye-dps-faixa3.xml	1	Mercenary	Gemling Legionnaire	Arc	948086	7757	19	-81	100	235418	75.2	gemling-legionnaire-g2-007.xml
+gemling-legionnaire-g1-011	gemling-legionnaire	1	semente.xml	nos:1+nos:1+grupo-off:8	5	Mercenary	Gemling Legionnaire	Arc	814888	9598	-4	-104	100	241106	70.4	gemling-legionnaire-g1-011.xml
+gemling-legionnaire-g1-014	gemling-legionnaire	1	semente.xml	item:Amulet<-celula-monk-invoker-tank-faixa0.xml	1	Mercenary	Gemling Legionnaire	Arc	721011	9495	31	-69	100	277426	61.5	gemling-legionnaire-g1-014.xml
+gemling-legionnaire-g1-010	gemling-legionnaire	1	semente.xml	item:Weapon 1<-celula-monk-invoker-dps-faixa0.xml	1	Mercenary	Gemling Legionnaire	Arc	607039	9653	19	-81	100	190922	68.5	gemling-legionnaire-g1-010.xml
+gemling-legionnaire-g2-016	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	grupo-on:13+nos:6	13	Mercenary	Gemling Legionnaire	Arc	275697	7896	-4	-104	100	235281	14.7	gemling-legionnaire-g2-016.xml
+gemling-legionnaire-g2-002	gemling-legionnaire	2	gemling-legionnaire-g1-013.xml	item:Boots<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+nos:3	7	Mercenary	Gemling Legionnaire	Arc	266862	6913	36	-64	100	335564	25.7	gemling-legionnaire-g2-002.xml
+gemling-legionnaire-g2-004	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	grupo-off:15+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	2	Mercenary	Gemling Legionnaire	Arc	225857	8965	19	-81	100	320837	42.1	gemling-legionnaire-g2-004.xml
+gemling-legionnaire-g1-001	gemling-legionnaire	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Mercenary	Gemling Legionnaire	Arc	225857	9045	19	-81	100	351677	55.7	gemling-legionnaire-g1-001.xml
+gemling-legionnaire-g1-002	gemling-legionnaire	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+nos:3	7	Mercenary	Gemling Legionnaire	Arc	219927	973	-4	-104	100	352961	60.5	gemling-legionnaire-g1-002.xml
+gemling-legionnaire-g1-003	gemling-legionnaire	1	semente.xml	nos:1+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	3	Mercenary	Gemling Legionnaire	Arc	170351	9045	19	-81	100	342360	101.0	gemling-legionnaire-g1-003.xml
+gemling-legionnaire-g2-008	gemling-legionnaire	2	gemling-legionnaire-g1-016.xml	nos:3	6	Mercenary	Gemling Legionnaire	Arc	148128	3422	71	-29	100	240007	62.0	gemling-legionnaire-g2-008.xml
+gemling-legionnaire-g1-007	gemling-legionnaire	1	semente.xml	nos:2	4	Mercenary	Gemling Legionnaire	Arc	133471	3422	71	-29	100	257287	92.8	gemling-legionnaire-g1-007.xml
+gemling-legionnaire-g1-015	gemling-legionnaire	1	semente.xml	nos:3	6	Mercenary	Gemling Legionnaire	Arc	76517	3363	71	-29	100	221882	190.0	gemling-legionnaire-g1-015.xml
+gemling-legionnaire-g2-012	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	item:Weapon 1<-dark-consequences-v2.xml+nos:3+suporte:Urgent Totems III->Blind II	8	Mercenary	Gemling Legionnaire	Arc	62399	3303	71	-29	100	246543	295.1	gemling-legionnaire-g2-012.xml
+gemling-legionnaire-g2-013	gemling-legionnaire	2	gemling-legionnaire-g1-009.xml	nos:2	4	Mercenary	Gemling Legionnaire	Arc	52803	3303	71	-29	100	214049	305.4	gemling-legionnaire-g2-013.xml
+gemling-legionnaire-g2-001	gemling-legionnaire	2	gemling-legionnaire-g1-013.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:2	5	Mercenary	Gemling Legionnaire	Arc	39426	7438	36	-64	100	344091	772.8	gemling-legionnaire-g2-001.xml
+gemling-legionnaire-g2-003	gemling-legionnaire	2	gemling-legionnaire-g1-013.xml	nos:4+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	9	Mercenary	Gemling Legionnaire	Arc	12286	2925	111	11	100	327862	2568.6	gemling-legionnaire-g2-003.xml
+gemling-legionnaire-g1-004	gemling-legionnaire	1	semente.xml	item:Charm 2<-celula-druid-oracle-dps-faixa2.xml+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:2	6	Mercenary	Gemling Legionnaire	Arc	12286	2925	71	-29	100	308891	2414.2	gemling-legionnaire-g1-004.xml
+infernalist-g2-008	infernalist	2	infernalist-g1-004.xml	suporte:Zenith II->Cold Mastery	1	Witch	Infernalist	Arohongui's Bloodmoon	409042	9452	9	9	0	129600	68.3	infernalist-g2-008.xml
+infernalist-g2-015	infernalist	2	infernalist-g1-016.xml	nos:6+nos:2	16	Witch	Infernalist	Arohongui's Bloodmoon	379311	9318	13	13	0	91354	75.9	infernalist-g2-015.xml
+infernalist-g2-007	infernalist	2	infernalist-g1-004.xml	nos:1+nos:1	4	Witch	Infernalist	Arohongui's Bloodmoon	375375	9452	9	9	0	132269	64.8	infernalist-g2-007.xml
+infernalist-g2-003	infernalist	2	infernalist-g1-004.xml	item:Gloves<-celula-huntress-ritualist-facil-faixa2.xml+nos:3	7	Witch	Infernalist	Arohongui's Bloodmoon	373724	8739	8	8	0	159736	57.3	infernalist-g2-003.xml
+infernalist-g2-002	infernalist	2	infernalist-g1-004.xml	nos:3+item:Gloves<-celula-huntress-ritualist-dps-faixa1.xml	7	Witch	Infernalist	Arohongui's Bloodmoon	368306	8739	8	8	0	160400	56.4	infernalist-g2-002.xml
+infernalist-g2-011	infernalist	2	infernalist-g1-007.xml	nos:1	2	Witch	Infernalist	Arohongui's Bloodmoon	363301	9665	13	13	0	95743	73.6	infernalist-g2-011.xml
+infernalist-g1-004	infernalist	1	semente.xml	nos:3+item:Belt<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	7	Witch	Infernalist	Arohongui's Bloodmoon	358188	9452	9	9	0	131018	63.4	infernalist-g1-004.xml
+infernalist-g2-009	infernalist	2	infernalist-g1-004.xml	grupo-off:7+grupo-off:21	2	Witch	Infernalist	Arohongui's Bloodmoon	358188	9452	9	9	0	134242	62.5	infernalist-g2-009.xml
+infernalist-g2-016	infernalist	2	infernalist-g1-004.xml	suporte:Sione&apos;s Temper->Burning Inscription	1	Witch	Infernalist	Arohongui's Bloodmoon	358188	9452	9	9	0	128995	64.0	infernalist-g2-016.xml
+infernalist-g2-004	infernalist	2	infernalist-g1-004.xml	item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml+nos:3	7	Witch	Infernalist	Arohongui's Bloodmoon	356803	8739	8	8	0	155788	56.3	infernalist-g2-004.xml
+infernalist-g1-016	infernalist	1	semente.xml	suporte:Sione&apos;s Temper->Vitality+nos:2	5	Witch	Infernalist	Arohongui's Bloodmoon	355879	9542	13	13	0	95751	73.1	infernalist-g1-016.xml
+infernalist-g2-012	infernalist	2	infernalist-g1-007.xml	suporte:Sione&apos;s Temper->Magnified Area I+item:Flask 2<-celula-huntress-ritualist-tank-faixa3.xml	2	Witch	Infernalist	Arohongui's Bloodmoon	353335	9665	13	13	0	92833	73.7	infernalist-g2-012.xml
+infernalist-g1-007	infernalist	1	semente.xml	nos:4	8	Witch	Infernalist	Arohongui's Bloodmoon	353335	9665	13	13	0	95557	73.0	infernalist-g1-007.xml
+infernalist-g2-014	infernalist	2	infernalist-g1-004.xml	item:Boots<-celula-ranger-deadeye-dps-faixa1.xml	1	Witch	Infernalist	Arohongui's Bloodmoon	336457	8581	25	25	0	137874	59.0	infernalist-g2-014.xml
+infernalist-g2-013	infernalist	2	infernalist-g1-007.xml	grupo-off:6	1	Witch	Infernalist	Arohongui's Bloodmoon	332795	9665	28	28	0	95084	71.4	infernalist-g2-013.xml
+infernalist-g2-006	infernalist	2	infernalist-g1-015.xml	item:Flask 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:1	3	Witch	Infernalist	Arohongui's Bloodmoon	300991	8124	9	9	0	93124	69.1	infernalist-g2-006.xml
+infernalist-g1-015	infernalist	1	semente.xml	nos:1+item:Helmet<-celula-mercenary-tactician-tank-faixa2.xml+nos:1	5	Witch	Infernalist	Arohongui's Bloodmoon	292735	8124	9	9	0	92385	68.4	infernalist-g1-015.xml
+infernalist-g2-010	infernalist	2	infernalist-g1-015.xml	item:Flask 2<-celula-mercenary-tactician-dps-faixa1.xml+item:Weapon 1 Swap<-celula-ranger-deadeye-dps-faixa3.xml	2	Witch	Infernalist	Arohongui's Bloodmoon	292735	8124	9	9	0	103130	64.8	infernalist-g2-010.xml
+infernalist-g1-011	infernalist	1	semente.xml	nos:4+grupo-off:7+nos:3	15	Witch	Infernalist	Arohongui's Bloodmoon	292392	9995	17	17	0	101041	65.4	infernalist-g1-011.xml
+infernalist-g1-014	infernalist	1	semente.xml	item:Charm 3<-celula-mercenary-tactician-dps-faixa1.xml+nos:1	3	Witch	Infernalist	Arohongui's Bloodmoon	289441	9995	17	17	0	102513	64.6	infernalist-g1-014.xml
+infernalist-g1-008	infernalist	1	semente.xml	suporte:Sione&apos;s Temper->Potent Exposure	1	Witch	Infernalist	Arohongui's Bloodmoon	284362	10019	17	17	0	98145	65.5	infernalist-g1-008.xml
+infernalist-g1-006	infernalist	1	semente.xml	item:Charm 1<-celula-monk-invoker-facil-faixa0.xml	1	Witch	Infernalist	Arohongui's Bloodmoon	284362	10019	17	17	0	98003	65.5	infernalist-g1-006.xml
+infernalist-g1-012	infernalist	1	semente.xml	suporte:Sione&apos;s Temper->Primal Armament+grupo-off:20+item:Flask 1<-celula-mercenary-tactician-dps-faixa1.xml	3	Witch	Infernalist	Arohongui's Bloodmoon	284362	10019	17	17	0	93762	67.0	infernalist-g1-012.xml
+infernalist-g1-010	infernalist	1	semente.xml	item:Weapon 2<-celula-druid-oracle-facil-faixa2.xml+grupo-off:19+nos:2	6	Witch	Infernalist	Arohongui's Bloodmoon	280441	13181	-36	-36	0	92392	67.1	infernalist-g1-010.xml
+infernalist-g1-005	infernalist	1	semente.xml	grupo-off:16+item:Amulet<-celula-monk-invoker-tank-faixa0.xml	2	Witch	Infernalist	Arohongui's Bloodmoon	270144	10094	137	137	0	109040	59.6	infernalist-g1-005.xml
+infernalist-g2-001	infernalist	2	infernalist-g1-004.xml	grupo-off:4+suporte:Embitter->Heft+grupo-off:19	3	Witch	Infernalist	Arohongui's Bloodmoon	234934	9452	9	9	0	162463	30.8	infernalist-g2-001.xml
+infernalist-g2-005	infernalist	2	infernalist-g1-016.xml	grupo-off:7+suporte:Embitter->Bleed III+nos:4	10	Witch	Infernalist	Arohongui's Bloodmoon	212696	9542	13	13	0	100588	52.7	infernalist-g2-005.xml
+infernalist-g1-013	infernalist	1	semente.xml	grupo-off:1	1	Witch	Infernalist	Arohongui's Bloodmoon	211497	10019	17	17	0	95714	54.7	infernalist-g1-013.xml
+infernalist-g1-009	infernalist	1	semente.xml	grupo-off:12+nos:2+grupo-off:15	6	Witch	Infernalist	Arohongui's Bloodmoon	173294	9995	135	135	0	99838	42.4	infernalist-g1-009.xml
+infernalist-g1-003	infernalist	1	semente.xml	nos:8+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	17	Witch	Infernalist	Arohongui's Bloodmoon	118532	9995	-36	-36	0	142095	19.9	infernalist-g1-003.xml
+infernalist-g1-002	infernalist	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Witch	Infernalist	Arohongui's Bloodmoon	114284	10019	-36	-36	0	145362	27.2	infernalist-g1-002.xml
+infernalist-g1-001	infernalist	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Witch	Infernalist	Arohongui's Bloodmoon	114284	10019	-36	-36	0	145362	27.2	infernalist-g1-001.xml
+infiltrator-g1-003	infiltrator	1	semente.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml+item:Charm 2<-celula-mercenary-tactician-dps-faixa1.xml	2	Shadow	Infiltrator	Gas Arrow	1848730	8206	-64	-64	0	100742	94.6	infiltrator-g1-003.xml
+infiltrator-g1-015	infiltrator	1	semente.xml	nos:3	6	Shadow	Infiltrator	Gas Arrow	1506449	8253	-64	-64	0	37847	97.5	infiltrator-g1-015.xml
+infiltrator-g1-016	infiltrator	1	semente.xml	suporte:Vorana&apos;s Siege->Swift Affliction II	1	Shadow	Infiltrator	Gas Arrow	1505300	8253	-64	-64	0	46351	96.9	infiltrator-g1-016.xml
+infiltrator-g1-007	infiltrator	1	semente.xml	nos:1+item:Charm 3<-celula-monk-invoker-tank-faixa0.xml	3	Shadow	Infiltrator	Gas Arrow	1490218	8253	-64	-64	0	46712	96.9	infiltrator-g1-007.xml
+infiltrator-g1-010	infiltrator	1	semente.xml	item:Boots<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Shadow	Infiltrator	Gas Arrow	1477173	5414	-64	-64	0	45435	96.9	infiltrator-g1-010.xml
+infiltrator-g1-013	infiltrator	1	semente.xml	grupo-off:16	1	Shadow	Infiltrator	Gas Arrow	1477173	8253	-64	-64	0	48270	96.7	infiltrator-g1-013.xml
+infiltrator-g1-005	infiltrator	1	semente.xml	grupo-off:4	1	Shadow	Infiltrator	Gas Arrow	1477173	8253	-64	-64	0	47099	96.8	infiltrator-g1-005.xml
+infiltrator-g1-011	infiltrator	1	semente.xml	nos:7	14	Shadow	Infiltrator	Gas Arrow	1437166	8253	-64	-64	0	51198	96.4	infiltrator-g1-011.xml
+infiltrator-g1-006	infiltrator	1	semente.xml	item:Weapon 2 Swap<-celula-huntress-ritualist-tank-faixa3.xml+nos:2	5	Shadow	Infiltrator	Gas Arrow	1415148	8253	-64	-64	0	39818	97.2	infiltrator-g1-006.xml
+infiltrator-g1-012	infiltrator	1	semente.xml	suporte:Heavy Projectiles II->Rapid Casting II+nos:7	15	Shadow	Infiltrator	Gas Arrow	1213908	7511	-64	-64	0	50196	95.9	infiltrator-g1-012.xml
+infiltrator-g1-009	infiltrator	1	semente.xml	grupo-off:13+suporte:Elemental Armament II->Romira&apos;s Requital	2	Shadow	Infiltrator	Gas Arrow	1181737	8253	-34	-34	0	48054	95.9	infiltrator-g1-009.xml
+infiltrator-g1-008	infiltrator	1	semente.xml	suporte:Execute III->Precision I	1	Shadow	Infiltrator	Gas Arrow	1132501	8253	-64	-64	0	48527	95.7	infiltrator-g1-008.xml
+infiltrator-g1-014	infiltrator	1	semente.xml	item:Weapon 2<-celula-huntress-ritualist-tank-faixa3.xml+nos:8	17	Shadow	Infiltrator	Gas Arrow	873968	8253	-64	-64	0	41659	95.2	infiltrator-g1-014.xml
+infiltrator-g2-004	infiltrator	2	infiltrator-g1-002.xml	item:Belt<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Shadow	Infiltrator	Gas Arrow	394360	11938	174	174	0	225211	42.9	infiltrator-g2-004.xml
+infiltrator-g2-002	infiltrator	2	infiltrator-g1-002.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	1	Shadow	Infiltrator	Gas Arrow	394360	11938	174	174	0	225211	42.9	infiltrator-g2-002.xml
+infiltrator-g2-001	infiltrator	2	infiltrator-g1-002.xml	item:Belt<-celula-druid-oracle-facil-faixa2.xml	1	Shadow	Infiltrator	Gas Arrow	394360	11938	174	174	0	225211	42.9	infiltrator-g2-001.xml
+infiltrator-g2-003	infiltrator	2	infiltrator-g1-002.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	1	Shadow	Infiltrator	Gas Arrow	394360	11938	174	174	0	225211	42.9	infiltrator-g2-003.xml
+infiltrator-g2-015	infiltrator	2	infiltrator-g1-002.xml	nos:3	6	Shadow	Infiltrator	Gas Arrow	318444	12268	150	150	0	146984	53.8	infiltrator-g2-015.xml
+infiltrator-g1-001	infiltrator	1	semente.xml	item:Flask 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:2	6	Shadow	Infiltrator	Gas Arrow	314957	12268	174	174	0	149635	52.5	infiltrator-g1-001.xml
+infiltrator-g2-005	infiltrator	2	infiltrator-g1-001.xml	grupo-off:2+nos:3	7	Shadow	Infiltrator	Gas Arrow	312490	12268	174	174	0	146608	53.1	infiltrator-g2-005.xml
+infiltrator-g1-004	infiltrator	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Shadow	Infiltrator	Gas Arrow	311470	12268	174	174	0	97147	68.8	infiltrator-g1-004.xml
+infiltrator-g1-002	infiltrator	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Shadow	Infiltrator	Gas Arrow	311470	12268	174	174	0	149360	52.0	infiltrator-g1-002.xml
+infiltrator-g2-009	infiltrator	2	infiltrator-g1-004.xml	grupo-off:5+grupo-on:5	2	Shadow	Infiltrator	Gas Arrow	311470	12268	174	174	0	97147	68.8	infiltrator-g2-009.xml
+infiltrator-g2-010	infiltrator	2	infiltrator-g1-002.xml	item:Flask 2<-celula-witch-blood-mage-tank-faixa0.xml+nos:2+nos:2	9	Shadow	Infiltrator	Gas Arrow	308681	11089	150	150	0	125190	59.4	infiltrator-g2-010.xml
+infiltrator-g2-011	infiltrator	2	infiltrator-g1-002.xml	nos:9+grupo-off:1	19	Shadow	Infiltrator	Gas Arrow	301016	10870	174	174	0	154839	48.6	infiltrator-g2-011.xml
+infiltrator-g2-016	infiltrator	2	infiltrator-g1-001.xml	suporte:Dialla&apos;s Desire->Heightened Curse	1	Shadow	Infiltrator	Gas Arrow	286346	12268	174	174	0	148438	48.2	infiltrator-g2-016.xml
+infiltrator-g2-006	infiltrator	2	infiltrator-g1-002.xml	item:Charm 1<-celula-mercenary-tactician-facil-faixa0.xml+item:Ring 2<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Shadow	Infiltrator	Gas Arrow	284224	12453	174	174	0	145307	48.9	infiltrator-g2-006.xml
+infiltrator-g2-008	infiltrator	2	infiltrator-g1-002.xml	suporte:Dialla&apos;s Desire->Execute III+nos:2	5	Shadow	Infiltrator	Gas Arrow	282541	12268	174	174	0	160621	43.2	infiltrator-g2-008.xml
+infiltrator-g2-014	infiltrator	2	infiltrator-g1-004.xml	item:Gloves<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:2	5	Shadow	Infiltrator	Gas Arrow	272185	10649	174	174	0	109554	59.8	infiltrator-g2-014.xml
+infiltrator-g2-012	infiltrator	2	infiltrator-g1-004.xml	suporte:Heavy Projectiles II->Shocking Leap+suporte:Execute III->Tawhoa&apos;s Tending	2	Shadow	Infiltrator	Gas Arrow	270845	12268	174	174	0	98907	63.5	infiltrator-g2-012.xml
+infiltrator-g2-013	infiltrator	2	infiltrator-g1-001.xml	grupo-off:6+nos:1	3	Shadow	Infiltrator	Gas Arrow	256062	12268	174	174	0	149488	41.6	infiltrator-g2-013.xml
+infiltrator-g2-007	infiltrator	2	infiltrator-g1-004.xml	nos:8+nos:1+suporte:Elemental Armament II->Bleed III	19	Shadow	Infiltrator	Gas Arrow	211841	12090	174	174	0	94803	55.2	infiltrator-g2-007.xml
+invoker-g1-014	invoker	1	semente.xml	item:Ring 2<-dark-consequences-v2.xml+nos:4+grupo-off:7	10	Monk	Invoker	Comet	367287	17174	29	-71	100	56898	84.5	invoker-g1-014.xml
+invoker-g2-009	invoker	2	invoker-g1-014.xml	suporte:Efficiency II->Cold Exposure	1	Monk	Invoker	Comet	367287	17174	29	-71	100	58035	84.2	invoker-g2-009.xml
+invoker-g2-005	invoker	2	invoker-g1-014.xml	grupo-off:1	1	Monk	Invoker	Comet	367287	17174	29	-71	100	59707	83.7	invoker-g2-005.xml
+invoker-g2-012	invoker	2	invoker-g1-014.xml	item:Flask 2<-celula-mercenary-tactician-dps-faixa1.xml+item:Boots<-celula-huntress-ritualist-dps-faixa1.xml	2	Monk	Invoker	Comet	364170	12103	29	-71	100	48608	86.7	invoker-g2-012.xml
+invoker-g1-011	invoker	1	semente.xml	nos:6	12	Monk	Invoker	Comet	359101	14220	-126	-226	100	68394	81.0	invoker-g1-011.xml
+invoker-g2-011	invoker	2	invoker-g1-013.xml	grupo-on:8+nos:4+nos:3	15	Monk	Invoker	Comet	351693	14220	-126	-226	100	63751	81.9	invoker-g2-011.xml
+invoker-g1-009	invoker	1	semente.xml	grupo-off:1+nos:2	5	Monk	Invoker	Comet	345931	14220	-126	-226	100	72006	79.2	invoker-g1-009.xml
+invoker-g1-010	invoker	1	semente.xml	item:Charm 3<-celula-monk-invoker-dps-faixa0.xml	1	Monk	Invoker	Comet	345931	14220	3	-97	100	73227	78.8	invoker-g1-010.xml
+invoker-g1-005	invoker	1	semente.xml	grupo-off:10	1	Monk	Invoker	Comet	345931	14220	29	-71	100	73893	78.6	invoker-g1-005.xml
+invoker-g1-013	invoker	1	semente.xml	grupo-off:8	1	Monk	Invoker	Comet	345931	14220	3	-97	100	78967	77.2	invoker-g1-013.xml
+invoker-g1-016	invoker	1	semente.xml	suporte:Efficiency II->Mark of Siphoning II	1	Monk	Invoker	Comet	345931	14220	3	-97	100	74668	78.4	invoker-g1-016.xml
+invoker-g2-016	invoker	2	invoker-g1-013.xml	grupo-on:8	1	Monk	Invoker	Comet	345931	14220	3	-97	100	72837	78.9	invoker-g2-016.xml
+invoker-g1-015	invoker	1	semente.xml	nos:5	10	Monk	Invoker	Comet	345931	14220	-126	-226	100	67176	80.6	invoker-g1-015.xml
+invoker-g2-008	invoker	2	invoker-g1-005.xml	nos:1	2	Monk	Invoker	Comet	345931	14220	29	-71	100	76572	77.9	invoker-g2-008.xml
+invoker-g2-013	invoker	2	invoker-g1-005.xml	nos:2+nos:5	14	Monk	Invoker	Comet	345931	14220	-100	-200	100	72894	78.9	invoker-g2-013.xml
+invoker-g2-006	invoker	2	invoker-g1-005.xml	grupo-on:10	1	Monk	Invoker	Comet	345931	14220	3	-97	100	72837	78.9	invoker-g2-006.xml
+invoker-g2-007	invoker	2	invoker-g1-005.xml	item:Gloves<-campea-anterior.xml	1	Monk	Invoker	Comet	344304	13767	29	-71	100	70998	79.4	invoker-g2-007.xml
+invoker-g1-007	invoker	1	semente.xml	nos:4+nos:4	16	Monk	Invoker	Comet	340077	14045	-126	-226	100	62573	81.6	invoker-g1-007.xml
+invoker-g2-010	invoker	2	invoker-g1-014.xml	grupo-off:4	1	Monk	Invoker	Comet	319379	17174	29	-71	100	57238	82.1	invoker-g2-010.xml
+invoker-g2-002	invoker	2	invoker-g1-013.xml	suporte:Cold Mastery->Minion Pact II+nos:8+grupo-off:1	18	Monk	Invoker	Comet	292511	14045	-126	-226	100	99752	65.9	invoker-g2-002.xml
+invoker-g1-012	invoker	1	semente.xml	suporte:Concentrated Area->Mysticism II+nos:9	19	Monk	Invoker	Comet	273179	14045	-143	-243	100	65217	76.1	invoker-g1-012.xml
+invoker-g1-008	invoker	1	semente.xml	suporte:Concentrated Area->Remnant Potency	1	Monk	Invoker	Comet	266100	14220	3	-97	100	72837	72.6	invoker-g1-008.xml
+invoker-g2-014	invoker	2	invoker-g1-010.xml	suporte:Execute II->Cold Mastery+grupo-off:11	2	Monk	Invoker	Comet	262329	14220	121	21	100	69708	73.4	invoker-g2-014.xml
+invoker-g2-015	invoker	2	invoker-g1-010.xml	grupo-off:10+grupo-off:6	2	Monk	Invoker	Comet	215861	14220	29	-71	100	72918	66.2	invoker-g2-015.xml
+invoker-g1-006	invoker	1	semente.xml	item:Gloves<-celula-witch-blood-mage-dps-faixa3.xml+grupo-off:4	2	Monk	Invoker	Comet	201749	15019	3	-97	100	69858	65.4	invoker-g1-006.xml
+invoker-g1-001	invoker	1	semente.xml	nos:1+suporte:Cold Mastery->Ahn&apos;s Citadel+item:Weapon 1<-celula-druid-oracle-dps-faixa1.xml	4	Monk	Invoker	Comet	200584	14220	3	-97	100	104004	48.1	invoker-g1-001.xml
+invoker-g2-004	invoker	2	invoker-g1-005.xml	nos:4+nos:1+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	11	Monk	Invoker	Comet	77344	14220	29	-71	100	97614	26.2	invoker-g2-004.xml
+invoker-g2-001	invoker	2	invoker-g1-013.xml	grupo-off:7+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	2	Monk	Invoker	Comet	75907	14220	29	-71	100	106752	40.6	invoker-g2-001.xml
+invoker-g1-003	invoker	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Monk	Invoker	Comet	75907	14220	3	-97	100	101252	33.4	invoker-g1-003.xml
+invoker-g1-002	invoker	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:2	5	Monk	Invoker	Comet	75907	14220	3	-97	100	102565	35.1	invoker-g1-002.xml
+invoker-g2-003	invoker	2	invoker-g1-013.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml+suporte:Cold Mastery->Magnified Area I	2	Monk	Invoker	Comet	65906	14220	3	-97	100	97773	48.4	invoker-g2-003.xml
+invoker-g1-004	invoker	1	semente.xml	grupo-off:9+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+suporte:Cold Mastery->Projectile Acceleration I	3	Monk	Invoker	Comet	56752	14220	3	-97	100	101256	78.4	invoker-g1-004.xml
+knight-g2-006	knight	2	knight-g1-006.xml	item:Ring 1<-celula-monk-invoker-dps-faixa0.xml+nos:4	9	Duelist	Knight	Shield Wall	1367	31828	3	3	0	14610	968.8	knight-g2-006.xml
+knight-g1-010	knight	1	semente.xml	item:Charm 3<-perfect-g3-057.xml+item:Ring 1<-celula-monk-invoker-facil-faixa0.xml	2	Duelist	Knight	Shield Wall	1268	34069	-42	-42	0	12786	908.4	knight-g1-010.xml
+knight-g2-014	knight	2	knight-g1-001.xml	item:Gloves<-celula-ranger-deadeye-facil-faixa0.xml+suporte:Minion Instability->Crater	2	Duelist	Knight	Shield Wall	1233	50955	153	153	0	19496	1481.2	knight-g2-014.xml
+knight-g2-011	knight	2	knight-g1-002.xml	nos:7+nos:1	16	Duelist	Knight	Shield Wall	1130	54492	153	153	0	16637	1372.3	knight-g2-011.xml
+knight-g1-008	knight	1	semente.xml	suporte:Skittering Stone II->Elemental Focus	1	Duelist	Knight	Shield Wall	1120	31034	-42	-42	0	11401	917.9	knight-g1-008.xml
+knight-g1-015	knight	1	semente.xml	nos:2	4	Duelist	Knight	Shield Wall	1119	31599	-16	-16	0	11522	929.7	knight-g1-015.xml
+knight-g2-015	knight	2	knight-g1-003.xml	nos:2	4	Duelist	Knight	Shield Wall	1119	49975	153	153	0	16565	1380.3	knight-g2-015.xml
+knight-g2-007	knight	2	knight-g1-003.xml	nos:9	18	Duelist	Knight	Shield Wall	1110	47026	165	165	0	16712	1405.6	knight-g2-007.xml
+knight-g2-016	knight	2	knight-g1-002.xml	suporte:Minion Instability->Clarity+nos:1	3	Duelist	Knight	Shield Wall	1107	58705	153	153	0	17970	1523.3	knight-g2-016.xml
+knight-g1-007	knight	1	semente.xml	nos:3	6	Duelist	Knight	Shield Wall	1049	30216	-27	-27	0	11406	987.3	knight-g1-007.xml
+knight-g1-011	knight	1	semente.xml	nos:1	2	Duelist	Knight	Shield Wall	1049	31034	-27	-27	0	11656	1011.2	knight-g1-011.xml
+knight-g2-010	knight	2	knight-g1-002.xml	item:Helmet<-celula-monk-invoker-tank-faixa0.xml	1	Duelist	Knight	Shield Wall	1039	61374	153	153	0	20915	1913.0	knight-g2-010.xml
+knight-g1-009	knight	1	semente.xml	grupo-off:1	1	Duelist	Knight	Shield Wall	1039	31034	-42	-42	0	10288	890.2	knight-g1-009.xml
+knight-g1-013	knight	1	semente.xml	grupo-off:12+item:Charm 3<-celula-witch-blood-mage-tank-faixa0.xml	2	Duelist	Knight	Shield Wall	1039	30492	-8	-8	0	11402	997.4	knight-g1-013.xml
+knight-g1-014	knight	1	semente.xml	item:Flask 2<-celula-mercenary-tactician-facil-faixa0.xml+grupo-off:16	2	Duelist	Knight	Shield Wall	1039	31034	-42	-42	0	11229	980.8	knight-g1-014.xml
+knight-g2-005	knight	2	knight-g1-003.xml	grupo-off:13	1	Duelist	Knight	Shield Wall	1039	45013	224	224	0	16366	1475.2	knight-g2-005.xml
+knight-g2-009	knight	2	knight-g1-003.xml	grupo-off:10+grupo-off:7	2	Duelist	Knight	Shield Wall	1039	50352	153	153	0	16640	1501.5	knight-g2-009.xml
+knight-g1-002	knight	1	semente.xml	item:Ring 2<-celula-monk-invoker-tank-faixa0.xml+item:Body Armour<-celula-monk-invoker-facil-faixa0.xml	2	Duelist	Knight	Shield Wall	1039	58705	153	153	0	18018	1634.2	knight-g1-002.xml
+knight-g1-001	knight	1	semente.xml	item:Body Armour<-celula-monk-invoker-dps-faixa0.xml+item:Helmet<-celula-monk-invoker-dps-faixa0.xml	2	Duelist	Knight	Shield Wall	1039	56278	153	153	0	19517	1778.4	knight-g1-001.xml
+knight-g1-003	knight	1	semente.xml	item:Boots<-celula-mercenary-tactician-dps-faixa1.xml+item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	2	Duelist	Knight	Shield Wall	1039	50352	153	153	0	16764	1513.5	knight-g1-003.xml
+knight-g1-005	knight	1	semente.xml	grupo-off:3	1	Duelist	Knight	Shield Wall	1039	24730	-42	-42	0	11335	991.0	knight-g1-005.xml
+knight-g2-012	knight	2	knight-g1-001.xml	suporte:Minion Instability->Eonyr&apos;s Thunder+suporte:Eonyr&apos;s Thunder->Cold Attunement	2	Duelist	Knight	Shield Wall	1037	56278	153	153	0	20224	1850.2	knight-g2-012.xml
+knight-g1-006	knight	1	semente.xml	item:Amulet<-celula-monk-invoker-tank-faixa0.xml	1	Duelist	Knight	Shield Wall	1031	31242	3	3	0	11916	1055.8	knight-g1-006.xml
+knight-g2-008	knight	2	knight-g1-003.xml	suporte:Fire Attunement->Romira&apos;s Requital+item:Ring 1<-celula-mercenary-tactician-facil-faixa0.xml	2	Duelist	Knight	Shield Wall	1022	47068	153	153	0	18586	1718.6	knight-g2-008.xml
+knight-g1-012	knight	1	semente.xml	suporte:Rapid Attacks II->Fire Mastery	1	Duelist	Knight	Shield Wall	876	31034	-42	-42	0	11286	1188.4	knight-g1-012.xml
+knight-g2-013	knight	2	knight-g1-001.xml	grupo-off:5	1	Duelist	Knight	Shield Wall	875	56278	153	153	0	18839	2053.0	knight-g2-013.xml
+knight-g1-016	knight	1	semente.xml	suporte:Fire Attunement->Spell Cascade+item:Amulet<-celula-witch-blood-mage-dps-faixa1.xml	2	Duelist	Knight	Shield Wall	859	32508	3	3	0	11539	1243.3	knight-g1-016.xml
+knight-g2-004	knight	2	knight-g1-003.xml	nos:4+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	9	Duelist	Knight	Shield Wall	0	20930	38	38	0	27619	0.0	knight-g2-004.xml
+knight-g1-004	knight	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Duelist	Knight	Shield Wall	0	9908	-157	-157	0	16508	0.0	knight-g1-004.xml
+knight-g2-003	knight	2	knight-g1-001.xml	nos:1+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+suporte:Fire Attunement->Spell Cascade	4	Duelist	Knight	Shield Wall	0	21476	38	38	0	29399	0.0	knight-g2-003.xml
+knight-g2-001	knight	2	knight-g1-001.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml+nos:4	9	Duelist	Knight	Shield Wall	0	21755	31	31	0	30956	0.0	knight-g2-001.xml
+knight-g2-002	knight	2	knight-g1-001.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+grupo-off:4+suporte:Fire Attunement->Pinpoint Critical	3	Duelist	Knight	Shield Wall	0	21476	38	38	0	29405	0.0	knight-g2-002.xml
+lich-g2-007	lich	2	lich-g1-008.xml	item:Belt<-celula-witch-blood-mage-dps-faixa3.xml+grupo-on:7	2	Witch	Lich	Spiral Volley	43478	17236	5	5	0	18776	56.8	lich-g2-007.xml
+lich-g1-016	lich	1	semente.xml	grupo-on:8+nos:3	7	Witch	Lich	Spiral Volley	37916	19865	-52	-52	0	17286	54.4	lich-g1-016.xml
+lich-g2-010	lich	2	lich-g1-008.xml	grupo-off:2+grupo-off:12	2	Witch	Lich	Spiral Volley	33587	19360	34	34	0	12944	61.5	lich-g2-010.xml
+lich-g1-008	lich	1	semente.xml	nos:1+nos:6	14	Witch	Lich	Spiral Volley	33587	19360	5	5	0	14406	57.1	lich-g1-008.xml
+lich-g1-011	lich	1	semente.xml	grupo-on:5+nos:2	5	Witch	Lich	Spiral Volley	32401	20559	5	5	0	14800	54.3	lich-g1-011.xml
+lich-g2-013	lich	2	lich-g1-013.xml	nos:8+item:Flask 2<-celula-ranger-deadeye-facil-faixa0.xml	17	Witch	Lich	Spiral Volley	31778	18701	5	5	0	18777	40.9	lich-g2-013.xml
+lich-g1-013	lich	1	semente.xml	nos:1	2	Witch	Lich	Spiral Volley	31579	20559	5	5	0	14974	52.6	lich-g1-013.xml
+lich-g1-007	lich	1	semente.xml	item:Charm 1<-celula-mercenary-tactician-dps-faixa1.xml	1	Witch	Lich	Spiral Volley	31317	20504	5	5	0	14862	52.5	lich-g1-007.xml
+lich-g2-016	lich	2	lich-g1-007.xml	grupo-on:5	1	Witch	Lich	Spiral Volley	31317	20504	5	5	0	14862	52.5	lich-g2-016.xml
+lich-g1-014	lich	1	semente.xml	suporte:Dominus&apos; Grasp->Wind Wave	1	Witch	Lich	Spiral Volley	31317	20504	5	5	0	14397	54.0	lich-g1-014.xml
+lich-g1-010	lich	1	semente.xml	grupo-off:11	1	Witch	Lich	Spiral Volley	31317	20504	34	34	0	14927	52.3	lich-g1-010.xml
+lich-g2-006	lich	2	lich-g1-007.xml	grupo-on:5	1	Witch	Lich	Spiral Volley	31317	20504	5	5	0	14862	52.5	lich-g2-006.xml
+lich-g1-005	lich	1	semente.xml	grupo-off:3	1	Witch	Lich	Spiral Volley	31317	20504	5	5	0	15306	51.1	lich-g1-005.xml
+lich-g1-015	lich	1	semente.xml	grupo-off:11	1	Witch	Lich	Spiral Volley	31317	20504	34	34	0	14927	52.3	lich-g1-015.xml
+lich-g1-012	lich	1	semente.xml	item:Charm 1<-celula-druid-oracle-dps-faixa2.xml	1	Witch	Lich	Spiral Volley	31317	20504	5	5	0	14862	52.5	lich-g1-012.xml
+lich-g1-006	lich	1	semente.xml	grupo-on:7	1	Witch	Lich	Spiral Volley	31317	20504	5	5	0	14959	52.2	lich-g1-006.xml
+lich-g2-011	lich	2	lich-g1-013.xml	grupo-on:7+item:Helmet<-celula-mercenary-tactician-tank-faixa2.xml	2	Witch	Lich	Spiral Volley	30006	18644	5	5	0	15156	49.5	lich-g2-011.xml
+lich-g2-008	lich	2	lich-g1-008.xml	nos:4+suporte:Heavy Projectiles II->Elemental Armament II	9	Witch	Lich	Spiral Volley	29592	20848	5	5	0	17049	42.4	lich-g2-008.xml
+lich-g2-009	lich	2	lich-g1-008.xml	suporte:Heavy Projectiles II->Brutus&apos; Brain	1	Witch	Lich	Spiral Volley	29057	19360	5	5	0	14523	50.0	lich-g2-009.xml
+lich-g1-003	lich	1	semente.xml	nos:8+suporte:Dominus&apos; Grasp->Armour Break III+item:Body Armour<-celula-monk-invoker-facil-faixa0.xml	18	Witch	Lich	Spiral Volley	27798	21429	5	5	0	29735	7.0	lich-g1-003.xml
+lich-g1-002	lich	1	semente.xml	nos:5+item:Body Armour<-celula-monk-invoker-tank-faixa0.xml	11	Witch	Lich	Spiral Volley	27240	21899	5	5	0	31929	17.2	lich-g1-002.xml
+lich-g2-002	lich	2	lich-g1-013.xml	nos:1+item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	3	Witch	Lich	Spiral Volley	26624	23698	5	5	0	29492	10.8	lich-g2-002.xml
+lich-g1-009	lich	1	semente.xml	suporte:Elemental Armament II->Nova Projectiles+grupo-off:3+nos:2	6	Witch	Lich	Spiral Volley	26541	20494	5	5	0	15055	43.3	lich-g1-009.xml
+lich-g2-001	lich	2	lich-g1-013.xml	item:Charm 2<-celula-witch-blood-mage-tank-faixa0.xml+item:Body Armour<-celula-huntress-ritualist-facil-faixa2.xml+nos:3	8	Witch	Lich	Spiral Volley	26406	25399	5	5	0	30139	14.1	lich-g2-001.xml
+lich-g2-003	lich	2	lich-g1-013.xml	item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	1	Witch	Lich	Spiral Volley	26232	23648	5	5	0	28990	10.5	lich-g2-003.xml
+lich-g2-004	lich	2	lich-g1-013.xml	item:Body Armour<-celula-monk-invoker-facil-faixa0.xml	1	Witch	Lich	Spiral Volley	26232	23648	5	5	0	28990	10.5	lich-g2-004.xml
+lich-g1-004	lich	1	semente.xml	item:Body Armour<-celula-monk-invoker-dps-faixa0.xml+nos:2	5	Witch	Lich	Spiral Volley	26183	23060	5	5	0	30079	14.9	lich-g1-004.xml
+lich-g2-005	lich	2	lich-g1-011.xml	grupo-off:9+nos:1	3	Witch	Lich	Spiral Volley	25031	22591	57	57	0	15987	36.1	lich-g2-005.xml
+lich-g1-001	lich	1	semente.xml	item:Body Armour<-celula-monk-invoker-tank-faixa0.xml+item:Helmet<-celula-monk-invoker-dps-faixa0.xml	2	Witch	Lich	Spiral Volley	25014	23601	5	5	0	31650	26.5	lich-g1-001.xml
+lich-g2-014	lich	2	lich-g1-011.xml	suporte:Execute III->Close Combat II	1	Witch	Lich	Spiral Volley	24808	20559	5	5	0	14800	40.3	lich-g2-014.xml
+lich-g2-015	lich	2	lich-g1-008.xml	grupo-off:10	1	Witch	Lich	Spiral Volley	22027	24382	5	5	0	14693	33.3	lich-g2-015.xml
+lich-g2-012	lich	2	lich-g1-013.xml	item:Weapon 1 Swap<-celula-mercenary-tactician-dps-faixa1.xml	1	Witch	Lich	Spiral Volley	0	20553	-10	-10	0	17865	0.0	lich-g2-012.xml
+martial-artist-g2-004	martial-artist	2	martial-artist-g1-008.xml	nos:1+item:Gloves<-celula-huntress-ritualist-facil-faixa2.xml	3	Monk	Martial Artist	Whirling Assault	11260	22812	0	-100	100	70498	526.1	martial-artist-g2-004.xml
+martial-artist-g2-012	martial-artist	2	martial-artist-g1-013.xml	item:Flask 1<-semente-perfect-strike.xml	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	46713	327.9	martial-artist-g2-012.xml
+martial-artist-g1-013	martial-artist	1	semente.xml	grupo-off:3	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	48708	346.2	martial-artist-g1-013.xml
+martial-artist-g1-008	martial-artist	1	semente.xml	suporte:Heightened Charges->Remnant Resonance	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	52613	382.0	martial-artist-g1-008.xml
+martial-artist-g2-011	martial-artist	2	martial-artist-g1-009.xml	grupo-on:10	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	52081	377.1	martial-artist-g2-011.xml
+martial-artist-g1-009	martial-artist	1	semente.xml	grupo-off:10	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	52081	377.1	martial-artist-g1-009.xml
+martial-artist-g1-006	martial-artist	1	semente.xml	item:Flask 2<-celula-monk-invoker-tank-faixa0.xml	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	52525	381.2	martial-artist-g1-006.xml
+martial-artist-g1-005	martial-artist	1	semente.xml	grupo-off:10	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	52081	377.1	martial-artist-g1-005.xml
+martial-artist-g2-003	martial-artist	2	martial-artist-g1-006.xml	item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Martial Artist	Whirling Assault	10916	22812	0	-100	100	70468	545.5	martial-artist-g2-003.xml
+martial-artist-g1-016	martial-artist	1	semente.xml	suporte:Blindside->Second Wind III	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	50705	364.5	martial-artist-g1-016.xml
+martial-artist-g2-016	martial-artist	2	martial-artist-g1-009.xml	grupo-on:10	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	52081	377.1	martial-artist-g2-016.xml
+martial-artist-g1-003	martial-artist	1	semente.xml	item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Martial Artist	Whirling Assault	10916	22812	0	-100	100	69750	539.0	martial-artist-g1-003.xml
+martial-artist-g1-004	martial-artist	1	semente.xml	item:Gloves<-celula-huntress-ritualist-dps-faixa1.xml	1	Monk	Martial Artist	Whirling Assault	10916	22812	0	-100	100	69750	539.0	martial-artist-g1-004.xml
+martial-artist-g1-012	martial-artist	1	semente.xml	suporte:Blindside->Inevitable Critical	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	51561	372.3	martial-artist-g1-012.xml
+martial-artist-g1-014	martial-artist	1	semente.xml	item:Body Armour<-dark-consequences-v2.xml	1	Monk	Martial Artist	Whirling Assault	10916	20254	0	-100	100	49803	356.2	martial-artist-g1-014.xml
+martial-artist-g2-005	martial-artist	2	martial-artist-g1-009.xml	grupo-off:9	1	Monk	Martial Artist	Whirling Assault	10916	28778	45	-55	100	52329	379.4	martial-artist-g2-005.xml
+martial-artist-g2-014	martial-artist	2	martial-artist-g1-009.xml	suporte:Blindside->Rapid Attacks II	1	Monk	Martial Artist	Whirling Assault	10916	28778	0	-100	100	51013	367.3	martial-artist-g2-014.xml
+martial-artist-g2-007	martial-artist	2	martial-artist-g1-008.xml	item:Belt<-celula-ranger-deadeye-dps-faixa3.xml	1	Monk	Martial Artist	Whirling Assault	10150	32047	0	-100	100	53260	424.7	martial-artist-g2-007.xml
+martial-artist-g1-002	martial-artist	1	semente.xml	item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml+item:Amulet<-dark-consequences-v2.xml	2	Monk	Martial Artist	Whirling Assault	9679	22568	0	-100	100	73300	657.3	martial-artist-g1-002.xml
+martial-artist-g2-010	martial-artist	2	martial-artist-g1-009.xml	grupo-off:4	1	Monk	Martial Artist	Whirling Assault	8881	28778	0	-100	100	49535	457.8	martial-artist-g2-010.xml
+martial-artist-g1-015	martial-artist	1	semente.xml	nos:4	8	Monk	Martial Artist	Whirling Assault	8410	15261	0	-100	100	40817	385.3	martial-artist-g1-015.xml
+martial-artist-g1-010	martial-artist	1	semente.xml	item:Charm 3<-celula-mercenary-tactician-dps-faixa1.xml+nos:4	9	Monk	Martial Artist	Whirling Assault	8146	29085	0	-100	100	44894	451.1	martial-artist-g1-010.xml
+martial-artist-g1-011	martial-artist	1	semente.xml	nos:1+item:Amulet<-celula-mercenary-tactician-tank-faixa2.xml	3	Monk	Martial Artist	Whirling Assault	6839	29956	62	-38	100	56797	730.5	martial-artist-g1-011.xml
+martial-artist-g2-015	martial-artist	2	martial-artist-g1-006.xml	grupo-off:7+nos:3+suporte:Blindside->Projectile Acceleration I	8	Monk	Martial Artist	Whirling Assault	6029	21095	30	-70	100	40838	577.4	martial-artist-g2-015.xml
+martial-artist-g2-006	martial-artist	2	martial-artist-g1-009.xml	grupo-on:10+nos:3+nos:4	15	Monk	Martial Artist	Whirling Assault	4954	21308	0	-100	100	36557	637.9	martial-artist-g2-006.xml
+martial-artist-g2-008	martial-artist	2	martial-artist-g1-006.xml	nos:7	14	Monk	Martial Artist	Whirling Assault	4736	21415	0	-100	100	40654	758.4	martial-artist-g2-008.xml
+martial-artist-g2-013	martial-artist	2	martial-artist-g1-009.xml	nos:3+nos:6	18	Monk	Martial Artist	Whirling Assault	4151	11773	0	-100	100	37204	796.3	martial-artist-g2-013.xml
+martial-artist-g2-009	martial-artist	2	martial-artist-g1-009.xml	suporte:Efficiency II->Potent Exposure+nos:6	13	Monk	Martial Artist	Whirling Assault	2967	11773	0	-100	100	38727	1205.3	martial-artist-g2-009.xml
+martial-artist-g1-007	martial-artist	1	semente.xml	nos:1	2	Monk	Martial Artist	Whirling Assault	2967	11773	0	-100	100	49764	1577.2	martial-artist-g1-007.xml
+martial-artist-g2-002	martial-artist	2	martial-artist-g1-008.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Monk	Martial Artist	Whirling Assault	0	28778	0	-100	100	88873	0.0	martial-artist-g2-002.xml
+martial-artist-g1-001	martial-artist	1	semente.xml	item:Ring 2<-celula-monk-invoker-dps-faixa0.xml+grupo-off:5+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	3	Monk	Martial Artist	Whirling Assault	0	28341	25	-75	100	90975	0.0	martial-artist-g1-001.xml
+martial-artist-g2-001	martial-artist	2	martial-artist-g1-013.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml+item:Gloves<-celula-huntress-ritualist-dps-faixa1.xml	2	Monk	Martial Artist	Whirling Assault	0	22812	0	-100	100	82132	0.0	martial-artist-g2-001.xml
+master-at-arms-g2-004	master-at-arms	2	master-at-arms-g1-001.xml	suporte:Close Combat II->Cannibalism+item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	2	Duelist	Master at Arms	Eviscerate	27444	14060	0	0	0	37150	35.4	master-at-arms-g2-004.xml
+master-at-arms-g2-002	master-at-arms	2	master-at-arms-g1-001.xml	nos:3+item:Weapon 1 Swap<-celula-mercenary-tactician-tank-faixa2.xml+suporte:Heightened Charges->Overextend	8	Duelist	Master at Arms	Eviscerate	25452	14909	0	0	0	38400	50.9	master-at-arms-g2-002.xml
+master-at-arms-g2-010	master-at-arms	2	master-at-arms-g1-001.xml	item:Boots<-semente-perfect-strike.xml	1	Duelist	Master at Arms	Eviscerate	24114	14390	0	0	0	27871	15.6	master-at-arms-g2-010.xml
+master-at-arms-g1-001	master-at-arms	1	semente.xml	item:Body Armour<-celula-ranger-deadeye-dps-faixa2.xml+item:Boots<-celula-mercenary-tactician-tank-faixa2.xml	2	Duelist	Master at Arms	Eviscerate	24114	14909	0	0	0	29989	24.4	master-at-arms-g1-001.xml
+master-at-arms-g2-003	master-at-arms	2	master-at-arms-g1-001.xml	nos:2+item:Flask 1<-celula-monk-invoker-tank-faixa0.xml+item:Ring 2<-celula-huntress-ritualist-tank-faixa3.xml	6	Duelist	Master at Arms	Eviscerate	23872	15736	0	0	0	36044	51.0	master-at-arms-g2-003.xml
+master-at-arms-g2-005	master-at-arms	2	master-at-arms-g1-014.xml	grupo-off:5+item:Charm 2<-celula-huntress-ritualist-facil-faixa2.xml	2	Duelist	Master at Arms	Eviscerate	23842	17675	0	0	0	23163	2.8	master-at-arms-g2-005.xml
+master-at-arms-g1-014	master-at-arms	1	semente.xml	item:Body Armour<-celula-mercenary-tactician-dps-faixa1.xml+nos:2+suporte:Heightened Charges->Short Fuse I	6	Duelist	Master at Arms	Eviscerate	23842	17675	0	0	0	23615	1.0	master-at-arms-g1-014.xml
+master-at-arms-g2-014	master-at-arms	2	master-at-arms-g1-006.xml	item:Flask 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Duelist	Master at Arms	Eviscerate	22624	8559	0	0	0	21055	6.9	master-at-arms-g2-014.xml
+master-at-arms-g1-006	master-at-arms	1	semente.xml	item:Boots<-celula-monk-invoker-dps-faixa0.xml+nos:3	7	Duelist	Master at Arms	Eviscerate	22624	8559	0	0	0	20498	9.4	master-at-arms-g1-006.xml
+master-at-arms-g1-015	master-at-arms	1	semente.xml	nos:2	4	Duelist	Master at Arms	Eviscerate	22408	9583	0	0	0	18793	16.1	master-at-arms-g1-015.xml
+master-at-arms-g2-009	master-at-arms	2	master-at-arms-g1-015.xml	grupo-off:7+nos:1	3	Duelist	Master at Arms	Eviscerate	22408	9513	115	115	0	18587	17.1	master-at-arms-g2-009.xml
+master-at-arms-g2-013	master-at-arms	2	master-at-arms-g1-015.xml	grupo-off:11+grupo-off:13	2	Duelist	Master at Arms	Eviscerate	22408	9583	0	0	0	18017	19.6	master-at-arms-g2-013.xml
+master-at-arms-g1-011	master-at-arms	1	semente.xml	nos:3+nos:1+nos:4	16	Duelist	Master at Arms	Eviscerate	22331	9132	0	0	0	17837	20.1	master-at-arms-g1-011.xml
+master-at-arms-g2-006	master-at-arms	2	master-at-arms-g1-015.xml	item:Ring 1<-campea-anterior.xml	1	Duelist	Master at Arms	Eviscerate	21973	9140	0	0	0	17968	18.2	master-at-arms-g2-006.xml
+master-at-arms-g1-007	master-at-arms	1	semente.xml	nos:2	4	Duelist	Master at Arms	Eviscerate	21922	9532	0	0	0	19121	12.8	master-at-arms-g1-007.xml
+master-at-arms-g1-013	master-at-arms	1	semente.xml	grupo-off:13	1	Duelist	Master at Arms	Eviscerate	21922	9532	0	0	0	18981	13.4	master-at-arms-g1-013.xml
+master-at-arms-g1-005	master-at-arms	1	semente.xml	grupo-off:3+grupo-off:15	2	Duelist	Master at Arms	Eviscerate	21922	9370	0	0	0	19353	11.7	master-at-arms-g1-005.xml
+master-at-arms-g1-009	master-at-arms	1	semente.xml	grupo-off:13	1	Duelist	Master at Arms	Eviscerate	21922	9532	0	0	0	18981	13.4	master-at-arms-g1-009.xml
+master-at-arms-g2-007	master-at-arms	2	master-at-arms-g1-015.xml	nos:4+suporte:Heightened Charges->Acrimony	9	Duelist	Master at Arms	Eviscerate	21888	9559	0	0	0	19245	12.1	master-at-arms-g2-007.xml
+master-at-arms-g1-016	master-at-arms	1	semente.xml	suporte:Heightened Charges->Cannibalism I	1	Duelist	Master at Arms	Eviscerate	21674	9532	0	0	0	19462	10.2	master-at-arms-g1-016.xml
+master-at-arms-g1-012	master-at-arms	1	semente.xml	suporte:Heightened Charges->Cold Mastery+grupo-off:7	2	Duelist	Master at Arms	Eviscerate	21674	9532	115	115	0	19589	9.6	master-at-arms-g1-012.xml
+master-at-arms-g2-015	master-at-arms	2	master-at-arms-g1-014.xml	nos:1+item:Gloves<-celula-mercenary-tactician-tank-faixa2.xml	3	Duelist	Master at Arms	Eviscerate	21587	15259	0	0	0	24149	11.9	master-at-arms-g2-015.xml
+master-at-arms-g2-001	master-at-arms	2	master-at-arms-g1-001.xml	item:Helmet<-perfect-g3-057.xml+grupo-off:13+nos:2	6	Duelist	Master at Arms	Eviscerate	20618	15485	0	0	0	36913	79.0	master-at-arms-g2-001.xml
+master-at-arms-g2-012	master-at-arms	2	master-at-arms-g1-015.xml	suporte:Rageforged II->Physical Mastery+suporte:Heavy Swing->Ricochet II+nos:3	8	Duelist	Master at Arms	Eviscerate	19470	9630	0	0	0	18343	5.8	master-at-arms-g2-012.xml
+master-at-arms-g1-010	master-at-arms	1	semente.xml	item:Helmet<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:1	3	Duelist	Master at Arms	Eviscerate	19033	8478	0	0	0	20346	6.9	master-at-arms-g1-010.xml
+master-at-arms-g2-016	master-at-arms	2	master-at-arms-g1-015.xml	suporte:Close Combat II->Vitality I	1	Duelist	Master at Arms	Eviscerate	18572	9583	0	0	0	19006	2.3	master-at-arms-g2-016.xml
+master-at-arms-g1-008	master-at-arms	1	semente.xml	suporte:Heavy Swing->Cold Attunement	1	Duelist	Master at Arms	Eviscerate	17675	9532	0	0	0	19419	9.9	master-at-arms-g1-008.xml
+master-at-arms-g2-008	master-at-arms	2	master-at-arms-g1-015.xml	suporte:Pure Brutality->Withering Touch+nos:3	7	Duelist	Master at Arms	Eviscerate	16281	9630	0	0	0	18136	11.4	master-at-arms-g2-008.xml
+master-at-arms-g1-004	master-at-arms	1	semente.xml	suporte:Rageforged II->Bursting Plague+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	2	Duelist	Master at Arms	Eviscerate	6514	9838	30	30	0	25607	293.1	master-at-arms-g1-004.xml
+master-at-arms-g1-002	master-at-arms	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+grupo-off:12	2	Duelist	Master at Arms	Eviscerate	5802	9838	30	30	0	26880	363.3	master-at-arms-g1-002.xml
+master-at-arms-g1-003	master-at-arms	1	semente.xml	grupo-off:2+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+grupo-off:13	3	Duelist	Master at Arms	Eviscerate	5802	9838	30	30	0	26135	350.4	master-at-arms-g1-003.xml
+master-at-arms-g2-011	master-at-arms	2	master-at-arms-g1-001.xml	nos:8+item:Flask 1<-celula-mercenary-tactician-facil-faixa0.xml+nos:3	23	Duelist	Master at Arms	Eviscerate	0	13854	0	0	0	28425	0.0	master-at-arms-g2-011.xml
+oracle-g2-007	oracle	2	oracle-g1-006.xml	item:Boots<-celula-ranger-deadeye-facil-faixa2.xml	1	Druid	Oracle	Thrashing Vines	1933	1131	101	1	100	8569	343.3	oracle-g2-007.xml
+oracle-g2-008	oracle	2	oracle-g1-006.xml	nos:1	2	Druid	Oracle	Thrashing Vines	1933	699	101	1	100	9021	366.7	oracle-g2-008.xml
+oracle-g2-010	oracle	2	oracle-g1-006.xml	grupo-off:3+suporte:Accelerated Growth->Doedre&apos;s Undoing	2	Druid	Oracle	Thrashing Vines	1933	699	101	1	100	11016	469.9	oracle-g2-010.xml
+oracle-g1-006	oracle	1	semente.xml	item:Weapon 1<-dark-consequences-v2.xml	1	Druid	Oracle	Thrashing Vines	1933	699	101	1	100	9112	371.4	oracle-g1-006.xml
+oracle-g2-004	oracle	2	oracle-g1-001.xml	grupo-off:1+item:Belt<-celula-mercenary-tactician-facil-faixa0.xml+grupo-off:6	3	Druid	Oracle	Thrashing Vines	1655	701	131	31	100	28121	1599.2	oracle-g2-004.xml
+oracle-g2-003	oracle	2	oracle-g1-002.xml	suporte:Rapid Casting I->Rapid Attacks III+item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	2	Druid	Oracle	Thrashing Vines	1494	745	101	1	100	27885	1766.5	oracle-g2-003.xml
+oracle-g2-014	oracle	2	oracle-g1-006.xml	suporte:Concentrated Area->Eternal Mark+item:Flask 2<-celula-ranger-deadeye-tank-faixa2.xml	2	Druid	Oracle	Thrashing Vines	1367	699	101	1	100	5630	311.9	oracle-g2-014.xml
+oracle-g2-013	oracle	2	oracle-g1-001.xml	nos:1	2	Druid	Oracle	Thrashing Vines	1283	630	101	1	100	18957	1377.6	oracle-g2-013.xml
+oracle-g1-001	oracle	1	semente.xml	item:Charm 1<-celula-monk-invoker-facil-faixa0.xml+item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml	2	Druid	Oracle	Thrashing Vines	1283	630	101	1	100	19406	1412.5	oracle-g1-001.xml
+oracle-g2-009	oracle	2	oracle-g1-002.xml	suporte:Accelerated Growth->Vorana&apos;s Siege+grupo-off:5	2	Druid	Oracle	Thrashing Vines	1250	657	101	1	100	17921	1333.7	oracle-g2-009.xml
+oracle-g1-002	oracle	1	semente.xml	nos:4+item:Gloves<-celula-ranger-deadeye-dps-faixa2.xml+nos:2	13	Druid	Oracle	Thrashing Vines	1250	657	101	1	100	18858	1408.6	oracle-g1-002.xml
+oracle-g2-006	oracle	2	oracle-g1-004.xml	grupo-on:2	1	Druid	Oracle	Thrashing Vines	1249	657	101	1	100	18531	1383.7	oracle-g2-006.xml
+oracle-g2-011	oracle	2	oracle-g1-004.xml	grupo-on:2	1	Druid	Oracle	Thrashing Vines	1249	657	101	1	100	18531	1383.7	oracle-g2-011.xml
+oracle-g2-016	oracle	2	oracle-g1-004.xml	grupo-on:2	1	Druid	Oracle	Thrashing Vines	1249	657	101	1	100	18531	1383.7	oracle-g2-016.xml
+oracle-g1-004	oracle	1	semente.xml	grupo-off:2+item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml+nos:2	6	Druid	Oracle	Thrashing Vines	1249	657	101	1	100	18671	1394.9	oracle-g1-004.xml
+oracle-g2-012	oracle	2	oracle-g1-006.xml	item:Belt<-celula-mercenary-tactician-tank-faixa2.xml+nos:1	3	Druid	Oracle	Thrashing Vines	1139	655	101	1	100	7265	537.8	oracle-g2-012.xml
+oracle-g1-010	oracle	1	semente.xml	item:Gloves<-celula-mercenary-tactician-tank-faixa2.xml	1	Druid	Oracle	Thrashing Vines	1120	973	101	1	100	8272	638.6	oracle-g1-010.xml
+oracle-g1-005	oracle	1	semente.xml	grupo-off:3	1	Druid	Oracle	Thrashing Vines	1062	699	101	1	100	10883	924.8	oracle-g1-005.xml
+oracle-g1-013	oracle	1	semente.xml	grupo-off:6	1	Druid	Oracle	Thrashing Vines	1062	699	131	31	100	9902	832.4	oracle-g1-013.xml
+oracle-g1-015	oracle	1	semente.xml	nos:1	2	Druid	Oracle	Thrashing Vines	1062	699	101	1	100	9419	786.9	oracle-g1-015.xml
+oracle-g1-009	oracle	1	semente.xml	grupo-off:3	1	Druid	Oracle	Thrashing Vines	1062	699	101	1	100	10883	924.8	oracle-g1-009.xml
+oracle-g1-014	oracle	1	semente.xml	item:Body Armour<-celula-monk-invoker-facil-faixa0.xml+nos:1	3	Druid	Oracle	Thrashing Vines	1033	2261	70	-30	100	8766	748.6	oracle-g1-014.xml
+oracle-g1-012	oracle	1	semente.xml	suporte:Rapid Casting I->Withering Touch	1	Druid	Oracle	Thrashing Vines	955	699	101	1	100	9904	937.1	oracle-g1-012.xml
+oracle-g1-003	oracle	1	semente.xml	nos:3+item:Gloves<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	7	Druid	Oracle	Thrashing Vines	767	657	101	1	100	18403	2299.3	oracle-g1-003.xml
+oracle-g1-008	oracle	1	semente.xml	suporte:Accelerated Growth->Cooldown Recovery I+suporte:Concentrated Area->Projectile Acceleration III	2	Druid	Oracle	Thrashing Vines	742	699	101	1	100	10021	1250.5	oracle-g1-008.xml
+oracle-g2-015	oracle	2	oracle-g1-001.xml	grupo-off:3+nos:5	11	Druid	Oracle	Thrashing Vines	737	643	101	1	100	22009	2886.3	oracle-g2-015.xml
+oracle-g1-016	oracle	1	semente.xml	suporte:Concentrated Area->Uhtred&apos;s Omen+nos:4	9	Druid	Oracle	Thrashing Vines	668	699	101	1	100	7903	1083.1	oracle-g1-016.xml
+oracle-g1-007	oracle	1	semente.xml	nos:2	4	Druid	Oracle	Thrashing Vines	614	699	101	1	100	9028	1370.4	oracle-g1-007.xml
+oracle-g1-011	oracle	1	semente.xml	nos:8	16	Druid	Oracle	Thrashing Vines	576	713	101	1	100	8235	1329.7	oracle-g1-011.xml
+oracle-g2-005	oracle	2	oracle-g1-001.xml	grupo-off:5+item:Weapon 1<-celula-ranger-deadeye-facil-faixa0.xml	2	Druid	Oracle	Thrashing Vines	478	604	101	1	100	18073	3681.0	oracle-g2-005.xml
+oracle-g2-001	oracle	2	oracle-g1-001.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Druid	Oracle	Thrashing Vines	461	604	101	1	100	48351	10388.3	oracle-g2-001.xml
+oracle-g2-002	oracle	2	oracle-g1-001.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Druid	Oracle	Thrashing Vines	461	604	101	1	100	48351	10388.3	oracle-g2-002.xml
+pathfinder-g2-014	pathfinder	2	pathfinder-g1-016.xml	suporte:Scattershot->Upwelling I	1	Ranger	Pathfinder	Shattering Concoction	852991	5629	143	43	100	100581	88.2	pathfinder-g2-014.xml
+pathfinder-g2-004	pathfinder	2	pathfinder-g1-001.xml	item:Belt<-celula-ranger-deadeye-dps-faixa1.xml+grupo-off:3	2	Ranger	Pathfinder	Shattering Concoction	533298	9113	143	43	100	326560	38.8	pathfinder-g2-004.xml
+pathfinder-g2-002	pathfinder	2	pathfinder-g1-002.xml	item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml	1	Ranger	Pathfinder	Shattering Concoction	486604	6387	143	43	100	343771	29.4	pathfinder-g2-002.xml
+pathfinder-g2-003	pathfinder	2	pathfinder-g1-002.xml	item:Gloves<-celula-huntress-ritualist-facil-faixa2.xml	1	Ranger	Pathfinder	Shattering Concoction	486604	6387	143	43	100	343771	29.4	pathfinder-g2-003.xml
+pathfinder-g2-001	pathfinder	2	pathfinder-g1-002.xml	item:Gloves<-celula-huntress-ritualist-tank-faixa3.xml+item:Flask 1<-semente-perfect-strike.xml	2	Ranger	Pathfinder	Shattering Concoction	486604	6387	143	43	100	352637	27.5	pathfinder-g2-001.xml
+pathfinder-g1-016	pathfinder	1	semente.xml	grupo-on:4	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	99194	77.8	pathfinder-g1-016.xml
+pathfinder-g1-007	pathfinder	1	semente.xml	item:Weapon 2<-celula-ranger-deadeye-tank-faixa2.xml	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	109524	75.5	pathfinder-g1-007.xml
+pathfinder-g1-001	pathfinder	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	270725	39.3	pathfinder-g1-001.xml
+pathfinder-g2-016	pathfinder	2	pathfinder-g1-001.xml	grupo-on:4	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	270725	39.3	pathfinder-g2-016.xml
+pathfinder-g2-006	pathfinder	2	pathfinder-g1-001.xml	grupo-on:4	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	270725	39.3	pathfinder-g2-006.xml
+pathfinder-g2-005	pathfinder	2	pathfinder-g1-001.xml	grupo-off:6	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	274082	38.6	pathfinder-g2-005.xml
+pathfinder-g1-002	pathfinder	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	270725	39.3	pathfinder-g1-002.xml
+pathfinder-g2-015	pathfinder	2	pathfinder-g1-007.xml	grupo-off:7	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	110406	75.3	pathfinder-g2-015.xml
+pathfinder-g1-015	pathfinder	1	semente.xml	grupo-off:6+item:Weapon 1<-celula-ranger-deadeye-dps-faixa2.xml	2	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	118848	73.4	pathfinder-g1-015.xml
+pathfinder-g2-011	pathfinder	2	pathfinder-g1-007.xml	grupo-on:4+grupo-off:7	2	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	110406	75.3	pathfinder-g2-011.xml
+pathfinder-g1-011	pathfinder	1	semente.xml	grupo-on:4	1	Ranger	Pathfinder	Shattering Concoction	446343	5629	143	43	100	99194	77.8	pathfinder-g1-011.xml
+pathfinder-g1-014	pathfinder	1	semente.xml	suporte:Cold Mastery->Cooldown Recovery I	1	Ranger	Pathfinder	Shattering Concoction	408126	5629	143	43	100	102433	74.9	pathfinder-g1-014.xml
+pathfinder-g1-009	pathfinder	1	semente.xml	suporte:Cold Mastery->Doedre&apos;s Undoing	1	Ranger	Pathfinder	Shattering Concoction	408126	5629	143	43	100	100617	75.3	pathfinder-g1-009.xml
+pathfinder-g1-004	pathfinder	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+item:Ring 2<-celula-monk-invoker-facil-faixa0.xml	2	Ranger	Pathfinder	Shattering Concoction	397389	5977	143	43	100	256699	35.4	pathfinder-g1-004.xml
+pathfinder-g1-010	pathfinder	1	semente.xml	grupo-off:3	1	Ranger	Pathfinder	Shattering Concoction	372448	5629	143	43	100	97490	73.8	pathfinder-g1-010.xml
+pathfinder-g2-010	pathfinder	2	pathfinder-g1-016.xml	grupo-off:5	1	Ranger	Pathfinder	Shattering Concoction	359802	5629	143	43	100	91716	74.5	pathfinder-g2-010.xml
+pathfinder-g2-007	pathfinder	2	pathfinder-g1-001.xml	item:Belt<-celula-monk-invoker-tank-faixa0.xml+nos:3	7	Ranger	Pathfinder	Shattering Concoction	357220	10353	143	43	100	197792	44.6	pathfinder-g2-007.xml
+pathfinder-g1-005	pathfinder	1	semente.xml	grupo-off:3+item:Ring 1<-celula-monk-invoker-facil-faixa0.xml	2	Ranger	Pathfinder	Shattering Concoction	341150	5372	143	43	100	103573	69.6	pathfinder-g1-005.xml
+pathfinder-g1-012	pathfinder	1	semente.xml	item:Amulet<-celula-huntress-ritualist-dps-faixa1.xml	1	Ranger	Pathfinder	Shattering Concoction	314598	5009	100	0	100	105200	66.6	pathfinder-g1-012.xml
+pathfinder-g1-003	pathfinder	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+suporte:Close Combat->Clarity+nos:1	4	Ranger	Pathfinder	Shattering Concoction	295762	5629	143	43	100	256895	13.1	pathfinder-g1-003.xml
+pathfinder-g2-012	pathfinder	2	pathfinder-g1-007.xml	item:Weapon 2<-celula-ranger-deadeye-facil-faixa2.xml+nos:3	7	Ranger	Pathfinder	Shattering Concoction	253946	5366	143	43	100	83063	67.3	pathfinder-g2-012.xml
+pathfinder-g1-013	pathfinder	1	semente.xml	nos:1+nos:1	4	Ranger	Pathfinder	Shattering Concoction	190822	3839	143	43	100	75396	60.5	pathfinder-g1-013.xml
+pathfinder-g2-013	pathfinder	2	pathfinder-g1-016.xml	nos:2	4	Ranger	Pathfinder	Shattering Concoction	182693	2254	143	43	100	85370	53.3	pathfinder-g2-013.xml
+pathfinder-g1-006	pathfinder	1	semente.xml	grupo-on:4+nos:3	7	Ranger	Pathfinder	Shattering Concoction	137253	2044	143	43	100	79328	42.2	pathfinder-g1-006.xml
+pathfinder-g2-009	pathfinder	2	pathfinder-g1-002.xml	suporte:Scattershot->Overabundance+nos:2+nos:6	17	Ranger	Pathfinder	Shattering Concoction	124051	1978	143	43	100	148978	20.1	pathfinder-g2-009.xml
+pathfinder-g1-008	pathfinder	1	semente.xml	nos:3	6	Ranger	Pathfinder	Shattering Concoction	78814	2263	143	43	100	64306	18.4	pathfinder-g1-008.xml
+pathfinder-g2-008	pathfinder	2	pathfinder-g1-007.xml	nos:4+nos:4	16	Ranger	Pathfinder	Shattering Concoction	73428	2236	143	43	100	50373	31.4	pathfinder-g2-008.xml
+ritualist-g1-016	ritualist	1	semente.xml	suporte:Projectile Acceleration III->Garukhan&apos;s Resolve	1	Huntress	Ritualist	Ice Shot	32642	23658	17	-83	100	82943	154.1	ritualist-g1-016.xml
+ritualist-g2-014	ritualist	2	ritualist-g1-016.xml	suporte:Ricochet II->Fire Mastery	1	Huntress	Ritualist	Ice Shot	32642	23658	17	-83	100	83041	154.4	ritualist-g2-014.xml
+ritualist-g2-006	ritualist	2	ritualist-g1-009.xml	grupo-on:11+nos:1+item:Ring 3<-celula-huntress-ritualist-dps-faixa1.xml	4	Huntress	Ritualist	Ice Shot	25743	20989	17	-83	100	81114	215.1	ritualist-g2-006.xml
+ritualist-g2-010	ritualist	2	ritualist-g1-012.xml	grupo-off:1	1	Huntress	Ritualist	Ice Shot	24287	23658	17	-83	100	82872	241.2	ritualist-g2-010.xml
+ritualist-g2-009	ritualist	2	ritualist-g1-009.xml	suporte:Fork->Bludgeon	1	Huntress	Ritualist	Ice Shot	24287	23658	47	-53	100	81228	234.5	ritualist-g2-009.xml
+ritualist-g2-012	ritualist	2	ritualist-g1-009.xml	item:Flask 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Huntress	Ritualist	Ice Shot	24287	23658	47	-53	100	81039	233.7	ritualist-g2-012.xml
+ritualist-g1-009	ritualist	1	semente.xml	grupo-off:11	1	Huntress	Ritualist	Ice Shot	24287	23658	47	-53	100	80005	229.4	ritualist-g1-009.xml
+ritualist-g1-012	ritualist	1	semente.xml	suporte:Fork->Conduction+item:Flask 2<-perfect-g3-057.xml	2	Huntress	Ritualist	Ice Shot	24287	23658	17	-83	100	82872	241.2	ritualist-g1-012.xml
+ritualist-g1-014	ritualist	1	semente.xml	item:Boots<-celula-monk-invoker-tank-faixa0.xml	1	Huntress	Ritualist	Ice Shot	24287	36430	17	-83	100	77107	217.5	ritualist-g1-014.xml
+ritualist-g2-005	ritualist	2	ritualist-g1-009.xml	grupo-off:2	1	Huntress	Ritualist	Ice Shot	24287	23658	47	-53	100	79171	226.0	ritualist-g2-005.xml
+ritualist-g1-013	ritualist	1	semente.xml	grupo-off:6+grupo-off:11	2	Huntress	Ritualist	Ice Shot	24287	23658	47	-53	100	78194	222.0	ritualist-g1-013.xml
+ritualist-g1-008	ritualist	1	semente.xml	suporte:Mobility->Remnant Potency	1	Huntress	Ritualist	Ice Shot	24287	23658	17	-83	100	80001	229.4	ritualist-g1-008.xml
+ritualist-g1-015	ritualist	1	semente.xml	nos:2	4	Huntress	Ritualist	Ice Shot	23539	23212	17	-83	100	64711	174.9	ritualist-g1-015.xml
+ritualist-g2-013	ritualist	2	ritualist-g1-009.xml	nos:1	2	Huntress	Ritualist	Ice Shot	21733	22098	47	-53	100	75595	247.8	ritualist-g2-013.xml
+ritualist-g1-007	ritualist	1	semente.xml	nos:4	8	Huntress	Ritualist	Ice Shot	20655	22758	17	-83	100	63202	206.0	ritualist-g1-007.xml
+ritualist-g1-006	ritualist	1	semente.xml	item:Amulet<-celula-mercenary-tactician-tank-faixa2.xml	1	Huntress	Ritualist	Ice Shot	19848	20385	32	-68	100	86587	336.3	ritualist-g1-006.xml
+ritualist-g1-010	ritualist	1	semente.xml	item:Amulet<-celula-monk-invoker-dps-faixa0.xml	1	Huntress	Ritualist	Ice Shot	19848	20044	32	-68	100	82852	317.4	ritualist-g1-010.xml
+ritualist-g2-016	ritualist	2	ritualist-g1-009.xml	grupo-on:11+suporte:Projectile Acceleration III->Cold Attunement	2	Huntress	Ritualist	Ice Shot	19146	23658	17	-83	100	81411	325.2	ritualist-g2-016.xml
+ritualist-g2-011	ritualist	2	ritualist-g1-009.xml	grupo-on:11+nos:4	9	Huntress	Ritualist	Ice Shot	18190	18085	17	-83	100	71445	292.8	ritualist-g2-011.xml
+ritualist-g1-004	ritualist	1	semente.xml	item:Gloves<-celula-huntress-ritualist-facil-faixa2.xml	1	Huntress	Ritualist	Ice Shot	16784	20208	17	-83	100	109236	550.8	ritualist-g1-004.xml
+ritualist-g1-003	ritualist	1	semente.xml	suporte:Projectile Acceleration III->Cold Exposure+item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml	2	Huntress	Ritualist	Ice Shot	13145	20208	17	-83	100	109389	732.2	ritualist-g1-003.xml
+ritualist-g2-015	ritualist	2	ritualist-g1-009.xml	grupo-off:8	1	Huntress	Ritualist	Ice Shot	11527	23658	47	-53	100	81963	611.1	ritualist-g2-015.xml
+ritualist-g1-005	ritualist	1	semente.xml	grupo-off:11+nos:2	5	Huntress	Ritualist	Ice Shot	10430	17030	47	-53	100	72851	598.5	ritualist-g1-005.xml
+ritualist-g1-011	ritualist	1	semente.xml	nos:3+suporte:Fork->Spell Cascade	7	Huntress	Ritualist	Ice Shot	8908	16871	17	-83	100	68846	672.9	ritualist-g1-011.xml
+ritualist-g2-008	ritualist	2	ritualist-g1-012.xml	nos:3	6	Huntress	Ritualist	Ice Shot	4620	9601	17	-83	100	64393	1293.8	ritualist-g2-008.xml
+ritualist-g2-007	ritualist	2	ritualist-g1-009.xml	item:Gloves<-celula-ranger-deadeye-dps-faixa3.xml+nos:4	9	Huntress	Ritualist	Ice Shot	2949	8483	47	-53	100	83042	2715.9	ritualist-g2-007.xml
+ritualist-g2-003	ritualist	2	ritualist-g1-012.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Huntress	Ritualist	Ice Shot	0	23658	17	-83	100	170962	0.0	ritualist-g2-003.xml
+ritualist-g1-002	ritualist	1	semente.xml	nos:2+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	5	Huntress	Ritualist	Ice Shot	0	22098	17	-83	100	121458	0.0	ritualist-g1-002.xml
+ritualist-g2-004	ritualist	2	ritualist-g1-012.xml	grupo-off:5+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	2	Huntress	Ritualist	Ice Shot	0	23658	42	-58	100	126682	0.0	ritualist-g2-004.xml
+ritualist-g1-001	ritualist	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Huntress	Ritualist	Ice Shot	0	23658	17	-83	100	160393	0.0	ritualist-g1-001.xml
+ritualist-g2-001	ritualist	2	ritualist-g1-016.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+item:Amulet<-celula-monk-invoker-dps-faixa0.xml	2	Huntress	Ritualist	Ice Shot	0	20044	32	-68	100	193876	0.0	ritualist-g2-001.xml
+ritualist-g2-002	ritualist	2	ritualist-g1-012.xml	suporte:Ricochet II->Overabundance II+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	2	Huntress	Ritualist	Ice Shot	0	23658	17	-83	100	175279	0.0	ritualist-g2-002.xml
+shaman-g2-015	shaman	2	shaman-g1-014.xml	grupo-off:1	1	Druid	Shaman	Spark	335926	15387	77	-23	100	95875	71.5	shaman-g2-015.xml
+shaman-g2-009	shaman	2	shaman-g1-006.xml	suporte:Vilenta&apos;s Propulsion->Lightning Exposure	1	Druid	Shaman	Spark	335926	15387	41	-59	100	124312	63.0	shaman-g2-009.xml
+shaman-g2-006	shaman	2	shaman-g1-014.xml	grupo-on:2	1	Druid	Shaman	Spark	335926	15387	41	-59	100	124711	62.9	shaman-g2-006.xml
+shaman-g1-006	shaman	1	semente.xml	item:Flask 2<-celula-monk-invoker-tank-faixa0.xml+suporte:Rakiata&apos;s Flow->Clarity II	2	Druid	Shaman	Spark	335926	15387	41	-59	100	117597	65.0	shaman-g1-006.xml
+shaman-g1-014	shaman	1	semente.xml	item:Charm 1<-celula-ranger-deadeye-dps-faixa1.xml+grupo-off:2	2	Druid	Shaman	Spark	335926	15387	77	-23	100	114616	65.9	shaman-g1-014.xml
+shaman-g1-008	shaman	1	semente.xml	suporte:Urgent Totems III->Arcane Surge	1	Druid	Shaman	Spark	314392	15387	41	-59	100	125839	60.0	shaman-g1-008.xml
+shaman-g1-016	shaman	1	semente.xml	suporte:Urgent Totems III->Arcane Surge	1	Druid	Shaman	Spark	314392	15387	41	-59	100	125839	60.0	shaman-g1-016.xml
+shaman-g2-010	shaman	2	shaman-g1-008.xml	grupo-off:9+nos:4	9	Druid	Shaman	Spark	274191	9318	41	-59	100	121218	55.8	shaman-g2-010.xml
+shaman-g1-010	shaman	1	semente.xml	item:Ring 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Druid	Shaman	Spark	237326	1382	41	-59	100	110689	53.4	shaman-g1-010.xml
+shaman-g1-012	shaman	1	semente.xml	suporte:Execute III->Cold Penetration+grupo-off:10+nos:3	8	Druid	Shaman	Spark	201622	15387	41	-59	100	133002	34.0	shaman-g1-012.xml
+shaman-g2-014	shaman	2	shaman-g1-006.xml	suporte:Clarity II->Multishot I	1	Druid	Shaman	Spark	175530	15387	41	-59	100	105724	39.8	shaman-g2-014.xml
+shaman-g1-015	shaman	1	semente.xml	nos:2	4	Druid	Shaman	Spark	86675	2128	14	-86	100	128111	47.8	shaman-g1-015.xml
+shaman-g1-007	shaman	1	semente.xml	nos:2+grupo-off:8+nos:1	7	Druid	Shaman	Spark	86675	2128	14	-86	100	129254	49.1	shaman-g1-007.xml
+shaman-g2-016	shaman	2	shaman-g1-014.xml	grupo-on:2+item:Weapon 2<-celula-ranger-deadeye-facil-faixa2.xml	2	Druid	Shaman	Spark	84551	14478	41	-59	100	117538	39.0	shaman-g2-016.xml
+shaman-g2-012	shaman	2	shaman-g1-008.xml	item:Weapon 2<-celula-druid-oracle-facil-faixa2.xml+item:Ring 2<-celula-mercenary-tactician-dps-faixa1.xml	2	Druid	Shaman	Spark	71165	17097	41	-59	100	104397	46.7	shaman-g2-012.xml
+shaman-g1-005	shaman	1	semente.xml	grupo-off:3+grupo-off:7	2	Druid	Shaman	Spark	70250	17443	41	-59	100	129458	84.3	shaman-g1-005.xml
+shaman-g1-009	shaman	1	semente.xml	grupo-off:3	1	Druid	Shaman	Spark	70250	17443	41	-59	100	123004	75.1	shaman-g1-009.xml
+shaman-g1-003	shaman	1	semente.xml	nos:3+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	7	Druid	Shaman	Spark	47537	5438	14	-86	100	180056	278.8	shaman-g1-003.xml
+shaman-g2-001	shaman	2	shaman-g1-014.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Druid	Shaman	Spark	47076	8166	77	-23	100	196813	318.1	shaman-g2-001.xml
+shaman-g1-011	shaman	1	semente.xml	nos:4	8	Druid	Shaman	Spark	44822	2052	209	109	100	112822	151.7	shaman-g1-011.xml
+shaman-g2-011	shaman	2	shaman-g1-014.xml	grupo-on:2+suporte:Rakiata&apos;s Flow->Execute III+nos:3	8	Druid	Shaman	Spark	44822	2052	209	109	100	92704	106.8	shaman-g2-011.xml
+shaman-g1-004	shaman	1	semente.xml	grupo-off:7+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+grupo-off:10	3	Druid	Shaman	Spark	43654	7688	41	-59	100	180337	313.1	shaman-g1-004.xml
+shaman-g2-013	shaman	2	shaman-g1-008.xml	nos:3	6	Druid	Shaman	Spark	42525	2052	209	109	100	136105	220.1	shaman-g2-013.xml
+shaman-g2-007	shaman	2	shaman-g1-014.xml	item:Weapon 1<-celula-mercenary-tactician-dps-faixa1.xml+nos:1	3	Druid	Shaman	Spark	41945	7691	77	-23	100	96548	130.2	shaman-g2-007.xml
+shaman-g2-003	shaman	2	shaman-g1-008.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Druid	Shaman	Spark	40856	7688	41	-59	100	172194	321.5	shaman-g2-003.xml
+shaman-g2-002	shaman	2	shaman-g1-008.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Druid	Shaman	Spark	40856	7688	41	-59	100	172194	321.5	shaman-g2-002.xml
+shaman-g2-004	shaman	2	shaman-g1-016.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:3+nos:8	23	Druid	Shaman	Spark	37449	5383	14	-86	100	171275	357.4	shaman-g2-004.xml
+shaman-g1-013	shaman	1	semente.xml	grupo-off:10+nos:5	11	Druid	Shaman	Spark	36075	2052	209	109	100	110839	207.2	shaman-g1-013.xml
+shaman-g1-002	shaman	1	semente.xml	nos:4+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	9	Druid	Shaman	Spark	35840	7665	41	-59	100	183987	413.4	shaman-g1-002.xml
+shaman-g2-008	shaman	2	shaman-g1-008.xml	nos:9	18	Druid	Shaman	Spark	35366	2052	209	109	100	63357	79.1	shaman-g2-008.xml
+shaman-g1-001	shaman	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+suporte:Urgent Totems III->Multishot II	2	Druid	Shaman	Spark	26541	8166	41	-59	100	206498	678.0	shaman-g1-001.xml
+shaman-g2-005	shaman	2	shaman-g1-008.xml	grupo-off:3+nos:5+nos:3	17	Druid	Shaman	Spark	23247	8344	14	-86	100	105143	352.3	shaman-g2-005.xml
+smith-of-kitava-g2-009	smith-of-kitava	2	smith-of-kitava-g1-003.xml	suporte:Spell Cascade->Cannibalism+item:Charm 2<-celula-mercenary-tactician-tank-faixa2.xml	2	Warrior	Smith of Kitava	Bone Cage	84408	12558	138	38	100	193922	129.7	smith-of-kitava-g2-009.xml
+smith-of-kitava-g2-004	smith-of-kitava	2	smith-of-kitava-g1-004.xml	item:Flask 2<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+grupo-off:6+item:Gloves<-celula-huntress-ritualist-dps-faixa1.xml	3	Warrior	Smith of Kitava	Bone Cage	71144	9217	165	65	100	220394	209.8	smith-of-kitava-g2-004.xml
+smith-of-kitava-g2-003	smith-of-kitava	2	smith-of-kitava-g1-002.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml+grupo-off:6	2	Warrior	Smith of Kitava	Bone Cage	71116	19520	210	110	100	222022	212.2	smith-of-kitava-g2-003.xml
+smith-of-kitava-g1-002	smith-of-kitava	1	semente.xml	grupo-off:4+item:Body Armour<-celula-mercenary-tactician-dps-faixa1.xml+grupo-off:10	3	Warrior	Smith of Kitava	Bone Cage	58465	12558	183	83	100	184160	215.0	smith-of-kitava-g1-002.xml
+smith-of-kitava-g2-012	smith-of-kitava	2	smith-of-kitava-g1-003.xml	item:Weapon 2 Swap<-celula-ranger-deadeye-facil-faixa0.xml	1	Warrior	Smith of Kitava	Bone Cage	58465	12558	138	38	100	184096	214.9	smith-of-kitava-g2-012.xml
+smith-of-kitava-g1-004	smith-of-kitava	1	semente.xml	item:Body Armour<-celula-ranger-deadeye-dps-faixa2.xml	1	Warrior	Smith of Kitava	Bone Cage	58465	12558	138	38	100	184388	215.4	smith-of-kitava-g1-004.xml
+smith-of-kitava-g2-011	smith-of-kitava	2	smith-of-kitava-g1-002.xml	grupo-on:4	1	Warrior	Smith of Kitava	Bone Cage	58465	12558	138	38	100	182083	211.4	smith-of-kitava-g2-011.xml
+smith-of-kitava-g2-014	smith-of-kitava	2	smith-of-kitava-g1-002.xml	suporte:Astral Projection->Overextend	1	Warrior	Smith of Kitava	Bone Cage	58465	12558	183	83	100	200906	243.6	smith-of-kitava-g2-014.xml
+smith-of-kitava-g2-005	smith-of-kitava	2	smith-of-kitava-g1-004.xml	grupo-off:11+grupo-off:4	2	Warrior	Smith of Kitava	Bone Cage	58465	12558	183	83	100	186456	218.9	smith-of-kitava-g2-005.xml
+smith-of-kitava-g2-015	smith-of-kitava	2	smith-of-kitava-g1-003.xml	grupo-off:10	1	Warrior	Smith of Kitava	Bone Cage	58465	12558	138	38	100	182083	211.4	smith-of-kitava-g2-015.xml
+smith-of-kitava-g1-003	smith-of-kitava	1	semente.xml	item:Body Armour<-celula-druid-oracle-dps-faixa2.xml	1	Warrior	Smith of Kitava	Bone Cage	58465	12558	138	38	100	184388	215.4	smith-of-kitava-g1-003.xml
+smith-of-kitava-g2-016	smith-of-kitava	2	smith-of-kitava-g1-002.xml	grupo-on:10	1	Warrior	Smith of Kitava	Bone Cage	58465	12558	183	83	100	186456	218.9	smith-of-kitava-g2-016.xml
+smith-of-kitava-g2-008	smith-of-kitava	2	smith-of-kitava-g1-002.xml	nos:1	2	Warrior	Smith of Kitava	Bone Cage	58465	11229	183	83	100	180164	208.2	smith-of-kitava-g2-008.xml
+smith-of-kitava-g1-013	smith-of-kitava	1	semente.xml	grupo-off:11	1	Warrior	Smith of Kitava	Bone Cage	53150	15470	186	86	100	144667	172.2	smith-of-kitava-g1-013.xml
+smith-of-kitava-g2-006	smith-of-kitava	2	smith-of-kitava-g1-013.xml	grupo-on:11	1	Warrior	Smith of Kitava	Bone Cage	53150	15470	186	86	100	144667	172.2	smith-of-kitava-g2-006.xml
+smith-of-kitava-g2-007	smith-of-kitava	2	smith-of-kitava-g1-002.xml	item:Body Armour<-celula-mercenary-tactician-tank-faixa2.xml	1	Warrior	Smith of Kitava	Bone Cage	53150	23067	183	83	100	162136	205.1	smith-of-kitava-g2-007.xml
+smith-of-kitava-g2-010	smith-of-kitava	2	smith-of-kitava-g1-013.xml	grupo-off:4	1	Warrior	Smith of Kitava	Bone Cage	53150	15470	231	131	100	146988	176.6	smith-of-kitava-g2-010.xml
+smith-of-kitava-g1-005	smith-of-kitava	1	semente.xml	grupo-off:3	1	Warrior	Smith of Kitava	Bone Cage	53150	15470	216	116	100	150917	183.9	smith-of-kitava-g1-005.xml
+smith-of-kitava-g1-014	smith-of-kitava	1	semente.xml	item:Weapon 2 Swap<-celula-huntress-ritualist-facil-faixa2.xml	1	Warrior	Smith of Kitava	Bone Cage	53150	15470	186	86	100	138537	160.7	smith-of-kitava-g1-014.xml
+smith-of-kitava-g1-010	smith-of-kitava	1	semente.xml	item:Flask 2<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+nos:2	5	Warrior	Smith of Kitava	Bone Cage	53150	16335	186	86	100	147852	178.2	smith-of-kitava-g1-010.xml
+smith-of-kitava-g1-009	smith-of-kitava	1	semente.xml	grupo-off:12	1	Warrior	Smith of Kitava	Bone Cage	53150	15470	186	86	100	144667	172.2	smith-of-kitava-g1-009.xml
+smith-of-kitava-g1-012	smith-of-kitava	1	semente.xml	suporte:Considered Casting->Ice Bite	1	Warrior	Smith of Kitava	Bone Cage	45800	15470	186	86	100	145806	218.4	smith-of-kitava-g1-012.xml
+smith-of-kitava-g1-008	smith-of-kitava	1	semente.xml	suporte:Concentrated Area->Lightning Mastery	1	Warrior	Smith of Kitava	Bone Cage	40722	15470	186	86	100	144958	256.0	smith-of-kitava-g1-008.xml
+smith-of-kitava-g1-016	smith-of-kitava	1	semente.xml	suporte:Concentrated Area->Exploit Weakness	1	Warrior	Smith of Kitava	Bone Cage	40722	15470	186	86	100	144667	255.3	smith-of-kitava-g1-016.xml
+smith-of-kitava-g1-006	smith-of-kitava	1	semente.xml	item:Weapon 2<-celula-ranger-deadeye-tank-faixa2.xml+grupo-off:5+item:Charm 1<-celula-ranger-deadeye-facil-faixa2.xml	3	Warrior	Smith of Kitava	Bone Cage	35356	15470	37	-63	100	124355	251.7	smith-of-kitava-g1-006.xml
+smith-of-kitava-g1-011	smith-of-kitava	1	semente.xml	nos:4	8	Warrior	Smith of Kitava	Bone Cage	19031	7163	186	86	100	146013	667.2	smith-of-kitava-g1-011.xml
+smith-of-kitava-g1-015	smith-of-kitava	1	semente.xml	nos:4+suporte:Considered Casting->Overabundance	9	Warrior	Smith of Kitava	Bone Cage	16293	7163	186	86	100	141612	769.2	smith-of-kitava-g1-015.xml
+smith-of-kitava-g2-002	smith-of-kitava	2	smith-of-kitava-g1-003.xml	nos:3+item:Belt<-celula-druid-oracle-dps-faixa1.xml+grupo-off:3	8	Warrior	Smith of Kitava	Bone Cage	15092	9497	168	68	100	225885	1396.7	smith-of-kitava-g2-002.xml
+smith-of-kitava-g2-013	smith-of-kitava	2	smith-of-kitava-g1-013.xml	nos:1	2	Warrior	Smith of Kitava	Bone Cage	11204	7163	186	86	100	137327	1125.7	smith-of-kitava-g2-013.xml
+smith-of-kitava-g1-007	smith-of-kitava	1	semente.xml	nos:2	4	Warrior	Smith of Kitava	Bone Cage	11204	7163	186	86	100	128229	1044.5	smith-of-kitava-g1-007.xml
+smith-of-kitava-g2-001	smith-of-kitava	2	smith-of-kitava-g1-004.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Warrior	Smith of Kitava	Bone Cage	9445	12558	23	-77	100	257193	2623.1	smith-of-kitava-g2-001.xml
+smith-of-kitava-g1-001	smith-of-kitava	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Warrior	Smith of Kitava	Bone Cage	8586	15470	37	-63	100	209246	2337.1	smith-of-kitava-g1-001.xml
+spirit-walker-g1-005	spirit-walker	1	semente.xml	grupo-off:4	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5731	83	-17	100	31357	69.3	spirit-walker-g1-005.xml
+spirit-walker-g1-013	spirit-walker	1	semente.xml	grupo-off:4+nos:4	9	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5874	83	-17	100	31900	68.7	spirit-walker-g1-013.xml
+spirit-walker-g2-015	spirit-walker	2	spirit-walker-g1-005.xml	grupo-off:7	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5731	114	14	100	31400	69.2	spirit-walker-g2-015.xml
+spirit-walker-g2-006	spirit-walker	2	spirit-walker-g1-013.xml	grupo-on:4	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5874	83	-17	100	33439	67.2	spirit-walker-g2-006.xml
+spirit-walker-g1-009	spirit-walker	1	semente.xml	grupo-off:9	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5731	113	13	100	32857	67.8	spirit-walker-g1-009.xml
+spirit-walker-g2-012	spirit-walker	2	spirit-walker-g1-006.xml	item:Flask 1<-celula-huntress-ritualist-dps-faixa1.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	6011	83	-17	100	28636	71.9	spirit-walker-g2-012.xml
+spirit-walker-g2-010	spirit-walker	2	spirit-walker-g1-009.xml	grupo-off:14	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5731	113	13	100	32857	67.8	spirit-walker-g2-010.xml
+spirit-walker-g2-016	spirit-walker	2	spirit-walker-g1-009.xml	grupo-on:9	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5731	83	-17	100	32857	67.8	spirit-walker-g2-016.xml
+spirit-walker-g1-006	spirit-walker	1	semente.xml	item:Gloves<-celula-monk-invoker-dps-faixa0.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	6011	83	-17	100	28852	71.7	spirit-walker-g1-006.xml
+spirit-walker-g1-014	spirit-walker	1	semente.xml	item:Charm 1<-celula-mercenary-tactician-dps-faixa1.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	101974	5731	83	-17	100	33115	67.5	spirit-walker-g1-014.xml
+spirit-walker-g2-009	spirit-walker	2	spirit-walker-g1-006.xml	suporte:Rage III->Coursing Current	1	Huntress	Spirit Walker	Companion: Starlit Harvester	96962	6011	83	-17	100	29276	69.8	spirit-walker-g2-009.xml
+spirit-walker-g2-007	spirit-walker	2	spirit-walker-g1-005.xml	item:Boots<-celula-monk-invoker-tank-faixa0.xml+suporte:Rage III->Fork	2	Huntress	Spirit Walker	Companion: Starlit Harvester	95009	7242	81	-19	100	33843	64.4	spirit-walker-g2-007.xml
+spirit-walker-g1-012	spirit-walker	1	semente.xml	suporte:Rapid Attacks II->Elemental Focus	1	Huntress	Spirit Walker	Companion: Starlit Harvester	94444	5731	83	-17	100	32566	65.5	spirit-walker-g1-012.xml
+spirit-walker-g1-008	spirit-walker	1	semente.xml	suporte:Rapid Attacks II->Remnant Potency	1	Huntress	Spirit Walker	Companion: Starlit Harvester	92009	5731	83	-17	100	33010	64.1	spirit-walker-g1-008.xml
+spirit-walker-g1-016	spirit-walker	1	semente.xml	suporte:Rapid Attacks II->Slow Potency+item:Ring 2<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	2	Huntress	Spirit Walker	Companion: Starlit Harvester	92009	6448	83	-17	100	31834	65.4	spirit-walker-g1-016.xml
+spirit-walker-g2-005	spirit-walker	2	spirit-walker-g1-013.xml	grupo-off:5+nos:1	3	Huntress	Spirit Walker	Companion: Starlit Harvester	92009	5874	114	14	100	32113	65.1	spirit-walker-g2-005.xml
+spirit-walker-g1-011	spirit-walker	1	semente.xml	nos:2+suporte:Rapid Attacks II->Upwelling I	5	Huntress	Spirit Walker	Companion: Starlit Harvester	90709	5731	74	-26	100	30091	66.8	spirit-walker-g1-011.xml
+spirit-walker-g2-013	spirit-walker	2	spirit-walker-g1-009.xml	nos:1+nos:3	8	Huntress	Spirit Walker	Companion: Starlit Harvester	84486	4699	113	13	100	28656	66.1	spirit-walker-g2-013.xml
+spirit-walker-g1-010	spirit-walker	1	semente.xml	item:Weapon 2<-dark-consequences-v2.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	80018	6758	55	-45	100	32133	59.8	spirit-walker-g1-010.xml
+spirit-walker-g2-001	spirit-walker	2	spirit-walker-g1-009.xml	grupo-off:2+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	2	Huntress	Spirit Walker	Companion: Starlit Harvester	77865	4859	57	-43	100	68834	11.6	spirit-walker-g2-001.xml
+spirit-walker-g1-001	spirit-walker	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+grupo-off:14	2	Huntress	Spirit Walker	Companion: Starlit Harvester	77865	5416	55	-45	100	68834	11.6	spirit-walker-g1-001.xml
+spirit-walker-g1-002	spirit-walker	1	semente.xml	grupo-off:10+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	2	Huntress	Spirit Walker	Companion: Prowling Chimeral	77865	5416	57	-43	100	68834	11.6	spirit-walker-g1-002.xml
+spirit-walker-g2-011	spirit-walker	2	spirit-walker-g1-005.xml	grupo-on:4+suporte:Feeding Frenzy II->Eternal Mark	2	Huntress	Spirit Walker	Companion: Starlit Harvester	75403	5731	83	-17	100	32510	56.9	spirit-walker-g2-011.xml
+spirit-walker-g2-004	spirit-walker	2	spirit-walker-g1-013.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	70091	5639	55	-45	100	55317	21.1	spirit-walker-g2-004.xml
+spirit-walker-g1-003	spirit-walker	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	70091	5501	55	-45	100	58163	17.0	spirit-walker-g1-003.xml
+spirit-walker-g2-003	spirit-walker	2	spirit-walker-g1-013.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	70091	5639	55	-45	100	55317	21.1	spirit-walker-g2-003.xml
+spirit-walker-g1-004	spirit-walker	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Huntress	Spirit Walker	Companion: Starlit Harvester	70091	5501	55	-45	100	58163	17.0	spirit-walker-g1-004.xml
+spirit-walker-g1-007	spirit-walker	1	semente.xml	nos:4	8	Huntress	Spirit Walker	Companion: Starlit Harvester	67894	4076	35	-65	100	27212	59.9	spirit-walker-g1-007.xml
+spirit-walker-g2-014	spirit-walker	2	spirit-walker-g1-005.xml	suporte:Muster->Projectile Acceleration I+nos:1	3	Huntress	Spirit Walker	Companion: Starlit Harvester	67894	4233	83	-17	100	30141	55.6	spirit-walker-g2-014.xml
+spirit-walker-g2-002	spirit-walker	2	spirit-walker-g1-009.xml	suporte:Tangmazu&apos;s Thurible->Ancestral Urgency+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Huntress	Spirit Walker	Companion: Starlit Harvester	58242	5501	72	-28	100	57204	1.8	spirit-walker-g2-002.xml
+spirit-walker-g1-015	spirit-walker	1	semente.xml	nos:4	8	Huntress	Spirit Walker	Companion: Starlit Harvester	42246	3298	-56	-156	100	26913	36.3	spirit-walker-g1-015.xml
+spirit-walker-g2-008	spirit-walker	2	spirit-walker-g1-006.xml	nos:3+nos:8	22	Huntress	Spirit Walker	Companion: Starlit Harvester	42246	3597	-56	-156	100	24515	42.0	spirit-walker-g2-008.xml
+stormweaver-g2-001	stormweaver	2	stormweaver-g1-016.xml	item:Belt<-dark-consequences-v2.xml+item:Body Armour<-celula-ranger-deadeye-dps-faixa2.xml+suporte:Pinpoint Critical->Overcharge	3	Sorceress	Stormweaver	Comet	370514	10953	-41	-141	100	104688	71.7	stormweaver-g2-001.xml
+stormweaver-g2-005	stormweaver	2	stormweaver-g1-008.xml	grupo-off:3	1	Sorceress	Stormweaver	Comet	336831	17417	5	-95	100	74240	78.0	stormweaver-g2-005.xml
+stormweaver-g1-008	stormweaver	1	semente.xml	suporte:Spell Cascade->Zenith II	1	Sorceress	Stormweaver	Comet	336831	17417	5	-95	100	74002	78.0	stormweaver-g1-008.xml
+stormweaver-g2-014	stormweaver	2	stormweaver-g1-008.xml	suporte:Efficiency II->Multishot I	1	Sorceress	Stormweaver	Comet	336831	17417	5	-95	100	68690	79.6	stormweaver-g2-014.xml
+stormweaver-g2-006	stormweaver	2	stormweaver-g1-013.xml	grupo-on:10+suporte:Spell Cascade->Clarity	2	Sorceress	Stormweaver	Comet	336831	17417	-4	-104	100	73473	78.2	stormweaver-g2-006.xml
+stormweaver-g1-016	stormweaver	1	semente.xml	suporte:Spell Cascade->Pinpoint Critical	1	Sorceress	Stormweaver	Comet	336831	17417	5	-95	100	74235	78.0	stormweaver-g1-016.xml
+stormweaver-g2-003	stormweaver	2	stormweaver-g1-016.xml	item:Belt<-celula-witch-blood-mage-dps-faixa3.xml+suporte:Efficiency II->Mysticism I+suporte:Pinpoint Critical->Inevitable Critical	3	Sorceress	Stormweaver	Comet	336831	21108	-9	-109	100	102909	69.4	stormweaver-g2-003.xml
+stormweaver-g2-008	stormweaver	2	stormweaver-g1-008.xml	nos:7	14	Sorceress	Stormweaver	Comet	284306	16828	5	-95	100	69478	75.6	stormweaver-g2-008.xml
+stormweaver-g2-009	stormweaver	2	stormweaver-g1-016.xml	suporte:Concentrated Area->Biting Frost II	1	Sorceress	Stormweaver	Comet	259101	17417	5	-95	100	73775	71.5	stormweaver-g2-009.xml
+stormweaver-g1-013	stormweaver	1	semente.xml	grupo-off:10	1	Sorceress	Stormweaver	Comet	236428	17417	5	-95	100	74235	68.6	stormweaver-g1-013.xml
+stormweaver-g2-016	stormweaver	2	stormweaver-g1-013.xml	grupo-on:10	1	Sorceress	Stormweaver	Comet	236428	17417	5	-95	100	74235	68.6	stormweaver-g2-016.xml
+stormweaver-g1-010	stormweaver	1	semente.xml	item:Boots<-celula-monk-invoker-tank-faixa0.xml	1	Sorceress	Stormweaver	Comet	236428	20230	5	-95	100	74769	68.4	stormweaver-g1-010.xml
+stormweaver-g1-005	stormweaver	1	semente.xml	grupo-off:7	1	Sorceress	Stormweaver	Comet	236428	17417	5	-95	100	73445	68.9	stormweaver-g1-005.xml
+stormweaver-g2-007	stormweaver	2	stormweaver-g1-013.xml	item:Flask 2<-celula-ranger-deadeye-facil-faixa2.xml	1	Sorceress	Stormweaver	Comet	236428	17417	5	-95	100	75056	68.3	stormweaver-g2-007.xml
+stormweaver-g1-001	stormweaver	1	semente.xml	item:Boots<-celula-witch-blood-mage-dps-faixa3.xml+item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	2	Sorceress	Stormweaver	Comet	236428	17841	5	-95	100	107494	54.5	stormweaver-g1-001.xml
+stormweaver-g2-015	stormweaver	2	stormweaver-g1-013.xml	grupo-off:7	1	Sorceress	Stormweaver	Comet	236428	17417	5	-95	100	73445	68.9	stormweaver-g2-015.xml
+stormweaver-g1-003	stormweaver	1	semente.xml	item:Belt<-celula-ranger-deadeye-dps-faixa2.xml+suporte:Efficiency II->Charged Mark	2	Sorceress	Stormweaver	Comet	236428	21108	5	-95	100	102153	56.8	stormweaver-g1-003.xml
+stormweaver-g1-004	stormweaver	1	semente.xml	item:Belt<-celula-witch-blood-mage-dps-faixa3.xml	1	Sorceress	Stormweaver	Comet	236428	21108	5	-95	100	101841	56.9	stormweaver-g1-004.xml
+stormweaver-g2-002	stormweaver	2	stormweaver-g1-010.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Sorceress	Stormweaver	Comet	236428	24518	5	-95	100	103230	56.3	stormweaver-g2-002.xml
+stormweaver-g1-007	stormweaver	1	semente.xml	nos:1	2	Sorceress	Stormweaver	Comet	236428	17417	5	-95	100	75897	67.9	stormweaver-g1-007.xml
+stormweaver-g2-004	stormweaver	2	stormweaver-g1-013.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Sorceress	Stormweaver	Comet	236428	21108	5	-95	100	101841	56.9	stormweaver-g2-004.xml
+stormweaver-g2-011	stormweaver	2	stormweaver-g1-013.xml	grupo-on:10	1	Sorceress	Stormweaver	Comet	236428	17417	5	-95	100	74235	68.6	stormweaver-g2-011.xml
+stormweaver-g1-002	stormweaver	1	semente.xml	item:Belt<-celula-ranger-deadeye-facil-faixa2.xml+grupo-off:11+nos:2	6	Sorceress	Stormweaver	Comet	235292	21108	5	-95	100	103104	56.2	stormweaver-g1-002.xml
+stormweaver-g2-010	stormweaver	2	stormweaver-g1-013.xml	grupo-off:6+item:Boots<-celula-monk-invoker-tank-faixa0.xml+nos:6	14	Sorceress	Stormweaver	Comet	234317	20161	55	-45	100	70666	69.8	stormweaver-g2-010.xml
+stormweaver-g1-011	stormweaver	1	semente.xml	nos:3	6	Sorceress	Stormweaver	Comet	230179	16886	5	-95	100	69179	69.9	stormweaver-g1-011.xml
+stormweaver-g1-015	stormweaver	1	semente.xml	nos:4+nos:2	12	Sorceress	Stormweaver	Comet	226666	17417	5	-95	100	61398	72.9	stormweaver-g1-015.xml
+stormweaver-g1-012	stormweaver	1	semente.xml	suporte:Spell Cascade->Mysticism II+nos:3	7	Sorceress	Stormweaver	Comet	220069	16886	-22	-122	100	65451	70.3	stormweaver-g1-012.xml
+stormweaver-g2-012	stormweaver	2	stormweaver-g1-016.xml	item:Helmet<-celula-monk-invoker-tank-faixa0.xml+nos:3+nos:6	19	Sorceress	Stormweaver	Comet	204023	13924	5	-95	100	64501	68.4	stormweaver-g2-012.xml
+stormweaver-g1-009	stormweaver	1	semente.xml	grupo-off:12+suporte:Pinpoint Critical->Cold Penetration	2	Sorceress	Stormweaver	Comet	187859	17417	5	-95	100	74688	60.2	stormweaver-g1-009.xml
+stormweaver-g2-013	stormweaver	2	stormweaver-g1-008.xml	nos:7+suporte:Efficiency II->Vitality II	15	Sorceress	Stormweaver	Comet	126441	10591	-31	-131	100	61603	51.3	stormweaver-g2-013.xml
+stormweaver-g1-006	stormweaver	1	semente.xml	item:Boots<-celula-mercenary-tactician-tank-faixa2.xml+nos:1	3	Sorceress	Stormweaver	Comet	92039	9494	5	-95	100	73553	20.1	stormweaver-g1-006.xml
+stormweaver-g1-014	stormweaver	1	semente.xml	item:Weapon 1<-celula-ranger-deadeye-facil-faixa0.xml	1	Sorceress	Stormweaver	Comet	43945	17417	5	-95	100	61097	39.0	stormweaver-g1-014.xml
+tactician-g2-007	tactician	2	tactician-g1-010.xml	item:Belt<-celula-monk-invoker-facil-faixa0.xml+grupo-off:8+nos:3	8	Mercenary	Tactician	Malice	0	14042	25	-75	100	37420	0.0	tactician-g2-007.xml
+tactician-g2-006	tactician	2	tactician-g1-005.xml	grupo-on:9	1	Mercenary	Tactician	Malice	0	28335	18	-82	100	45933	0.0	tactician-g2-006.xml
+tactician-g2-013	tactician	2	tactician-g1-007.xml	nos:4	8	Mercenary	Tactician	Malice	0	18799	10	-90	100	39821	0.0	tactician-g2-013.xml
+tactician-g1-010	tactician	1	semente.xml	item:Ring 1<-celula-monk-invoker-facil-faixa0.xml	1	Mercenary	Tactician	Malice	0	20857	18	-82	100	47044	0.0	tactician-g1-010.xml
+tactician-g2-014	tactician	2	tactician-g1-010.xml	suporte:Herbalism II->Arms Length	1	Mercenary	Tactician	Malice	0	20857	33	-67	100	46461	0.0	tactician-g2-014.xml
+tactician-g1-005	tactician	1	semente.xml	grupo-off:9+nos:2	5	Mercenary	Tactician	Malice	0	28335	33	-67	100	47024	0.0	tactician-g1-005.xml
+tactician-g2-003	tactician	2	tactician-g1-010.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Mercenary	Tactician	Malice	0	17954	-158	-258	100	94606	0.0	tactician-g2-003.xml
+tactician-g1-003	tactician	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Mercenary	Tactician	Malice	0	25079	-158	-258	100	96867	0.0	tactician-g1-003.xml
+tactician-g1-016	tactician	1	semente.xml	suporte:Thornskin II->Clarity II	1	Mercenary	Tactician	Malice	0	29727	28	-72	100	47993	0.0	tactician-g1-016.xml
+tactician-g2-015	tactician	2	tactician-g1-016.xml	grupo-off:12+suporte:Clarity II->Direstrike	2	Mercenary	Tactician	Malice	0	29727	28	-72	100	46589	0.0	tactician-g2-015.xml
+tactician-g2-005	tactician	2	tactician-g1-007.xml	grupo-off:12	1	Mercenary	Tactician	Malice	0	28892	18	-82	100	48011	0.0	tactician-g2-005.xml
+tactician-g1-002	tactician	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml+nos:1	3	Mercenary	Tactician	Malice	0	25079	-158	-258	100	97150	0.0	tactician-g1-002.xml
+tactician-g1-007	tactician	1	semente.xml	nos:1	2	Mercenary	Tactician	Malice	0	28892	18	-82	100	48011	0.0	tactician-g1-007.xml
+tactician-g2-012	tactician	2	tactician-g1-010.xml	item:Charm 3<-celula-huntress-ritualist-facil-faixa2.xml	1	Mercenary	Tactician	Malice	0	20857	18	-82	100	44258	0.0	tactician-g2-012.xml
+tactician-g2-009	tactician	2	tactician-g1-010.xml	suporte:Thornskin II->Deep Cuts II	1	Mercenary	Tactician	Malice	0	20857	38	-62	100	47477	0.0	tactician-g2-009.xml
+tactician-g2-001	tactician	2	tactician-g1-007.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Mercenary	Tactician	Malice	0	24535	-158	-258	100	99176	0.0	tactician-g2-001.xml
+tactician-g1-001	tactician	1	semente.xml	suporte:Herbalism II->Acrimony+nos:1+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	4	Mercenary	Tactician	Malice	0	16613	-145	-245	100	103973	0.0	tactician-g1-001.xml
+tactician-g2-002	tactician	2	tactician-g1-007.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Mercenary	Tactician	Malice	0	24535	-158	-258	100	99176	0.0	tactician-g2-002.xml
+tactician-g1-004	tactician	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Mercenary	Tactician	Malice	0	25079	-158	-258	100	96867	0.0	tactician-g1-004.xml
+tactician-g2-004	tactician	2	tactician-g1-005.xml	nos:2+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	5	Mercenary	Tactician	Malice	0	14817	-145	-245	100	92782	0.0	tactician-g2-004.xml
+tactician-g1-014	tactician	1	semente.xml	item:Amulet<-celula-mercenary-tactician-dps-faixa1.xml+suporte:Herbalism II->Armour Break III+suporte:Armour Break III->Mysticism I	3	Mercenary	Tactician	Malice	0	30315	94	-6	100	44283	0.0	tactician-g1-014.xml
+tactician-g1-012	tactician	1	semente.xml	suporte:Thornskin II->Hourglass+item:Charm 1<-celula-mercenary-tactician-dps-faixa1.xml+suporte:Hourglass->Potent Exposure	3	Mercenary	Tactician	Malice	0	29727	38	-62	100	43982	0.0	tactician-g1-012.xml
+tactician-g1-015	tactician	1	semente.xml	nos:4	8	Mercenary	Tactician	Malice	0	30211	18	-82	100	36025	0.0	tactician-g1-015.xml
+tactician-g1-011	tactician	1	semente.xml	nos:2	4	Mercenary	Tactician	Malice	0	17308	10	-90	100	45133	0.0	tactician-g1-011.xml
+tactician-g1-008	tactician	1	semente.xml	suporte:Thornskin II->Tireless+nos:4	9	Mercenary	Tactician	Malice	0	34098	38	-62	100	41640	0.0	tactician-g1-008.xml
+tactician-g1-009	tactician	1	semente.xml	grupo-off:10	1	Mercenary	Tactician	Malice	0	26582	78	-22	100	51348	0.0	tactician-g1-009.xml
+tactician-g1-006	tactician	1	semente.xml	item:Charm 3<-celula-monk-invoker-facil-faixa0.xml+grupo-off:8	2	Mercenary	Tactician	Malice	0	29727	33	-67	100	41553	0.0	tactician-g1-006.xml
+tactician-g2-010	tactician	2	tactician-g1-016.xml	grupo-off:4+nos:1	3	Mercenary	Tactician	Malice	0	17486	35	-65	100	46802	0.0	tactician-g2-010.xml
+tactician-g2-008	tactician	2	tactician-g1-010.xml	nos:2	4	Mercenary	Tactician	Malice	0	22823	18	-82	100	47946	0.0	tactician-g2-008.xml
+tactician-g2-011	tactician	2	tactician-g1-005.xml	grupo-on:9+item:Boots<-celula-huntress-ritualist-tank-faixa3.xml+item:Gloves<-celula-monk-invoker-facil-faixa0.xml	3	Mercenary	Tactician	Malice	0	28664	18	-82	100	37288	0.0	tactician-g2-011.xml
+tactician-g1-013	tactician	1	semente.xml	grupo-off:10	1	Mercenary	Tactician	Malice	0	26582	78	-22	100	51348	0.0	tactician-g1-013.xml
+tactician-g2-016	tactician	2	tactician-g1-005.xml	grupo-on:9+nos:3	7	Mercenary	Tactician	Malice	0	19335	18	-82	100	46845	0.0	tactician-g2-016.xml
+titan-g1-004	titan	1	semente.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Warrior	Titan	His Scattering Calamity	778056	9061	10	-90	100	269434	65.4	titan-g1-004.xml
+titan-g2-015	titan	2	titan-g1-006.xml	grupo-off:1	1	Warrior	Titan	His Scattering Calamity	681462	10540	10	-90	100	261439	61.6	titan-g2-015.xml
+titan-g2-005	titan	2	titan-g1-006.xml	grupo-off:10	1	Warrior	Titan	His Scattering Calamity	681462	10540	10	-90	100	261113	61.7	titan-g2-005.xml
+titan-g1-006	titan	1	semente.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml+suporte:Lightning Attunement->Overextend+item:Body Armour<-celula-huntress-ritualist-dps-faixa1.xml	3	Warrior	Titan	His Scattering Calamity	681462	10540	10	-90	100	261113	61.7	titan-g1-006.xml
+titan-g2-003	titan	2	titan-g1-004.xml	nos:1+suporte:Considered Casting->Concentrated Area	3	Warrior	Titan	His Scattering Calamity	661732	9061	10	-90	100	298098	55.0	titan-g2-003.xml
+titan-g2-002	titan	2	titan-g1-006.xml	grupo-off:4+item:Charm 1<-celula-monk-invoker-tank-faixa0.xml+item:Boots<-celula-ranger-deadeye-dps-faixa1.xml	3	Warrior	Titan	His Scattering Calamity	659732	11319	10	-90	100	294849	55.3	titan-g2-002.xml
+titan-g2-004	titan	2	titan-g1-006.xml	item:Boots<-celula-ranger-deadeye-dps-faixa3.xml	1	Warrior	Titan	His Scattering Calamity	659732	11319	10	-90	100	288742	56.2	titan-g2-004.xml
+titan-g2-014	titan	2	titan-g1-006.xml	suporte:Considered Casting->Living Lightning II	1	Warrior	Titan	His Scattering Calamity	592585	10540	10	-90	100	259386	56.2	titan-g2-014.xml
+titan-g2-016	titan	2	titan-g1-005.xml	grupo-on:4	1	Warrior	Titan	His Scattering Calamity	578059	10531	10	-90	100	210740	63.5	titan-g2-016.xml
+titan-g2-010	titan	2	titan-g1-013.xml	grupo-off:9+grupo-off:1	2	Warrior	Titan	His Scattering Calamity	578059	10531	40	-60	100	205960	64.4	titan-g2-010.xml
+titan-g1-005	titan	1	semente.xml	grupo-off:4	1	Warrior	Titan	His Scattering Calamity	578059	10531	10	-90	100	216692	62.5	titan-g1-005.xml
+titan-g2-006	titan	2	titan-g1-013.xml	grupo-on:11	1	Warrior	Titan	His Scattering Calamity	578059	10531	10	-90	100	207450	64.1	titan-g2-006.xml
+titan-g1-013	titan	1	semente.xml	grupo-off:11+suporte:Sione&apos;s Temper->Conduction	2	Warrior	Titan	His Scattering Calamity	578059	10531	10	-90	100	207450	64.1	titan-g1-013.xml
+titan-g2-012	titan	2	titan-g1-013.xml	item:Flask 1<-celula-huntress-ritualist-dps-faixa1.xml	1	Warrior	Titan	His Scattering Calamity	578059	10531	10	-90	100	195692	66.1	titan-g2-012.xml
+titan-g2-009	titan	2	titan-g1-005.xml	suporte:Sione&apos;s Temper->Bleed III+item:Body Armour<-celula-mercenary-tactician-dps-faixa1.xml	2	Warrior	Titan	His Scattering Calamity	575626	12373	10	-90	100	217794	62.2	titan-g2-009.xml
+titan-g2-011	titan	2	titan-g1-013.xml	grupo-on:11+nos:2	5	Warrior	Titan	His Scattering Calamity	522373	10417	10	-90	100	204337	60.9	titan-g2-011.xml
+titan-g1-008	titan	1	semente.xml	suporte:Lightning Attunement->Cooldown Recovery I	1	Warrior	Titan	His Scattering Calamity	509789	10531	10	-90	100	212953	58.2	titan-g1-008.xml
+titan-g1-007	titan	1	semente.xml	nos:2	4	Warrior	Titan	His Scattering Calamity	505360	10531	10	-90	100	199217	60.6	titan-g1-007.xml
+titan-g1-009	titan	1	semente.xml	grupo-off:6	1	Warrior	Titan	His Scattering Calamity	479995	10531	10	-90	100	211531	55.9	titan-g1-009.xml
+titan-g1-016	titan	1	semente.xml	suporte:Lightning Mastery->Scattershot+item:Body Armour<-celula-ranger-deadeye-dps-faixa3.xml+item:Flask 1<-celula-ranger-deadeye-facil-faixa3.xml	3	Warrior	Titan	His Scattering Calamity	479880	14148	10	-90	100	184532	61.5	titan-g1-016.xml
+titan-g1-010	titan	1	semente.xml	item:Gloves<-celula-mercenary-tactician-facil-faixa0.xml	1	Warrior	Titan	His Scattering Calamity	408893	11176	10	-90	100	181955	55.5	titan-g1-010.xml
+titan-g1-012	titan	1	semente.xml	suporte:Sione&apos;s Temper->Cold Exposure+nos:4	9	Warrior	Titan	His Scattering Calamity	397480	10467	10	-90	100	156808	60.5	titan-g1-012.xml
+titan-g1-001	titan	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Warrior	Titan	His Scattering Calamity	166303	10531	10	-90	100	284448	71.0	titan-g1-001.xml
+titan-g1-002	titan	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Warrior	Titan	His Scattering Calamity	166303	10531	10	-90	100	284448	71.0	titan-g1-002.xml
+titan-g1-003	titan	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Warrior	Titan	His Scattering Calamity	166303	10531	10	-90	100	284448	71.0	titan-g1-003.xml
+titan-g2-001	titan	2	titan-g1-004.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:2+suporte:Lightning Mastery->Static Shocks	6	Warrior	Titan	His Scattering Calamity	154147	8928	10	-90	100	320276	107.8	titan-g2-001.xml
+titan-g2-007	titan	2	titan-g1-006.xml	item:Charm 3<-celula-monk-invoker-dps-faixa0.xml+nos:2+nos:3	11	Warrior	Titan	His Scattering Calamity	90755	8761	10	-90	100	238105	162.4	titan-g2-007.xml
+titan-g2-013	titan	2	titan-g1-005.xml	nos:2+grupo-off:10+nos:1	7	Warrior	Titan	His Scattering Calamity	76068	8629	10	-90	100	205892	170.7	titan-g2-013.xml
+titan-g1-011	titan	1	semente.xml	nos:1+suporte:Sione&apos;s Temper->Cannibalism I+nos:3	9	Warrior	Titan	His Scattering Calamity	63673	8629	10	-90	100	203114	219.0	titan-g1-011.xml
+titan-g2-008	titan	2	titan-g1-005.xml	nos:2+nos:3	10	Warrior	Titan	His Scattering Calamity	56021	8610	10	-90	100	183471	227.5	titan-g2-008.xml
+titan-g1-015	titan	1	semente.xml	nos:6	12	Warrior	Titan	His Scattering Calamity	28582	5915	10	-90	100	163697	472.7	titan-g1-015.xml
+titan-g1-014	titan	1	semente.xml	item:Charm 1<-celula-monk-invoker-tank-faixa0.xml+nos:7	15	Warrior	Titan	His Scattering Calamity	28582	5915	10	-90	100	126809	343.7	titan-g1-014.xml
+warbringer-g2-009	warbringer	2	warbringer-g1-012.xml	suporte:Overabundance II->Chaos Attunement+grupo-off:9	2	Warrior	Warbringer	Ice Fragments	327625	12646	45	-55	100	28425	91.3	warbringer-g2-009.xml
+warbringer-g2-010	warbringer	2	warbringer-g1-016.xml	grupo-off:13	1	Warrior	Warbringer	Ice Fragments	308850	12646	0	-100	100	30668	90.1	warbringer-g2-010.xml
+warbringer-g1-016	warbringer	1	semente.xml	suporte:Long Fuse II->Cold Mastery	1	Warrior	Warbringer	Ice Fragments	308850	12646	0	-100	100	30126	90.2	warbringer-g1-016.xml
+warbringer-g2-012	warbringer	2	warbringer-g1-006.xml	item:Belt<-celula-monk-invoker-dps-faixa0.xml	1	Warrior	Warbringer	Ice Fragments	302007	9522	45	-55	100	20112	93.3	warbringer-g2-012.xml
+warbringer-g2-015	warbringer	2	warbringer-g1-012.xml	grupo-off:5	1	Warrior	Warbringer	Ice Fragments	295197	12646	0	-100	100	28978	90.2	warbringer-g2-015.xml
+warbringer-g2-006	warbringer	2	warbringer-g1-013.xml	grupo-on:4	1	Warrior	Warbringer	Ice Fragments	295197	12646	0	-100	100	30109	89.8	warbringer-g2-006.xml
+warbringer-g2-011	warbringer	2	warbringer-g1-013.xml	grupo-on:4+item:Charm 1<-celula-mercenary-tactician-tank-faixa2.xml	2	Warrior	Warbringer	Ice Fragments	295197	12646	0	-100	100	28421	90.4	warbringer-g2-011.xml
+warbringer-g1-006	warbringer	1	semente.xml	item:Charm 1<-celula-mercenary-tactician-facil-faixa0.xml+grupo-off:20+grupo-off:9	3	Warrior	Warbringer	Ice Fragments	295197	12646	45	-55	100	26748	90.9	warbringer-g1-006.xml
+warbringer-g2-014	warbringer	2	warbringer-g1-006.xml	suporte:Cold Penetration->Overabundance+grupo-off:19	2	Warrior	Warbringer	Ice Fragments	295197	12646	45	-55	100	26459	91.0	warbringer-g2-014.xml
+warbringer-g1-012	warbringer	1	semente.xml	suporte:Cold Penetration->Eternal Mark	1	Warrior	Warbringer	Ice Fragments	295197	12646	0	-100	100	29876	89.9	warbringer-g1-012.xml
+warbringer-g1-013	warbringer	1	semente.xml	grupo-off:4	1	Warrior	Warbringer	Ice Fragments	295197	12646	0	-100	100	29556	90.0	warbringer-g1-013.xml
+warbringer-g1-009	warbringer	1	semente.xml	grupo-off:12	1	Warrior	Warbringer	Ice Fragments	295197	12646	0	-100	100	29664	90.0	warbringer-g1-009.xml
+warbringer-g1-007	warbringer	1	semente.xml	nos:1	2	Warrior	Warbringer	Ice Fragments	295197	12767	0	-100	100	30589	89.6	warbringer-g1-007.xml
+warbringer-g2-016	warbringer	2	warbringer-g1-006.xml	grupo-on:20+grupo-off:2	2	Warrior	Warbringer	Ice Fragments	295197	12646	45	-55	100	26267	91.1	warbringer-g2-016.xml
+warbringer-g2-005	warbringer	2	warbringer-g1-016.xml	grupo-off:11	1	Warrior	Warbringer	Ice Fragments	284294	12646	0	-100	100	30254	89.4	warbringer-g2-005.xml
+warbringer-g1-014	warbringer	1	semente.xml	item:Ring 1<-celula-monk-invoker-tank-faixa0.xml	1	Warrior	Warbringer	Ice Fragments	282039	13219	0	-100	100	31844	88.7	warbringer-g1-014.xml
+warbringer-g1-011	warbringer	1	semente.xml	nos:2	4	Warrior	Warbringer	Ice Fragments	266188	12646	0	-100	100	29537	88.9	warbringer-g1-011.xml
+warbringer-g1-008	warbringer	1	semente.xml	suporte:Overabundance II->Brutality	1	Warrior	Warbringer	Ice Fragments	259488	12646	0	-100	100	30754	88.1	warbringer-g1-008.xml
+warbringer-g1-015	warbringer	1	semente.xml	nos:1+nos:1	4	Warrior	Warbringer	Ice Fragments	245753	12314	0	-100	100	26535	89.2	warbringer-g1-015.xml
+warbringer-g2-007	warbringer	2	warbringer-g1-012.xml	item:Weapon 2<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Warrior	Warbringer	Ice Fragments	200780	9467	0	-100	100	26868	86.6	warbringer-g2-007.xml
+warbringer-g2-002	warbringer	2	warbringer-g1-012.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Warrior	Warbringer	Ice Fragments	195180	4149	0	-100	100	54036	72.3	warbringer-g2-002.xml
+warbringer-g2-003	warbringer	2	warbringer-g1-012.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Warrior	Warbringer	Ice Fragments	195180	4149	0	-100	100	54036	72.3	warbringer-g2-003.xml
+warbringer-g1-001	warbringer	1	semente.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Warrior	Warbringer	Ice Fragments	195180	4149	0	-100	100	55048	71.8	warbringer-g1-001.xml
+warbringer-g2-001	warbringer	2	warbringer-g1-012.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Warrior	Warbringer	Ice Fragments	195180	4149	0	-100	100	54036	72.3	warbringer-g2-001.xml
+warbringer-g2-008	warbringer	2	warbringer-g1-016.xml	nos:1	2	Warrior	Warbringer	Ice Fragments	193259	12247	0	-100	100	28477	85.3	warbringer-g2-008.xml
+warbringer-g1-003	warbringer	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Warrior	Warbringer	Ice Fragments	184100	4149	0	-100	100	49939	72.9	warbringer-g1-003.xml
+warbringer-g1-004	warbringer	1	semente.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Warrior	Warbringer	Ice Fragments	184100	4149	0	-100	100	49939	72.9	warbringer-g1-004.xml
+warbringer-g2-013	warbringer	2	warbringer-g1-012.xml	nos:2	4	Warrior	Warbringer	Ice Fragments	177294	12031	0	-100	100	28607	83.9	warbringer-g2-013.xml
+warbringer-g1-010	warbringer	1	semente.xml	item:Weapon 2<-celula-ranger-deadeye-facil-faixa3.xml	1	Warrior	Warbringer	Ice Fragments	162840	4149	0	-100	100	25889	84.1	warbringer-g1-010.xml
+warbringer-g2-004	warbringer	2	warbringer-g1-012.xml	item:Gloves<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+item:Body Armour<-celula-mercenary-tactician-dps-faixa1.xml+grupo-off:10	3	Warrior	Warbringer	Ice Fragments	161863	20089	0	-100	100	49137	69.6	warbringer-g2-004.xml
+warbringer-g1-002	warbringer	1	semente.xml	nos:4+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	9	Warrior	Warbringer	Ice Fragments	122609	3950	0	-100	100	50329	59.0	warbringer-g1-002.xml
+warbringer-g1-005	warbringer	1	semente.xml	grupo-off:7+nos:9	19	Warrior	Warbringer	Ice Fragments	52493	10117	0	-100	100	20434	61.1	warbringer-g1-005.xml
+witchhunter-g2-001	witchhunter	2	witchhunter-g1-004.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+grupo-on:52+grupo-off:34	3	Mercenary	Witchhunter	Galvanic Rounds	486401	11973	40	-60	100	98040	79.8	witchhunter-g2-001.xml
+witchhunter-g2-007	witchhunter	2	witchhunter-g1-009.xml	item:Weapon 1<-celula-mercenary-tactician-dps-faixa1.xml	1	Mercenary	Witchhunter	Galvanic Rounds	358230	11973	40	-60	100	59808	83.3	witchhunter-g2-007.xml
+witchhunter-g1-009	witchhunter	1	semente.xml	suporte:Elemental Armament I->Efficiency II	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	44144	84.2	witchhunter-g1-009.xml
+witchhunter-g1-004	witchhunter	1	semente.xml	item:Ring 2<-celula-monk-invoker-tank-faixa0.xml+item:Body Armour<-celula-mercenary-tactician-tank-faixa2.xml	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	73796	73.6	witchhunter-g1-004.xml
+witchhunter-g2-006	witchhunter	2	witchhunter-g1-004.xml	grupo-on:16+grupo-off:10	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	73796	73.6	witchhunter-g2-006.xml
+witchhunter-g2-004	witchhunter	2	witchhunter-g1-004.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml+nos:3+grupo-on:29	8	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	89830	67.8	witchhunter-g2-004.xml
+witchhunter-g1-015	witchhunter	1	semente.xml	grupo-off:55+nos:2	5	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	70	-30	100	43824	84.3	witchhunter-g1-015.xml
+witchhunter-g1-010	witchhunter	1	semente.xml	grupo-off:54+grupo-off:10	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	43799	84.3	witchhunter-g1-010.xml
+witchhunter-g1-006	witchhunter	1	semente.xml	grupo-on:4+grupo-off:31	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	44144	84.2	witchhunter-g1-006.xml
+witchhunter-g1-005	witchhunter	1	semente.xml	grupo-off:11+suporte:Elemental Armament I->Freeze	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	44613	84.0	witchhunter-g1-005.xml
+witchhunter-g2-009	witchhunter	2	witchhunter-g1-004.xml	suporte:Elemental Armament I->Overabundance I	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	73075	73.8	witchhunter-g2-009.xml
+witchhunter-g2-005	witchhunter	2	witchhunter-g1-009.xml	grupo-off:34	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	44144	84.2	witchhunter-g2-005.xml
+witchhunter-g2-008	witchhunter	2	witchhunter-g1-010.xml	nos:5+grupo-on:29	11	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	42994	84.6	witchhunter-g2-008.xml
+witchhunter-g1-013	witchhunter	1	semente.xml	nos:4	8	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	43867	84.3	witchhunter-g1-013.xml
+witchhunter-g1-014	witchhunter	1	semente.xml	suporte:Ice Bite I->Urgent Totems III	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	43950	84.2	witchhunter-g1-014.xml
+witchhunter-g2-013	witchhunter	2	witchhunter-g1-004.xml	nos:2+item:Charm 2<-celula-huntress-ritualist-dps-faixa1.xml	5	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	74757	73.2	witchhunter-g2-013.xml
+witchhunter-g1-008	witchhunter	1	semente.xml	nos:4	8	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	43342	84.5	witchhunter-g1-008.xml
+witchhunter-g2-014	witchhunter	2	witchhunter-g1-009.xml	suporte:Efficiency II->Romira&apos;s Requital	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	44013	84.2	witchhunter-g2-014.xml
+witchhunter-g1-002	witchhunter	1	semente.xml	item:Ring 1<-celula-monk-invoker-dps-faixa0.xml+item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	75599	72.9	witchhunter-g1-002.xml
+witchhunter-g1-001	witchhunter	1	semente.xml	item:Ring 1<-celula-monk-invoker-dps-faixa0.xml+item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	77504	72.2	witchhunter-g1-001.xml
+witchhunter-g2-002	witchhunter	2	witchhunter-g1-004.xml	suporte:Ice Bite I->Abundant Remnants II+item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	89975	67.8	witchhunter-g2-002.xml
+witchhunter-g2-011	witchhunter	2	witchhunter-g1-010.xml	grupo-on:45+grupo-on:19	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	43799	84.3	witchhunter-g2-011.xml
+witchhunter-g1-016	witchhunter	1	semente.xml	grupo-on:48+grupo-off:55	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	70	-30	100	43828	84.3	witchhunter-g1-016.xml
+witchhunter-g1-012	witchhunter	1	semente.xml	item:Gloves<-celula-monk-invoker-tank-faixa0.xml+item:Helmet<-celula-mercenary-tactician-facil-faixa0.xml	2	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	47196	83.1	witchhunter-g1-012.xml
+witchhunter-g2-016	witchhunter	2	witchhunter-g1-009.xml	grupo-on:26	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	44144	84.2	witchhunter-g2-016.xml
+witchhunter-g1-011	witchhunter	1	semente.xml	grupo-on:4	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	44144	84.2	witchhunter-g1-011.xml
+witchhunter-g2-010	witchhunter	2	witchhunter-g1-015.xml	grupo-off:44	1	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	70	-30	100	43824	84.3	witchhunter-g2-010.xml
+witchhunter-g1-003	witchhunter	1	semente.xml	item:Body Armour<-celula-mercenary-tactician-tank-faixa2.xml+item:Boots<-celula-monk-invoker-facil-faixa0.xml+suporte:Ice Bite I->Window of Opportunity II	3	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	75156	73.1	witchhunter-g1-003.xml
+witchhunter-g2-003	witchhunter	2	witchhunter-g1-004.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml+nos:1	3	Mercenary	Witchhunter	Galvanic Rounds	279023	11973	40	-60	100	89830	67.8	witchhunter-g2-003.xml
+witchhunter-g2-012	witchhunter	2	witchhunter-g1-004.xml	item:Ring 2<-celula-huntress-ritualist-dps-faixa1.xml+grupo-off:14	2	Mercenary	Witchhunter	Galvanic Rounds	276450	9562	40	-60	100	76194	72.4	witchhunter-g2-012.xml
+witchhunter-g2-015	witchhunter	2	witchhunter-g1-004.xml	grupo-off:49	1	Mercenary	Witchhunter	Galvanic Rounds	163058	11973	40	-60	100	73977	54.6	witchhunter-g2-015.xml
+witchhunter-g1-007	witchhunter	1	semente.xml	item:Weapon 1 Swap<-celula-ranger-deadeye-dps-faixa1.xml	1	Mercenary	Witchhunter	Galvanic Rounds	0	11973	-50	-150	100	43347	0.0	witchhunter-g1-007.xml
