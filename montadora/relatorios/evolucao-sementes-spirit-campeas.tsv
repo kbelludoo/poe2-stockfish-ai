@@ -1,0 +1,200 @@
+id	semente	geracao	pai	operadores	mudancas	classe	ascendencia	skill	dps_pad	ehp_pad	spirit	pred_dps	erro_pred_pct	arquivo
+perfect-g4-052	perfect	4	perfect-g3-026.xml	grupo-on:3	1	Witch	Blood Mage	Perfect Strike	12643613	8854	0	171160	98.6	perfect-g4-052.xml
+perfect-g2-038	perfect	2	perfect-g1-019.xml	grupo-off:6	1	Witch	Blood Mage	Perfect Strike	12643613	8854	0	159894	98.7	perfect-g2-038.xml
+perfect-g4-030	perfect	4	perfect-g3-026.xml	suporte:Physical Mastery->Raging Cry	1	Witch	Blood Mage	Perfect Strike	12643613	8854	0	164974	98.7	perfect-g4-030.xml
+perfect-g4-051	perfect	4	perfect-g3-026.xml	grupo-off:7	1	Witch	Blood Mage	Perfect Strike	12643613	8854	50	171542	98.6	perfect-g4-051.xml
+perfect-g4-046	perfect	4	perfect-g2-038.xml	grupo-off:2+grupo-off:3	2	Witch	Blood Mage	Perfect Strike	12643613	8854	0	161441	98.7	perfect-g4-046.xml
+perfect-g4-042	perfect	4	perfect-g3-026.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	12643613	8854	0	157511	98.8	perfect-g4-042.xml
+perfect-g4-021	perfect	4	perfect-g3-026.xml	grupo-off:1+grupo-off:12	2	Witch	Blood Mage	Perfect Strike	12643613	8854	0	162100	98.7	perfect-g4-021.xml
+perfect-g4-036	perfect	4	perfect-g2-038.xml	grupo-off:10+suporte:Rageforged II->Physical Mastery	2	Witch	Blood Mage	Perfect Strike	12643613	8854	0	176518	98.6	perfect-g4-036.xml
+perfect-g3-026	perfect	3	perfect-g2-038.xml	grupo-off:3+suporte:Rageforged II->Physical Mastery	2	Witch	Blood Mage	Perfect Strike	12643613	8854	0	170772	98.6	perfect-g3-026.xml
+perfect-g4-026	perfect	4	perfect-g2-038.xml	grupo-off:10	1	Witch	Blood Mage	Perfect Strike	12643613	8854	0	164977	98.7	perfect-g4-026.xml
+perfect-g4-041	perfect	4	perfect-g2-038.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	12643613	8854	0	159775	98.7	perfect-g4-041.xml
+perfect-g4-033	perfect	4	perfect-g2-038.xml	item:Weapon 1 Swap<-celula-monk-invoker-dps-faixa0.xml+grupo-off:10	2	Witch	Blood Mage	Perfect Strike	12643613	8854	0	156622	98.8	perfect-g4-033.xml
+perfect-g4-055	perfect	4	perfect-g3-026.xml	suporte:Physical Mastery->Mysticism II+suporte:Mysticism II->Remnant Potency I	2	Witch	Blood Mage	Perfect Strike	12643613	8854	0	151562	98.8	perfect-g4-055.xml
+perfect-g4-018	perfect	4	perfect-g2-038.xml	item:Flask 2<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	12643613	8854	0	145530	98.8	perfect-g4-018.xml
+perfect-g3-050	perfect	3	perfect-g2-038.xml	suporte:Inexorable Critical II->Precision II+suporte:Precision II->Cold Mastery	2	Witch	Blood Mage	Perfect Strike	12408323	8854	0	159316	98.7	perfect-g3-050.xml
+perfect-g4-047	perfect	4	perfect-g2-038.xml	grupo-on:8+suporte:Bleed III->Harmonic Remnants I	2	Witch	Blood Mage	Perfect Strike	10279037	8854	0	130124	98.7	perfect-g4-047.xml
+dark-g3-038	dark	3	dark-g2-038.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18797	3	62837	99.4	dark-g3-038.xml
+dark-g2-032	dark	2	dark-g1-015.xml	suporte:Magnified Area I->Mysticism I	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	85617	99.2	dark-g2-032.xml
+dark-g3-045	dark	3	dark-consequences.xml	item:Flask 2<-celula-ranger-deadeye-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	69023	99.3	dark-g3-045.xml
+dark-g1-012	dark	1	dark-consequences.xml	nos:2	4	Monk	Acolyte of Chayula	Dark Consequences	10188143	18344	3	90087	99.1	dark-g1-012.xml
+dark-g3-032	dark	3	dark-g2-033.xml	suporte:Withering Touch->Minion Pact II	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	73	96625	99.1	dark-g3-032.xml
+dark-g2-035	dark	2	dark-consequences.xml	nos:4	8	Monk	Acolyte of Chayula	Dark Consequences	10188143	16487	3	56382	99.4	dark-g2-035.xml
+dark-g2-020	dark	2	dark-g1-015.xml	suporte:Imminent Doom->Deep Freeze	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	83081	99.2	dark-g2-020.xml
+dark-g3-013	dark	3	dark-g2-038.xml	grupo-off:3	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18797	30	61768	99.4	dark-g3-013.xml
+dark-g1-018	dark	1	dark-consequences.xml	nos:2	4	Monk	Acolyte of Chayula	Dark Consequences	10188143	17291	3	87713	99.1	dark-g1-018.xml
+dark-g1-039	dark	1	dark-consequences.xml	suporte:Imminent Doom->Cannibalism II+item:Body Armour<-celula-monk-invoker-facil-faixa0.xml	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	14968	3	76493	99.2	dark-g1-039.xml
+dark-g2-033	dark	2	dark-g1-015.xml	grupo-off:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	73	86947	99.1	dark-g2-033.xml
+dark-g3-018	dark	3	dark-g1-015.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	86635	99.1	dark-g3-018.xml
+dark-g2-038	dark	2	dark-consequences.xml	item:Charm 3<-celula-witch-blood-mage-facil-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18797	3	63736	99.4	dark-g2-038.xml
+dark-g2-029	dark	2	dark-consequences.xml	grupo-off:3	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	30	66600	99.3	dark-g2-029.xml
+dark-g2-019	dark	2	dark-g1-015.xml	nos:2	4	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	82836	99.2	dark-g2-019.xml
+dark-g2-013	dark	2	dark-consequences.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	67696	99.3	dark-g2-013.xml
+dark-g1-031	dark	1	dark-consequences.xml	item:Charm 1<-celula-monk-invoker-dps-faixa0.xml+item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	14968	3	79594	99.2	dark-g1-031.xml
+dark-g3-034	dark	3	dark-g2-033.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g3-034.xml
+dark-g3-028	dark	3	dark-g1-015.xml	grupo-off:3	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	30	85377	99.2	dark-g3-028.xml
+dark-g2-048	dark	2	dark-g1-034.xml	suporte:Blazing Critical->Ricochet III	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	68213	99.3	dark-g2-048.xml
+dark-g3-042	dark	3	dark-g1-015.xml	suporte:Withering Touch->Rapid Casting I	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	85142	99.2	dark-g3-042.xml
+dark-g1-016	dark	1	dark-consequences.xml	item:Body Armour<-celula-mercenary-tactician-tank-faixa2.xml+nos:1+suporte:Withering Touch->Projectile Acceleration III	4	Monk	Acolyte of Chayula	Dark Consequences	10188143	14968	3	82963	99.2	dark-g1-016.xml
+dark-g3-048	dark	3	dark-g2-038.xml	grupo-off:3	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18797	30	61768	99.4	dark-g3-048.xml
+dark-g3-019	dark	3	dark-g2-033.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g3-019.xml
+dark-g2-045	dark	2	dark-g1-034.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	79591	99.2	dark-g2-045.xml
+dark-g2-016	dark	2	dark-g1-034.xml	suporte:Spell Cascade->Elemental Armament II	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	77319	99.2	dark-g2-016.xml
+dark-g3-033	dark	3	dark-g1-015.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	86635	99.1	dark-g3-033.xml
+dark-g2-015	dark	2	dark-consequences.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	71463	99.3	dark-g2-015.xml
+dark-g2-018	dark	2	dark-g1-034.xml	item:Charm 2<-celula-monk-invoker-dps-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	80776	99.2	dark-g2-018.xml
+dark-g3-039	dark	3	dark-g2-033.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g3-039.xml
+dark-g2-044	dark	2	dark-g1-015.xml	suporte:Withering Touch->Arcane Tempo	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87546	99.1	dark-g2-044.xml
+dark-g1-030	dark	1	dark-consequences.xml	item:Charm 1<-celula-ranger-deadeye-facil-faixa2.xml+item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	14968	3	79594	99.2	dark-g1-030.xml
+dark-g2-025	dark	2	dark-g1-015.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	86635	99.1	dark-g2-025.xml
+dark-g1-015	dark	1	dark-consequences.xml	suporte:Spell Cascade->Magnified Area I+nos:2	5	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g1-015.xml
+dark-g2-039	dark	2	dark-g1-015.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g2-039.xml
+dark-g2-040	dark	2	dark-consequences.xml	suporte:Spell Cascade->Zenith II	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	65817	99.4	dark-g2-040.xml
+dark-g1-011	dark	1	dark-consequences.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	18344	3	90234	99.1	dark-g1-011.xml
+dark-g2-014	dark	2	dark-consequences.xml	item:Body Armour<-celula-monk-invoker-dps-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	14968	3	76885	99.2	dark-g2-014.xml
+dark-g2-017	dark	2	dark-g1-015.xml	grupo-off:2	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	86635	99.1	dark-g2-017.xml
+dark-g3-027	dark	3	dark-g2-038.xml	suporte:Imminent Doom->Freeze	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18797	3	65066	99.4	dark-g3-027.xml
+dark-g3-029	dark	3	dark-g2-033.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g3-029.xml
+dark-g3-016	dark	3	dark-g2-033.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	17291	73	83216	99.2	dark-g3-016.xml
+dark-g1-034	dark	1	dark-consequences.xml	suporte:Withering Touch->Blazing Critical+item:Charm 2<-celula-witch-blood-mage-dps-faixa3.xml	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	80776	99.2	dark-g1-034.xml
+dark-g1-029	dark	1	dark-consequences.xml	item:Body Armour<-celula-ranger-deadeye-dps-faixa3.xml+item:Charm 1<-celula-witch-blood-mage-tank-faixa0.xml	2	Monk	Acolyte of Chayula	Dark Consequences	10188143	14968	3	79594	99.2	dark-g1-029.xml
+dark-g3-024	dark	3	dark-g2-033.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g3-024.xml
+dark-g3-044	dark	3	dark-g2-033.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g3-044.xml
+dark-g3-037	dark	3	dark-g1-015.xml	suporte:Magnified Area I->Strong Hearted	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87547	99.1	dark-g3-037.xml
+dark-g3-014	dark	3	dark-g2-033.xml	grupo-on:4	1	Monk	Acolyte of Chayula	Dark Consequences	10188143	18792	3	87833	99.1	dark-g3-014.xml
+dark-g1-010	dark	1	dark-consequences.xml	nos:2	4	Monk	Acolyte of Chayula	Dark Consequences	10017183	17291	3	90687	99.1	dark-g1-010.xml
+dark-g3-003	dark	3	dark-g1-015.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g3-003.xml
+dark-g3-011	dark	3	dark-g2-033.xml	item:Belt<-celula-ranger-deadeye-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	73	110491	98.9	dark-g3-011.xml
+dark-g1-020	dark	1	dark-consequences.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	87231	99.1	dark-g1-020.xml
+dark-g1-022	dark	1	dark-consequences.xml	item:Belt<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	87231	99.1	dark-g1-022.xml
+dark-g3-007	dark	3	dark-g2-033.xml	item:Belt<-celula-druid-oracle-facil-faixa2.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	73	110491	98.9	dark-g3-007.xml
+dark-g2-004	dark	2	dark-g1-011.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	114102	98.8	dark-g2-004.xml
+dark-g3-002	dark	3	dark-g1-015.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g3-002.xml
+dark-g2-006	dark	2	dark-g1-015.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g2-006.xml
+dark-g3-001	dark	3	dark-g1-015.xml	item:Belt<-celula-ranger-deadeye-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g3-001.xml
+dark-g1-021	dark	1	dark-consequences.xml	item:Belt<-celula-ranger-deadeye-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	87231	99.1	dark-g1-021.xml
+dark-g2-003	dark	2	dark-g1-011.xml	item:Belt<-celula-ranger-deadeye-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	114102	98.8	dark-g2-003.xml
+dark-g3-004	dark	3	dark-g1-015.xml	item:Belt<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g3-004.xml
+dark-g1-023	dark	1	dark-consequences.xml	item:Belt<-celula-ranger-deadeye-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	87231	99.1	dark-g1-023.xml
+dark-g3-008	dark	3	dark-g2-033.xml	item:Belt<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	73	110491	98.9	dark-g3-008.xml
+dark-g2-008	dark	2	dark-g1-015.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g2-008.xml
+dark-g2-009	dark	2	dark-g1-015.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g2-009.xml
+dark-g3-010	dark	3	dark-g2-033.xml	item:Belt<-celula-huntress-ritualist-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	73	110491	98.9	dark-g3-010.xml
+dark-g2-002	dark	2	dark-g1-011.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	114102	98.8	dark-g2-002.xml
+dark-g2-005	dark	2	dark-g1-015.xml	item:Belt<-celula-huntress-ritualist-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g2-005.xml
+dark-g1-013	dark	1	dark-consequences.xml	suporte:Imminent Doom->Projectile Acceleration III+item:Belt<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+suporte:Spell Cascade->Arcane Tempo	3	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	90163	99.1	dark-g1-013.xml
+dark-g3-006	dark	3	dark-g1-015.xml	item:Belt<-celula-witch-blood-mage-dps-faixa3.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g3-006.xml
+dark-g2-007	dark	2	dark-g1-015.xml	item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g2-007.xml
+dark-g3-005	dark	3	dark-g1-015.xml	item:Belt<-celula-druid-oracle-facil-faixa2.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	3	111290	98.9	dark-g3-005.xml
+dark-g3-012	dark	3	dark-g2-033.xml	item:Belt<-celula-ranger-deadeye-dps-faixa2.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	73	110491	98.9	dark-g3-012.xml
+dark-g3-009	dark	3	dark-g2-033.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9882735	18792	73	110491	98.9	dark-g3-009.xml
+dark-g1-032	dark	1	dark-consequences.xml	suporte:Withering Touch->Mark of Siphoning II+nos:2+item:Charm 2<-celula-ranger-deadeye-dps-faixa3.xml	6	Monk	Acolyte of Chayula	Dark Consequences	9830664	18792	3	80622	99.2	dark-g1-032.xml
+dark-g2-047	dark	2	dark-g1-011.xml	nos:3	6	Monk	Acolyte of Chayula	Dark Consequences	9771085	18344	3	88048	99.1	dark-g2-047.xml
+dark-g1-024	dark	1	dark-consequences.xml	nos:3	6	Monk	Acolyte of Chayula	Dark Consequences	9676622	16924	3	86149	99.1	dark-g1-024.xml
+dark-g3-041	dark	3	dark-g2-038.xml	nos:2	4	Monk	Acolyte of Chayula	Dark Consequences	9676622	16929	3	62391	99.4	dark-g3-041.xml
+dark-g1-009	dark	1	dark-consequences.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	9428743	18792	3	91125	99.0	dark-g1-009.xml
+dark-g1-004	dark	1	dark-consequences.xml	nos:3	6	Monk	Acolyte of Chayula	Dark Consequences	9428743	18792	3	95161	99.0	dark-g1-004.xml
+dark-g1-017	dark	1	dark-consequences.xml	nos:4+suporte:Imminent Doom->Acrimony+item:Charm 2<-celula-huntress-ritualist-dps-faixa1.xml	10	Monk	Acolyte of Chayula	Dark Consequences	9265598	18344	3	84027	99.1	dark-g1-017.xml
+perfect-g3-028	perfect	3	perfect-g2-038.xml	item:Charm 3<-celula-huntress-ritualist-facil-faixa2.xml+suporte:Deep Cuts II->Vitality II	2	Witch	Blood Mage	Perfect Strike	9250338	8854	0	159404	98.3	perfect-g3-028.xml
+perfect-g3-039	perfect	3	perfect-g2-038.xml	nos:2	4	Witch	Blood Mage	Perfect Strike	9120593	7158	0	135827	98.5	perfect-g3-039.xml
+dark-g3-030	dark	3	dark-g2-033.xml	item:Belt<-celula-huntress-ritualist-facil-faixa2.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9119214	18792	73	71507	99.2	dark-g3-030.xml
+dark-g3-020	dark	3	dark-consequences.xml	item:Belt<-celula-monk-invoker-dps-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	9119214	20210	3	54063	99.4	dark-g3-020.xml
+perfect-g3-020	perfect	3	perfect-g2-038.xml	suporte:Deep Cuts II->Rage III	1	Witch	Blood Mage	Perfect Strike	9106781	8854	0	155265	98.3	perfect-g3-020.xml
+dark-g3-021	dark	3	dark-g1-015.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	8752476	18792	3	84819	99.0	dark-g3-021.xml
+dark-g2-027	dark	2	dark-g1-034.xml	nos:1	2	Monk	Acolyte of Chayula	Dark Consequences	8752476	18792	3	79375	99.1	dark-g2-027.xml
+dark-g2-023	dark	2	dark-g1-034.xml	nos:2	4	Monk	Acolyte of Chayula	Dark Consequences	8332022	16924	3	70882	99.1	dark-g2-023.xml
+dark-g3-046	dark	3	dark-consequences.xml	nos:3	6	Monk	Acolyte of Chayula	Dark Consequences	8140187	17291	3	63934	99.2	dark-g3-046.xml
+dark-g2-012	dark	2	dark-g1-011.xml	item:Gloves<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	8138267	17914	3	107477	98.7	dark-g2-012.xml
+dark-g2-010	dark	2	dark-g1-011.xml	item:Gloves<-celula-ranger-deadeye-dps-faixa3.xml	1	Monk	Acolyte of Chayula	Dark Consequences	8138267	17914	3	107477	98.7	dark-g2-010.xml
+dark-g2-011	dark	2	dark-g1-011.xml	item:Gloves<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	8138267	17914	3	107477	98.7	dark-g2-011.xml
+dark-g2-026	dark	2	dark-consequences.xml	item:Ring 1<-celula-mercenary-tactician-tank-faixa2.xml	1	Monk	Acolyte of Chayula	Dark Consequences	7846671	17156	3	69211	99.1	dark-g2-026.xml
+dark-g2-030	dark	2	dark-g1-011.xml	item:Ring 1<-celula-monk-invoker-tank-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	7846671	16677	3	89626	98.9	dark-g2-030.xml
+dark-g1-028	dark	1	dark-consequences.xml	item:Body Armour<-celula-monk-invoker-facil-faixa0.xml+item:Ring 2<-celula-monk-invoker-tank-faixa0.xml+grupo-off:2	3	Monk	Acolyte of Chayula	Dark Consequences	7667564	14366	3	77578	99.0	dark-g1-028.xml
+dark-g3-025	dark	3	dark-consequences.xml	item:Ring 2<-celula-ranger-deadeye-dps-faixa2.xml	1	Monk	Acolyte of Chayula	Dark Consequences	7667564	17814	3	70131	99.1	dark-g3-025.xml
+dark-g3-040	dark	3	dark-g1-015.xml	item:Ring 2<-celula-monk-invoker-dps-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	7667564	17314	3	88674	98.8	dark-g3-040.xml
+dark-g1-006	dark	1	dark-consequences.xml	nos:3+grupo-off:2	7	Monk	Acolyte of Chayula	Dark Consequences	7526718	18792	3	93255	98.8	dark-g1-006.xml
+dark-g3-026	dark	3	dark-g1-015.xml	nos:3	6	Monk	Acolyte of Chayula	Dark Consequences	7492874	16924	3	81038	98.9	dark-g3-026.xml
+dark-g3-017	dark	3	dark-g1-015.xml	suporte:Overabundance II->Steadfast I	1	Monk	Acolyte of Chayula	Dark Consequences	6792095	18792	3	86616	98.7	dark-g3-017.xml
+dark-g2-036	dark	2	dark-g1-034.xml	suporte:Overabundance II->Mysticism I	1	Monk	Acolyte of Chayula	Dark Consequences	6792095	18792	3	78786	98.8	dark-g2-036.xml
+dark-g1-035	dark	1	dark-consequences.xml	suporte:Overabundance II->Overextend	1	Monk	Acolyte of Chayula	Dark Consequences	6792095	18792	3	82212	98.8	dark-g1-035.xml
+dark-g2-024	dark	2	dark-consequences.xml	suporte:Overabundance II->Garukhan&apos;s Resolve	1	Monk	Acolyte of Chayula	Dark Consequences	6792095	18792	3	73295	98.9	dark-g2-024.xml
+dark-g2-022	dark	2	dark-g1-034.xml	item:Weapon 2<-celula-huntress-ritualist-tank-faixa3.xml	1	Monk	Acolyte of Chayula	Dark Consequences	6686171	15049	103	83737	98.7	dark-g2-022.xml
+dark-g1-036	dark	1	dark-consequences.xml	suporte:Overabundance II->Precision+item:Belt<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+grupo-off:3	3	Monk	Acolyte of Chayula	Dark Consequences	6588490	18792	30	83077	98.7	dark-g1-036.xml
+dark-g1-027	dark	1	dark-consequences.xml	suporte:Withering Touch->Second Wind III+item:Charm 1<-celula-ranger-deadeye-dps-faixa3.xml+item:Amulet<-celula-monk-invoker-tank-faixa0.xml	3	Monk	Acolyte of Chayula	Dark Consequences	6557150	18668	65	83825	98.7	dark-g1-027.xml
+dark-g1-001	dark	1	dark-consequences.xml	grupo-off:2+item:Amulet<-celula-druid-oracle-dps-faixa1.xml+item:Charm 2<-celula-druid-oracle-dps-faixa1.xml	3	Monk	Acolyte of Chayula	Dark Consequences	6557150	18668	65	92003	98.6	dark-g1-001.xml
+dark-g3-015	dark	3	dark-g1-015.xml	item:Amulet<-celula-monk-invoker-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	6557150	18217	65	100279	98.5	dark-g3-015.xml
+dark-g1-040	dark	1	dark-consequences.xml	suporte:Withering Touch->Bursting Plague+item:Amulet<-celula-monk-invoker-tank-faixa0.xml	2	Monk	Acolyte of Chayula	Dark Consequences	6557150	18668	65	79677	98.8	dark-g1-040.xml
+dark-g1-005	dark	1	dark-consequences.xml	nos:4+nos:4	16	Monk	Acolyte of Chayula	Dark Consequences	6428119	18344	3	93192	98.6	dark-g1-005.xml
+perfect-g4-045	perfect	4	perfect-g3-026.xml	suporte:Concoct II->Vitality	1	Witch	Blood Mage	Perfect Strike	6153667	8854	0	167210	97.3	perfect-g4-045.xml
+perfect-g4-035	perfect	4	perfect-g2-038.xml	suporte:Concoct II->Uhtred&apos;s Augury	1	Witch	Blood Mage	Perfect Strike	6153667	8854	0	156872	97.5	perfect-g4-035.xml
+perfect-g3-017	perfect	3	perfect-g2-038.xml	grupo-on:8+suporte:Concoct II->Raging Cry	2	Witch	Blood Mage	Perfect Strike	6153667	8854	0	146067	97.6	perfect-g3-017.xml
+dark-g1-026	dark	1	dark-consequences.xml	item:Charm 2<-celula-mercenary-tactician-dps-faixa1.xml+item:Ring 2<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:4	10	Monk	Acolyte of Chayula	Dark Consequences	5948801	17814	3	80941	98.6	dark-g1-026.xml
+perfect-g4-031	perfect	4	perfect-g2-008.xml	grupo-off:4+item:Flask 1<-celula-mercenary-tactician-tank-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	5445709	109917	12	187435	96.6	perfect-g4-031.xml
+dark-g2-021	dark	2	dark-g1-015.xml	grupo-off:1	1	Monk	Acolyte of Chayula	Dark Consequences	4614082	18792	3	89420	98.1	dark-g2-021.xml
+dark-g3-043	dark	3	dark-consequences.xml	grupo-off:1	1	Monk	Acolyte of Chayula	Dark Consequences	4614082	18792	3	69785	98.5	dark-g3-043.xml
+dark-g2-041	dark	2	dark-g1-015.xml	grupo-off:1	1	Monk	Acolyte of Chayula	Dark Consequences	4614082	18792	3	89420	98.1	dark-g2-041.xml
+dark-g2-037	dark	2	dark-g1-034.xml	grupo-off:1	1	Monk	Acolyte of Chayula	Dark Consequences	4614082	18792	3	82113	98.2	dark-g2-037.xml
+dark-g3-023	dark	3	dark-consequences.xml	grupo-off:1	1	Monk	Acolyte of Chayula	Dark Consequences	4614082	18792	3	69785	98.5	dark-g3-023.xml
+dark-g2-046	dark	2	dark-g1-015.xml	item:Helmet<-celula-monk-invoker-dps-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	4526932	21846	3	76253	98.3	dark-g2-046.xml
+dark-g1-003	dark	1	dark-consequences.xml	item:Body Armour<-celula-mercenary-tactician-tank-faixa2.xml+item:Helmet<-celula-ranger-deadeye-tank-faixa2.xml	2	Monk	Acolyte of Chayula	Dark Consequences	4526932	21980	3	86602	98.1	dark-g1-003.xml
+dark-g1-002	dark	1	dark-consequences.xml	item:Body Armour<-celula-monk-invoker-dps-faixa0.xml+item:Helmet<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	2	Monk	Acolyte of Chayula	Dark Consequences	4526932	24304	3	86820	98.1	dark-g1-002.xml
+dark-g1-014	dark	1	dark-consequences.xml	item:Belt<-celula-mercenary-tactician-facil-faixa0.xml+grupo-off:1	2	Monk	Acolyte of Chayula	Dark Consequences	4475767	18792	3	88796	98.0	dark-g1-014.xml
+dark-g1-038	dark	1	dark-consequences.xml	suporte:Overabundance II->Imminent Doom+item:Amulet<-celula-monk-invoker-facil-faixa0.xml	2	Monk	Acolyte of Chayula	Dark Consequences	4371433	18668	65	79488	98.2	dark-g1-038.xml
+dark-g1-025	dark	1	dark-consequences.xml	nos:2+item:Amulet<-celula-mercenary-tactician-facil-faixa0.xml	5	Monk	Acolyte of Chayula	Dark Consequences	4196864	15257	65	84848	98.0	dark-g1-025.xml
+dark-g1-007	dark	1	dark-consequences.xml	grupo-off:1+nos:1	3	Monk	Acolyte of Chayula	Dark Consequences	4147119	16924	3	91123	97.8	dark-g1-007.xml
+perfect-g4-039	perfect	4	perfect-g3-026.xml	nos:9	18	Witch	Blood Mage	Perfect Strike	3997182	8517	0	154701	96.1	perfect-g4-039.xml
+perfect-g3-044	perfect	3	perfect-g2-038.xml	nos:4+item:Flask 2<-celula-monk-invoker-facil-faixa0.xml	9	Witch	Blood Mage	Perfect Strike	2194066	8456	0	150838	93.1	perfect-g3-044.xml
+perfect-g4-059	perfect	4	perfect-g2-038.xml	nos:4	8	Witch	Blood Mage	Perfect Strike	2194066	6760	0	157560	92.8	perfect-g4-059.xml
+dark-g3-022	dark	3	dark-consequences.xml	suporte:Doedre&apos;s Undoing->Concentrated Area	1	Monk	Acolyte of Chayula	Doom Blast	1931592	18792	3	79696	95.9	dark-g3-022.xml
+perfect-g4-024	perfect	4	perfect-g3-026.xml	nos:2+item:Charm 3<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	5	Witch	Blood Mage	Perfect Strike	1903330	8456	0	150057	92.1	perfect-g4-024.xml
+dark-g2-034	dark	2	dark-consequences.xml	item:Weapon 1<-celula-monk-invoker-tank-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	1492612	18792	3	34828	97.7	dark-g2-034.xml
+dark-g2-042	dark	2	dark-g1-034.xml	item:Weapon 1<-celula-monk-invoker-facil-faixa0.xml	1	Monk	Acolyte of Chayula	Dark Consequences	1492612	18792	3	42507	97.2	dark-g2-042.xml
+dark-g2-028	dark	2	dark-g1-015.xml	suporte:Doedre&apos;s Undoing->Spell Cascade	1	Monk	Acolyte of Chayula	Doom Blast	1485841	18792	3	88285	94.1	dark-g2-028.xml
+dark-g3-047	dark	3	dark-g2-033.xml	suporte:Doedre&apos;s Undoing->Garukhan&apos;s Resolve	1	Monk	Acolyte of Chayula	Doom Blast	1485841	18792	73	90674	93.9	dark-g3-047.xml
+dark-g1-037	dark	1	dark-consequences.xml	grupo-off:3+suporte:Doedre&apos;s Undoing->Remnant Potency+item:Belt<-celula-mercenary-tactician-dps-faixa1.xml	3	Monk	Acolyte of Chayula	Doom Blast	1441300	18792	30	83525	94.2	dark-g1-037.xml
+perfect-g3-024	perfect	3	perfect-g2-038.xml	nos:4+grupo-on:8	9	Witch	Blood Mage	Perfect Strike	1286314	6699	0	134238	89.6	perfect-g3-024.xml
+perfect-g3-036	perfect	3	perfect-g2-038.xml	grupo-off:1+nos:7	15	Witch	Blood Mage	Perfect Strike	1286314	6675	0	128201	90.0	perfect-g3-036.xml
+dark-g3-035	dark	3	dark-g2-038.xml	item:Weapon 1<-celula-mercenary-tactician-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	989836	14382	3	51139	94.8	dark-g3-035.xml
+dark-g2-001	dark	2	dark-g1-011.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Monk	Acolyte of Chayula	Dark Consequences	989836	12372	3	117258	88.2	dark-g2-001.xml
+perfect-g3-008	perfect	3	perfect-g2-022.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	0	250330	57.3	perfect-g3-008.xml
+perfect-g3-010	perfect	3	perfect-g1-024.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	145198	9212	43	249720	72.0	perfect-g3-010.xml
+perfect-g3-004	perfect	3	perfect-g1-024.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	145198	9212	43	315547	117.3	perfect-g3-004.xml
+perfect-g2-005	perfect	2	perfect-g1-024.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+suporte:Inexorable Critical II->Rapid Attacks II	2	Witch	Blood Mage	Perfect Strike	143035	9212	43	248965	74.1	perfect-g2-005.xml
+perfect-g2-006	perfect	2	perfect-strike.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml+grupo-off:12	2	Witch	Blood Mage	Perfect Strike	111588	9212	43	220205	97.3	perfect-g2-006.xml
+perfect-g1-005	perfect	1	perfect-strike.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	111588	9212	43	220205	97.3	perfect-g1-005.xml
+perfect-g1-004	perfect	1	perfect-strike.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	111588	9212	43	220205	97.3	perfect-g1-004.xml
+perfect-g1-002	perfect	1	perfect-strike.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	111588	9212	43	269830	141.8	perfect-g1-002.xml
+perfect-g1-003	perfect	1	perfect-strike.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	111588	9212	43	269830	141.8	perfect-g1-003.xml
+perfect-g1-013	perfect	1	perfect-strike.xml	item:Weapon 1<-celula-druid-oracle-facil-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	111013	9212	13	165513	49.1	perfect-g1-013.xml
+perfect-g1-018	perfect	1	perfect-strike.xml	nos:1+item:Weapon 1<-dark-consequences-v2.xml+suporte:Inexorable Critical II->Acrimony	4	Witch	Blood Mage	Perfect Strike	110452	9157	13	160473	45.3	perfect-g1-018.xml
+perfect-g3-002	perfect	3	perfect-g2-008.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	105536	109915	62	301020	185.2	perfect-g3-002.xml
+perfect-g3-001	perfect	3	perfect-g2-008.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	105536	109915	62	364544	245.4	perfect-g3-001.xml
+perfect-g4-003	perfect	4	perfect-g2-008.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	105536	109915	62	301020	185.2	perfect-g4-003.xml
+perfect-g4-004	perfect	4	perfect-g2-008.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	105536	109915	62	301020	185.2	perfect-g4-004.xml
+perfect-g4-015	perfect	4	perfect-g2-008.xml	item:Weapon 1<-celula-druid-oracle-dps-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	105024	109915	62	232104	121.0	perfect-g4-015.xml
+perfect-g4-009	perfect	4	perfect-g2-008.xml	grupo-off:8+item:Weapon 1<-celula-druid-oracle-facil-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	105024	109915	62	251055	139.0	perfect-g4-009.xml
+perfect-g2-004	perfect	2	perfect-g1-040.xml	item:Flask 1<-celula-huntress-ritualist-tank-faixa3.xml+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	96958	124886	0	233743	141.1	perfect-g2-004.xml
+perfect-g3-009	perfect	3	perfect-g2-038.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	96949	8164	105	254570	162.6	perfect-g3-009.xml
+perfect-g4-006	perfect	4	perfect-g3-026.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	96949	8164	105	269298	177.8	perfect-g4-006.xml
+perfect-g4-007	perfect	4	perfect-g3-026.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	96949	8164	105	269298	177.8	perfect-g4-007.xml
+perfect-g4-002	perfect	4	perfect-g3-026.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	96949	8164	105	344155	255.0	perfect-g4-002.xml
+perfect-g3-053	perfect	3	perfect-g2-038.xml	item:Weapon 1<-celula-huntress-ritualist-facil-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	96430	8164	105	137014	42.1	perfect-g3-053.xml
+perfect-g4-008	perfect	4	perfect-g3-026.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+suporte:Inexorable Critical II->Cursed Ground	2	Witch	Blood Mage	Perfect Strike	95610	8164	105	266367	178.6	perfect-g4-008.xml
+perfect-g2-001	perfect	2	perfect-g1-019.xml	suporte:Bleed III->Short Fuse II+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	79386	8164	105	319938	303.0	perfect-g2-001.xml
+perfect-g4-001	perfect	4	perfect-g3-026.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+suporte:Bleed III->Slow Potency	2	Witch	Blood Mage	Perfect Strike	79386	8164	105	345791	335.6	perfect-g4-001.xml
+perfect-g4-010	perfect	4	perfect-g2-038.xml	suporte:Deep Cuts II->Rapid Attacks II+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	69848	8164	105	247222	253.9	perfect-g4-010.xml
+perfect-g1-001	perfect	1	perfect-strike.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+grupo-off:4	2	Witch	Blood Mage	Perfect Strike	56539	9212	43	272858	382.6	perfect-g1-001.xml
+perfect-g3-007	perfect	3	perfect-g2-022.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	54146	109917	0	255255	371.4	perfect-g3-007.xml
+perfect-g3-003	perfect	3	perfect-g2-008.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml+suporte:Concoct II->Vitality I	2	Witch	Blood Mage	Perfect Strike	50868	109915	62	299245	488.3	perfect-g3-003.xml
+perfect-g2-003	perfect	2	perfect-g1-024.xml	nos:4+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	9	Witch	Blood Mage	Perfect Strike	45124	8686	43	273278	505.6	perfect-g2-003.xml
+perfect-g3-006	perfect	3	perfect-g2-022.xml	nos:4+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	9	Witch	Blood Mage	Perfect Strike	35015	109913	0	272758	679.0	perfect-g3-006.xml
+perfect-g4-005	perfect	4	perfect-g3-026.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	34104	7849	105	309950	808.8	perfect-g4-005.xml
+perfect-g3-012	perfect	3	perfect-g1-024.xml	nos:9+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	19	Witch	Blood Mage	Perfect Strike	33080	8051	43	244899	640.3	perfect-g3-012.xml
+perfect-g2-007	perfect	2	perfect-g1-024.xml	nos:4+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	9	Witch	Blood Mage	Perfect Strike	33080	8022	43	230130	595.7	perfect-g2-007.xml
+perfect-g3-011	perfect	3	perfect-g2-008.xml	nos:4+item:Weapon 1<-celula-druid-oracle-dps-faixa1.xml	9	Witch	Blood Mage	Perfect Strike	32775	104905	62	241375	636.5	perfect-g3-011.xml
+perfect-g4-011	perfect	4	perfect-g2-038.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	30168	7763	105	244865	711.7	perfect-g4-011.xml
+perfect-g1-007	perfect	1	perfect-strike.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+nos:7	15	Witch	Blood Mage	Perfect Strike	25425	8022	43	198160	679.4	perfect-g1-007.xml
+perfect-g3-005	perfect	3	perfect-g2-008.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:9	19	Witch	Blood Mage	Perfect Strike	24506	99925	62	294151	1100.3	perfect-g3-005.xml
+perfect-g4-014	perfect	4	perfect-g2-038.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+nos:3	7	Witch	Blood Mage	Perfect Strike	22036	6068	105	240056	989.4	perfect-g4-014.xml
+perfect-g1-006	perfect	1	perfect-strike.xml	nos:1+grupo-off:4+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	4	Witch	Blood Mage	Perfect Strike	12598	8051	43	218481	1634.3	perfect-g1-006.xml
