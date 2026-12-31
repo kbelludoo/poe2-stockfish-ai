@@ -1,0 +1,231 @@
+id	semente	geracao	pai	operadores	mudancas	classe	ascendencia	skill	dps_pad	ehp_pad	spirit_corrigido	spirit_medido	correcao_spirit	pred_dps	erro_pred_pct	arquivo
+perfect2-g4-015	perfect2	4	perfect2-g3-016.xml	item:Ring 1<-celula-monk-invoker-facil-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	20750712	119901	15	-85	100	163067	99.2	perfect2-g4-015.xml
+perfect2-g5-035	perfect2	5	perfect2-g4-015.xml	item:Charm 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	20750712	119901	15	-85	100	162370	99.2	perfect2-g5-035.xml
+perfect2-g5-048	perfect2	5	perfect2-g4-015.xml	grupo-off:13	1	Witch	Blood Mage	Perfect Strike	20750712	119901	15	-85	100	163067	99.2	perfect2-g5-048.xml
+perfect2-g3-016	perfect2	3	perfect2-g1-043.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	169115	99.2	perfect2-g3-016.xml
+perfect2-g4-014	perfect2	4	perfect2-g3-016.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	161276	99.2	perfect2-g4-014.xml
+perfect2-g4-040	perfect2	4	perfect2-g3-016.xml	item:Charm 2<-celula-ranger-deadeye-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	185911	99.1	perfect2-g4-040.xml
+perfect2-g5-015	perfect2	5	perfect2-g3-016.xml	item:Charm 2<-celula-mercenary-tactician-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	185911	99.1	perfect2-g5-015.xml
+perfect2-g5-029	perfect2	5	perfect2-g3-016.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	20527405	124887	15	-85	100	161276	99.2	perfect2-g5-029.xml
+perfect2-g5-040	perfect2	5	perfect2-g3-016.xml	item:Belt<-celula-witch-blood-mage-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	20527405	109915	141	41	100	129832	99.4	perfect2-g5-040.xml
+perfect2-g1-043	perfect2	1	perfect-g3-057.xml	grupo-off:8	1	Witch	Blood Mage	Perfect Strike	20287060	124887	15	-85	100	171255	99.2	perfect2-g1-043.xml
+perfect2-g3-018	perfect2	3	perfect2-g1-043.xml	grupo-off:12+grupo-on:12	2	Witch	Blood Mage	Perfect Strike	20287060	124887	15	-85	100	171255	99.2	perfect2-g3-018.xml
+perfect2-g3-023	perfect2	3	perfect2-g1-043.xml	grupo-off:3	1	Witch	Blood Mage	Perfect Strike	20287060	124887	15	-85	100	171878	99.2	perfect2-g3-023.xml
+perfect2-g3-043	perfect2	3	perfect2-g1-043.xml	grupo-off:6	1	Witch	Blood Mage	Perfect Strike	20287060	124887	45	-55	100	167999	99.2	perfect2-g3-043.xml
+perfect2-g5-032	perfect2	5	perfect2-g4-015.xml	suporte:Inexorable Critical II->Concoct II	1	Witch	Blood Mage	Perfect Strike	20051867	119901	15	-85	100	162475	99.2	perfect2-g5-032.xml
+perfect2-g5-037	perfect2	5	perfect2-g3-016.xml	suporte:Inexorable Critical II->Slow Potency	1	Witch	Blood Mage	Perfect Strike	19836084	124887	15	-85	100	170410	99.1	perfect2-g5-037.xml
+perfect2-g5-025	perfect2	5	perfect2-g4-025.xml	item:Ring 2<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	18969038	12684	8	-92	100	168041	99.1	perfect2-g5-025.xml
+perfect2-g1-013	perfect2	1	perfect-g3-034.xml	grupo-off:13	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155544	99.2	perfect2-g1-013.xml
+perfect2-g2-013	perfect2	2	perfect2-g1-013.xml	grupo-off:8	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	167025	99.1	perfect2-g2-013.xml
+perfect2-g2-014	perfect2	2	perfect2-g1-013.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155544	99.2	perfect2-g2-014.xml
+perfect2-g2-029	perfect2	2	perfect2-g1-013.xml	grupo-on:13+grupo-off:2	2	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155377	99.2	perfect2-g2-029.xml
+perfect2-g2-034	perfect2	2	perfect2-g1-013.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18937767	10212	8	-92	100	155544	99.2	perfect2-g2-034.xml
+perfect2-g2-020	perfect2	2	perfect2-g1-013.xml	item:Boots<-celula-monk-invoker-dps-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	166133	99.1	perfect2-g2-020.xml
+perfect2-g3-015	perfect2	3	perfect2-g2-020.xml	item:Charm 2<-celula-huntress-ritualist-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	179484	99.0	perfect2-g3-015.xml
+perfect2-g3-028	perfect2	3	perfect2-g2-020.xml	grupo-off:1+grupo-off:6	2	Witch	Blood Mage	Perfect Strike	18883750	12121	38	-62	100	159187	99.2	perfect2-g3-028.xml
+perfect2-g4-019	perfect2	4	perfect2-g3-015.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	179484	99.0	perfect2-g4-019.xml
+perfect2-g4-023	perfect2	4	perfect2-g3-015.xml	grupo-off:12	1	Witch	Blood Mage	Perfect Strike	18883750	12121	8	-92	100	179484	99.0	perfect2-g4-023.xml
+perfect2-g4-025	perfect2	4	perfect2-g3-015.xml	item:Charm 1<-celula-witch-blood-mage-dps-faixa1.xml+item:Ring 2<-celula-monk-invoker-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	18723347	13689	8	-92	100	165449	99.1	perfect2-g4-025.xml
+perfect2-g5-023	perfect2	5	perfect2-g4-025.xml	grupo-off:2+item:Boots<-celula-monk-invoker-facil-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	18723347	13689	8	-92	100	165459	99.1	perfect2-g5-023.xml
+perfect2-g5-024	perfect2	5	perfect2-g4-025.xml	grupo-on:13	1	Witch	Blood Mage	Perfect Strike	18723347	13689	8	-92	100	165449	99.1	perfect2-g5-024.xml
+perfect2-g5-018	perfect2	5	perfect2-g4-025.xml	grupo-off:11+suporte:Inexorable Critical II->Atziri&apos;s Impatience	2	Witch	Blood Mage	Perfect Strike	18488410	13689	8	-92	100	165682	99.1	perfect2-g5-018.xml
+perfect2-g2-021	perfect2	2	perfect2-g1-043.xml	nos:2+item:Body Armour<-celula-ranger-deadeye-dps-faixa1.xml	5	Witch	Blood Mage	Perfect Strike	17306616	119901	15	-85	100	161760	99.1	perfect2-g2-021.xml
+perfect2-g4-032	perfect2	4	perfect2-g3-020.xml	suporte:Inexorable Critical II->Pinpoint Critical	1	Witch	Blood Mage	Perfect Strike	16686203	114897	15	-85	100	185139	98.9	perfect2-g4-032.xml
+perfect2-g5-028	perfect2	5	perfect2-g4-032.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	16686203	114897	15	-85	100	185077	98.9	perfect2-g5-028.xml
+perfect2-g5-033	perfect2	5	perfect2-g4-032.xml	grupo-off:12	1	Witch	Blood Mage	Perfect Strike	16686203	114897	15	-85	100	185139	98.9	perfect2-g5-033.xml
+perfect2-g3-020	perfect2	3	perfect2-g2-021.xml	item:Belt<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	16686109	114897	15	-85	100	186786	98.9	perfect2-g3-020.xml
+perfect2-g4-029	perfect2	4	perfect2-g3-020.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	16686109	114897	15	-85	100	176696	98.9	perfect2-g4-029.xml
+perfect2-g5-047	perfect2	5	perfect2-g4-032.xml	suporte:Pinpoint Critical->Ricochet II+grupo-off:2	2	Witch	Blood Mage	Perfect Strike	16603346	114897	15	-85	100	184551	98.9	perfect2-g5-047.xml
+perfect2-g2-037	perfect2	2	perfect2-g1-043.xml	suporte:Inexorable Critical II->Ice Bite+nos:2+item:Ring 2<-celula-monk-invoker-facil-faixa0.xml	6	Witch	Blood Mage	Perfect Strike	16332773	124909	15	-85	100	151612	99.1	perfect2-g2-037.xml
+perfect2-g5-042	perfect2	5	perfect2-g4-015.xml	suporte:Bleed III->Cannibalism II	1	Witch	Blood Mage	Perfect Strike	16180626	119901	15	-85	100	166127	99.0	perfect2-g5-042.xml
+perfect2-g3-030	perfect2	3	perfect2-g2-042.xml	item:Ring 1<-celula-monk-invoker-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	15951063	9267	8	-92	100	130069	99.2	perfect2-g3-030.xml
+perfect2-g3-026	perfect2	3	perfect2-g2-021.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	15786983	119901	15	-85	100	143626	99.1	perfect2-g3-026.xml
+perfect2-g2-042	perfect2	2	perfect2-g1-042.xml	suporte:Deep Cuts II->Zerphi&apos;s Infamy	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	134788	99.1	perfect2-g2-042.xml
+perfect2-g3-013	perfect2	3	perfect2-g2-042.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	134696	99.1	perfect2-g3-013.xml
+perfect2-g3-038	perfect2	3	perfect2-g2-042.xml	grupo-off:8	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	145250	99.1	perfect2-g3-038.xml
+perfect2-g4-013	perfect2	4	perfect2-g2-042.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	15775058	10212	8	-92	100	134696	99.1	perfect2-g4-013.xml
+perfect2-g2-032	perfect2	2	perfect2-g1-043.xml	suporte:Swift Affliction->Cannibalism	1	Witch	Blood Mage	Perfect Strike	15753366	124887	15	-85	100	161795	99.0	perfect2-g2-032.xml
+perfect2-g1-027	perfect2	1	perfect-g3-034.xml	suporte:Bleed III->Concoct II	1	Witch	Blood Mage	Perfect Strike	15708811	10212	8	-92	100	155544	99.0	perfect2-g1-027.xml
+perfect2-g1-032	perfect2	1	perfect-g3-034.xml	suporte:Bleed III->Reinforced Totems II	1	Witch	Blood Mage	Perfect Strike	15708811	10212	8	-92	100	155544	99.0	perfect2-g1-032.xml
+perfect2-g2-028	perfect2	2	perfect2-g1-032.xml	grupo-off:7	1	Witch	Blood Mage	Perfect Strike	15708811	10212	58	-42	100	156154	99.0	perfect2-g2-028.xml
+perfect2-g4-033	perfect2	4	perfect2-g2-042.xml	grupo-off:13+suporte:Inexorable Critical II->Deep Freeze	2	Witch	Blood Mage	Perfect Strike	15613561	10212	8	-92	100	131351	99.2	perfect2-g4-033.xml
+perfect2-g2-036	perfect2	2	perfect2-g1-043.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	15278379	119911	15	-85	100	166985	98.9	perfect2-g2-036.xml
+perfect2-g5-043	perfect2	5	perfect2-g3-016.xml	grupo-off:10+grupo-off:5	2	Witch	Blood Mage	Perfect Strike	15242856	124887	15	-85	100	185329	98.8	perfect2-g5-043.xml
+perfect2-g2-030	perfect2	2	perfect2-g1-013.xml	item:Flask 1<-celula-mercenary-tactician-facil-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	14996292	10212	8	-92	100	156708	99.0	perfect2-g2-030.xml
+perfect2-g5-022	perfect2	5	perfect2-g3-016.xml	suporte:Deep Cuts II->Short Fuse II	1	Witch	Blood Mage	Perfect Strike	14987668	124887	15	-85	100	164565	98.9	perfect2-g5-022.xml
+perfect2-g3-040	perfect2	3	perfect2-g2-020.xml	item:Flask 1<-celula-huntress-ritualist-facil-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	14953659	12121	8	-92	100	165911	98.9	perfect2-g3-040.xml
+perfect2-g1-047	perfect2	1	campea-anterior.xml	suporte:Rageforged II->Primal Armament	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	163856	98.9	perfect2-g1-047.xml
+perfect2-g2-018	perfect2	2	perfect2-g1-047.xml	grupo-off:2	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	163775	98.9	perfect2-g2-018.xml
+perfect2-g3-039	perfect2	3	perfect2-g1-047.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	151532	99.0	perfect2-g3-039.xml
+perfect2-g3-045	perfect2	3	perfect2-g1-047.xml	item:Charm 3<-celula-monk-invoker-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	168473	98.9	perfect2-g3-045.xml
+perfect2-g3-048	perfect2	3	perfect2-g1-047.xml	grupo-off:3	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	163314	98.9	perfect2-g3-048.xml
+perfect2-g4-039	perfect2	4	perfect2-g1-047.xml	grupo-on:6	1	Witch	Blood Mage	Perfect Strike	14950965	8854	70	-30	100	167347	98.9	perfect2-g4-039.xml
+perfect2-g4-048	perfect2	4	perfect2-g1-047.xml	grupo-off:10	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	168841	98.9	perfect2-g4-048.xml
+perfect2-g5-019	perfect2	5	perfect2-g1-047.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	151532	99.0	perfect2-g5-019.xml
+perfect2-g5-034	perfect2	5	perfect2-g1-047.xml	grupo-on:6	1	Witch	Blood Mage	Perfect Strike	14950965	8854	70	-30	100	167347	98.9	perfect2-g5-034.xml
+perfect2-g5-039	perfect2	5	perfect2-g1-047.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	14950965	8854	100	0	100	151532	99.0	perfect2-g5-039.xml
+perfect2-g5-045	perfect2	5	perfect2-g1-047.xml	item:Body Armour<-celula-monk-invoker-facil-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	14950965	16683	57	-43	100	171584	98.9	perfect2-g5-045.xml
+perfect2-g4-035	perfect2	4	perfect2-g1-047.xml	item:Ring 1<-celula-ranger-deadeye-dps-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	14745019	8182	100	0	100	159642	98.9	perfect2-g4-035.xml
+perfect2-g5-020	perfect2	5	perfect2-g1-047.xml	item:Ring 1<-celula-druid-oracle-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	14745019	8182	100	0	100	159642	98.9	perfect2-g5-020.xml
+perfect2-g4-012	perfect2	4	perfect2-g3-020.xml	item:Amulet<-celula-monk-invoker-facil-faixa0.xml+item:Charm 2<-celula-huntress-ritualist-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	14697059	109905	77	-23	100	223837	98.5	perfect2-g4-012.xml
+perfect2-g2-039	perfect2	2	perfect2-g1-047.xml	grupo-on:6+suporte:Inexorable Critical II->Shocking Leap	2	Witch	Blood Mage	Perfect Strike	14672537	8854	70	-30	100	169689	98.8	perfect2-g2-039.xml
+perfect2-g3-035	perfect2	3	perfect2-g1-047.xml	item:Body Armour<-celula-witch-blood-mage-facil-faixa1.xml+suporte:Inexorable Critical II->Blind II	2	Witch	Blood Mage	Perfect Strike	14672537	5239	57	-43	100	132775	99.1	perfect2-g3-035.xml
+perfect2-g2-022	perfect2	2	perfect2-g1-032.xml	suporte:Deep Cuts II->Swift Affliction II	1	Witch	Blood Mage	Perfect Strike	14640632	10212	8	-92	100	144581	99.0	perfect2-g2-022.xml
+perfect2-g2-027	perfect2	2	perfect2-g1-013.xml	suporte:Concentrated Area->Coursing Current	1	Witch	Blood Mage	Perfect Strike	14567503	10212	8	-92	100	136912	99.1	perfect2-g2-027.xml
+perfect2-g1-042	perfect2	1	perfect-g3-034.xml	suporte:Concentrated Area->Rage III	1	Witch	Blood Mage	Perfect Strike	14378043	10212	8	-92	100	138792	99.0	perfect2-g1-042.xml
+perfect2-g2-038	perfect2	2	perfect2-g1-042.xml	grupo-off:6+grupo-off:7	2	Witch	Blood Mage	Perfect Strike	14378043	10212	88	-12	100	136242	99.1	perfect2-g2-038.xml
+perfect2-g2-048	perfect2	2	perfect2-g1-042.xml	grupo-off:12+grupo-off:10	2	Witch	Blood Mage	Perfect Strike	14378043	10212	8	-92	100	144358	99.0	perfect2-g2-048.xml
+perfect2-g1-040	perfect2	1	semente-perfect-strike.xml	item:Boots<-celula-monk-invoker-dps-faixa0.xml+item:Belt<-dark-consequences-v2.xml+nos:1	4	Witch	Blood Mage	Perfect Strike	14283039	9726	8	-92	100	133709	99.1	perfect2-g1-040.xml
+perfect2-g4-027	perfect2	4	perfect2-g3-016.xml	suporte:Swift Affliction->Overreach	1	Witch	Blood Mage	Perfect Strike	14093500	124887	15	-85	100	164468	98.8	perfect2-g4-027.xml
+perfect2-g4-020	perfect2	4	perfect2-g1-047.xml	item:Belt<-celula-mercenary-tactician-tank-faixa2.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	14006122	7226	100	0	100	117884	99.2	perfect2-g4-020.xml
+perfect2-g4-028	perfect2	4	perfect2-g2-042.xml	grupo-off:8+grupo-off:3+nos:1	4	Witch	Blood Mage	Perfect Strike	13556179	10212	8	-92	100	146310	98.9	perfect2-g4-028.xml
+perfect2-g3-017	perfect2	3	perfect2-g2-042.xml	suporte:Bleed III->Clarity	1	Witch	Blood Mage	Perfect Strike	13297402	10212	8	-92	100	133168	99.0	perfect2-g3-017.xml
+perfect2-g4-047	perfect2	4	perfect2-g3-020.xml	suporte:Swift Affliction->Ritualistic Curse	1	Witch	Blood Mage	Perfect Strike	12934109	114897	15	-85	100	182023	98.6	perfect2-g4-047.xml
+perfect2-g2-046	perfect2	2	perfect2-g1-047.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	12784977	8854	100	0	100	161913	98.7	perfect2-g2-046.xml
+perfect2-g4-018	perfect2	4	perfect2-g3-020.xml	grupo-off:5	1	Witch	Blood Mage	Perfect Strike	12764902	114897	15	-85	100	203972	98.4	perfect2-g4-018.xml
+perfect2-g4-041	perfect2	4	perfect2-g1-047.xml	nos:2	4	Witch	Blood Mage	Perfect Strike	12705758	7018	100	0	100	155475	98.8	perfect2-g4-041.xml
+perfect2-g1-041	perfect2	1	campea-anterior.xml	nos:1+item:Weapon 1 Swap<-celula-mercenary-tactician-tank-faixa2.xml+grupo-off:2	4	Witch	Blood Mage	Perfect Strike	12643613	8883	100	0	100	143602	98.9	perfect2-g1-041.xml
+perfect2-g1-044	perfect2	1	campea-anterior.xml	grupo-on:8	1	Witch	Blood Mage	Perfect Strike	12643613	8854	100	0	100	147433	98.8	perfect2-g1-044.xml
+perfect2-g4-017	perfect2	4	perfect2-g1-047.xml	suporte:Inexorable Critical II->Lightning Exposure+suporte:Primal Armament->Echoing Cry	2	Witch	Blood Mage	Perfect Strike	12408323	8854	100	0	100	169554	98.6	perfect2-g4-017.xml
+perfect2-g1-028	perfect2	1	campea-anterior.xml	grupo-off:13+suporte:Bleed III->Primal Armament	2	Witch	Blood Mage	Perfect Strike	12156302	8854	100	0	100	158303	98.7	perfect2-g1-028.xml
+perfect2-g3-022	perfect2	3	perfect2-g1-047.xml	suporte:Bleed III->Overabundance II	1	Witch	Blood Mage	Perfect Strike	12156302	8854	100	0	100	163856	98.7	perfect2-g3-022.xml
+perfect2-g5-017	perfect2	5	perfect2-g1-047.xml	suporte:Bleed III->Cold Mastery+item:Body Armour<-celula-mercenary-tactician-tank-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	12156302	16683	57	-43	100	171584	98.6	perfect2-g5-017.xml
+perfect2-g3-027	perfect2	3	perfect2-g2-042.xml	suporte:Rage III->Echoing Cry+nos:3+grupo-off:3	8	Witch	Blood Mage	Perfect Strike	11854203	10212	8	-92	100	135449	98.9	perfect2-g3-027.xml
+perfect2-g3-037	perfect2	3	perfect2-g2-042.xml	suporte:Zerphi&apos;s Infamy->Elemental Armament II+item:Amulet<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	11377371	8854	70	-30	100	149997	98.7	perfect2-g3-037.xml
+perfect2-g2-033	perfect2	2	perfect2-g1-042.xml	grupo-off:5+grupo-off:10	2	Witch	Blood Mage	Perfect Strike	11014702	10212	8	-92	100	157536	98.6	perfect2-g2-033.xml
+perfect2-g2-017	perfect2	2	perfect2-g1-047.xml	suporte:Deep Cuts II->Heightened Charges+grupo-off:1	2	Witch	Blood Mage	Perfect Strike	10942274	8854	100	0	100	154182	98.6	perfect2-g2-017.xml
+perfect2-g3-047	perfect2	3	perfect2-g1-047.xml	suporte:Deep Cuts II->Holy Descent	1	Witch	Blood Mage	Perfect Strike	10942274	8854	100	0	100	159176	98.5	perfect2-g3-047.xml
+perfect2-g5-044	perfect2	5	perfect2-g1-047.xml	grupo-on:6+suporte:Deep Cuts II->Eonyr&apos;s Thunder	2	Witch	Blood Mage	Perfect Strike	10942274	8854	70	-30	100	162019	98.5	perfect2-g5-044.xml
+perfect2-g5-038	perfect2	5	perfect2-g4-032.xml	grupo-off:5+item:Ring 2<-celula-mercenary-tactician-dps-faixa1.xml+suporte:Bleed III->Imminent Doom	3	Witch	Blood Mage	Perfect Strike	10845415	114918	15	-85	100	195046	98.2	perfect2-g5-038.xml
+perfect2-g1-036	perfect2	1	campea-anterior.xml	nos:3+item:Ring 2<-celula-druid-oracle-facil-faixa2.xml	7	Witch	Blood Mage	Perfect Strike	10718537	10331	100	0	100	150403	98.6	perfect2-g1-036.xml
+perfect2-g2-026	perfect2	2	perfect2-g1-042.xml	nos:4	8	Witch	Blood Mage	Perfect Strike	10665806	9582	8	-92	100	132450	98.8	perfect2-g2-026.xml
+perfect2-g1-030	perfect2	1	perfect-strike-tank.xml	item:Flask 2<-celula-mercenary-tactician-facil-faixa0.xml+grupo-on:4	2	Witch	Blood Mage	Perfect Strike	10603138	109917	57	-43	100	171214	98.4	perfect2-g1-030.xml
+perfect2-g1-039	perfect2	1	perfect-strike-tank.xml	grupo-on:4	1	Witch	Blood Mage	Perfect Strike	10603138	109917	57	-43	100	184881	98.3	perfect2-g1-039.xml
+perfect2-g1-024	perfect2	1	perfect-strike-tank.xml	grupo-on:4+suporte:Inexorable Critical II->Deep Cuts II	2	Witch	Blood Mage	Perfect Strike	10583488	109917	57	-43	100	184176	98.3	perfect2-g1-024.xml
+perfect2-g1-048	perfect2	1	semente-perfect-strike.xml	grupo-off:1+suporte:Deep Cuts II->Concoct II	2	Witch	Blood Mage	Perfect Strike	10476138	10212	8	-92	100	128615	98.8	perfect2-g1-048.xml
+perfect2-g4-043	perfect2	4	perfect2-g3-016.xml	grupo-off:11+item:Weapon 1 Swap<-celula-monk-invoker-tank-faixa0.xml+grupo-off:4	3	Witch	Blood Mage	Perfect Strike	10454448	124887	70	-30	100	177125	98.3	perfect2-g4-043.xml
+perfect2-g1-018	perfect2	1	perfect-g3-034.xml	grupo-off:4	1	Witch	Blood Mage	Perfect Strike	9663077	10212	63	-37	100	156648	98.4	perfect2-g1-018.xml
+perfect2-g5-027	perfect2	5	perfect2-g3-016.xml	suporte:Concoct II->Lightning Mastery+suporte:Inexorable Critical II->Clarity	2	Witch	Blood Mage	Perfect Strike	9632109	124887	15	-85	100	161587	98.3	perfect2-g5-027.xml
+perfect2-g5-013	perfect2	5	perfect2-g4-025.xml	grupo-off:4+item:Belt<-celula-druid-oracle-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	9259308	12758	63	-37	100	196225	97.9	perfect2-g5-013.xml
+perfect2-g2-047	perfect2	2	perfect2-g1-013.xml	suporte:Concoct II->Multishot I	1	Witch	Blood Mage	Perfect Strike	9215462	10212	8	-92	100	140451	98.5	perfect2-g2-047.xml
+perfect2-g4-022	perfect2	4	perfect2-g3-015.xml	suporte:Concoct II->Concentrated Area	1	Witch	Blood Mage	Perfect Strike	9189526	12121	8	-92	100	177941	98.1	perfect2-g4-022.xml
+perfect2-g4-042	perfect2	4	perfect2-g3-015.xml	suporte:Concoct II->Knockback	1	Witch	Blood Mage	Perfect Strike	9189526	12121	8	-92	100	177941	98.1	perfect2-g4-042.xml
+perfect2-g1-023	perfect2	1	perfect-g3-057.xml	grupo-off:5+nos:4	9	Witch	Blood Mage	Perfect Strike	9056945	119901	15	-85	100	167438	98.2	perfect2-g1-023.xml
+perfect2-g3-019	perfect2	3	perfect2-g2-021.xml	grupo-on:8+nos:4	9	Witch	Blood Mage	Perfect Strike	8803255	114910	15	-85	100	142585	98.4	perfect2-g3-019.xml
+perfect2-g5-030	perfect2	5	perfect2-g3-016.xml	item:Gloves<-celula-monk-invoker-tank-faixa0.xml+item:Gloves<-celula-witch-blood-mage-facil-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	8189302	128395	15	-85	100	158711	98.1	perfect2-g5-030.xml
+perfect2-g4-045	perfect2	4	perfect2-g2-042.xml	item:Ring 2<-celula-monk-invoker-facil-faixa0.xml+nos:2+grupo-off:4	6	Witch	Blood Mage	Perfect Strike	8162772	12646	63	-37	100	131368	98.4	perfect2-g4-045.xml
+perfect2-g2-015	perfect2	2	perfect2-g1-043.xml	item:Gloves<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	8102080	128395	15	-85	100	160644	98.0	perfect2-g2-015.xml
+perfect2-g4-037	perfect2	4	perfect2-g2-042.xml	suporte:Concoct II->Pinpoint Critical+grupo-off:1	2	Witch	Blood Mage	Perfect Strike	7867392	10212	8	-92	100	128818	98.4	perfect2-g4-037.xml
+perfect2-g3-025	perfect2	3	perfect2-g1-047.xml	item:Belt<-celula-monk-invoker-facil-faixa0.xml+suporte:Concoct II->Fire Mastery	2	Witch	Blood Mage	Perfect Strike	7640687	7226	100	0	100	126289	98.3	perfect2-g3-025.xml
+perfect2-g4-038	perfect2	4	perfect2-g1-047.xml	grupo-off:4	1	Witch	Blood Mage	Perfect Strike	7628824	8854	155	55	100	164910	97.8	perfect2-g4-038.xml
+perfect2-g2-023	perfect2	2	perfect2-g1-042.xml	grupo-off:13+grupo-off:4	2	Witch	Blood Mage	Perfect Strike	7337671	10212	63	-37	100	139488	98.1	perfect2-g2-023.xml
+perfect2-g3-042	perfect2	3	perfect2-g1-047.xml	suporte:Concoct II->Rapid Casting I	1	Witch	Blood Mage	Perfect Strike	7279485	8854	100	0	100	157735	97.8	perfect2-g3-042.xml
+perfect2-g1-035	perfect2	1	semente-perfect-strike.xml	item:Helmet<-celula-druid-oracle-facil-faixa2.xml+item:Charm 3<-celula-mercenary-tactician-dps-faixa1.xml+grupo-off:4	3	Witch	Blood Mage	Perfect Strike	7275215	11440	63	-37	100	110231	98.5	perfect2-g1-035.xml
+perfect2-g1-022	perfect2	1	semente-perfect-strike.xml	suporte:Concoct II->Spell Cascade	1	Witch	Blood Mage	Perfect Strike	6968995	10212	8	-92	100	135229	98.1	perfect2-g1-022.xml
+perfect2-g1-033	perfect2	1	semente-perfect-strike.xml	grupo-off:12+suporte:Concoct II->Eonyr&apos;s Thunder	2	Witch	Blood Mage	Perfect Strike	6968995	10212	8	-92	100	133642	98.1	perfect2-g1-033.xml
+perfect2-g2-043	perfect2	2	perfect2-g1-043.xml	grupo-off:12+nos:4	9	Witch	Blood Mage	Perfect Strike	6422692	114910	15	-85	100	179705	97.2	perfect2-g2-043.xml
+perfect2-g1-020	perfect2	1	perfect-g3-057.xml	item:Gloves<-celula-ranger-deadeye-facil-faixa0.xml+item:Flask 1<-celula-ranger-deadeye-facil-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	6416498	128395	15	-85	100	156188	97.6	perfect2-g1-020.xml
+perfect2-g5-014	perfect2	5	perfect2-g4-015.xml	grupo-on:8+nos:4+suporte:Deep Cuts II->Ricochet III	10	Witch	Blood Mage	Perfect Strike	6405802	114897	15	-85	100	127965	98.0	perfect2-g5-014.xml
+perfect2-g5-046	perfect2	5	perfect2-g4-032.xml	nos:2+nos:3	10	Witch	Blood Mage	Perfect Strike	6303017	109902	15	-85	100	175330	97.2	perfect2-g5-046.xml
+perfect2-g1-015	perfect2	1	perfect-strike-tank.xml	item:Charm 3<-celula-huntress-ritualist-dps-faixa1.xml+nos:1	3	Witch	Blood Mage	Perfect Strike	5557942	109913	112	12	100	194752	96.5	perfect2-g1-015.xml
+perfect2-g1-019	perfect2	1	perfect-strike-tank.xml	grupo-on:6	1	Witch	Blood Mage	Perfect Strike	5445709	109917	82	-18	100	191060	96.5	perfect2-g1-019.xml
+perfect2-g1-038	perfect2	1	perfect-strike-tank.xml	grupo-off:12	1	Witch	Blood Mage	Perfect Strike	5445709	109917	112	12	100	187435	96.6	perfect2-g1-038.xml
+perfect2-g1-045	perfect2	1	perfect-g3-034.xml	item:Gloves<-celula-monk-invoker-dps-faixa0.xml+suporte:Deep Cuts II->Reach	2	Witch	Blood Mage	Perfect Strike	5136731	12011	8	-92	100	129228	97.5	perfect2-g1-045.xml
+perfect2-g1-017	perfect2	1	perfect-strike-tank.xml	suporte:Bleed III->Zenith II	1	Witch	Blood Mage	Perfect Strike	4715394	109917	112	12	100	185842	96.1	perfect2-g1-017.xml
+perfect2-g1-025	perfect2	1	perfect-strike-tank.xml	item:Flask 2<-celula-monk-invoker-tank-faixa0.xml+suporte:Deep Cuts II->Cursed Ground	2	Witch	Blood Mage	Perfect Strike	4118786	109917	112	12	100	167844	95.9	perfect2-g1-025.xml
+perfect2-g3-046	perfect2	3	perfect2-g2-021.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	3547874	114901	15	-85	100	164371	95.4	perfect2-g3-046.xml
+perfect2-g5-041	perfect2	5	perfect2-g4-032.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	3467213	104922	15	-85	100	171543	95.1	perfect2-g5-041.xml
+perfect2-g5-021	perfect2	5	perfect2-g4-015.xml	nos:6	12	Witch	Blood Mage	Perfect Strike	3060844	109916	15	-85	100	147019	95.2	perfect2-g5-021.xml
+perfect2-g1-046	perfect2	1	perfect-g3-057.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	3027180	114901	15	-85	100	157956	94.8	perfect2-g1-046.xml
+perfect2-g4-031	perfect2	4	perfect2-g3-016.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	3027180	114901	15	-85	100	148841	95.1	perfect2-g4-031.xml
+perfect2-g2-019	perfect2	2	perfect2-g1-013.xml	grupo-on:13+nos:4	9	Witch	Blood Mage	Perfect Strike	2944515	9697	8	-92	100	137773	95.3	perfect2-g2-019.xml
+perfect2-g4-026	perfect2	4	perfect2-g3-015.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	2808242	11506	8	-92	100	145918	94.8	perfect2-g4-026.xml
+perfect2-g4-036	perfect2	4	perfect2-g3-015.xml	nos:1	2	Witch	Blood Mage	Perfect Strike	2808242	11506	8	-92	100	168440	94.0	perfect2-g4-036.xml
+perfect2-g2-040	perfect2	2	perfect2-g1-013.xml	item:Flask 1<-celula-ranger-deadeye-facil-faixa2.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	2549705	9683	8	-92	100	144633	94.3	perfect2-g2-040.xml
+perfect2-g4-046	perfect2	4	perfect2-g2-042.xml	nos:9+item:Helmet<-celula-monk-invoker-tank-faixa0.xml	19	Witch	Blood Mage	Perfect Strike	2340473	52531	8	-92	100	105074	95.5	perfect2-g4-046.xml
+perfect2-g2-041	perfect2	2	perfect2-g1-047.xml	nos:3+grupo-on:6	7	Witch	Blood Mage	Perfect Strike	2249009	8456	70	-30	100	164065	92.7	perfect2-g2-041.xml
+perfect2-g2-016	perfect2	2	perfect2-g1-047.xml	nos:8+grupo-off:7+nos:2	21	Witch	Blood Mage	Perfect Strike	2242314	6760	150	50	100	125814	94.4	perfect2-g2-016.xml
+perfect2-g3-034	perfect2	3	perfect2-g1-047.xml	grupo-on:8+nos:4	9	Witch	Blood Mage	Perfect Strike	2242314	8506	100	0	100	144762	93.5	perfect2-g3-034.xml
+perfect2-g5-016	perfect2	5	perfect2-g1-047.xml	nos:4+grupo-off:2	9	Witch	Blood Mage	Perfect Strike	2242314	8504	100	0	100	146710	93.5	perfect2-g5-016.xml
+perfect2-g1-031	perfect2	1	semente-perfect-strike.xml	nos:1+nos:4	10	Witch	Blood Mage	Perfect Strike	2235308	9683	8	-92	100	110063	95.1	perfect2-g1-031.xml
+perfect2-g5-026	perfect2	5	perfect2-g4-015.xml	nos:3+nos:2	10	Witch	Blood Mage	Perfect Strike	2055092	109906	15	-85	100	134390	93.5	perfect2-g5-026.xml
+perfect2-g5-031	perfect2	5	perfect2-g4-015.xml	nos:2	4	Witch	Blood Mage	Perfect Strike	2055092	109906	15	-85	100	153334	92.5	perfect2-g5-031.xml
+perfect2-g4-030	perfect2	4	perfect2-g3-020.xml	item:Belt<-celula-monk-invoker-dps-faixa0.xml+nos:3+item:Charm 3<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	8	Witch	Blood Mage	Perfect Strike	2052264	107437	15	-85	100	136914	93.3	perfect2-g4-030.xml
+perfect2-g4-044	perfect2	4	perfect2-g3-020.xml	grupo-on:8+nos:1+nos:5	13	Witch	Blood Mage	Perfect Strike	2040691	104917	15	-85	100	172535	91.5	perfect2-g4-044.xml
+perfect2-g2-044	perfect2	2	perfect2-g1-043.xml	grupo-on:8+nos:2	5	Witch	Blood Mage	Perfect Strike	2031976	109920	15	-85	100	154319	92.4	perfect2-g2-044.xml
+perfect2-g3-041	perfect2	3	perfect2-g2-021.xml	nos:6	12	Witch	Blood Mage	Perfect Strike	2031976	109920	15	-85	100	134107	93.4	perfect2-g3-041.xml
+perfect2-g3-031	perfect2	3	perfect2-g2-020.xml	nos:6	12	Witch	Blood Mage	Perfect Strike	1902312	9482	8	-92	100	122954	93.5	perfect2-g3-031.xml
+perfect2-g3-036	perfect2	3	perfect2-g2-020.xml	nos:9	18	Witch	Blood Mage	Perfect Strike	1902312	11268	8	-92	100	115147	93.9	perfect2-g3-036.xml
+perfect2-g5-036	perfect2	5	perfect2-g4-025.xml	nos:9	18	Witch	Blood Mage	Perfect Strike	1881225	12726	8	-92	100	125653	93.3	perfect2-g5-036.xml
+perfect2-g3-021	perfect2	3	perfect2-g2-020.xml	nos:9+item:Amulet<-celula-ranger-deadeye-facil-faixa0.xml+item:Amulet<-celula-ranger-deadeye-facil-faixa2.xml	20	Witch	Blood Mage	Perfect Strike	1665390	10953	70	-30	100	128582	92.3	perfect2-g3-021.xml
+perfect2-g3-033	perfect2	3	perfect2-g2-042.xml	grupo-off:3+nos:3	7	Witch	Blood Mage	Perfect Strike	1599344	9522	8	-92	100	126493	92.1	perfect2-g3-033.xml
+perfect2-g4-021	perfect2	4	perfect2-g2-042.xml	nos:3	6	Witch	Blood Mage	Perfect Strike	1599344	9554	8	-92	100	120808	92.4	perfect2-g4-021.xml
+perfect2-g2-024	perfect2	2	perfect2-g1-047.xml	grupo-on:8+nos:7	15	Witch	Blood Mage	Perfect Strike	1515612	8328	100	0	100	100376	93.4	perfect2-g2-024.xml
+perfect2-g2-031	perfect2	2	perfect2-g1-047.xml	nos:5	10	Witch	Blood Mage	Perfect Strike	1515612	8328	100	0	100	136756	91.0	perfect2-g2-031.xml
+perfect2-g4-016	perfect2	4	perfect2-g1-047.xml	nos:8+nos:3	22	Witch	Blood Mage	Perfect Strike	1515612	6723	100	0	100	108920	92.8	perfect2-g4-016.xml
+perfect2-g2-045	perfect2	2	perfect2-g1-032.xml	item:Weapon 1 Swap<-celula-monk-invoker-dps-faixa0.xml+nos:4	9	Witch	Blood Mage	Perfect Strike	1422771	9683	8	-92	100	147216	89.7	perfect2-g2-045.xml
+perfect2-g3-032	perfect2	3	perfect2-g2-020.xml	suporte:Concoct II->Nova Projectiles+nos:3	7	Witch	Blood Mage	Perfect Strike	1368748	9611	8	-92	100	169394	87.6	perfect2-g3-032.xml
+perfect2-g1-026	perfect2	1	campea-anterior.xml	nos:8+item:Boots<-celula-mercenary-tactician-tank-faixa2.xml	17	Witch	Blood Mage	Perfect Strike	1313314	9833	100	0	100	127089	90.3	perfect2-g1-026.xml
+perfect2-g1-021	perfect2	1	perfect-strike-tank.xml	nos:3+nos:1+grupo-on:4	9	Witch	Blood Mage	Perfect Strike	1105845	99923	57	-43	100	154606	86.0	perfect2-g1-021.xml
+perfect2-g1-037	perfect2	1	perfect-g3-057.xml	suporte:Bleed III->Garukhan&apos;s Resolve+suporte:Garukhan&apos;s Resolve->Crater+nos:3	8	Witch	Blood Mage	Perfect Strike	1102178	114901	15	-85	100	148466	86.5	perfect2-g1-037.xml
+perfect2-g5-004	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	253883	119895	100	0	100	289915	14.2	perfect2-g5-004.xml
+perfect2-g5-005	perfect2	5	perfect2-g4-015.xml	grupo-off:12+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	253883	119895	100	0	100	289915	14.2	perfect2-g5-005.xml
+perfect2-g5-012	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml+grupo-off:3	2	Witch	Blood Mage	Perfect Strike	253883	119895	100	0	100	251574	0.9	perfect2-g5-012.xml
+perfect2-g5-011	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:1	3	Witch	Blood Mage	Perfect Strike	222694	119895	100	0	100	254338	14.2	perfect2-g5-011.xml
+perfect2-g4-001	perfect2	4	perfect2-g3-016.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159570	124886	100	0	100	308833	93.5	perfect2-g4-001.xml
+perfect2-g4-002	perfect2	4	perfect2-g3-016.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159570	124886	100	0	100	308833	93.5	perfect2-g4-002.xml
+perfect2-g5-001	perfect2	5	perfect2-g3-016.xml	grupo-on:8+grupo-off:8+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	3	Witch	Blood Mage	Perfect Strike	159570	124886	100	0	100	308833	93.5	perfect2-g5-001.xml
+perfect2-g1-005	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	293826	84.7	perfect2-g1-005.xml
+perfect2-g1-009	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	256796	61.4	perfect2-g1-009.xml
+perfect2-g2-003	perfect2	2	perfect2-g1-043.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	263303	65.5	perfect2-g2-003.xml
+perfect2-g2-004	perfect2	2	perfect2-g1-043.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	263303	65.5	perfect2-g2-004.xml
+perfect2-g3-001	perfect2	3	perfect2-g1-043.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	314669	97.8	perfect2-g3-001.xml
+perfect2-g3-002	perfect2	3	perfect2-g1-043.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+grupo-on:7	2	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	313362	96.9	perfect2-g3-002.xml
+perfect2-g3-012	perfect2	3	perfect2-g1-043.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+nos:2	5	Witch	Blood Mage	Perfect Strike	159119	124886	100	0	100	251036	57.8	perfect2-g3-012.xml
+perfect2-g2-006	perfect2	2	perfect2-g1-043.xml	suporte:Inexorable Critical II->Cooldown Recovery I+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	155619	124886	100	0	100	262233	68.5	perfect2-g2-006.xml
+perfect2-g1-012	perfect2	1	perfect-g3-034.xml	item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml+grupo-off:7	2	Witch	Blood Mage	Perfect Strike	150368	9212	143	43	100	250113	66.3	perfect2-g1-012.xml
+perfect2-g2-009	perfect2	2	perfect2-g1-013.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	9212	143	43	100	247796	64.8	perfect2-g2-009.xml
+perfect2-g2-011	perfect2	2	perfect2-g1-013.xml	item:Body Armour<-celula-mercenary-tactician-facil-faixa0.xml+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	150368	9606	100	0	100	237290	57.8	perfect2-g2-011.xml
+perfect2-g3-005	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+grupo-off:12	2	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	324721	116.0	perfect2-g3-005.xml
+perfect2-g3-008	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	267720	78.0	perfect2-g3-008.xml
+perfect2-g3-009	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	267720	78.0	perfect2-g3-009.xml
+perfect2-g3-010	perfect2	3	perfect2-g2-020.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	267720	78.0	perfect2-g3-010.xml
+perfect2-g4-003	perfect2	4	perfect2-g3-015.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	336087	123.5	perfect2-g4-003.xml
+perfect2-g4-006	perfect2	4	perfect2-g3-015.xml	grupo-off:11+grupo-on:13+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	3	Witch	Blood Mage	Perfect Strike	150368	10949	143	43	100	295922	96.8	perfect2-g4-006.xml
+perfect2-g1-003	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+suporte:Inexorable Critical II->Cold Attunement	2	Witch	Blood Mage	Perfect Strike	146906	124886	100	0	100	303279	106.4	perfect2-g1-003.xml
+perfect2-g4-007	perfect2	4	perfect2-g3-016.xml	grupo-off:5+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	143011	124886	100	0	100	280908	96.4	perfect2-g4-007.xml
+perfect2-g2-001	perfect2	2	perfect2-g1-032.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	125005	9212	143	43	100	313116	150.5	perfect2-g2-001.xml
+perfect2-g2-002	perfect2	2	perfect2-g1-032.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	125005	9212	143	43	100	313116	150.5	perfect2-g2-002.xml
+perfect2-g2-010	perfect2	2	perfect2-g1-032.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	125005	9212	143	43	100	247796	98.2	perfect2-g2-010.xml
+perfect2-g5-002	perfect2	5	perfect2-g4-025.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	119631	12384	143	43	100	334675	179.8	perfect2-g5-002.xml
+perfect2-g5-006	perfect2	5	perfect2-g4-025.xml	grupo-off:7+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	2	Witch	Blood Mage	Perfect Strike	119631	12384	143	43	100	280758	134.7	perfect2-g5-006.xml
+perfect2-g2-035	perfect2	2	perfect2-g1-042.xml	item:Weapon 1<-celula-ranger-deadeye-dps-faixa2.xml	1	Witch	Blood Mage	Perfect Strike	115312	9212	143	43	100	130653	13.3	perfect2-g2-035.xml
+perfect2-g3-006	perfect2	3	perfect2-g1-047.xml	grupo-off:3+item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	115290	8164	205	105	100	328316	184.8	perfect2-g3-006.xml
+perfect2-g4-004	perfect2	4	perfect2-g1-047.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	115290	8164	205	105	100	329102	185.5	perfect2-g4-004.xml
+perfect2-g2-007	perfect2	2	perfect2-g1-042.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	115120	9212	143	43	100	276411	140.1	perfect2-g2-007.xml
+perfect2-g2-008	perfect2	2	perfect2-g1-042.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml	1	Witch	Blood Mage	Perfect Strike	115120	9212	143	43	100	276411	140.1	perfect2-g2-008.xml
+perfect2-g2-025	perfect2	2	perfect2-g1-047.xml	item:Weapon 1<-celula-mercenary-tactician-facil-faixa0.xml+item:Flask 2<-celula-monk-invoker-dps-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	114661	8164	205	105	100	121152	5.7	perfect2-g2-025.xml
+perfect2-g4-008	perfect2	4	perfect2-g3-020.xml	nos:1+item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+suporte:Inexorable Critical II->Abundant Remnants II	4	Witch	Blood Mage	Perfect Strike	106241	109915	100	0	100	267125	151.4	perfect2-g4-008.xml
+perfect2-g3-011	perfect2	3	perfect2-g1-047.xml	suporte:Primal Armament->Potent Exposure+nos:1+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	4	Witch	Blood Mage	Perfect Strike	97310	8164	205	105	100	264413	171.7	perfect2-g3-011.xml
+perfect2-g1-011	perfect2	1	campea-anterior.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	1	Witch	Blood Mage	Perfect Strike	96949	8164	205	105	100	254570	162.6	perfect2-g1-011.xml
+perfect2-g1-001	perfect2	1	campea-anterior.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+item:Belt<-celula-ranger-deadeye-dps-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	95942	9654	205	105	100	400990	318.0	perfect2-g1-001.xml
+perfect2-g3-003	perfect2	3	perfect2-g2-020.xml	grupo-off:3+suporte:Concoct II->Swift Affliction+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	3	Witch	Blood Mage	Perfect Strike	93886	10949	143	43	100	334524	256.3	perfect2-g3-003.xml
+perfect2-g5-009	perfect2	5	perfect2-g3-016.xml	grupo-off:1+grupo-off:4+item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	3	Witch	Blood Mage	Perfect Strike	80701	124886	100	0	100	258674	220.5	perfect2-g5-009.xml
+perfect2-g4-009	perfect2	4	perfect2-g3-016.xml	suporte:Concoct II->Ice Bite II+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	76724	124886	100	0	100	254520	231.7	perfect2-g4-009.xml
+perfect2-g2-005	perfect2	2	perfect2-g1-043.xml	suporte:Concoct II->Arcane Tempo+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	2	Witch	Blood Mage	Perfect Strike	76531	124886	100	0	100	260305	240.1	perfect2-g2-005.xml
+perfect2-g3-007	perfect2	3	perfect2-g1-047.xml	item:Gloves<-dark-consequences-v2.xml+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	2	Witch	Blood Mage	Perfect Strike	60407	8168	205	105	100	294097	386.9	perfect2-g3-007.xml
+perfect2-g1-007	perfect2	1	perfect-g3-034.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:3	7	Witch	Blood Mage	Perfect Strike	50646	8770	143	43	100	290568	473.7	perfect2-g1-007.xml
+perfect2-g1-006	perfect2	1	perfect-g3-034.xml	nos:4+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	9	Witch	Blood Mage	Perfect Strike	50410	8686	143	43	100	311210	517.4	perfect2-g1-006.xml
+perfect2-g3-004	perfect2	3	perfect2-g1-043.xml	nos:2+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	5	Witch	Blood Mage	Perfect Strike	48459	109917	100	0	100	295232	509.2	perfect2-g3-004.xml
+perfect2-g4-010	perfect2	4	perfect2-g3-016.xml	nos:1+item:Weapon 1<-celula-witch-blood-mage-dps-faixa3.xml	3	Witch	Blood Mage	Perfect Strike	48459	109917	100	0	100	245866	407.4	perfect2-g4-010.xml
+perfect2-g4-005	perfect2	4	perfect2-g3-015.xml	nos:2+item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+nos:1	7	Witch	Blood Mage	Perfect Strike	45124	10340	143	43	100	315208	598.5	perfect2-g4-005.xml
+perfect2-g4-011	perfect2	4	perfect2-g3-015.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+nos:3	7	Witch	Blood Mage	Perfect Strike	45124	10340	143	43	100	240531	433.0	perfect2-g4-011.xml
+perfect2-g1-002	perfect2	1	perfect-strike-tank.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	42437	109915	162	62	100	362479	754.2	perfect2-g1-002.xml
+perfect2-g1-004	perfect2	1	perfect-strike-tank.xml	item:Weapon 1<-celula-witch-blood-mage-facil-faixa1.xml	1	Witch	Blood Mage	Perfect Strike	42437	109915	162	62	100	296956	599.8	perfect2-g1-004.xml
+perfect2-g5-003	perfect2	5	perfect2-g4-025.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml+nos:1	3	Witch	Blood Mage	Perfect Strike	39984	11731	143	43	100	326602	716.8	perfect2-g5-003.xml
+perfect2-g1-010	perfect2	1	perfect-g3-057.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+nos:3	7	Witch	Blood Mage	Perfect Strike	35015	109913	100	0	100	249781	613.4	perfect2-g1-010.xml
+perfect2-g5-010	perfect2	5	perfect2-g4-025.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-tank-faixa0.xml+grupo-off:2+nos:4	10	Witch	Blood Mage	Perfect Strike	26259	9432	143	43	100	274132	944.0	perfect2-g5-010.xml
+perfect2-g2-012	perfect2	2	perfect2-g1-047.xml	nos:4+nos:1+item:Weapon 1<-celula-mercenary-gemling-legionnaire-facil-faixa1.xml	11	Witch	Blood Mage	Perfect Strike	26146	7699	205	105	100	257658	885.5	perfect2-g2-012.xml
+perfect2-g1-008	perfect2	1	perfect-g3-057.xml	item:Weapon 1 Swap<-celula-monk-invoker-facil-faixa0.xml+nos:2+item:Weapon 1<-celula-witch-blood-mage-tank-faixa0.xml	6	Witch	Blood Mage	Perfect Strike	0	119908	15	-85	100	255738	0.0	perfect2-g1-008.xml
+perfect2-g5-007	perfect2	5	perfect2-g4-015.xml	item:Weapon 1<-celula-witch-blood-mage-dps-faixa1.xml+item:Weapon 1 Swap<-celula-monk-invoker-facil-faixa0.xml+item:Body Armour<-celula-monk-invoker-tank-faixa0.xml	3	Witch	Blood Mage	Perfect Strike	0	14520	15	-85	100	251207	0.0	perfect2-g5-007.xml
+perfect2-g5-008	perfect2	5	perfect2-g1-047.xml	item:Weapon 1<-celula-mercenary-gemling-legionnaire-dps-faixa1.xml+item:Weapon 1 Swap<-celula-mercenary-tactician-tank-faixa2.xml	2	Witch	Blood Mage	Perfect Strike	0	8178	100	0	100	282979	0.0	perfect2-g5-008.xml

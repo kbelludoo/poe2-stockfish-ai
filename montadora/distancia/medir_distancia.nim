@@ -6,6 +6,16 @@
 ## sai tambem o Spirit nao reservado (spiritUnreserved da ponte Lua)
 ## e so a configuracao padronizada e medida.
 ##
+## Correcao de Spirit da campanha (2026-12-31): os 100 de Spirit
+## das tres caveiras (30+30+40) sao nos de quest na arvore 1_0
+## (14354=+30, 46213=+30, 55625=+40). Build de arvore antiga sem
+## esses nos perde os 100 na medicao, embora em jogo o personagem
+## tenha a campanha completa. Formula declarada:
+##   Spirit corrigido = Spirit medido +
+##     (100 - soma dos nos de quest de Spirit alocados),
+##   com piso de correcao 0 e teto 100; build com os 3 nos
+##   recebe correcao 0. DPS/EHP nao mudam com a correcao.
+##
 ## Uso: medir_distancia <repoRootComPob2> <lista.tsv> <saida.tsv>
 ##   lista.tsv: grupo \t origem \t id \t caminho_do_xml
 ##   saida.tsv: 1 linha por build da lista, falha declarada com motivo.
@@ -67,6 +77,54 @@ proc padronizar(xml: string): string =
   novo.add("\t\t</ConfigSet>\n\t</Config>")
   xml[0 ..< cfgStart] & novo & xml[cfgEnd + cfgEndTag.len .. ^1]
 
+const nosQuestSpirit = [(14354, 30), (46213, 30), (55625, 40)]
+
+proc somaNosQuestSpirit(xml: string): int =
+  ## Soma os nos de quest de Spirit alocados no Spec ativo.
+  ## Spec ativo: id igual ao activeSpec da arvore/build; sem
+  ## activeSpec, o primeiro Spec com nodes=.
+  var activeSpec = ""
+  let ti = xml.find("<Tree")
+  if ti >= 0:
+    let fim = xml.find('>', ti)
+    if fim >= 0: activeSpec = attrVal(xml[ti ..< fim], "activeSpec")
+  if activeSpec.len == 0:
+    let bi = xml.find("<Build")
+    if bi >= 0:
+      let fim = xml.find('>', bi)
+      if fim >= 0: activeSpec = attrVal(xml[bi ..< fim], "activeSpec")
+  var nodesTxt = ""
+  var pos = 0
+  while true:
+    let si = xml.find("<Spec", pos)
+    if si < 0: break
+    let fim = xml.find('>', si)
+    if fim < 0: break
+    let tag = xml[si ..< fim]
+    let nodes = attrVal(tag, "nodes")
+    if nodes.len > 0:
+      if activeSpec.len == 0 or attrVal(tag, "id") == activeSpec:
+        nodesTxt = nodes
+        break
+      if nodesTxt.len == 0: nodesTxt = nodes
+    pos = fim + 1
+  if nodesTxt.len == 0: return 0
+  var alocados: seq[int]
+  for tok in nodesTxt.split(','):
+    let t = tok.strip()
+    if t.len > 0:
+      try: alocados.add parseInt(t)
+      except ValueError: discard
+  for (no, valor) in nosQuestSpirit:
+    if no in alocados: result += valor
+
+proc correcaoSpirit(xml: string): int =
+  ## 100 da campanha menos o que os nos de quest ja contam,
+  ## piso 0 e teto 100.
+  result = 100 - somaNosQuestSpirit(xml)
+  if result < 0: result = 0
+  if result > 100: result = 100
+
 proc teste() =
   var n = 0
   template ok(cond: bool, nome: string) =
@@ -89,6 +147,30 @@ proc teste() =
   ok(padronizar("<sem config/>") == "<sem config/>", "sem Config intacto")
   ok(attrVal("<Build className=\"Witch\" level=\"95\">", "level") == "95",
      "attrVal")
+  # correcao de Spirit da campanha: 0, parcial e 100
+  let semNos = "<Tree activeSpec=\"1\"><Spec id=\"1\" " &
+    "nodes=\"1,2,3\"/></Tree>"
+  ok(somaNosQuestSpirit(semNos) == 0, "quest spirit soma 0")
+  ok(correcaoSpirit(semNos) == 100, "correcao 100 sem nos")
+  let umNo = "<Tree activeSpec=\"1\"><Spec id=\"1\" " &
+    "nodes=\"1,14354,3\"/></Tree>"
+  ok(somaNosQuestSpirit(umNo) == 30, "quest spirit soma 30")
+  ok(correcaoSpirit(umNo) == 70, "correcao parcial 70")
+  let doisNos = "<Tree activeSpec=\"1\"><Spec id=\"1\" " &
+    "nodes=\"46213,55625\"/></Tree>"
+  ok(somaNosQuestSpirit(doisNos) == 70, "quest spirit soma 70")
+  ok(correcaoSpirit(doisNos) == 30, "correcao parcial 30")
+  let tresNos = "<Tree activeSpec=\"1\"><Spec id=\"1\" " &
+    "nodes=\"14354,46213,55625\"/></Tree>"
+  ok(somaNosQuestSpirit(tresNos) == 100, "quest spirit soma 100")
+  ok(correcaoSpirit(tresNos) == 0, "correcao 0 com 3 nos")
+  let specAtivo = "<Tree activeSpec=\"2\">" &
+    "<Spec id=\"1\" nodes=\"14354,46213,55625\"/>" &
+    "<Spec id=\"2\" nodes=\"1,2\"/></Tree>"
+  ok(correcaoSpirit(specAtivo) == 100,
+     "correcao usa Spec ativo, nao o primeiro")
+  ok(correcaoSpirit("<sem arvore/>") == 100,
+     "sem Spec correcao 100 declarada")
   echo "teste medir_distancia: ", n, "/", n, " ok"
 
 if paramCount() >= 1 and paramStr(1) == "teste":
@@ -120,7 +202,8 @@ proc classeAscNivel(xml: string): (string, string, int) =
 # (ex.: OOM disputando maquina com outra rodada), o ja medido fica.
 let saida = open(paramStr(3), fmWrite)
 saida.writeLine("grupo\torigem\tid\tarquivo\tclasse\tascendencia\tnivel" &
-                "\tskill\tok\tdps_pad\tehp_pad\tspirit_livre\terro")
+                "\tskill\tok\tdps_pad\tehp_pad\tspirit_livre\terro" &
+                "\tspirit_corrigido\tcorrecao_spirit\tnos_quest_spirit")
 saida.flushFile()
 var total, okN, falhas = 0
 for linha in readFile(paramStr(2)).splitLines():
@@ -135,7 +218,8 @@ for linha in readFile(paramStr(2)).splitLines():
     inc falhas
     saida.writeLine([grupo, origem, id, caminho.extractFilename(), "",
                      "", "0", "", "false", "0", "0", "0",
-                     "ler xml: " & e.msg.replace("\t", " ")].join("\t"))
+                     "ler xml: " & e.msg.replace("\t", " "),
+                     "0", "0", "0"].join("\t"))
     saida.flushFile()
     continue
   let (classe, asc, nivel) = classeAscNivel(xml)
@@ -160,11 +244,16 @@ for linha in readFile(paramStr(2)).splitLines():
   if ok: inc okN else: inc falhas
   if total mod 25 == 0:
     stderr.writeLine("progresso ", total, " ok=", okN, " falhas=", falhas)
+  let spiritMedido = int(spirit + (if spirit >= 0: 0.5 else: -0.5))
+  let nosQuest = somaNosQuestSpirit(xml)
+  let correcao = if ok: correcaoSpirit(xml) else: 0
   saida.writeLine([grupo, origem, id, caminho.extractFilename(), classe,
                    asc, $nivel, skill.replace("\t", " "), $ok,
                    $int(dps + 0.5), $int(ehp + 0.5),
-                   $int(spirit + (if spirit >= 0: 0.5 else: -0.5)),
-                   erro.replace("\t", " ").replace("\n", " ")].join("\t"))
+                   $spiritMedido,
+                   erro.replace("\t", " ").replace("\n", " "),
+                   $(spiritMedido + correcao), $correcao,
+                   $nosQuest].join("\t"))
   saida.flushFile()
 
 saida.close()

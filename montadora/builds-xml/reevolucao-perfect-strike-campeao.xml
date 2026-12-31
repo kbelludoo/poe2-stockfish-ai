@@ -1,0 +1,927 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build ascendClassName="Blood Mage" mainSocketGroup="9" level="92" className="Witch" targetVersion="0_1" characterLevelAutoMode="false" viewMode="IMPORT">
+		<PlayerStat stat="AverageDamage" value="344566.53543041"/>
+		<PlayerStat stat="AverageBurstDamage" value="344566.53543041"/>
+		<PlayerStat stat="Speed" value="0.5364"/>
+		<PlayerStat stat="ChannelTime" value="0.65249813571961"/>
+		<PlayerStat stat="HitSpeed" value="1.5325714285714"/>
+		<PlayerStat stat="PreEffectiveCritChance" value="50.4368"/>
+		<PlayerStat stat="CritChance" value="50.4368"/>
+		<PlayerStat stat="CritMultiplier" value="3.5"/>
+		<PlayerStat stat="HitChance" value="100"/>
+		<PlayerStat stat="TotalDPS" value="528072.82744249"/>
+		<PlayerStat stat="TotalDot" value="0"/>
+		<PlayerStat stat="BleedDPS" value="4539151.6670792"/>
+		<PlayerStat stat="BleedDamage" value="26857708.408822"/>
+		<PlayerStat stat="IgniteDPS" value="98403.02210398"/>
+		<PlayerStat stat="IgniteDamage" value="506651.71563834"/>
+		<PlayerStat stat="TotalDotDPS" value="4637554.6891831"/>
+		<PlayerStat stat="CullingDPS" value="0"/>
+		<PlayerStat stat="ReservationDPS" value="60805.859193602"/>
+		<PlayerStat stat="CombinedAvg" value="27708926.659891"/>
+		<PlayerStat stat="ManaCost" value="0"/>
+		<PlayerStat stat="ManaPercentCost" value="0"/>
+		<PlayerStat stat="ManaPerSecondCost" value="67"/>
+		<PlayerStat stat="ManaPercentPerSecondCost" value="0"/>
+		<PlayerStat stat="LifeCost" value="0"/>
+		<PlayerStat stat="LifePercentCost" value="0"/>
+		<PlayerStat stat="LifePerSecondCost" value="67"/>
+		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
+		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPerSecondCost" value="0"/>
+		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
+		<PlayerStat stat="RageCost" value="0"/>
+		<PlayerStat stat="SoulCost" value="0"/>
+		<PlayerStat stat="Str" value="190"/>
+		<PlayerStat stat="ReqStr" value="163"/>
+		<PlayerStat stat="Dex" value="79"/>
+		<PlayerStat stat="ReqDex" value="75"/>
+		<PlayerStat stat="Int" value="170"/>
+		<PlayerStat stat="ReqInt" value="137"/>
+		<PlayerStat stat="Devotion" value="0"/>
+		<PlayerStat stat="Tribute" value="0"/>
+		<PlayerStat stat="TotalEHP" value="12499.164192315"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="6307"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="21577"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="22347"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="22347"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="6877"/>
+		<PlayerStat stat="MainHandAccuracy" value="1417"/>
+		<PlayerStat stat="Darkness" value="0"/>
+		<PlayerStat stat="ReservedDarkness" value="0"/>
+		<PlayerStat stat="Life" value="3260"/>
+		<PlayerStat stat="Spec:LifeInc" value="11"/>
+		<PlayerStat stat="LifeUnreserved" value="3260"/>
+		<PlayerStat stat="LifeRecoverable" value="3260"/>
+		<PlayerStat stat="LifeUnreservedPercent" value="100"/>
+		<PlayerStat stat="LifeRegenRecovery" value="77.6"/>
+		<PlayerStat stat="LifeLeechGainPerHit" value="0"/>
+		<PlayerStat stat="Mana" value="1675"/>
+		<PlayerStat stat="Spec:ManaInc" value="0"/>
+		<PlayerStat stat="ManaUnreserved" value="1675"/>
+		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
+		<PlayerStat stat="ManaRegenRecovery" value="67"/>
+		<PlayerStat stat="ManaLeechGainPerHit" value="167.5"/>
+		<PlayerStat stat="Spirit" value="143"/>
+		<PlayerStat stat="SpiritUnreserved" value="8"/>
+		<PlayerStat stat="SpiritUnreservedPercent" value="5.5944055944056"/>
+		<PlayerStat stat="EnergyShield" value="952"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="952"/>
+		<PlayerStat stat="Spec:EnergyShieldInc" value="0"/>
+		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
+		<PlayerStat stat="EnergyShieldLeechGainPerHit" value="0"/>
+		<PlayerStat stat="Rage" value="30"/>
+		<PlayerStat stat="RageRegenRecovery" value="0"/>
+		<PlayerStat stat="Evasion" value="243"/>
+		<PlayerStat stat="Spec:EvasionInc" value="0"/>
+		<PlayerStat stat="EvadeChance" value="3"/>
+		<PlayerStat stat="MeleeEvadeChance" value="3"/>
+		<PlayerStat stat="ProjectileEvadeChance" value="3"/>
+		<PlayerStat stat="SpellEvadeChance" value="3"/>
+		<PlayerStat stat="SpellProjectileEvadeChance" value="3"/>
+		<PlayerStat stat="DeflectionRating" value="29.16"/>
+		<PlayerStat stat="DeflectChance" value="0"/>
+		<PlayerStat stat="Armour" value="549"/>
+		<PlayerStat stat="Spec:ArmourInc" value="15"/>
+		<PlayerStat stat="PhysicalDamageReduction" value="5"/>
+		<PlayerStat stat="EffectiveBlockChance" value="0"/>
+		<PlayerStat stat="EffectiveSpellBlockChance" value="0"/>
+		<PlayerStat stat="AttackDodgeChance" value="0"/>
+		<PlayerStat stat="SpellDodgeChance" value="0"/>
+		<PlayerStat stat="EffectiveSpellSuppressionChance" value="0"/>
+		<PlayerStat stat="FireResist" value="75"/>
+		<PlayerStat stat="FireResistOverCap" value="12"/>
+		<PlayerStat stat="ColdResist" value="75"/>
+		<PlayerStat stat="ColdResistOverCap" value="13"/>
+		<PlayerStat stat="LightningResist" value="74"/>
+		<PlayerStat stat="LightningResistOverCap" value="0"/>
+		<PlayerStat stat="ChaosResist" value="16"/>
+		<PlayerStat stat="ChaosResistOverCap" value="0"/>
+		<PlayerStat stat="EffectiveMovementSpeedMod" value="1.339"/>
+		<PlayerStat stat="PresenceRadiusMetres" value="4"/>
+		<PlayerStat stat="FullDPS" value="0"/>
+		<PlayerStat stat="FullDotDPS" value="0"/>
+		<PlayerStat stat="PowerCharges" value="0"/>
+		<PlayerStat stat="PowerChargesMax" value="3"/>
+		<PlayerStat stat="FrenzyCharges" value="0"/>
+		<PlayerStat stat="FrenzyChargesMax" value="3"/>
+		<PlayerStat stat="EnduranceCharges" value="0"/>
+		<PlayerStat stat="EnduranceChargesMax" value="3"/>
+		<Buffs combatList="" buffList="Herald of Blood, Infernal Cry, Rage, Vitality I" curseList="Temporal Chains"/>
+		<TimelessData socketFilterDistance="0" devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback=""/>
+	</Build>
+	<Items activeItemSet="1" useSecondWeaponSet="false" showStatDifferences="true">
+		<Item id="12">
+			Rarity: RARE
+Foe Claw
+Runeforged Buckled Wraps
+Evasion: 68
+Energy Shield: 22
+Ward: 27
+Unique ID: 539b8cb135d0b48eb24f687465d045ee11e954b17b816cd2f98103a0cdfae96e
+Item Level: 48
+Quality: 0
+Sockets: S
+Rune: Greater Desert Rune
+LevelReq: 45
+Implicits: 3
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+{enchant}{rune}+18% to Fire Resistance
+17% increased Evasion and Energy Shield
++13 to maximum Life
++17 to maximum Mana
+25% reduced Attribute Requirements
++2 to Level of all Melee Skills
+Leech 7.8% of Physical Attack Damage as Life
+{desecrated}Adds 10 to 15 Fire damage to Attacks
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+			<ModRange range="0.5" id="9"/>
+			<ModRange range="0.5" id="10"/>
+		</Item>
+		<Item id="2">
+			Rarity: RARE
+Oblivion Ruin
+Ruby
+Unique ID: 4ce1da929ed6edbdc52d82d790bfb889b33ed22983d11d14c7d85ba4aa373554
+Item Level: 43
+LevelReq: 0
+Implicits: 0
++1% to Maximum Fire Resistance
+10% increased Flammability Magnitude
+14% increased Totem Life
+5% increased Magnitude of Bleeding you inflict
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="9">
+			Rarity: RARE
+Glyph Finger
+Sapphire Ring
+Unique ID: 1dfd64e54662330a45de7ae0082a4a55ad6f62dbcb87a99b2a40d239b94f9b1e
+Item Level: 79
+LevelReq: 12
+Implicits: 1
++24% to Cold Resistance
++81 to Evasion Rating
++36 to maximum Life
++152 to maximum Mana
++29 to Strength
++27% to Fire Resistance
++27% to Cold Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+		</Item>
+		<Item id="10">
+			Rarity: MAGIC
+Concentrated Ultimate Life Flask of the Verdant
+Unique ID: a9ba87aa5a165141a3ac498b12822b361b0bef6c3c4a35155bc974c43a5f447a
+Item Level: 60
+Quality: 9
+LevelReq: 60
+Implicits: 0
+Gains 0.20 Charges per Second
+69% increased Amount Recovered
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+		</Item>
+		<Item id="23">
+			Rarity: RARE
+Oblivion Bliss
+Emerald
+Crafted: true
+Prefix: {range:1}JewelCriticalAilmentEffect
+Prefix: {range:0.7}JewelElementalDamage
+Suffix: {range:1}JewelAttackSpeed
+Suffix: {range:0}JewelPiercingProjectiles
+Item Level: 80
+LevelReq: 0
+Implicits: 0
+{tags:damage,critical,ailment}20% increased Magnitude of Damaging Ailments you inflict with Critical Hits
+{tags:damage,elemental,fire,cold,lightning}12% increased Elemental Damage
+{tags:attack,speed}4% increased Attack Speed
+10% chance to Pierce an Enemy
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="1">
+			Rarity: UNIQUE
+Heart of the Well
+Diamond
+Unique ID: fc372dcd4ef2938138f1826a3097818aa5bc1145fadbccff72e577ed12436dfa
+Item Level: 83
+LevelReq: 0
+Limited to: 1
+Implicits: 0
+{desecrated}Gain 15% of Damage as Extra Fire Damage
+{desecrated}8% increased Skill Effect Duration
+{desecrated}Gain 11% of Damage as Extra Chaos Damage
+{desecrated}Damaging Ailments deal damage 4% faster
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="17">
+			Rarity: RARE
+Empyrean Joy
+Emerald
+Unique ID: 1938a2e83bf42d1920bae1d30ac237d9f059c18f7f6479d2d88fb7034b97974b
+Item Level: 81
+LevelReq: 0
+Implicits: 0
+4% increased Attack Speed
+15% increased Attack Damage
+4% increased Attack Speed with Quarterstaves
+20% increased Magnitude of Damaging Ailments you inflict with Critical Hits
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="19">
+			Rarity: RARE
+Phoenix Splinter
+Emerald
+Unique ID: 5475d03b3cd9fa367d8a0d374e139694818921f0e5d0efc5d5e93ddca2167d6d
+Item Level: 80
+LevelReq: 0
+Implicits: 0
+6% increased Flask Effect Duration
+4% increased Attack Speed
+12% increased Damage with Hits against Rare and Unique Enemies
+18% increased Magnitude of Damaging Ailments you inflict with Critical Hits
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="20">
+			Rarity: RARE
+Kraken Ruin
+Emerald
+Unique ID: f2f7e328f31826cfe3576fa3c6d32340649b2a1770e31302710c59f03c5ec668
+Item Level: 80
+LevelReq: 0
+Implicits: 0
+4% increased Attack Speed
+3% increased Attack Speed with Bows
+19% increased Damage with Hits against Rare and Unique Enemies
+17% increased Magnitude of Damaging Ailments you inflict with Critical Hits
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="22">
+			Rarity: UNIQUE
+Megalomaniac
+Diamond
+Unique ID: 17caab0c530f1f241ee0ea14c1eed3cb9a08eefe7a18a818162cd499f401f2c1
+Item Level: 81
+LevelReq: 0
+Limited to: 1
+Implicits: 2
+{enchant}Allocates Vocal Empowerment
+{enchant}Allocates Glaciation
+Corrupted
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+		</Item>
+		<Item id="26">
+			Rarity: RARE
+Oblivion Bliss
+Emerald
+Unique ID: 8f802595bfbef13777ea73579db23cf38277f034a4125070231f807d7b644e42
+Item Level: 80
+LevelReq: 0
+Implicits: 0
+4% increased Attack Speed
+10% chance to Pierce an Enemy
+12% increased Elemental Damage
+20% increased Magnitude of Damaging Ailments you inflict with Critical Hits
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="3">
+			Rarity: UNIQUE
+The Fall of the Axe
+Silver Charm
+Unique ID: 1176a5f736ef35631e30d1b93fe6f0fb9cf40ac508a7c637e144fc9d41700918
+Item Level: 81
+Quality: 6
+LevelReq: 10
+Implicits: 1
+Used when you are affected by a Slow
+Grants Onslaught during effect
+		</Item>
+		<Item id="4">
+			Rarity: RARE
+Ghoul Twine
+Utility Belt
+Charm Slots: 3
+Unique ID: 5733a0c65aec3e84cb03753a4a8bb482690db9364acdd5a9047ee1571fddcef2
+Item Level: 80
+LevelReq: 55
+Implicits: 2
+Has 3 Charm Slots
+20% of Flask Recovery applied Instantly
++300 to Armour
++159 to maximum Life
+34% increased Flask Mana Recovery rate
++29% to Fire Resistance
++38% to Lightning Resistance
+24% increased Flask Charges gained
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+		</Item>
+		<Item id="5">
+			Rarity: UNIQUE
+Twisted Empyrean
+Runemastered Aberrant Sledge
+Unique ID: ec07fe77aecd90497dbab08d447db92c8274bbb629d552a2c846697b66ab3225
+Item Level: 84
+Quality: 20
+Sockets: S S
+Rune: Saqawal&apos;s Rune of the Sky
+Rune: Farrul&apos;s Rune of the Hunt
+LevelReq: 84
+Implicits: 5
+{enchant}{rune}Bonded: +1 to Level of all Attack Skills
+{enchant}{rune}50% increased Attack Damage against Rare or Unique Enemies
+{enchant}{rune}Bonded: 8% chance to gain an additional random Charge when you gain a Charge
+{enchant}{rune}Gain 5% of Damage as Extra Damage of all Elements
+Grants Skill: Level 19 Starborn Onslaught
+930% increased Physical Damage
+Adds 193 to 398 Cold Damage
++305 to maximum Mana
++5.87% to Critical Hit Chance
+10% of Damage is taken from Mana before Life
+Attacks with this Weapon have Added Cold Damage equal to 6% to 10% of maximum Mana
+Convert 100% of Fire Damage with Mace Skills to Cold Damage
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+			<ModRange range="0.5" id="9"/>
+			<ModRange range="0.5" id="10"/>
+			<ModRange range="0.5" id="11"/>
+		</Item>
+		<Item id="6">
+			Rarity: RARE
+Dread Spiral
+Topaz Ring
+Unique ID: 0cd945ef6fa78f11488cda4fccb608278bef9dba3da9b25739b24adccf335f47
+Item Level: 82
+LevelReq: 16
+Implicits: 1
++26% to Lightning Resistance
+Adds 14 to 24 Cold damage to Attacks
+29% increased Lightning Damage
++117 to maximum Life
++31 to Intelligence
++36% to Cold Resistance
+Leech 6.58% of Physical Attack Damage as Mana
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+		</Item>
+		<Item id="7">
+			Rarity: RARE
+Behemoth Span
+Cryptic Leggings
+Armour: 161
+Energy Shield: 44
+Unique ID: 79ebf74ee0d3162245eec786e2c640050cdf01edf51919ba9032407eea1ed26e
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Greater Storm Rune
+LevelReq: 80
+Implicits: 3
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+{enchant}{rune}+18% to Lightning Resistance
+35% increased Movement Speed
++147 to maximum Life
++122 to maximum Mana
++25 to Strength
+21.6 Life Regeneration per second
++305 to Stun Threshold
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+			<ModRange range="0.5" id="9"/>
+		</Item>
+		<Item id="8">
+			Rarity: UNIQUE
+Lavianga&apos;s Spirits
+Gargantuan Mana Flask
+Unique ID: cdd0a6776a39a176e6c60040a84fe23b3cdcac3e530c91bf4af7f8c22fb7086c
+Item Level: 79
+Quality: 20
+LevelReq: 49
+Implicits: 0
+This Flask cannot be Used but applies its Effect constantly
+71% reduced Amount Recovered
+			<ModRange range="0.5" id="2"/>
+		</Item>
+		<Item id="11">
+			Rarity: RARE
+Carrion Nail
+Prismatic Ring
+Unique ID: fab608d8ca09161fa0e77a79a95dd2aa324e178f484770bae771f776402c9769
+Item Level: 80
+LevelReq: 60
+Implicits: 1
++10% to all Elemental Resistances
+Adds 19 to 34 Fire damage to Attacks
+Adds 3 to 73 Lightning damage to Attacks
++106 to maximum Life
++34% to Fire Resistance
++38% to Lightning Resistance
+15.8 Life Regeneration per second
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+		</Item>
+		<Item id="13">
+			Rarity: MAGIC
+Vibrant Thawing Charm of the Wide
+Unique ID: db5591ced13d5cebf82e591885f5fa5361ad8d372e8f86f2f0ea70866bdba9ce
+Item Level: 76
+Quality: 0
+LevelReq: 12
+Implicits: 1
+Used when you become Frozen
+Also grants 238 Guard
+30% increased Charges
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="14">
+			Rarity: MAGIC
+Analyst&apos;s Stone Charm of the Foliage
+Unique ID: 3ed4d7af3eb430328b0c9fd5a90b2a1e5fb02f320079efb64de1689cf50cb04d
+Item Level: 77
+Quality: 0
+LevelReq: 8
+Implicits: 1
+Used when you become Stunned
+Gains 0.15 Charges per Second
+22% increased Duration
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="15">
+			Rarity: UNIQUE
+Perfidy
+Knight Armour
+Armour: 1472
+Evasion: 1347
+Energy Shield: 12
+Unique ID: cc536837e95ddd14c4b49d62dd6e185e48959ccf64cede45ece235d1f7cd50d2
+Item Level: 79
+Quality: 20
+Sockets: S S
+Rune: Rune of Foundations
+Rune: Warding Rune of Heart
+LevelReq: 45
+Implicits: 7
+{enchant}{rune}+30 to Armour
+{enchant}{rune}+30 to Evasion Rating
+{enchant}{rune}+10 to maximum Energy Shield
+{enchant}{rune}Gain 5% of maximum Life as Extra maximum Runic Ward
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+{enchant}{rune}Bonded: 1% more Runic Ward Regeneration rate per 2% of maximum Runic Ward lost from Hits Recently, up to 100% more
+445% increased Armour and Evasion
+23% chance to Avoid Physical Damage from Hits
+23% chance to Avoid Fire Damage from Hits
+29% chance to Avoid Cold Damage from Hits
+24% chance to Avoid Lightning Damage from Hits
+24% chance to Avoid Chaos Damage from Hits
+Enemies in your Presence are Intimidated
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
+			<ModRange id="9" range="0.5"/>
+			<ModRange id="10" range="0.5"/>
+			<ModRange id="11" range="0.5"/>
+			<ModRange id="12" range="0.5"/>
+			<ModRange id="13" range="0.5"/>
+			<ModRange id="14" range="0.5"/>
+		</Item>
+		<Item id="16">
+			Rarity: UNIQUE
+Trenchtimbre
+Spiked Club
+Unique ID: 4f60a285371ee5d17a8fd16389b876a66b70f2bf86e317857cd841d668391a6b
+Item Level: 80
+Quality: 0
+Sockets: S S
+Rune: Soul Core of Quipolatl
+Rune: Soul Core of Quipolatl
+LevelReq: 16
+Implicits: 1
+{enchant}{rune}10% increased Attack Speed
+Adds 15 to 23 Physical Damage
+30% increased Attack Speed
++1 to Level of all Minion Skills
+Increases and Reductions to Minion Attack Speed also affect you
+Corrupted
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+		</Item>
+		<Item id="18">
+			Rarity: MAGIC
+Potent Ultimate Life Flask of the Ample
+Unique ID: bf1f85a6eee6f171f980eaf5c4077a12924a485edc2abb1098be10d4b1a6946f
+Item Level: 81
+Quality: 20
+LevelReq: 60
+Implicits: 0
+72% increased Amount Recovered
+68% increased Charges
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+		</Item>
+		<Item id="21">
+			Rarity: UNIQUE
+Maligaro&apos;s Virtuosity
+Fine Bracers
+Evasion: 227
+Unique ID: 860e657b6df829541328c9ebcdda0416bc66ef9cb9c6ee4964dbb4c3d95c8d34
+Item Level: 74
+Quality: 20
+Sockets: S S
+Rune: Rune of Renown
+Rune: Courtesan Mannan&apos;s Rune of Cruelty
+LevelReq: 50
+Implicits: 4
+{enchant}{rune}Bonded: Banner Skills have 20% increased Aura Magnitudes
+{enchant}{rune}Bonded: 15% increased Duration of Damaging Ailments on Enemies
+{enchant}{rune}20% increased Magnitude of Damaging Ailments you inflict
+{enchant}{rune}50% increased Glory generation
+80% increased Evasion Rating
+27% increased Critical Hit Chance
+5% increased Attack Speed
++12 to Dexterity
+Your Critical Hit Chance cannot be Rerolled
+Your Critical Damage Bonus is 250%
+Corrupted
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+			<ModRange range="0.5" id="9"/>
+			<ModRange range="0.5" id="10"/>
+		</Item>
+		<Item id="24">
+			Rarity: RARE
+Viper Medallion
+Amber Amulet
+Unique ID: c1cc3b71d5b10452d9bef913732d0dcb66496e945bd4ca64e310bc1f8fd6147d
+Item Level: 80
+LevelReq: 8
+Implicits: 2
+{enchant}Allocates Chakra of Thought
++14 to Strength
++161 to Accuracy Rating
++75 to maximum Life
++161 to maximum Mana
++3 to Level of all Melee Skills
++14% to all Elemental Resistances
++19% to Cold Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+		</Item>
+		<Item id="25">
+			Rarity: RARE
+Miracle Halo
+Kamasan Tiara
+Energy Shield: 216
+Unique ID: 2c3dc9b07dca29a74fe1c5465cb794a6b2b96397e83c01dc1c7493430b6994eb
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Greater Desert Rune
+LevelReq: 75
+Implicits: 3
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+{enchant}{rune}+18% to Fire Resistance
+75% increased Energy Shield
++151 to maximum Life
++109 to maximum Mana
+32% increased Critical Hit Chance
++29 to Intelligence
+{desecrated}+16% to Fire and Chaos Resistances
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+			<ModRange range="0.5" id="9"/>
+		</Item>
+		<ItemSet id="1" title="Default" useSecondWeaponSet="false">
+			<Slot itemPbURL="" name="Ring 2" itemId="6"/>
+			<Slot itemPbURL="" name="Ring 3" itemId="0"/>
+			<SocketIdURL nodeId="26196" name="Jewel 26196" itemPbURL=""/>
+			<SocketIdURL nodeId="26725" name="Jewel 26725" itemPbURL=""/>
+			<SocketIdURL nodeId="46882" name="Jewel 46882" itemPbURL=""/>
+			<SocketIdURL nodeId="54127" name="Jewel 54127" itemPbURL=""/>
+			<SocketIdURL nodeId="55190" name="Jewel 55190" itemPbURL=""/>
+			<Slot itemPbURL="" name="Belt" itemId="4"/>
+			<Slot itemPbURL="" name="Weapon 1" itemId="5"/>
+			<Slot itemPbURL="" name="Amulet" itemId="24"/>
+			<Slot itemPbURL="" name="Helmet" itemId="25"/>
+			<Slot itemPbURL="" name="Body Armour" itemId="15"/>
+			<Slot itemPbURL="" name="Gloves" itemId="21"/>
+			<Slot itemPbURL="" name="Boots" itemId="7"/>
+			<Slot itemPbURL="" name="Ring 1" itemId="11"/>
+			<Slot itemPbURL="" name="Leg 2" itemId="0"/>
+			<Slot itemPbURL="" name="Leg 1" itemId="0"/>
+			<Slot itemPbURL="" name="Arm 2" itemId="0"/>
+			<Slot itemPbURL="" name="Arm 1" itemId="0"/>
+			<Slot itemPbURL="" name="Flask 2" itemId="8"/>
+			<Slot itemPbURL="" name="Flask 1" itemId="18"/>
+			<Slot itemPbURL="" name="Charm 3" itemId="13"/>
+			<Slot itemPbURL="" name="Charm 2" itemId="3"/>
+			<Slot itemPbURL="" name="Charm 1" itemId="14"/>
+			<Slot itemPbURL="" name="Weapon 1 Swap" itemId="16"/>
+			<Slot itemPbURL="" name="Weapon 2 Swap" itemId="0"/>
+			<SocketIdURL nodeId="2491" name="Jewel 2491" itemPbURL=""/>
+			<Slot itemPbURL="" name="Weapon 2" itemId="0"/>
+		</ItemSet>
+		<TradeSearchWeights>
+			<Stat label="Full DPS" stat="FullDPS" weightMult="1.00"/>
+		</TradeSearchWeights>
+	</Items>
+	<Notes>
+		
+	</Notes>
+	<Calcs>
+		<Input name="skill_number" number="10"/>
+		<Input name="misc_buffMode" string="EFFECTIVE"/>
+		<Section id="SkillSelect" collapsed="false" subsection="ViewSkillDetails"/>
+		<Section id="HitDamage" collapsed="false" subsection="SkillHitDamage"/>
+		<Section id="Warcries" collapsed="false" subsection="EmpoweredStats"/>
+		<Section id="Dot" collapsed="false" subsection="SkillDamageoverTime"/>
+		<Section id="Speed" collapsed="false" subsection="AttackCastRate"/>
+		<Section id="Crit" collapsed="false" subsection="Crits"/>
+		<Section id="Impale" collapsed="false" subsection="Impale"/>
+		<Section id="SkillTypeStats" collapsed="false" subsection="SkilltypespecificStats"/>
+		<Section id="HitChance" collapsed="false" subsection="Accuracy"/>
+		<Section id="Bleed" collapsed="false" subsection="Bleed"/>
+		<Section id="Poison" collapsed="false" subsection="Poison"/>
+		<Section id="Ignite" collapsed="false" subsection="Ignite"/>
+		<Section id="Decay" collapsed="false" subsection="Decay"/>
+		<Section id="LeechGain" collapsed="false" subsection="LeechGainonHit"/>
+		<Section id="EleAilments" collapsed="false" subsection="NonDamagingAilments"/>
+		<Section id="MiscEffects" collapsed="false" subsection="OtherEffects"/>
+		<Section id="Attributes" collapsed="false" subsection="Attributes"/>
+		<Section id="Life" collapsed="false" subsection="Life"/>
+		<Section id="Mana" collapsed="false" subsection="Mana"/>
+		<Section id="Spirit" collapsed="false" subsection="Spirit"/>
+		<Section id="EnergyShield" collapsed="false" subsection="EnergyShield"/>
+		<Section id="Resist" collapsed="false" subsection="Resists"/>
+		<Section id="Armour" collapsed="false" subsection="Armour"/>
+		<Section id="Evasion" collapsed="false" subsection="Evasion"/>
+		<Section id="DamageAvoidance" collapsed="false" subsection="DamageAvoidance"/>
+		<Section id="DamageAvoidance" collapsed="false" subsection="Block"/>
+		<Section id="DamageAvoidance" collapsed="false" subsection="Dodge"/>
+		<Section id="DamageAvoidance" collapsed="false" subsection="Deflection"/>
+		<Section id="Flasks" collapsed="false" subsection="Flasks"/>
+		<Section id="Flasks" collapsed="true" subsection="UtilityFlasks"/>
+		<Section id="Flasks" collapsed="true" subsection="LifeFlasks"/>
+		<Section id="Flasks" collapsed="true" subsection="ManaFlasks"/>
+		<Section id="Flasks" collapsed="true" subsection="Charms"/>
+		<Section id="Rage" collapsed="true" subsection="Rage"/>
+		<Section id="Charges" collapsed="true" subsection="Charges"/>
+		<Section id="Charges" collapsed="true" subsection="Endurance"/>
+		<Section id="Charges" collapsed="true" subsection="Frenzy"/>
+		<Section id="Charges" collapsed="true" subsection="Power"/>
+		<Section id="MiscDefences" collapsed="false" subsection="OtherDefences"/>
+		<Section id="MiscDefences" collapsed="false" subsection="StunDuration"/>
+		<Section id="MiscDefences" collapsed="true" subsection="OtherAvoidance"/>
+		<Section id="MiscDefences" collapsed="true" subsection="OtherAilmentDefences"/>
+		<Section id="DamageTaken" collapsed="false" subsection="DamageTaken"/>
+		<Section id="DamageTaken" collapsed="false" subsection="DamagingHits"/>
+		<Section id="DamageTaken" collapsed="false" subsection="EffectiveHealthPool"/>
+		<Section id="DamageTaken" collapsed="false" subsection="MaximumHitTaken"/>
+		<Section id="DamageTaken" collapsed="true" subsection="RecoupandHitTakenOverTime"/>
+		<Section id="DamageTaken" collapsed="false" subsection="DotsandBuildDegens"/>
+		<Section id="DamageTaken" collapsed="true" subsection="EnemyDegens"/>
+	</Calcs>
+	<Party destination="All" append="false" ShowAdvanceTools="false"/>
+	<Tree activeSpec="1">
+		<Spec nodes="244,1200,1502,2491,2653,2847,3041,3165,3431,3446,3723,4238,4739,5191,5305,6744,8415,8493,8510,9020,10156,10260,11087,12232,13030,13856,14226,14343,15899,16413,17316,17702,17725,17825,18073,18308,18407,18448,18496,18505,18737,18923,19203,19796,20115,21387,21627,21721,22419,22864,23259,23702,24287,24420,24786,24922,25619,26092,26196,26282,26725,27082,27262,27296,27667,28002,28142,28175,28950,30071,30123,30141,30258,30657,30896,31223,32194,33730,33829,33946,34201,34210,34308,36027,36298,36478,37767,38463,38707,39710,40105,40244,42635,42660,43014,43263,43562,45090,46688,46882,46931,46961,47263,47555,49110,49172,49357,49734,49938,49952,50192,50216,51048,51561,51821,52125,52392,52746,53697,53719,53921,54099,54127,54148,54282,54437,54447,54746,54811,55190,55802,56162,57196,57227,57703,58814,58838,58848,59777,59785,59795,59822,61976,62388,62498,63114,63445,63469,63731,64471,64492,64939" secondaryAscendClassId="nil" ascendancyInternalId="Witch2" masteryEffects="" ascendClassId="2" classId="1" classInternalId="1" treeVersion="0_5">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgECluW-MuZclitPPhvDIEsDhJrV2uFnBd4UR0hJhaJg0syo-9dGmX3CdaubHpOHuJ9fZE6T22K3cSgUU4sUuRCOGljTU8udCl1FoVeTOAdHhIPCjcq2YCE-zgp1dyDfR-fZ-lTZqirSoXEWbWLUCmaqdb1IQGqg6ZMLH4y7ucOXM7dT028Sg_fV15bHaGQT87QMXW3uSeuWP8DN0cFuD1rbN5JsE45-xChqfg1nTVRZUMptpqT2ikgQ0df37eXgQ6QL4fjzRSb77EU9_auGBLciCbudNCes32x594WZhCV3wcMSBLDCRnYysCIOi2XsposhLd-L1huo_7_WDXZmVCM8YVr0IvIYaGVAHahK6YHpiagGL8gA9Ekx5dbJaV7fNiBpytOEwBR4sMQQVHucqQAA
+			</URL>
+			<WeaponSet1 nodes="11087,49952,33946,1502,18505,52392,18073,37767,18308,18496,36027,23259,19796,22864,63731,45090,42635,57227,9020,12232,244,13856,49172,30896"/>
+			<WeaponSet2 nodes="23702,5191,46961,4238,17825,46688,43562,46931,63445,25619,28142,50216,42660,63469,58848,17316,64492,40244,57196,30258,3723,43263,16413,40105"/>
+			<Sockets>
+				<Socket itemId="20" nodeId="26196"/>
+				<Socket itemId="19" nodeId="26725"/>
+				<Socket itemId="17" nodeId="54127"/>
+				<Socket itemId="22" nodeId="55190"/>
+				<Socket itemId="26" nodeId="46882"/>
+				<Socket itemId="1" nodeId="2491"/>
+			</Sockets>
+			<Overrides>
+				<AttributeOverride strNodes="58814,24922,2847,34201,30657,54282,17702,61976,28175,3446,27082,51048,18923,38463,62498,28002,18407,49938,51561,51821,52125,39710" intNodes="47263,59795,47555,6744,57703,53719,59777,54811,49357,53697,55802,38707,32194,49734,30141,18448,27296,20115" dexNodes="3041,21387,10156,24786,63114,54099,22419,8493,1200,59785,64471,24287"/>
+			</Overrides>
+		</Spec>
+	</Tree>
+	<TreeView zoomLevel="8" searchStr="" zoomX="-229.00042860769" zoomY="-666.66211892315" showStatDifferences="true"/>
+	<Skills showSupportGemTypes="ALL" showLegacyGems="false" defaultGemLevel="characterLevel" defaultGemQuality="0" activeSkillSet="1" sortGemsByDPS="true" sortGemsByDPSField="BleedDPS">
+		<SkillSet id="1">
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="20" count="1" corruptLevel="0" nameSpec="Life Remnants" quality="0" skillId="LifeRemnantsPlayer" variantId="AscendancyLifeRemnants" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SkillGemAscendancyLifeRemnants" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Remnant Potency III" quality="0" skillId="SupportInterludePlayerThree" variantId="RemnantPotencySupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemInterludeThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Harmonic Remnants II" quality="0" skillId="SupportFleetingRemnantsPlayerTwo" variantId="FleetingRemnantsSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemDissipateTwo" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="19" count="1" corruptLevel="0" nameSpec="Starborn Onslaught" quality="0" skillId="StarbornOnslaughtPlayer" variantId="StarbornOnslaught" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemStarbornOnslaught" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Zerphi&apos;s Infamy" quality="0" skillId="SupportZerphisLegacyPlayer" variantId="ZerphisLegacySupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemZerphisLegacy" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Elemental Armament II" quality="0" skillId="SupportElementalArmamentPlayerTwo" variantId="ElementalArmamentSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemPrimalArmamentTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Bleed III" quality="0" skillId="SupportBleedPlayerThree" variantId="BleedSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemLacerateThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Hourglass" quality="0" skillId="SupportHourglassPlayer" variantId="HourglassSupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemHourglass" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="19" count="1" corruptLevel="0" nameSpec="Volcanic Fissure" quality="20" skillId="VolcanicFissurePlayer" variantId="VolcanicFissure" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemVolcanicFissure" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Bleed III" quality="0" skillId="SupportBleedPlayerThree" variantId="BleedSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemLacerateThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Branching Fissures II" quality="0" skillId="SupportBranchingFissuresPlayerTwo" variantId="BranchingFissuresSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemBranchingFissuresTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Rage III" quality="0" skillId="SupportRagePlayerThree" skillMinion="LivingLightning" variantId="RageSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemRageThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Rapid Attacks II" quality="0" skillId="SupportRapidAttacksPlayerTwo" variantId="RapidAttacksSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemMartialTempoTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Elemental Armament II" quality="0" skillId="SupportElementalArmamentPlayerTwo" variantId="ElementalArmamentSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemPrimalArmamentTwo" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="18" count="1" corruptLevel="0" nameSpec="Blasphemy" quality="20" skillId="BlasphemyPlayer" variantId="Blasphemy" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemBlasphemy" enableGlobal2="true" corrupted="false"/>
+				<Gem level="18" count="1" corruptLevel="0" nameSpec="Temporal Chains" quality="20" skillId="TemporalChainsPlayer" variantId="TemporalChains" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemTemporalChains" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Magnified Area II" quality="0" skillId="SupportMagnifiedAreaPlayerTwo" variantId="MagnifiedAreaSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Cold Mastery" quality="0" skillId="SupportColdMasteryPlayer" variantId="ColdMasterySupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemColdMastery" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="17" count="1" corruptLevel="0" nameSpec="Infernal Cry" quality="20" skillId="InfernalCryPlayer" variantId="InfernallCry" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemInfernalCry" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Raging Cry" quality="0" skillId="SupportRagingCryPlayer" variantId="RagingCrySupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemRagingCry" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Echoing Cry" quality="0" skillId="SupportEchoingCryPlayer" variantId="EchoingCrySupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemEchoingCry" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Tireless" quality="0" skillId="SupportTirelessPlayer" variantId="TirelessSupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemTireless" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Efficiency II" quality="0" skillId="SupportEfficiencyPlayerTwo" variantId="EfficiencySupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemInspirationTwo" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="18" count="1" corruptLevel="0" nameSpec="Herald of Blood" quality="20" skillId="HeraldOfBloodPlayer" variantId="HeraldOfBlood" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SkillGemHeraldOfBlood" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="false" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="18" count="1" corruptLevel="0" nameSpec="Mana Remnants" quality="20" skillId="ManaRemnantsPlayer" variantId="ManaRemnants" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gem/SkillGemManaRemnants" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Vitality I" quality="0" skillId="SupportVitalityPlayer" variantId="VitalitySupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemVitality" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Remnant Potency III" quality="0" skillId="SupportInterludePlayerThree" variantId="RemnantPotencySupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemInterludeThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Harmonic Remnants II" quality="0" skillId="SupportFleetingRemnantsPlayerTwo" variantId="FleetingRemnantsSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemDissipateTwo" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="false" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Boneshatter" quality="20" skillId="BoneshatterPlayer" variantId="Boneshatter" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemBoneshatter" enableGlobal2="true" corrupted="false">
+					<StatSetIndex grantedEffect="BoneshatterPlayer" index="1"/>
+				</Gem>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Rapid Attacks III" quality="0" skillId="SupportRapidAttacksPlayerThree" variantId="RapidAttacksSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemMartialTempoThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Rage III" quality="0" skillId="SupportRagePlayerThree" variantId="RageSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemRageThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Knockback" quality="0" skillId="SupportKnockbackPlayer" variantId="KnockbackSupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemBludgeon" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="20" count="1" corruptLevel="1" nameSpec="Perfect Strike" quality="20" skillId="PerfectStrikePlayer" variantId="PerfectStrike" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SkillGemPerfectStrike" enableGlobal2="true" corrupted="true">
+					<StatSetIndex grantedEffect="PerfectStrikePlayer" index="2"/>
+				</Gem>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Inexorable Critical II" quality="0" skillId="SupportInevitableCriticalsPlayerTwo" variantId="InevitableCriticalsSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemInevitableCriticalTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Concoct II" quality="0" skillId="SupportConcoctPlayerTwo" variantId="ConcoctSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemConcoctTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Bleed III" quality="0" skillId="SupportBleedPlayerThree" variantId="BleedSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemLacerateThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Deep Cuts II" quality="0" skillId="SupportDeepCutsPlayerTwo" variantId="DeepCutsSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemDeepCutsTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem enableGlobal2="true" level="1" enableGlobal1="true" variantId="SwiftAfflictionSupport" skillId="SupportSwiftAfflictionPlayer" quality="0" gemId="Metadata/Items/Gem/SupportGemSwiftAffliction" nameSpec="Swift Affliction" enabled="true" count="1"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="8" count="1" corruptLevel="0" nameSpec="Leap Slam" quality="0" skillId="LeapSlamPlayer" variantId="LeapSlam" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemLeapSlam" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Crater" quality="0" skillId="SupportCraterPlayer" variantId="CraterSupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemCrater" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Rapid Attacks III" quality="0" skillId="SupportRapidAttacksPlayerThree" variantId="RapidAttacksSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemMartialTempoThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Holy Descent" quality="0" skillId="SupportHolyDescentPlayer" variantId="HolyDescentSupport" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemHolyDescent" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Rage III" quality="0" skillId="SupportRagePlayerThree" variantId="RageSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemRageThree" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+				<Gem level="19" count="1" corruptLevel="0" nameSpec="Shockwave Totem" quality="20" skillId="ShockwaveTotemPlayer" variantId="ShockwaveTotem" statSetIndex="nil" statSetIndexCalcs="nil" enabled="false" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemShockwaveTotem" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Tawhoa&apos;s Tending" quality="0" skillId="SupportHardyTotemsPlayerThree" variantId="HardyTotemsSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemHardyTotemsThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Bleed III" quality="0" skillId="SupportBleedPlayerThree" variantId="BleedSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemLacerateThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Overabundance II" quality="0" skillId="SupportIncreaseLimitPlayerTwo" variantId="IncreaseLimitSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemOverabundanceTwo" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Urgent Totems III" quality="0" skillId="SupportUrgentTotemsPlayerThree" variantId="UrgentTotemsSupportThree" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemAncestralUrgencyThree" enableGlobal2="true" corrupted="false"/>
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Reinforced Totems II" quality="0" skillId="SupportReinforcedTotemsPlayerTwo" variantId="ReinforcedTotemsSupportTwo" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SupportGemIronwoodTwo" enableGlobal2="true" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" source="Tree:8415" includeInFullDPS="false">
+				<Gem level="1" count="1" corruptLevel="0" nameSpec="Life Remnants" quality="0" skillId="LifeRemnantsPlayer" variantId="AscendancyLifeRemnants" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gem/SkillGemAscendancyLifeRemnants" enableGlobal2="false" corrupted="false"/>
+			</Skill>
+			<Skill label="" mainActiveSkillCalcs="1" enabled="true" mainActiveSkill="1" source="Item:5:Twisted Empyrean, Runemastered Aberrant Sledge" slot="Weapon 1" includeInFullDPS="false">
+				<Gem level="19" count="1" corruptLevel="0" nameSpec="Starborn Onslaught" quality="0" skillId="StarbornOnslaughtPlayer" variantId="StarbornOnslaught" statSetIndex="nil" statSetIndexCalcs="nil" enabled="true" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemStarbornOnslaught" enableGlobal2="false" corrupted="false"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Import lastLeague="Runes of Aldur" exportParty="false" lastCharacterHash="cd31dffb9dd3ac28a98bbdc39f2ebb1303d7ca62" lastRealm="PoE2"/>
+	<Config activeConfigSet="1">
+		<ConfigSet title="Default" id="1">
+			<Input name="questAct 4Halls Of The DeadTasalio&apos;s Test" string="+5% to Cold Resistance"/>
+			<Input name="questAct 4Abandoned PrisonGoddess of Justice" string="30% increased Life Recovery from Flasks"/>
+			<Input name="questInterlude 2QimahSeven Pillars" string="+5% to all Elemental Resistances"/>
+			<Input name="conditionChannelling" boolean="true"/>
+			<Input name="conditionEnemyChilled" boolean="true"/>
+			<Input name="questAct 2Valley of the TitansMedallion" string="30% increased Charm Charges Gained
+	+1 Charm Slot"/>
+			<Input name="customMods" string="100% of Fire Damage Converted To Cold Damage
+"/>
+			<Input name="conditionEmpowered" boolean="true"/>
+			<Input name="conditionBleedAggravated" boolean="true"/>
+			<Input name="multiplierRage" number="30"/>
+			<Input name="conditionEnemyCursed" boolean="true"/>
+			<Input name="questAct 4Halls Of The DeadNgamahu&apos;s Test" string="+5% to Fire Resistance"/>
+			<Input name="questAct 3Venom CryptsVenom Draught" string="25% increased Stun Threshold"/>
+			<Input name="enemyDistance" number="4"/>
+			<Input name="questAct 4Eye of HinekoraTribal Medicine" string="+15% of Armour also applies to Elemental Damage
+	Gain Deflection Rating equal to 12% of Evasion Rating
+	12% faster start of Energy Shield Recharge"/>
+			<Input name="questAct 4Halls Of The DeadTawhoa&apos;s Test" string="+5% to Lightning Resistance"/>
+			<Placeholder name="sigilOfPowerStages" number="1"/>
+			<Placeholder name="enemyCriticalWeaknessStacks" number="20"/>
+			<Placeholder name="configBossFaceBroken" number="56"/>
+			<Placeholder name="conditionCorruptingCryStages" number="10"/>
+			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="enemyCritChance" number="5"/>
+			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="enemyPhysicalDamage" number="965"/>
+			<Placeholder name="enemyLightningDamage" number="965"/>
+			<Placeholder name="enemyColdDamage" number="965"/>
+			<Placeholder name="enemyFireDamage" number="965"/>
+			<Placeholder name="enemyChaosDamage" number="386"/>
+			<Placeholder name="enemyFireResist" number="50"/>
+			<Placeholder name="enemyLightningPen" number="3"/>
+			<Placeholder name="multiplierWitheredStackCountSelf" number="15"/>
+			<Placeholder name="enemyFirePen" number="3"/>
+			<Placeholder name="enemyArmour" number="8063"/>
+			<Placeholder name="enemyEvasion" number="1175"/>
+			<Placeholder name="demonFormStacks" number="10"/>
+			<Placeholder name="enemyDistance" number="20"/>
+			<Placeholder name="enemyLightningResist" number="50"/>
+			<Placeholder name="ChillStacks" number="1"/>
+			<Placeholder name="enemyLevel" number="82"/>
+			<Placeholder name="enemyColdPen" number="3"/>
+			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
+			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="ScorchStacks" number="1"/>
+			<Placeholder name="multiplierStunnedRecently" number="1"/>
+			<Placeholder name="enemyDamageRollRange" number="70"/>
+			<Placeholder name="enemyCritDamage" number="30"/>
+			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
+			<Placeholder name="ShockStacks" number="1"/>
+			<Placeholder name="enemyChaosResist" number="0"/>
+			<Placeholder name="enemyColdResist" number="50"/>
+		</ConfigSet>
+	</Config>
+</PathOfBuilding2>

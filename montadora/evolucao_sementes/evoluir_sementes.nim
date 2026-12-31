@@ -19,9 +19,11 @@
 ##   pessimista, pred * exp(-0,5 * desvio do ensemble), k da
 ##   calibracao etapa22. Previsao e filtro, nunca resultado.
 ## - Juiz: PoB2 0.28.1 na regua honesta via medir_distancia,
-##   em pedacos, linha a linha. Campea so com Spirit >= 0
-##   medido; selecao dos pais da geracao seguinte entre os
-##   validados Spirit >= 0 (topo DPS + diversidade de operador).
+##   em pedacos, linha a linha. Campea so com Spirit corrigido
+##   >= 0 (correcao da campanha: +100 menos os nos de quest de
+##   Spirit alocados, declarada no medir_distancia); selecao
+##   dos pais da geracao seguinte entre os validados Spirit
+##   corrigido >= 0 (topo DPS + diversidade de operador).
 ## - Resultado nasce da evolucao: cada campea declara semente,
 ##   geracao, operadores e quantidade de mudancas acumuladas
 ##   contra a semente (nos, grupos, suportes, itens).
@@ -805,8 +807,8 @@ proc analisar(args: Table[string, string]) =
       let c = linha.split('\t')
       if c.len >= 12: med[c[2]] = c
   var saida = "id\tsemente\tgeracao\tpai\toperadores\tmudancas\t" &
-    "classe\tascendencia\tskill\tdps_pad\tehp_pad\tspirit\t" &
-    "pred_dps\terro_pred_pct\tarquivo\n"
+    "classe\tascendencia\tskill\tdps_pad\tehp_pad\tspirit_corrigido\t" &
+    "spirit_medido\tcorrecao_spirit\tpred_dps\terro_pred_pct\tarquivo\n"
   var erros: seq[float]
   var validadas, viaveis = 0
   type Linha = object
@@ -819,14 +821,21 @@ proc analisar(args: Table[string, string]) =
     if m[8] != "true": continue
     inc validadas
     let dps = parseInt(m[9]); let ehp = parseInt(m[10])
-    let spirit = parseInt(m[11])
+    let spiritMedido = parseInt(m[11])
+    # medicao nova traz spirit_corrigido/correcao nas colunas
+    # 13/14; medicao antiga, sem correcao, vale o medido
+    let spirit = if m.len > 13 and m[13].len > 0: parseInt(m[13])
+                 else: spiritMedido
+    let correcao = if m.len > 14 and m[14].len > 0: parseInt(m[14])
+                   else: 0
     let pred = parseFloat(c[6])
     let erro = if dps > 0: abs(pred - dps.float) / dps.float * 100
                else: 0.0
     if dps > 0: erros.add erro
     if spirit >= 0: inc viaveis
     linhas.add Linha(dps: dps, texto: [id, c[1], c[2], c[3], c[4],
-      c[5], m[4], m[5], m[7], $dps, $ehp, $spirit, c[6],
+      c[5], m[4], m[5], m[7], $dps, $ehp, $spirit, $spiritMedido,
+      $correcao, c[6],
       erro.formatFloat(ffDecimal, 1), c[10]].join("\t"))
   linhas.sort(proc(a, b: Linha): int = cmp(b.dps, a.dps))
   for l in linhas: saida.add l.texto & "\n"

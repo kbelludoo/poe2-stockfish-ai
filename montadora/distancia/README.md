@@ -41,9 +41,19 @@ pasta local da coleta.
   campeã Deadeye (variante que fecha o Spirit).
 - `medir_distancia.nim` — mede a lista no PoB2 headless na régua
   honesta, com Spirit; mesma padronização de
-  `montadora/tools/medir_builds_reais.nim`.
+  `montadora/tools/medir_builds_reais.nim`. Desde 2026-12-31 declara
+  também o **Spirit corrigido da campanha**: os 100 das três caveiras
+  (30+30+40) são nós de quest na árvore 1_0 (14354, 46213, 55625) e
+  build de árvore antiga sem esses nós perdia os 100 na medição.
+  Fórmula: Spirit corrigido = Spirit medido + (100 − soma dos nós de
+  quest alocados), piso de correção 0 e teto 100. Colunas novas no
+  TSV: `spirit_corrigido`, `correcao_spirit`, `nos_quest_spirit`.
+  DPS/EHP não mudam com a correção.
 - `analisar_distancia.nim` — ranking por DPS, por EHP, fronteira
   dano+defesa (Pareto) e distâncias percentuais.
+- `analisar_spirit_corrigido.nim` — junta medição antiga e remedicao
+  com a régua corrigida, confere DPS/EHP inalterados, conta quantas
+  viraram jogáveis e escreve o ranking jogável atualizado.
 
 Cada programa tem modo `teste` com contagem de verificações.
 
