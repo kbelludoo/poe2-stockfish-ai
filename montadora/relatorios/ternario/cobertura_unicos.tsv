@@ -1,0 +1,965 @@
+categoria	unico	base_type	slot	skill	valid	dps_base	dps_unico	delta_dps_pct	ehp_base	ehp_unico	delta_ehp_pct	hit_unico	erros	veredito
+amulet	Bonemeld	Gold Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15397.7	-8.52	8398.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Dreadroar	Bloodstone Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15811.4	-6.07	8579.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Fellflight	Stellar Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15341.5	-8.86	8368.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Hinekora's Will	Stellar Amulet	Amulet	Arc	true	1265452.0	765963.0	-39.47	16832.7	15341.5	-8.86	8368.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Nighthowl	Lunar Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15701.2	-6.72	8557.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Reins of the Lord	Scarlet Pendant	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	16184.7	-3.85	8775.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	The Anvil	Bloodstone Amulet	Amulet	Arc	true	1265452.0	640783.6	-49.36	16832.7	15532.3	-7.73	8438.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Astramentis	Stellar Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15950.9	-5.24	8678.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Beacon of Azis	Solar Amulet	Amulet	Arc	true	1265452.0	652198.3	-48.46	16832.7	15292.8	-9.15	8343.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Carnage Heart	Amber Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	13625.6	-19.05	7473.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Choir of the Storm	Jade Amulet	Amulet	Arc	true	1265452.0	653207.9	-48.38	16832.7	15292.8	-9.15	8343.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Defiance of Destiny	Jade Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	16158.3	-4.01	8793.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	The Everlasting Gaze	Azure Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15637.5	-7.10	8523.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Eventide Petals	Veridical Chain	Amulet	Arc	true	1265452.0	708610.6	-44.00	16832.7	15397.7	-8.52	8398.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Eye of Chayula	Gold Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	13063.6	-22.39	7180.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Fireflower	Solar Amulet	Amulet	Arc	true	1265452.0	672041.9	-46.89	16832.7	15292.8	-9.15	8343.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Fixation of Yix	Stellar Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15734.9	-6.52	8572.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Hinekora's Sight	Stellar Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	16789.3	-0.26	8368.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Idol of Uldurn	Crimson Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15570.1	-7.50	8487.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Igniferis	Crimson Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15292.8	-9.15	8343.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Immaculate Adherence	Solar Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	10052.8	-40.28	5306.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Ligurium Talisman	Lapis Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15586.5	-7.40	8496.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	The Pandemonius	Lapis Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15292.8	-9.15	8343.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Revered Resin	Amber Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15592.5	-7.37	8500.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Rondel of Fragility	Lunar Amulet	Amulet	Arc	true	1265452.0	730936.2	-42.24	16832.7	15110.2	-10.23	8452.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+amulet	Serpent's Egg	Gold Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15412.7	-8.44	8407.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Stone of Lazhwar	Lapis Amulet	Amulet	Arc	true	1265452.0	712595.5	-43.69	16832.7	15292.8	-9.15	8343.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Surefooted Sigil	Jade Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15491.4	-7.97	8446.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Strugglescream	Stellar Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15341.5	-8.86	8368.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Ungil's Harmony	Azure Amulet	Amulet	Arc	true	1265452.0	404604.7	-68.03	16832.7	15450.2	-8.21	8425.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Vile Communion	Lapis Amulet	Amulet	Arc	true	1265452.0	665641.5	-47.40	16832.7	15292.8	-9.15	8343.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Xoph's Blood	Amber Amulet	Amulet	Arc	true	1265452.0	217363.5	-82.82	16832.7	16795.2	-0.22	9126.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Yoke of Suffering	Bloodstone Amulet	Amulet	Arc	true	1265452.0	689728.1	-45.50	16832.7	15431.4	-8.32	8415.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Belmund's Bandolier	Loaded Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	10045.7	-40.32	7528.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Bijouborne	Double Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9530.6	-43.38	7415.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Birthright Buckle	Wide Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9566.8	-43.17	7435.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Byrnabas	Wide Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	10984.1	-34.75	7415.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+belt	Cat O' Nine Tails	Utility Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9925.5	-41.03	7718.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+belt	Coward's Legacy	Mail Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9456.5	-43.82	7358.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Darkness Enthroned	Fine Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9530.6	-43.38	7415.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Siegebreaker	Ornate Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9851.3	-41.48	7661.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Solerai's Radiance	Plate Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	10960.2	-34.89	8720.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	The Gnashing Sash	Wide Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9530.6	-43.38	7415.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Goregirdle	Plate Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9782.2	-41.89	7560.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+belt	Headhunter	Heavy Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9727.0	-42.21	7565.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Molten Tenet	Plate Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	11065.7	-34.26	8788.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Ingenuity	Utility Belt	Belt	Arc	true	1265452.0	1336989.8	5.65	16832.7	10693.8	-36.47	7543.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+belt	Keelhaul	Linen Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9530.6	-43.38	7415.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Mageblood	Utility Belt	Belt	Arc	true	1265452.0	1418617.8	12.10	16832.7	15718.6	-6.62	8697.0	totalEhp,maxHitPhys,lifeRegen	GANHO_DPS
+belt	Meginord's Girdle	Rawhide Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	11336.8	-32.65	7583.0	totalEhp,maxHitPhys,lifeRegen,fireRes,lightRes	PERDA
+belt	Midnight Braid	{version:1}Rawhide Belt	Belt	Arc	false	1265452.0	1265452.0	0.00	16832.7	11510.7	-31.62	8120.0	Belt,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+belt	Ryslatha's Coil	Ornate Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9750.9	-42.07	7583.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Shavronne's Satchel	Fine Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9530.6	-43.38	7415.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Soul Tether	Long Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9774.9	-41.93	7602.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Umbilicus Immortalis	{version:1}Linen Belt	Belt	Arc	false	1265452.0	1265452.0	0.00	16832.7	9530.6	-43.38	7415.0	Belt,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+belt	Waistgate	Heavy Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9689.9	-42.43	7538.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+belt	Zerphi's Genesis	Heavy Belt	Belt	Arc	true	1265452.0	1265452.0	0.00	16832.7	9628.8	-42.80	7491.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+ring	Andvarius	Gold Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	11062.5	-34.28	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+ring	Berek's Grip	Two-Stone Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	14957.8	-11.14	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Berek's Pass	Two-Stone Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	15075.1	-10.44	8906.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Berek's Respite	Two-Stone Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12904.0	-23.34	8906.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Blackflame	Amethyst Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Blackheart	Iron Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12818.0	-23.85	8839.0	combinedDps,totalEhp,maxHitPhys,coldRes	PERDA
+ring	Blistering Bond	Ruby Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12246.2	-27.25	8949.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	The Burrower	Topaz Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12273.3	-27.09	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Bursting Decay	Unset Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Call of the Brotherhood	Topaz Ring	Ring 1	Arc	true	1265452.0	1017132.1	-19.62	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Cracklecreep	Ruby Ring	Ring 1	Arc	true	1265452.0	1127057.9	-10.94	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,coldRes	PERDA
+ring	Death Rush	Emerald Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12939.5	-23.13	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Doedre's Damning	Lazuli Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	13391.1	-20.45	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Dream Fragments	Sapphire Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	14597.3	-13.28	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Eshtera's Path	Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	14623.7	-13.12	8906.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Evergrasping Ring	Pearl Ring	Ring 1	Arc	true	1265452.0	1154399.3	-8.78	16832.7	12655.5	-24.82	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Gifts from Above	Prismatic Ring	Ring 1	Arc	true	1265452.0	1169250.3	-7.60	16832.7	13329.5	-20.81	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Glowswarm	Lazuli Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Heartbound Loop	Pearl Ring	Ring 1	Arc	true	1265452.0	1154399.3	-8.78	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,coldRes	PERDA
+ring	Icefang Orbit	Iron Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Kalandra's Touch	Ring	Ring 1	Arc	true	1265452.0	1265452.0	0.00	16832.7	13692.4	-18.66	9145.0	totalEhp,coldRes	PERDA
+ring	Levinstone	Topaz Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Ming's Heart	Amethyst Ring	Ring 1	Arc	true	1265452.0	1180504.6	-6.71	16832.7	10757.3	-36.09	7493.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Original Sin	Amethyst Ring	Ring 1	Arc	true	1265452.0	812716.2	-35.78	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Perandus Seal	Gold Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12857.2	-23.62	8874.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Polcirkeln	Sapphire Ring	Ring 1	Arc	true	1265452.0	1124764.7	-11.12	16832.7	14695.0	-12.70	8895.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Prized Pain	Iron Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12968.4	-22.96	8949.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Safrin's Resolve	Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	14623.7	-13.12	8906.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Seed of Cataclysm	Lazuli Ring	Ring 1	Arc	true	1265452.0	1183760.5	-6.46	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Snakepit	Pearl Ring	Ring 1	Arc	true	1265452.0	1248943.6	-1.30	16832.7	12804.5	-23.93	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	The Taming	Prismatic Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	14509.9	-13.80	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Thief's Torment	Emerald Ring	Ring 1	Arc	true	1265452.0	990703.8	-21.71	16832.7	11175.4	-33.61	8533.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes,chaosRes	PERDA
+ring	Veilpiercer	Amethyst Ring	Ring 1	Arc	true	1265452.0	1333040.0	5.34	16832.7	12804.5	-23.93	8839.0	totalEhp,maxHitPhys,lifeRegen,coldRes	GANHO_DPS
+ring	Venopuncture	Iron Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12968.4	-22.96	8949.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Ventor's Gamble	Gold Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12936.2	-23.15	8927.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Vigilant View	Emerald Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12939.5	-23.13	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Whisper of the Brotherhood	Sapphire Ring	Ring 1	Arc	true	1265452.0	1150043.1	-9.12	16832.7	14597.3	-13.28	8839.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Zaida's Longevity	Ring	Ring 1	Arc	true	1265452.0	1123905.7	-11.19	16832.7	12904.0	-23.34	8906.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+helmet	Abyssus	Goliath Greathelm	Helmet	Arc	false	1265452.0	1148740.7	-9.22	16832.7	17334.7	2.98	9047.0	Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Black Sun Crest	Wrapped Greathelm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16385.3	-2.66	8881.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Blood Price	Fierce Greathelm	Helmet	Arc	false	1265452.0	734425.1	-41.96	16832.7	15208.3	-9.65	8172.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+helmet	Corona of the Red Sun	Warrior Greathelm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16638.9	-1.15	8948.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Deidbell	Elite Greathelm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16501.8	-1.97	8882.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Ezomyte Peak	Soldier Greathelm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16457.7	-2.23	8915.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+helmet	Horns of Brynden	Rusted Greathelm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16302.9	-3.15	8873.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Thrillsteel	Spired Greathelm	Helmet	Arc	false	1265452.0	1154541.0	-8.76	16832.7	16237.5	-3.54	8802.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Wings of Caelyn	Rusted Greathelm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16132.0	-4.16	8785.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Alpha's Howl	Plumed Cap	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16996.2	0.97	8777.0	Dex,Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	The Black Insignia	Corsair Cap	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16804.8	-0.17	8777.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Constricting Command	Viper Cap	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16947.4	0.68	9038.0	Int,combinedDps,maxHitPhys	ERRO_REQ
+helmet	Elevore	Hunter Hood	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16617.6	-1.28	8777.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Goldrim	Felt Cap	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16255.2	-3.43	8777.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Heatshiver	Velvet Cap	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16978.1	0.86	8863.0	Dex,Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Innsmouth	Shabby Hood	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	15583.9	-7.42	8517.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Myris Uxor	Covert Hood	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16960.9	0.76	8855.0	Dex,Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Radiant Grief	Lace Hood	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16571.8	-1.55	8847.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Starkonja's Head	Leatherbound Hood	Helmet	Arc	false	1265452.0	1122419.5	-11.30	16832.7	17192.0	2.13	8777.0	Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Atziri's Disdain	Gold Circlet	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	19348.2	14.94	10592.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Crown of Eyes	Vermeil Circlet	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17504.9	3.99	9522.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Crown of Thorns	Twig Circlet	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17166.4	1.98	9409.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	The Devouring Diadem	Wicker Tiara	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16775.9	-0.34	9141.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Forbidden Gaze	Chain Tiara	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17240.2	2.42	9150.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Indigon	Magus Tiara	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17832.0	5.94	9692.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Mask of the Stitched Demon	Feathered Tiara	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	10611.8	-36.96	5610.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+helmet	Sandstorm Visage	Chain Tiara	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17502.5	3.98	9422.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Scold's Bridle	Jade Tiara	Helmet	Arc	false	1265452.0	1157648.7	-8.52	16832.7	17808.1	5.80	9679.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Visage of Ayah	Beaded Circlet	Helmet	Arc	false	1265452.0	1131193.2	-10.61	16832.7	10777.6	-35.97	5697.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Assailum	Closed Helm	Helmet	Arc	false	1265452.0	1157514.4	-8.53	16832.7	17251.4	2.49	8853.0	Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	The Bringer of Rain	Decorated Helm	Helmet	Arc	false	1265452.0	1262799.2	-0.21	16832.7	13588.3	-19.27	5324.0	Int,combinedDps,totalEhp,maxHitPhys,fireRes	ERRO_REQ
+helmet	Decree of Acuity	Ancient Visor	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	18225.1	8.27	8904.0	Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Erian's Cobble	Guarded Helm	Helmet	Arc	false	1265452.0	1113645.8	-12.00	16832.7	16359.8	-2.81	8906.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+helmet	Greymake	Brimmed Helm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	15364.8	-8.72	8380.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Ironride	Visored Helm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16619.5	-1.27	8925.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	The Honoured Dead	Closed Helm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17428.4	3.54	9064.0	Int,combinedDps,maxHitPhys	ERRO_REQ
+helmet	The Smiling Knight	Cowled Helm	Helmet	Arc	false	1265452.0	1122419.5	-11.30	16832.7	16650.0	-1.09	8814.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	The Vile Knight	Shielded Helm	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16468.4	-2.16	8807.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+helmet	Bronzebeard	Horned Crown	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16761.9	-0.42	9088.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+helmet	Cornathaum	Heavy Crown	Helmet	Arc	true	1265452.0	1087324.6	-14.08	16832.7	16604.1	-1.36	9010.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+helmet	Crown of the Pale King	Cultist Crown	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16668.7	-0.97	9045.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Crown of the Victor	Iron Crown	Helmet	Arc	false	1265452.0	1265452.0	0.00	16832.7	16242.9	-3.50	8839.0	Int,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	The Deepest Tower	Spiritbone Crown	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17267.5	2.58	9295.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Keeper of the Arc	Spiritbone Crown	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17808.5	5.80	9494.0	Int,combinedDps	ERRO_REQ
+helmet	The Hallowed Monarch	Lavish Crown	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17694.1	5.12	9452.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Vestige of Darkness	Tenebrous Crown	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	18282.7	8.61	9634.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Veil of the Night	Martyr Crown	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	7868.0	-53.26	7059.0	Int,combinedDps,totalEhp,maxHitPhys,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	Atsak's Sight	Veiled Mask	Helmet	Arc	false	1265452.0	1148740.7	-9.22	16832.7	17048.2	1.28	9091.0	Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Fidelio	Shaded Mask	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17491.3	3.91	9218.0	Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	Glimpse of Chaos	Tribal Mask	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	13827.2	-17.85	9215.0	Int,combinedDps,totalEhp,chaosRes	ERRO_REQ
+helmet	The Hollow Mask	Hewn Mask	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16807.1	-0.15	10146.0	Int,combinedDps,totalEhp,lifeRegen,coldRes,lightRes	ERRO_REQ
+helmet	Leer Cast	Hooded Mask	Helmet	Arc	false	1265452.0	1047396.9	-17.23	16832.7	16492.1	-2.02	8993.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Mask of the Sanguimancer	Face Mask	Helmet	Arc	false	1265452.0	692983.8	-45.24	16832.7	14436.7	-14.23	7917.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	Mind of the Council	Death Mask	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	18111.4	7.60	9429.0	Dex,Int,combinedDps,lifeRegen	ERRO_REQ
+helmet	The Three Dragons	Solid Mask	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	16913.8	0.48	9022.0	Int,combinedDps,maxHitPhys,lifeRegen	ERRO_REQ
+helmet	The Vertex	Tribal Mask	Helmet	Arc	true	1265452.0	1131193.2	-10.61	16832.7	17017.6	1.10	9075.0	combinedDps,maxHitPhys,lifeRegen	GANHO_EHP
+helmet	Solus Ipse	Grand Visage	Helmet	Arc	false	1265452.0	1087324.6	-14.08	16832.7	17927.4	6.50	9318.0	Dex,Int,combinedDps,lifeRegen	ERRO_REQ
+body	Atziri's Splendour	Sacrificial Regalia	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	14635.3	-13.05	5879.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Blackbraid	Fur Plate	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12857.2	-23.62	5433.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Bramblejack	Rusted Cuirass	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11286.3	-32.95	5507.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Brass Dome	Champion Cuirass	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12446.9	-26.06	5691.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+body	Edyrn's Tusks	Iron Cuirass	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11889.3	-29.37	5423.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Geofri's Sanctuary	Revered Vestments	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	9750.0	-42.08	4103.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Greed's Embrace	Vaal Cuirass	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13314.8	-20.90	5465.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Leviathan	Chieftain Cuirass	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11863.7	-29.52	5594.0	totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+body	The Road Warrior	Raider Plate	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12987.1	-22.85	5444.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Kaom's Heart	Conqueror Plate	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	15821.9	-6.00	7116.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Biting Gale	Full Plate	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13064.9	-22.38	5542.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Titanrot Cataphract	Maraketh Cuirass	Body Armour	Arc	false	1265452.0	1265452.0	0.00	16832.7	12536.2	-25.52	5593.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Wandering Reliquary	Steel Plate	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12041.7	-28.46	5477.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Ashrend	Pathfinder Coat	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13207.2	-21.54	5507.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Auspex	Exquisite Vest	Body Armour	Arc	false	1265452.0	1265452.0	0.00	16832.7	13958.0	-17.08	5522.0	Dex,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Briskwrap	Rhoahide Coat	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12208.2	-27.47	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Bristleboar	Leather Vest	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11867.5	-29.50	5461.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Dustbloom	Studded Vest	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12245.1	-27.25	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Foxshade	Quilted Vest	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11844.8	-29.63	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Hyrri's Ire	Adorned Coat	Body Armour	Arc	true	1265452.0	1314061.7	3.84	16832.7	15135.5	-10.08	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	GANHO_DPS
+body	Quatl's Molt	Serpentscale Coat	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12817.3	-23.85	5488.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Queen of the Forest	Smuggler Coat	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12819.1	-23.84	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Rat Cage	Scout's Vest	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	10601.0	-37.02	5767.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Sands of Silk	Shrouded Vest	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12777.8	-24.09	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Wanderer	Leather Vest	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11717.0	-30.39	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Yriel's Fostering	Strider Vest	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13308.6	-20.94	5528.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Bitterbloom	Feathered Robe	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12100.5	-28.11	5565.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Black Doubt	Hexer's Robe	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12225.4	-27.37	5621.0	totalEhp,maxHitPhys,fireRes	PERDA
+body	Cloak of Defiance	Havoc Raiment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13323.9	-20.84	6212.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Cloak of Flame	Silk Robe	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	16334.4	-2.96	8886.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Covenant	Altar Robe	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13217.4	-21.48	6164.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Ghostwrithe	Tattered Robe	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	15107.5	-10.25	7110.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Gloamgown	Elementalist Robe	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12921.4	-23.24	6031.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Necromantle	Bone Raiment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12206.5	-27.48	5613.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Prayers for Rain	Keth Raiment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12528.2	-25.57	5767.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Silks of Veneration	Arcane Raiment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	15634.8	-7.12	6461.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Temporalis	Silk Robe	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13673.7	-18.77	5924.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Tetzlapokal's Desire	Votive Raiment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12848.2	-23.67	5987.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Vis Mortis	Scholar's Raiment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12959.3	-23.01	6048.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Daresso's Defiance	Gladiator Armour	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12919.3	-23.25	5497.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Barrow Dweller	Rogue Armour	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11094.4	-34.09	5405.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Belly of the Beast	Explorer Armour	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12681.4	-24.66	5598.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Coat of Red	Chain Mail	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12048.4	-28.42	5521.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Coming Calamity	Heroic Armour	Body Armour	Arc	false	1265452.0	1205192.4	-4.76	16832.7	13256.1	-21.25	5421.0	spirit/ward,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Doryani's Prototype	Scale Mail	Body Armour	Arc	true	1265452.0	953200.1	-24.68	16832.7	9486.3	-43.64	5519.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,fireRes,lightRes	PERDA
+body	The Fallen Formation	Lamellar Mail	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12646.7	-24.87	5486.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Irongrasp	{version:1,2}Vagabond Armour	Body Armour	Arc	false	1265452.0	1508906.4	19.24	16832.7	11446.8	-32.00	5003.0	Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Lightning Coil	Ancestral Mail	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12223.5	-27.38	6786.0	totalEhp,maxHitPhys,lifeRegen,fireRes,lightRes	PERDA
+body	Pariah's Embrace	Cloaked Mail	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12172.7	-27.68	5450.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Perfidy	Knight Armour	Body Armour	Arc	true	1265452.0	1391997.2	10.00	16832.7	18655.4	10.83	6102.0	maxHitPhys,lifeRegen,fireRes	GANHO_DPS_EHP
+body	Pragmatism	{version:1}Explorer Armour	Body Armour	Arc	false	1265452.0	1265452.0	0.00	16832.7	14746.2	-12.40	5499.0	Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	The Sunken Vessel	Knight Armour	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	16434.9	-2.36	5488.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Widow's Reign	Knight Armour	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12887.4	-23.44	5609.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Couture of Crimson	Gilded Vestments	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13567.3	-19.40	6152.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Decree of Loyalty	Ancient Mail	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	7971.0	-52.65	3602.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Enfolding Dawn	Pilgrim Vestments	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12197.1	-27.54	5190.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Reverie	Shaman Mantle	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11892.4	-29.35	5683.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Icetomb	Mail Vestments	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12440.4	-26.09	5685.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Mutable Star	Cleric Vestments	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13200.3	-21.58	5886.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Sacrosanctum	Corvus Mantle	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13051.2	-22.47	5946.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Soul Mantle	Sacrificial Mantle	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12562.4	-25.37	5725.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Unleashed	Revered Vestments	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13465.3	-20.00	6124.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Voll's Protector	{variant:1,2}Ironclad Vestments	Body Armour	Arc	false	1265452.0	1265452.0	0.00	16832.7	12893.0	-23.40	5868.0	Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Waveshaper	Tideseer Mantle	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	14426.2	-14.30	6049.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Apron of Emiran	Hermit Garb	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12109.5	-28.06	5569.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Cospri's Will	Assassin Garb	Body Armour	Arc	false	1265452.0	1265452.0	0.00	16832.7	14223.7	-15.50	6065.0	spirit/ward,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Sorrowshroud	Ascetic Garb	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13600.6	-19.20	5941.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Vow of Naoma	Wayfarer Jacket	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	15882.9	-5.64	7129.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Forgotten Warden	Primal Markings	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13968.8	-17.01	6028.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Gloomform	Waxed Jacket	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	13447.3	-20.11	5551.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Redflare Conduit	Anchorite Garb	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	12673.3	-24.71	5638.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Sierran Inheritance	Marabout Garb	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11764.8	-30.11	5534.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes	PERDA
+body	Zerphi's Serape	{version:1}Scalper's Jacket	Body Armour	Arc	false	1265452.0	1265452.0	0.00	16832.7	14265.2	-15.25	6082.0	Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Morior Invictus	Grand Regalia	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	14599.4	-13.27	6114.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Skin of the Loyal	Garment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	15025.6	-10.74	6091.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Tabula Rasa	Garment	Body Armour	Arc	true	1265452.0	1265452.0	0.00	16832.7	11717.0	-30.39	5393.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+gloves	Atziri's Acuity	Moulded Mitts	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14436.8	-14.23	7688.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Caged Mammoth	Titan Mitts	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13992.4	-16.87	7439.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Dreadfist	Bolstered Mitts	Gloves	Arc	false	1265452.0	1232188.2	-2.63	16832.7	13855.3	-17.69	7416.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Facebreaker	Stocky Mitts	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13900.7	-17.42	7424.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Hateforge	Moulded Mitts	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14085.4	-16.32	7461.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Lochtonial Caress	Tempered Mitts	Gloves	Arc	false	1265452.0	1243857.5	-1.71	16832.7	13766.5	-18.22	7384.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Empire's Grasp	Titan Mitts	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14252.8	-15.33	7567.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	The Celestial Brace	Destroyer Mitts	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14085.4	-16.32	7463.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Treefingers	Riveted Mitts	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13197.5	-21.60	7085.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Grip of Winter	Firm Bracers	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13765.3	-18.22	7393.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Horror's Flight	Engraved Bracers	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14549.6	-13.56	7393.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Idle Hands	Sectioned Bracers	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14254.8	-15.31	7569.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Maligaro's Virtuosity	Fine Bracers	Gloves	Arc	false	1265452.0	1174175.5	-7.21	16832.7	14068.8	-16.42	7393.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Northpaw	Suede Bracers	Gloves	Arc	false	1265452.0	1214825.9	-4.00	16832.7	13765.3	-18.22	7393.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Snakebite	Spined Bracers	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13915.4	-17.33	7393.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+gloves	Candlemaker	Sombre Gloves	Gloves	Arc	false	1265452.0	1200580.0	-5.13	16832.7	13367.5	-20.59	7503.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	ERRO_REQ
+gloves	Demon Stitcher	Intricate Gloves	Gloves	Arc	false	1265452.0	1226460.8	-3.08	16832.7	14812.8	-12.00	7940.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Doedre's Tenure	Stitched Gloves	Gloves	Arc	false	1265452.0	1097329.8	-13.29	16832.7	14125.0	-16.09	7581.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Essentia Sanguis	Furtive Wraps	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14203.3	-15.62	7542.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Kitoko's Current	Jewelled Gloves	Gloves	Arc	false	1265452.0	1148176.1	-9.27	16832.7	14035.1	-16.62	7534.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Leopold's Applause	Embroidered Gloves	Gloves	Arc	false	1265452.0	1651642.2	30.52	16832.7	14352.8	-14.73	7700.0	Int,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Nightscale	Pauascale Gloves	Gloves	Arc	false	1265452.0	1267494.2	0.16	16832.7	14277.8	-15.18	7661.0	Int,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Painter's Servant	Torn Gloves	Gloves	Arc	false	1265452.0	1199090.2	-5.24	16832.7	13840.2	-17.78	7433.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Pledge of Absolution	Burnished Gauntlets	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14052.3	-16.52	7419.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Aurseize	Layered Gauntlets	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13810.1	-17.96	7400.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Death Articulated	Ornate Gauntlets	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14207.2	-15.60	7425.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Deathblow	Doubled Gauntlets	Gloves	Arc	false	1265452.0	1258965.0	-0.51	16832.7	14006.4	-16.79	7413.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Jarngreipr	Ringmail Gauntlets	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13933.9	-17.22	7484.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Valako's Vice	Plate Gauntlets	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14219.8	-15.52	7523.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Blueflame Bracers	Goldcast Cuffs	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14160.0	-15.88	7572.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Gravebind	Rope Cuffs	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13840.2	-17.78	7436.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	The Master's Reach	Tethering Bands	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	15286.7	-9.18	8090.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	The Prisoner's Manacles	Kalguuran Cuffs	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14922.7	-11.35	7935.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+gloves	Shackles of the Wretched	Aged Cuffs	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13927.4	-17.26	7461.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Blessed Bonds	Linen Wraps	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14339.6	-14.81	7611.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Dreamer's Benediction	Spiral Wraps	Gloves	Arc	false	1265452.0	1243857.5	-1.71	16832.7	14382.0	-14.56	7635.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Hand of Wisdom and Action	Variant: Pre 0.2.0	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	13891.2	-17.47	7459.0	Int,Gloves,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Killjoy	{version:1,2}Linen Wraps	Gloves	Arc	false	1265452.0	1232188.2	-2.63	16832.7	14529.0	-13.69	7710.0	Int,Gloves,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Plaguefinger	Gauze Wraps	Gloves	Arc	false	1265452.0	1374946.8	8.65	16832.7	13831.2	-17.83	7428.0	Int,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Thunderfist	Utility Wraps	Gloves	Arc	false	1265452.0	1196016.8	-5.49	16832.7	14230.5	-15.46	7556.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Sine Aequo	Grand Manchettes	Gloves	Arc	false	1265452.0	1243857.5	-1.71	16832.7	14456.2	-14.12	7628.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+boots	Atziri's Step	Cinched Boots	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8554.9	-49.18	6211.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Birth of Fury	Stone Greaves	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	9123.4	-45.80	7238.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Corpsewade	Iron Greaves	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7833.8	-53.46	6093.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Kaom's Roots	Monument Greaves	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8529.6	-49.33	6598.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+boots	The Infinite Pursuit	Bronze Greaves	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8048.5	-52.19	6243.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Legionstride	Rough Greaves	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8687.7	-48.39	6066.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Torchoak Step	Reefsteel Greaves	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8885.4	-47.21	7031.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Trampletoe	Trimmed Greaves	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7823.9	-53.52	6080.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Briarpatch	Laced Boots	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7902.8	-53.05	6144.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Bushwhack	Lizardscale Boots	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7950.5	-52.77	6050.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Gamblesprint	Embossed Boots	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8516.4	-49.41	6050.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Seven-League Step	Featherweight Boots	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7779.0	-53.79	6050.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Thunderstep	Studded Boots	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	9263.7	-44.97	6050.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes	PERDA
+boots	Bones of Ullr	Lattice Sandals	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8057.5	-52.13	6262.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Luminous Pace	Straw Sandals	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7971.7	-52.64	6196.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Wanderlust	Wrapped Sandals	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7962.9	-52.69	6189.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Windscream	Feathered Sandals	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8136.2	-51.66	6320.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Wondertrap	Silk Slippers	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8230.8	-51.10	6392.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Darkray Vectors	Braced Sabatons	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8621.3	-48.78	6061.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Duskblight	Bold Sabatons	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8191.4	-51.34	6094.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	The Knight-errant	Mail Sabatons	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7793.9	-53.70	6059.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Obern's Bastion	Stacked Sabatons	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8011.9	-52.40	6080.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+boots	Shankgonne	Covered Sabatons	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	9078.8	-46.06	7011.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Decree of Flight	Ancient Leggings	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8381.1	-50.21	6486.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Wake of Destruction	Secured Leggings	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7903.8	-53.05	6142.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Beetlebite	{version:1}Velour Shoes	Boots	Arc	false	1265452.0	1265452.0	0.00	16832.7	7922.2	-52.94	6159.0	Boots,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+boots	Ghostmarch	Threaded Shoes	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8033.6	-52.27	6178.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Nightwalker	Frayed Shoes	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	7927.5	-52.90	6162.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Powertread	Hunting Shoes	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8049.7	-52.18	6189.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Ab Aeterno	Grand Cuisses	Boots	Arc	true	1265452.0	1265452.0	0.00	16832.7	8535.7	-49.29	6395.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+staff	Atziri's Rule	Reflecting Staff	Weapon 1	Arc	true	1265452.0	103458.1	-91.82	16832.7	18224.1	8.27	9872.0	combinedDps	GANHO_EHP
+staff	Ervig's Cane	Druidic Staff	Weapon 1	Arc	true	1265452.0	88684.2	-92.99	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Screamcatcher	Roaring Staff	Weapon 1	Arc	true	1265452.0	0.0	-100.00	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	The Burden of Shadows	Chiming Staff	Weapon 1	Arc	true	1265452.0	72693.8	-94.26	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Dusk Vigil	Ashen Staff	Weapon 1	Arc	true	1265452.0	149756.3	-88.17	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Earthbound	Voltaic Staff	Weapon 1	Arc	true	1265452.0	143059.1	-88.70	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	The Raven's Flock	Perching Staff	Weapon 1	Arc	true	1265452.0	89788.1	-92.90	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	The Searing Touch	Pyrophyte Staff	Weapon 1	Arc	true	1265452.0	94236.7	-92.55	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Sire of Shards	Chiming Staff	Weapon 1	Arc	true	1265452.0	140685.1	-88.88	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Taryn's Shiver	Gelid Staff	Weapon 1	Arc	true	1265452.0	141478.4	-88.82	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	The Watcher in the Dark	Rotwood Oar	Weapon 1	Arc	true	1265452.0	81324.5	-93.57	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	The Whispering Ice	Permafrost Staff	Weapon 1	Arc	true	1265452.0	98478.3	-92.22	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Ako's Answer	Barrier Quarterstaff	Weapon 1	Arc	true	1265452.0	86108.3	-93.20	16832.7	19906.6	18.26	9145.0	combinedDps	GANHO_EHP
+staff	The Blood Thorn	Wrapped Quarterstaff	Weapon 1	Arc	true	1265452.0	86108.3	-93.20	16832.7	16941.3	0.65	9202.0	combinedDps	GANHO_EHP
+staff	Collapsing Horizon	Aeonic Quarterstaff	Weapon 1	Arc	true	1265452.0	151566.7	-88.02	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Duality	Warding Quarterstaff	Weapon 1	Arc	false	1265452.0	86108.3	-93.20	16832.7	16952.5	0.71	9207.0	Dex,combinedDps	ERRO_REQ
+staff	Matsya	Crescent Quarterstaff	Weapon 1	Arc	true	1265452.0	86108.3	-93.20	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Nazir's Judgement	Steelpoint Quarterstaff	Weapon 1	Arc	true	1265452.0	86108.3	-93.20	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	Pillar of the Caged God	Version: Pre 0.2.0	Weapon 1	Arc	false	1265452.0	86108.3	-93.20	16832.7	16832.7	0.00	9145.0	Weapon 1,combinedDps	ERRO_REQ
+staff	The Sentry	Gothic Quarterstaff	Weapon 1	Arc	true	1265452.0	86108.3	-93.20	16832.7	16832.7	0.00	9145.0	combinedDps	PERDA
+staff	The Unborn Lich	Ravenous Staff	Weapon 1	Arc	true	1265452.0	86108.3	-93.20	16832.7	27711.6	64.63	9145.0	combinedDps	GANHO_EHP
+amulet	Bonemeld	Gold Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11226.4	-19.18	4815.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Dreadroar	Bloodstone Amulet	Amulet	IceShot	true	650768.6	509424.9	-21.72	13890.0	11676.9	-15.93	4973.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Fellflight	Stellar Amulet	Amulet	IceShot	true	650768.6	508827.3	-21.81	13890.0	11164.7	-19.62	4791.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Hinekora's Will	Stellar Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11164.7	-19.62	4791.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Nighthowl	Lunar Amulet	Amulet	IceShot	true	650768.6	510694.8	-21.52	13890.0	11387.0	-18.02	4902.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Reins of the Lord	Scarlet Pendant	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	12092.5	-12.94	5142.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	The Anvil	Bloodstone Amulet	Amulet	IceShot	true	650768.6	477551.8	-26.62	13890.0	11373.6	-18.12	4851.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Astramentis	Stellar Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11831.9	-14.82	5058.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Beacon of Azis	Solar Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11115.3	-19.98	4770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Carnage Heart	Amber Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	9238.0	-33.49	4005.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Choir of the Storm	Jade Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11115.3	-19.98	4770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Defiance of Destiny	Jade Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	12082.7	-13.01	5164.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	The Everlasting Gaze	Azure Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11189.4	-19.44	4831.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Eventide Petals	Veridical Chain	Amulet	IceShot	true	650768.6	527737.3	-18.91	13890.0	11259.3	-18.94	4829.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Eye of Chayula	Gold Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	8612.3	-38.00	3753.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Fireflower	Solar Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11115.3	-19.98	4770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Fixation of Yix	Stellar Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11596.9	-16.51	4963.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Hinekora's Sight	Stellar Amulet	Amulet	IceShot	true	650768.6	555182.1	-14.69	13890.0	12762.2	-8.12	4826.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Idol of Uldurn	Crimson Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11415.8	-17.81	4889.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Igniferis	Crimson Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11115.3	-19.98	4770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Immaculate Adherence	Solar Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	13330.1	-4.03	5572.0	combinedDps,totalEhp,lifeRegen,chaosRes	PERDA
+amulet	Ligurium Talisman	Lapis Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11197.6	-19.38	4837.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	The Pandemonius	Lapis Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11115.3	-19.98	4770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Revered Resin	Amber Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11444.6	-17.61	4902.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Rondel of Fragility	Lunar Amulet	Amulet	IceShot	true	650768.6	546381.6	-16.04	13890.0	11172.9	-19.56	4817.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Serpent's Egg	Gold Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11900.2	-14.33	4822.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Stone of Lazhwar	Lapis Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11115.3	-19.98	4770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Surefooted Sigil	Jade Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11329.3	-18.44	4854.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Strugglescream	Stellar Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11164.7	-19.62	4791.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Ungil's Harmony	Azure Amulet	Amulet	IceShot	true	650768.6	374471.0	-42.46	13890.0	11288.2	-18.73	4841.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Vile Communion	Lapis Amulet	Amulet	IceShot	true	650768.6	499357.8	-23.27	13890.0	11115.3	-19.98	4770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Xoph's Blood	Amber Amulet	Amulet	IceShot	true	650768.6	133955.9	-79.42	13890.0	12794.9	-7.88	5450.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+amulet	Yoke of Suffering	Bloodstone Amulet	Amulet	IceShot	true	650768.6	511185.2	-21.45	13890.0	11267.6	-18.88	4833.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+belt	Belmund's Bandolier	Loaded Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	10085.6	-27.39	5261.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Bijouborne	Double Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9381.0	-32.46	5124.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Birthright Buckle	Wide Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9448.7	-31.98	5148.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Byrnabas	Wide Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	10780.0	-22.39	5137.0	totalEhp,maxHitPhys,coldRes	PERDA
+belt	Cat O' Nine Tails	Utility Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9950.2	-28.36	5425.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+belt	Coward's Legacy	Mail Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	8718.7	-37.23	5070.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes,chaosRes	PERDA
+belt	Darkness Enthroned	Fine Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9381.0	-32.46	5124.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Siegebreaker	Ornate Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9845.8	-29.12	5369.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Solerai's Radiance	Plate Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9471.4	-31.81	5155.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	The Gnashing Sash	Wide Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9381.0	-32.46	5124.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Goregirdle	Plate Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9744.1	-29.85	5245.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+belt	Headhunter	Heavy Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9665.6	-30.41	5276.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Molten Tenet	Plate Belt	Belt	IceShot	true	650768.6	653686.9	0.45	13890.0	9580.0	-31.03	5214.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+belt	Ingenuity	Utility Belt	Belt	IceShot	true	650768.6	680903.2	4.63	13890.0	9899.9	-28.73	5216.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+belt	Keelhaul	Linen Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9381.0	-32.46	5124.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Mageblood	Utility Belt	Belt	IceShot	true	650768.6	719997.0	10.64	13890.0	12669.3	-8.79	5152.0	totalEhp,maxHitPhys,lifeRegen	GANHO_DPS
+belt	Meginord's Girdle	Rawhide Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	11147.0	-19.75	5306.0	totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+belt	Midnight Braid	{version:1}Rawhide Belt	Belt	IceShot	false	650768.6	650768.6	0.00	13890.0	10616.2	-23.57	5138.0	Belt,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	ERRO_REQ
+belt	Ryslatha's Coil	Ornate Belt	Belt	IceShot	true	650768.6	654083.2	0.51	13890.0	9700.4	-30.16	5295.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+belt	Shavronne's Satchel	Fine Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9381.0	-32.46	5124.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Soul Tether	Long Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9469.6	-31.82	5218.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Umbilicus Immortalis	{version:1}Linen Belt	Belt	IceShot	false	650768.6	650768.6	0.00	13890.0	9381.0	-32.46	5124.0	Belt,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	ERRO_REQ
+belt	Waistgate	Heavy Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9611.8	-30.80	5248.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+belt	Zerphi's Genesis	Heavy Belt	Belt	IceShot	true	650768.6	650768.6	0.00	13890.0	9523.3	-31.44	5200.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+ring	Andvarius	Gold Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	10278.2	-26.00	5222.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes,chaosRes	PERDA
+ring	Berek's Grip	Two-Stone Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Berek's Pass	Two-Stone Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12915.6	-7.02	5295.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Berek's Respite	Two-Stone Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12915.6	-7.02	5295.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Blackflame	Amethyst Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	13070.4	-5.90	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+ring	Blackheart	Iron Ring	Ring 1	IceShot	true	650768.6	608706.0	-6.46	13890.0	12782.1	-7.98	5241.0	combinedDps,totalEhp,maxHitPhys,chaosRes	PERDA
+ring	Blistering Bond	Ruby Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12063.5	-13.15	5329.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+ring	The Burrower	Topaz Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12040.2	-13.32	5237.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+ring	Bursting Decay	Unset Ring	Ring 1	IceShot	true	650768.6	676469.1	3.95	13890.0	13070.4	-5.90	5241.0	totalEhp,maxHitPhys,lifeRegen	GANHO_DPS
+ring	Call of the Brotherhood	Topaz Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Cracklecreep	Ruby Ring	Ring 1	IceShot	true	650768.6	602221.6	-7.46	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,chaosRes	PERDA
+ring	Death Rush	Emerald Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	13042.4	-6.10	5246.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Doedre's Damning	Lazuli Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Dream Fragments	Sapphire Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Eshtera's Path	Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12915.6	-7.02	5295.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Evergrasping Ring	Pearl Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12503.2	-9.98	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Gifts from Above	Prismatic Ring	Ring 1	IceShot	true	650768.6	623302.7	-4.22	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Glowswarm	Lazuli Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Heartbound Loop	Pearl Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,chaosRes	PERDA
+ring	Icefang Orbit	Iron Ring	Ring 1	IceShot	true	650768.6	611297.5	-6.07	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Kalandra's Touch	Ring	Ring 1	IceShot	true	650768.6	676214.7	3.91	13890.0	13201.9	-4.95	5288.0	totalEhp,maxHitPhys,lifeRegen	GANHO_DPS
+ring	Levinstone	Topaz Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Ming's Heart	Amethyst Ring	Ring 1	IceShot	true	650768.6	664921.1	2.17	13890.0	10052.5	-27.63	4292.0	totalEhp,maxHitPhys,lifeRegen	GANHO_DPS
+ring	Original Sin	Amethyst Ring	Ring 1	IceShot	true	650768.6	464678.9	-28.60	13890.0	13070.4	-5.90	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+ring	Perandus Seal	Gold Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12851.3	-7.48	5273.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Polcirkeln	Sapphire Ring	Ring 1	IceShot	true	650768.6	616669.0	-5.24	13890.0	12898.4	-7.14	5288.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Prized Pain	Iron Ring	Ring 1	IceShot	true	650768.6	604100.3	-7.17	13890.0	13014.1	-6.31	5334.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Safrin's Resolve	Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12915.6	-7.02	5295.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Seed of Cataclysm	Lazuli Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	13070.4	-5.90	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+ring	Snakepit	Pearl Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	The Taming	Prismatic Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Thief's Torment	Emerald Ring	Ring 1	IceShot	true	650768.6	529344.0	-18.66	13890.0	11342.3	-18.34	5193.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Veilpiercer	Amethyst Ring	Ring 1	IceShot	true	650768.6	622240.5	-4.38	13890.0	13070.4	-5.90	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+ring	Venopuncture	Iron Ring	Ring 1	IceShot	true	650768.6	611297.5	-6.07	13890.0	13014.1	-6.31	5334.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Ventor's Gamble	Gold Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12966.9	-6.65	5315.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Vigilant View	Emerald Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	13042.4	-6.10	5247.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Whisper of the Brotherhood	Sapphire Ring	Ring 1	IceShot	true	650768.6	465889.7	-28.41	13890.0	12770.0	-8.06	5241.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+ring	Zaida's Longevity	Ring	Ring 1	IceShot	true	650768.6	601985.4	-7.50	13890.0	12915.6	-7.02	5295.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+helmet	Abyssus	Goliath Greathelm	Helmet	IceShot	true	650768.6	683045.5	4.96	13890.0	8367.7	-39.76	5103.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Black Sun Crest	Wrapped Greathelm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8096.3	-41.71	4959.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Blood Price	Fierce Greathelm	Helmet	IceShot	true	650768.6	741887.4	14.00	13890.0	8763.5	-36.91	5331.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Corona of the Red Sun	Warrior Greathelm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8258.2	-40.55	5054.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Deidbell	Elite Greathelm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8148.4	-41.34	4983.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Ezomyte Peak	Soldier Greathelm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8185.5	-41.07	5018.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+helmet	Horns of Brynden	Rusted Greathelm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8098.8	-41.69	4973.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Thrillsteel	Spired Greathelm	Helmet	IceShot	true	650768.6	707604.3	8.73	13890.0	7974.6	-42.59	4899.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Wings of Caelyn	Rusted Greathelm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	7937.2	-42.86	4881.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Alpha's Howl	Plumed Cap	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	10197.1	-26.59	4918.0	totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+helmet	The Black Insignia	Corsair Cap	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	9524.5	-31.43	4906.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Constricting Command	Viper Cap	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8662.9	-37.63	5121.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+helmet	Elevore	Hunter Hood	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8350.0	-39.88	4891.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Goldrim	Felt Cap	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	11034.3	-20.56	4906.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+helmet	Heatshiver	Velvet Cap	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	9772.3	-29.65	4909.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Innsmouth	Shabby Hood	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8671.4	-37.57	4883.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Myris Uxor	Covert Hood	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8647.5	-37.74	4900.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Radiant Grief	Lace Hood	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8355.5	-39.85	4959.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Starkonja's Head	Leatherbound Hood	Helmet	IceShot	true	650768.6	669244.4	2.84	13890.0	9018.9	-35.07	4909.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Atziri's Disdain	Gold Circlet	Helmet	IceShot	false	650768.6	650768.6	0.00	13890.0	9031.1	-34.98	5571.0	Int,totalEhp,lifeRegen,coldRes,lightRes	ERRO_REQ
+helmet	Crown of Eyes	Vermeil Circlet	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8366.7	-39.76	5199.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Crown of Thorns	Twig Circlet	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8196.3	-40.99	5137.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	The Devouring Diadem	Wicker Tiara	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8163.4	-41.23	5064.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Forbidden Gaze	Chain Tiara	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	9545.6	-31.28	5046.0	totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+helmet	Indigon	Magus Tiara	Helmet	IceShot	false	650768.6	650768.6	0.00	13890.0	8406.3	-39.48	5222.0	Int,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	ERRO_REQ
+helmet	Mask of the Stitched Demon	Feathered Tiara	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	7754.4	-44.17	4680.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+helmet	Sandstorm Visage	Chain Tiara	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8714.1	-37.26	5144.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Scold's Bridle	Jade Tiara	Helmet	IceShot	false	650768.6	650768.6	0.00	13890.0	8397.8	-39.54	5217.0	Int,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	ERRO_REQ
+helmet	Visage of Ayah	Beaded Circlet	Helmet	IceShot	true	650768.6	673807.7	3.54	13890.0	8337.0	-39.98	4687.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Assailum	Closed Helm	Helmet	IceShot	true	650768.6	687720.1	5.68	13890.0	8838.2	-36.37	4976.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	The Bringer of Rain	Decorated Helm	Helmet	IceShot	true	650768.6	743147.3	14.20	13890.0	7385.4	-46.83	2917.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Decree of Acuity	Ancient Visor	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	9969.7	-28.22	5087.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Erian's Cobble	Guarded Helm	Helmet	IceShot	true	650768.6	664569.8	2.12	13890.0	8606.1	-38.04	4955.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Greymake	Brimmed Helm	Helmet	IceShot	false	650768.6	645085.1	-0.87	13890.0	7650.9	-44.92	4653.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	ERRO_REQ
+helmet	Ironride	Visored Helm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8768.0	-36.88	4974.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	The Honoured Dead	Closed Helm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8934.0	-35.68	5193.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	The Smiling Knight	Cowled Helm	Helmet	IceShot	true	650768.6	669244.4	2.84	13890.0	8450.4	-39.16	4924.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	The Vile Knight	Shielded Helm	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8251.1	-40.60	4914.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+helmet	Bronzebeard	Horned Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8322.6	-40.08	5122.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Cornathaum	Heavy Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8004.2	-42.37	4944.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Crown of the Pale King	Cultist Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8201.8	-40.95	5062.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Crown of the Victor	Iron Crown	Helmet	IceShot	true	650768.6	694524.1	6.72	13890.0	7958.4	-42.70	4902.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	The Deepest Tower	Spiritbone Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8411.5	-39.44	5212.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Keeper of the Arc	Spiritbone Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8463.1	-39.07	5226.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+helmet	The Hallowed Monarch	Lavish Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	9612.1	-30.80	5227.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Vestige of Darkness	Tenebrous Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	9066.6	-34.73	5307.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Veil of the Night	Martyr Crown	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	6027.9	-56.60	4421.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+helmet	Atsak's Sight	Veiled Mask	Helmet	IceShot	true	650768.6	683045.5	4.96	13890.0	8343.3	-39.93	4996.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Fidelio	Shaded Mask	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8700.0	-37.36	5058.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Glimpse of Chaos	Tribal Mask	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	7296.7	-47.47	5120.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes,chaosRes	PERDA
+helmet	The Hollow Mask	Hewn Mask	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	7814.5	-43.74	5645.0	totalEhp,lifeRegen,coldRes,lightRes	PERDA
+helmet	Leer Cast	Hooded Mask	Helmet	IceShot	true	650768.6	632532.2	-2.80	13890.0	8230.2	-40.75	4988.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Mask of the Sanguimancer	Face Mask	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8214.3	-40.86	4987.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	Mind of the Council	Death Mask	Helmet	IceShot	true	650768.6	666589.1	2.43	13890.0	10196.0	-26.59	5151.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	The Three Dragons	Solid Mask	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	9675.2	-30.34	5003.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+helmet	The Vertex	Tribal Mask	Helmet	IceShot	true	650768.6	673807.7	3.54	13890.0	8464.9	-39.06	5015.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+helmet	Solus Ipse	Grand Visage	Helmet	IceShot	true	650768.6	650768.6	0.00	13890.0	8851.3	-36.28	5119.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+body	Atziri's Splendour	Sacrificial Regalia	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11956.6	-13.92	3402.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Blackbraid	Fur Plate	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10646.9	-23.35	3200.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Bramblejack	Rusted Cuirass	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	7751.3	-44.19	3258.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Brass Dome	Champion Cuirass	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10569.8	-23.90	3458.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+body	Edyrn's Tusks	Iron Cuirass	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10474.0	-24.59	3193.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Geofri's Sanctuary	Revered Vestments	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12273.1	-11.64	3795.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Greed's Embrace	Vaal Cuirass	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10714.6	-22.86	3236.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Leviathan	Chieftain Cuirass	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	9516.7	-31.49	3364.0	totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+body	The Road Warrior	Raider Plate	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10513.6	-24.31	3208.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Kaom's Heart	Conqueror Plate	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	16365.1	17.82	4911.0	maxHitPhys,lifeRegen	GANHO_EHP
+body	The Biting Gale	Full Plate	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10863.7	-21.79	3298.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Titanrot Cataphract	Maraketh Cuirass	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11291.1	-18.71	3381.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Wandering Reliquary	Steel Plate	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10650.0	-23.33	3241.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Ashrend	Pathfinder Coat	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10836.9	-21.98	3258.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Auspex	Exquisite Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	13374.0	-3.71	3273.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Briskwrap	Rhoahide Coat	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11213.3	-19.27	3161.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Bristleboar	Leather Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10487.6	-24.50	3218.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Dustbloom	Studded Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11068.9	-20.31	3161.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Foxshade	Quilted Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10497.2	-24.43	3161.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Hyrri's Ire	Adorned Coat	Body Armour	IceShot	true	650768.6	706736.9	8.60	13890.0	17650.8	27.08	3167.0	maxHitPhys,lifeRegen	GANHO_DPS_EHP
+body	Quatl's Molt	Serpentscale Coat	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12128.1	-12.68	3241.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Queen of the Forest	Smuggler Coat	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12926.2	-6.94	3164.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Rat Cage	Scout's Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	8580.3	-38.23	3502.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Sands of Silk	Shrouded Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10700.0	-22.97	3161.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Wanderer	Leather Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10300.5	-25.84	3161.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Yriel's Fostering	Strider Vest	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12371.1	-10.93	3278.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Bitterbloom	Feathered Robe	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10418.3	-24.99	3233.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Black Doubt	Hexer's Robe	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10458.2	-24.71	3257.0	totalEhp,maxHitPhys	PERDA
+body	Cloak of Defiance	Havoc Raiment	Body Armour	IceShot	false	650768.6	650768.6	0.00	13890.0	13513.8	-2.71	4234.0	Int,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Cloak of Flame	Silk Robe	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	13285.1	-4.35	5321.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Covenant	Altar Robe	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11261.8	-18.92	3552.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Ghostwrithe	Tattered Robe	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10596.6	-23.71	3354.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Gloamgown	Elementalist Robe	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10842.6	-21.94	3425.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Necromantle	Bone Raiment	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10591.6	-23.75	3281.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Prayers for Rain	Keth Raiment	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10558.7	-23.98	3318.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Silks of Veneration	Arcane Raiment	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11611.4	-16.40	3610.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Temporalis	Silk Robe	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10697.0	-22.99	3384.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Tetzlapokal's Desire	Votive Raiment	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10873.7	-21.72	3434.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Vis Mortis	Scholar's Raiment	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10866.8	-21.77	3432.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Daresso's Defiance	Gladiator Armour	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11814.9	-14.94	3262.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Barrow Dweller	Rogue Armour	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10555.8	-24.00	3174.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Belly of the Beast	Explorer Armour	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11606.3	-16.44	3341.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Coat of Red	Chain Mail	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10695.7	-23.00	3269.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Coming Calamity	Heroic Armour	Body Armour	IceShot	false	650768.6	650768.6	0.00	13890.0	10882.1	-21.66	3191.0	spirit/ward,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Doryani's Prototype	Scale Mail	Body Armour	IceShot	true	650768.6	647616.9	-0.48	13890.0	8514.5	-38.70	3268.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+body	The Fallen Formation	Lamellar Mail	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11514.4	-17.10	3250.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Irongrasp	{version:1,2}Vagabond Armour	Body Armour	IceShot	false	650768.6	764560.3	17.49	13890.0	9633.7	-30.64	2731.0	Body Armour,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Lightning Coil	Ancestral Mail	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12152.5	-12.51	4351.0	totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+body	Pariah's Embrace	Cloaked Mail	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10867.5	-21.76	3214.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Perfidy	Knight Armour	Body Armour	IceShot	true	650768.6	715845.5	10.00	13890.0	17882.0	28.74	3630.0	maxHitPhys,lifeRegen	GANHO_DPS_EHP
+body	Pragmatism	{version:1}Explorer Armour	Body Armour	IceShot	false	650768.6	650768.6	0.00	13890.0	12657.7	-8.87	3275.0	Body Armour,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	The Sunken Vessel	Knight Armour	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	15436.9	11.14	3237.0	maxHitPhys,lifeRegen	GANHO_EHP
+body	Widow's Reign	Knight Armour	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11905.1	-14.29	3353.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Couture of Crimson	Gilded Vestments	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12028.2	-13.40	3715.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Decree of Loyalty	Ancient Mail	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	3427.2	-75.33	1352.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Enfolding Dawn	Pilgrim Vestments	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10411.7	-25.04	3199.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Reverie	Shaman Mantle	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10655.4	-23.29	3303.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Icetomb	Mail Vestments	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10746.6	-22.63	3326.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Mutable Star	Cleric Vestments	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11296.6	-18.67	3444.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Sacrosanctum	Corvus Mantle	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11151.5	-19.72	3456.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Soul Mantle	Sacrificial Mantle	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10802.4	-22.23	3335.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Unleashed	Revered Vestments	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11419.7	-17.79	3534.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Voll's Protector	{variant:1,2}Ironclad Vestments	Body Armour	IceShot	false	650768.6	650768.6	0.00	13890.0	11141.5	-19.79	3462.0	Body Armour,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Waveshaper	Tideseer Mantle	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11096.9	-20.11	3463.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Apron of Emiran	Hermit Garb	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10577.7	-23.85	3267.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Cospri's Will	Assassin Garb	Body Armour	IceShot	false	650768.6	650768.6	0.00	13890.0	12365.9	-10.97	3443.0	spirit/ward,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Sorrowshroud	Ascetic Garb	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11925.1	-14.15	3391.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Vow of Naoma	Wayfarer Jacket	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	13857.9	-0.23	4108.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Forgotten Warden	Primal Markings	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12306.9	-11.40	3428.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Gloomform	Waxed Jacket	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	11408.6	-17.86	3228.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Redflare Conduit	Anchorite Garb	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10874.6	-21.71	3263.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Sierran Inheritance	Marabout Garb	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10596.1	-23.71	3220.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Zerphi's Serape	{version:1}Scalper's Jacket	Body Armour	IceShot	false	650768.6	650768.6	0.00	13890.0	12452.9	-10.35	3450.0	Body Armour,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Morior Invictus	Grand Regalia	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12886.6	-7.22	3518.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Skin of the Loyal	Garment	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	12740.4	-8.28	3204.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Tabula Rasa	Garment	Body Armour	IceShot	true	650768.6	650768.6	0.00	13890.0	10300.5	-25.84	3161.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Atziri's Acuity	Moulded Mitts	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	13417.0	-3.41	5520.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Caged Mammoth	Titan Mitts	Gloves	IceShot	true	650768.6	521912.5	-19.80	13890.0	12855.3	-7.45	5289.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Dreadfist	Bolstered Mitts	Gloves	IceShot	true	650768.6	524869.5	-19.35	13890.0	12727.9	-8.37	5265.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Facebreaker	Stocky Mitts	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12812.6	-7.76	5281.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Hateforge	Moulded Mitts	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12941.7	-6.83	5312.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Lochtonial Caress	Tempered Mitts	Gloves	IceShot	true	650768.6	545423.1	-16.19	13890.0	12928.0	-6.93	5350.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Empire's Grasp	Titan Mitts	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	13188.5	-5.05	5405.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	The Celestial Brace	Destroyer Mitts	Gloves	IceShot	true	650768.6	527680.7	-18.91	13890.0	12941.7	-6.83	5316.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Treefingers	Riveted Mitts	Gloves	IceShot	false	650768.6	508128.2	-21.92	13890.0	11718.0	-15.64	4886.0	Dex,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Grip of Winter	Firm Bracers	Gloves	IceShot	true	650768.6	517078.5	-20.54	13890.0	12655.4	-8.89	5243.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Horror's Flight	Engraved Bracers	Gloves	IceShot	true	650768.6	559232.2	-14.07	13890.0	13871.3	-0.13	5266.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Idle Hands	Sectioned Bracers	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12924.9	-6.95	5321.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Maligaro's Virtuosity	Fine Bracers	Gloves	IceShot	true	650768.6	558219.6	-14.22	13890.0	13101.1	-5.68	5249.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Northpaw	Suede Bracers	Gloves	IceShot	true	650768.6	505672.6	-22.30	13890.0	12603.1	-9.27	5242.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Snakebite	Spined Bracers	Gloves	IceShot	true	650768.6	517331.8	-20.50	13890.0	12828.4	-7.64	5246.0	combinedDps,totalEhp,maxHitPhys	PERDA
+gloves	Candlemaker	Sombre Gloves	Gloves	IceShot	true	650768.6	505713.6	-22.29	13890.0	12662.1	-8.84	5288.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Demon Stitcher	Intricate Gloves	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	13279.4	-4.40	5574.0	combinedDps,totalEhp,lifeRegen	PERDA
+gloves	Doedre's Tenure	Stitched Gloves	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12706.4	-8.52	5323.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Essentia Sanguis	Furtive Wraps	Gloves	IceShot	true	650768.6	523952.4	-19.49	13890.0	12912.0	-7.04	5312.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Kitoko's Current	Jewelled Gloves	Gloves	IceShot	true	650768.6	480372.7	-26.18	13890.0	12679.0	-8.72	5300.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Leopold's Applause	Embroidered Gloves	Gloves	IceShot	true	650768.6	710517.1	9.18	13890.0	12769.6	-8.07	5374.0	totalEhp,maxHitPhys,lifeRegen	GANHO_DPS
+gloves	Nightscale	Pauascale Gloves	Gloves	IceShot	true	650768.6	539632.7	-17.08	13890.0	12748.5	-8.22	5356.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Painter's Servant	Torn Gloves	Gloves	IceShot	true	650768.6	464810.4	-28.58	13890.0	12626.3	-9.10	5259.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Pledge of Absolution	Burnished Gauntlets	Gloves	IceShot	true	650768.6	540419.2	-16.96	13890.0	12996.7	-6.43	5274.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Aurseize	Layered Gauntlets	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12697.1	-8.59	5250.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Death Articulated	Ornate Gauntlets	Gloves	IceShot	true	650768.6	532913.4	-18.11	13890.0	13276.7	-4.42	5283.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Deathblow	Doubled Gauntlets	Gloves	IceShot	true	650768.6	560961.5	-13.80	13890.0	12956.0	-6.72	5265.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Jarngreipr	Ringmail Gauntlets	Gloves	IceShot	true	650768.6	531249.2	-18.37	13890.0	12834.8	-7.60	5321.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Valako's Vice	Plate Gauntlets	Gloves	IceShot	true	650768.6	532913.4	-18.11	13890.0	13203.1	-4.95	5362.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Blueflame Bracers	Goldcast Cuffs	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12815.2	-7.74	5332.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Gravebind	Rope Cuffs	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12667.7	-8.80	5263.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	The Master's Reach	Tethering Bands	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	13676.9	-1.53	5670.0	combinedDps,totalEhp,lifeRegen	PERDA
+gloves	The Prisoner's Manacles	Kalguuran Cuffs	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	13459.9	-3.10	5597.0	combinedDps,totalEhp	PERDA
+gloves	Shackles of the Wretched	Aged Cuffs	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12678.3	-8.72	5275.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Blessed Bonds	Linen Wraps	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12948.5	-6.78	5339.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Dreamer's Benediction	Spiral Wraps	Gloves	IceShot	true	650768.6	512897.9	-21.19	13890.0	12961.4	-6.69	5350.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Hand of Wisdom and Action	Variant: Pre 0.2.0	Gloves	IceShot	false	650768.6	569524.4	-12.48	13890.0	12691.4	-8.63	5272.0	Gloves,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Killjoy	{version:1,2}Linen Wraps	Gloves	IceShot	false	650768.6	524869.5	-19.35	13890.0	13279.0	-4.40	5456.0	Gloves,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Plaguefinger	Gauze Wraps	Gloves	IceShot	true	650768.6	584481.2	-10.19	13890.0	12622.0	-9.13	5256.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Thunderfist	Utility Wraps	Gloves	IceShot	true	650768.6	527909.5	-18.88	13890.0	12918.5	-6.99	5317.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Sine Aequo	Grand Manchettes	Gloves	IceShot	true	650768.6	545423.1	-16.19	13890.0	13155.7	-5.29	5367.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+boots	Atziri's Step	Cinched Boots	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8668.2	-37.59	5177.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Birth of Fury	Stone Greaves	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7581.3	-45.42	5112.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Corpsewade	Iron Greaves	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7449.3	-46.37	5027.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Kaom's Roots	Monument Greaves	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8235.4	-40.71	5527.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+boots	The Infinite Pursuit	Bronze Greaves	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7697.2	-44.58	5178.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Legionstride	Rough Greaves	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8236.4	-40.70	5001.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Torchoak Step	Reefsteel Greaves	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7471.4	-46.21	5034.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Trampletoe	Trimmed Greaves	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7437.1	-46.46	5017.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Briarpatch	Laced Boots	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7646.7	-44.95	5078.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Bushwhack	Lizardscale Boots	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7746.6	-44.23	4997.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Gamblesprint	Embossed Boots	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8399.5	-39.53	5008.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Seven-League Step	Featherweight Boots	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7369.5	-46.94	4982.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Thunderstep	Studded Boots	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8965.3	-35.46	5016.0	totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+boots	Bones of Ullr	Lattice Sandals	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7512.4	-45.92	5112.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Luminous Pace	Straw Sandals	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7425.6	-46.54	5056.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Wanderlust	Wrapped Sandals	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7423.1	-46.56	5053.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Windscream	Feathered Sandals	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7474.7	-46.19	5114.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Wondertrap	Silk Slippers	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7571.7	-45.49	5178.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Darkray Vectors	Braced Sabatons	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8544.6	-38.48	5016.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Duskblight	Bold Sabatons	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8102.0	-41.67	5058.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	The Knight-errant	Mail Sabatons	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7535.7	-45.75	4998.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Obern's Bastion	Stacked Sabatons	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7818.7	-43.71	5033.0	totalEhp,maxHitPhys,coldRes,lightRes	PERDA
+boots	Shankgonne	Covered Sabatons	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7755.5	-44.17	5030.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Decree of Flight	Ancient Leggings	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7683.8	-44.68	5235.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Wake of Destruction	Secured Leggings	Boots	IceShot	true	650768.6	663744.9	1.99	13890.0	7418.2	-46.59	5035.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	GANHO_DPS
+boots	Beetlebite	{version:1}Velour Shoes	Boots	IceShot	false	650768.6	658390.2	1.17	13890.0	7544.1	-45.69	5044.0	Boots,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	ERRO_REQ
+boots	Ghostmarch	Threaded Shoes	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7551.8	-45.63	5054.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Nightwalker	Frayed Shoes	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7545.4	-45.68	5042.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Powertread	Hunting Shoes	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	7646.8	-44.95	5061.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+boots	Ab Aeterno	Grand Cuisses	Boots	IceShot	true	650768.6	650768.6	0.00	13890.0	8142.5	-41.38	5206.0	totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	PERDA
+quiver	Asphyxia's Wrath	Broadhead Quiver	Weapon 2	IceShot	true	650768.6	475505.2	-26.93	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+quiver	Beyond Reach	Visceral Quiver	Weapon 2	IceShot	true	650768.6	402769.9	-38.11	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+quiver	Blackgleam	Fire Quiver	Weapon 2	IceShot	true	650768.6	437380.8	-32.79	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+quiver	Cadiro's Gambit	Primed Quiver	Weapon 2	IceShot	true	650768.6	442953.5	-31.93	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+quiver	Drillneck	Penetrating Quiver	Weapon 2	IceShot	true	650768.6	446998.7	-31.31	13890.0	15012.1	8.08	5750.0	combinedDps	GANHO_EHP
+quiver	Spinehail	Penetrating Quiver	Weapon 2	IceShot	true	650768.6	418682.0	-35.66	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+quiver	The Lethal Draw	Sacral Quiver	Weapon 2	IceShot	true	650768.6	440930.8	-32.24	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+quiver	Murkshaft	Toxic Quiver	Weapon 2	IceShot	true	650768.6	435384.2	-33.10	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+quiver	Rearguard	Blunt Quiver	Weapon 2	IceShot	true	650768.6	447198.6	-31.28	13890.0	19616.2	41.22	5598.0	combinedDps	GANHO_EHP
+quiver	The Thaumic Draw	Volant Quiver	Weapon 2	IceShot	false	650768.6	455089.2	-30.07	13890.0	13890.0	0.00	5553.0	spirit/ward,combinedDps	ERRO_REQ
+bow	Death's Harp	Dualstring Bow	Weapon 1	IceShot	true	650768.6	118301.3	-81.82	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Doomfletch	Composite Bow	Weapon 1	IceShot	true	650768.6	136817.4	-78.98	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Fairgraves' Curse	Artillery Bow	Weapon 1	IceShot	true	650768.6	159197.8	-75.54	13890.0	14211.3	2.31	5603.0	combinedDps,lifeRegen	GANHO_EHP
+bow	Ironbound	Warden Bow	Weapon 1	IceShot	true	650768.6	136847.9	-78.97	13890.0	15942.3	14.78	5577.0	combinedDps	GANHO_EHP
+bow	Periphery	Heartwood Shortbow	Weapon 1	IceShot	true	650768.6	238055.2	-63.42	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Lioneye's Glare	Heavy Bow	Weapon 1	IceShot	true	650768.6	193879.6	-70.21	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Quill Rain	Shortbow	Weapon 1	IceShot	true	650768.6	139062.0	-78.63	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Slivertongue	Zealot Bow	Weapon 1	IceShot	true	650768.6	173866.9	-73.28	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Splinterheart	Recurve Bow	Weapon 1	IceShot	true	650768.6	123754.6	-80.98	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	The Flame of Hope	Tribal Bow	Weapon 1	IceShot	true	650768.6	75603.1	-88.38	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Voltaxic Rift	Fanatic Bow	Weapon 1	IceShot	true	650768.6	256853.3	-60.53	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Widowhail	Crude Bow	Weapon 1	IceShot	true	650768.6	252308.3	-61.23	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+bow	Windripper	Greatbow	Weapon 1	IceShot	true	650768.6	203821.1	-68.68	13890.0	13890.0	0.00	5553.0	combinedDps	PERDA
+amulet	Bonemeld	Gold Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	13652.0	-15.81	6995.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Dreadroar	Bloodstone Amulet	Amulet	Eviscerate	false	1011824.5	726440.4	-28.20	16215.1	14353.1	-11.48	7283.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Fellflight	Stellar Amulet	Amulet	Eviscerate	false	1011824.5	736300.8	-27.23	16215.1	13579.8	-16.25	6960.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Hinekora's Will	Stellar Amulet	Amulet	Eviscerate	false	1011824.5	728857.9	-27.97	16215.1	13579.8	-16.25	6960.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Nighthowl	Lunar Amulet	Amulet	Eviscerate	false	1011824.5	721067.3	-28.74	16215.1	13787.4	-14.97	7078.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Reins of the Lord	Scarlet Pendant	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	14775.4	-8.88	7487.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	The Anvil	Bloodstone Amulet	Amulet	Eviscerate	false	1011824.5	677993.0	-32.99	16215.1	14038.2	-13.42	7147.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Astramentis	Stellar Amulet	Amulet	Eviscerate	true	1011824.5	750801.1	-25.80	16215.1	14308.6	-11.76	7298.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+amulet	Beacon of Azis	Solar Amulet	Amulet	Eviscerate	false	1011824.5	716193.1	-29.22	16215.1	13529.3	-16.56	6936.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Carnage Heart	Amber Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	11197.3	-30.95	5831.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Choir of the Storm	Jade Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	13529.3	-16.56	6936.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Defiance of Destiny	Jade Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	14695.3	-9.37	7489.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	The Everlasting Gaze	Azure Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13572.5	-16.30	6977.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Eventide Petals	Veridical Chain	Amulet	Eviscerate	false	1011824.5	783304.8	-22.58	16215.1	13645.5	-15.85	6992.0	Dex,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Eye of Chayula	Gold Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	10442.8	-35.60	5473.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Fireflower	Solar Amulet	Amulet	Eviscerate	false	1011824.5	715668.9	-29.27	16215.1	13529.3	-16.56	6936.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Fixation of Yix	Stellar Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	14016.6	-13.56	7167.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Hinekora's Sight	Stellar Amulet	Amulet	Eviscerate	false	1011824.5	819600.9	-19.00	16215.1	14675.2	-9.50	6960.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Idol of Uldurn	Crimson Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	13832.5	-14.69	7082.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Igniferis	Crimson Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13529.3	-16.56	6936.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Immaculate Adherence	Solar Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13692.9	-15.55	6933.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Ligurium Talisman	Lapis Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13587.4	-16.21	6992.0	Dex,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	The Pandemonius	Lapis Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13529.3	-16.56	6936.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Revered Resin	Amber Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13868.6	-14.47	7097.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Rondel of Fragility	Lunar Amulet	Amulet	Eviscerate	false	1011824.5	800691.6	-20.87	16215.1	11847.5	-26.94	6976.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes	ERRO_REQ
+amulet	Serpent's Egg	Gold Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	13666.5	-15.72	7002.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Stone of Lazhwar	Lapis Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13529.3	-16.56	6936.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Surefooted Sigil	Jade Amulet	Amulet	Eviscerate	false	1011824.5	742246.7	-26.64	16215.1	13745.9	-15.23	7038.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Strugglescream	Stellar Amulet	Amulet	Eviscerate	false	1011824.5	728832.2	-27.97	16215.1	13579.8	-16.25	6960.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Ungil's Harmony	Azure Amulet	Amulet	Eviscerate	false	1011824.5	546211.3	-46.02	16215.1	13702.6	-15.49	7018.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Vile Communion	Lapis Amulet	Amulet	Eviscerate	false	1011824.5	715561.0	-29.28	16215.1	13529.3	-16.56	6936.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Xoph's Blood	Amber Amulet	Amulet	Eviscerate	false	1011824.5	63162.3	-93.76	16215.1	15576.1	-3.94	7904.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+amulet	Yoke of Suffering	Bloodstone Amulet	Amulet	Eviscerate	false	1011824.5	715599.0	-29.28	16215.1	13680.9	-15.63	7008.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+belt	Belmund's Bandolier	Loaded Belt	Belt	Eviscerate	true	1011824.5	867370.2	-14.28	16215.1	16467.5	1.56	8094.0	combinedDps,maxHitPhys,lifeRegen	GANHO_EHP
+belt	Bijouborne	Double Belt	Belt	Eviscerate	true	1011824.5	867370.2	-14.28	16215.1	15778.4	-2.69	7941.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Birthright Buckle	Wide Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15837.9	-2.33	7968.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Byrnabas	Wide Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15778.4	-2.69	7941.0	combinedDps,totalEhp,maxHitPhys	PERDA
+belt	Cat O' Nine Tails	Utility Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	16554.7	2.09	8298.0	combinedDps	GANHO_EHP
+belt	Coward's Legacy	Mail Belt	Belt	Eviscerate	true	1011824.5	867370.2	-14.28	16215.1	15485.7	-4.50	7870.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,chaosRes	PERDA
+belt	Darkness Enthroned	Fine Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15778.4	-2.69	7941.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Siegebreaker	Ornate Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	16431.5	1.33	8242.0	combinedDps	GANHO_EHP
+belt	Solerai's Radiance	Plate Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15837.9	-2.33	7975.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	The Gnashing Sash	Wide Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15778.4	-2.69	7941.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Goregirdle	Plate Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	16043.4	-1.06	8685.0	combinedDps,totalEhp	PERDA
+belt	Headhunter	Heavy Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	16177.7	-0.23	8125.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Molten Tenet	Plate Belt	Belt	Eviscerate	true	1011824.5	869639.5	-14.05	16215.1	16627.8	2.55	8130.0	combinedDps,maxHitPhys,lifeRegen	GANHO_EHP
+belt	Ingenuity	Utility Belt	Belt	Eviscerate	true	1011824.5	872992.8	-13.72	16215.1	16401.3	1.15	8146.0	combinedDps	GANHO_EHP
+belt	Keelhaul	Linen Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15778.4	-2.69	7941.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Mageblood	Utility Belt	Belt	Eviscerate	true	1011824.5	1018154.3	0.63	16215.1	16721.3	3.12	8441.0	lifeRegen	GANHO_DPS_EHP
+belt	Meginord's Girdle	Rawhide Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	16256.1	0.25	8161.0	combinedDps	GANHO_EHP
+belt	Midnight Braid	{version:1}Rawhide Belt	Belt	Eviscerate	false	1011824.5	862646.2	-14.74	16215.1	15778.4	-2.69	7941.0	Belt,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+belt	Shavronne's Satchel	Fine Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15778.4	-2.69	7941.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Soul Tether	Long Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15864.2	-2.16	8020.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Umbilicus Immortalis	{version:1}Linen Belt	Belt	Eviscerate	false	1011824.5	862646.2	-14.74	16215.1	15778.4	-2.69	7941.0	Belt,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+belt	Waistgate	Heavy Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	16095.6	-0.74	8086.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+belt	Zerphi's Genesis	Heavy Belt	Belt	Eviscerate	true	1011824.5	862646.2	-14.74	16215.1	15994.9	-1.36	8041.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+ring	Andvarius	Gold Ring	Ring 1	Eviscerate	false	1011824.5	981470.5	-3.00	16215.1	8888.1	-45.19	7591.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes,chaosRes	ERRO_REQ
+ring	Berek's Grip	Two-Stone Ring	Ring 1	Eviscerate	true	1011824.5	986877.3	-2.47	16215.1	13180.4	-18.72	7770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+ring	Berek's Pass	Two-Stone Ring	Ring 1	Eviscerate	true	1011824.5	969322.2	-4.20	16215.1	13314.5	-17.89	7843.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+ring	Berek's Respite	Two-Stone Ring	Ring 1	Eviscerate	false	1011824.5	986877.3	-2.47	16215.1	11183.6	-31.03	7843.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Blackflame	Amethyst Ring	Ring 1	Eviscerate	false	1011824.5	969444.6	-4.19	16215.1	11270.0	-30.50	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	ERRO_REQ
+ring	Blackheart	Iron Ring	Ring 1	Eviscerate	false	1011824.5	976589.1	-3.48	16215.1	11201.5	-30.92	7770.0	Int,combinedDps,totalEhp,maxHitPhys,coldRes,chaosRes	ERRO_REQ
+ring	Blistering Bond	Ruby Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	10492.5	-35.29	7881.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	The Burrower	Topaz Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	10491.9	-35.30	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Bursting Decay	Unset Ring	Ring 1	Eviscerate	false	1011824.5	1075872.8	6.33	16215.1	11270.0	-30.50	7770.0	Int,totalEhp,maxHitPhys,lifeRegen,coldRes	ERRO_REQ
+ring	Call of the Brotherhood	Topaz Ring	Ring 1	Eviscerate	true	1011824.5	969322.2	-4.20	16215.1	11070.9	-31.72	7770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+ring	Cracklecreep	Ruby Ring	Ring 1	Eviscerate	false	1011824.5	969419.8	-4.19	16215.1	11070.9	-31.72	7770.0	Int,combinedDps,totalEhp,maxHitPhys,coldRes,chaosRes	ERRO_REQ
+ring	Death Rush	Emerald Ring	Ring 1	Eviscerate	false	1011824.5	981470.5	-3.00	16215.1	11187.9	-31.00	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Doedre's Damning	Lazuli Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11717.6	-27.74	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Dream Fragments	Sapphire Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	12842.9	-20.80	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Eshtera's Path	Ring	Ring 1	Eviscerate	true	1011824.5	986877.3	-2.47	16215.1	12891.0	-20.50	7843.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+ring	Evergrasping Ring	Pearl Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	10892.4	-32.83	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Gifts from Above	Prismatic Ring	Ring 1	Eviscerate	false	1011824.5	1027038.8	1.50	16215.1	11649.6	-28.16	7770.0	Int,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Glowswarm	Lazuli Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11070.9	-31.72	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Heartbound Loop	Pearl Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11070.9	-31.72	7770.0	Int,combinedDps,totalEhp,maxHitPhys,coldRes,chaosRes	ERRO_REQ
+ring	Icefang Orbit	Iron Ring	Ring 1	Eviscerate	false	1011824.5	998090.1	-1.36	16215.1	11070.9	-31.72	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Kalandra's Touch	Ring	Ring 1	Eviscerate	false	1011824.5	993824.2	-1.78	16215.1	12277.5	-24.28	8242.0	Int,combinedDps,totalEhp,coldRes	ERRO_REQ
+ring	Levinstone	Topaz Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11070.9	-31.72	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Ming's Heart	Amethyst Ring	Ring 1	Eviscerate	false	1011824.5	1049478.1	3.72	16215.1	9037.0	-44.27	6375.0	Int,totalEhp,maxHitPhys,lifeRegen,coldRes	ERRO_REQ
+ring	Original Sin	Amethyst Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11270.0	-30.50	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	ERRO_REQ
+ring	Perandus Seal	Gold Ring	Ring 1	Eviscerate	false	1011824.5	981470.5	-3.00	16215.1	11135.3	-31.33	7811.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Polcirkeln	Sapphire Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	12958.0	-20.09	7833.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Prized Pain	Iron Ring	Ring 1	Eviscerate	false	1011824.5	983216.3	-2.83	16215.1	11261.4	-30.55	7892.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Safrin's Resolve	Ring	Ring 1	Eviscerate	true	1011824.5	986877.3	-2.47	16215.1	12891.0	-20.50	7843.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+ring	Seed of Cataclysm	Lazuli Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11270.0	-30.50	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	ERRO_REQ
+ring	Snakepit	Pearl Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11070.9	-31.72	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	The Taming	Prismatic Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	12761.2	-21.30	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Thief's Torment	Emerald Ring	Ring 1	Eviscerate	false	1011824.5	956662.6	-5.45	16215.1	8399.2	-48.20	7298.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,lightRes,chaosRes	ERRO_REQ
+ring	Veilpiercer	Amethyst Ring	Ring 1	Eviscerate	true	1011824.5	1003199.2	-0.85	16215.1	11270.0	-30.50	7770.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+ring	Venopuncture	Iron Ring	Ring 1	Eviscerate	false	1011824.5	980335.3	-3.11	16215.1	11261.4	-30.55	7892.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Ventor's Gamble	Gold Ring	Ring 1	Eviscerate	false	1011824.5	969322.2	-4.20	16215.1	11210.4	-30.86	7859.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Vigilant View	Emerald Ring	Ring 1	Eviscerate	false	1011824.5	986877.3	-2.47	16215.1	11187.9	-31.00	7770.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Whisper of the Brotherhood	Sapphire Ring	Ring 1	Eviscerate	false	1011824.5	1024746.5	1.28	16215.1	12842.9	-20.80	7770.0	Int,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	ERRO_REQ
+ring	Zaida's Longevity	Ring	Ring 1	Eviscerate	true	1011824.5	986877.3	-2.47	16215.1	11183.6	-31.03	7843.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes,chaosRes	PERDA
+helmet	Abyssus	Goliath Greathelm	Helmet	Eviscerate	true	1011824.5	1096930.7	8.41	16215.1	6872.7	-57.62	5541.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Black Sun Crest	Wrapped Greathelm	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6857.6	-57.71	5484.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Blood Price	Fierce Greathelm	Helmet	Eviscerate	true	1011824.5	1171287.4	15.76	16215.1	6596.6	-59.32	5307.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Corona of the Red Sun	Warrior Greathelm	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7742.5	-52.25	6311.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Deidbell	Elite Greathelm	Helmet	Eviscerate	true	1011824.5	1011872.5	0.00	16215.1	6782.2	-58.17	5435.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Ezomyte Peak	Soldier Greathelm	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6830.0	-57.88	5459.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+helmet	Horns of Brynden	Rusted Greathelm	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6784.9	-58.16	5428.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Thrillsteel	Spired Greathelm	Helmet	Eviscerate	true	1011824.5	1111660.8	9.87	16215.1	6693.3	-58.72	5357.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Wings of Caelyn	Rusted Greathelm	Helmet	Eviscerate	true	1011824.5	1017368.2	0.55	16215.1	6671.4	-58.86	5342.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Alpha's Howl	Plumed Cap	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8246.5	-49.14	5334.0	totalEhp,maxHitPhys,lifeRegen,fireRes,lightRes	PERDA
+helmet	The Black Insignia	Corsair Cap	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7443.1	-54.10	5334.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Constricting Command	Viper Cap	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7080.5	-56.33	5537.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+helmet	Elevore	Hunter Hood	Helmet	Eviscerate	true	1011824.5	1017368.2	0.55	16215.1	6880.8	-57.57	5334.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Goldrim	Felt Cap	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	10240.5	-36.85	6421.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Heatshiver	Velvet Cap	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8739.5	-46.10	6209.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Innsmouth	Shabby Hood	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6977.4	-56.97	5316.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Myris Uxor	Covert Hood	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6957.4	-57.09	5334.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Radiant Grief	Lace Hood	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8077.8	-50.18	6495.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Starkonja's Head	Leatherbound Hood	Helmet	Eviscerate	true	1011824.5	1066238.5	5.38	16215.1	7115.8	-56.12	5334.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Atziri's Disdain	Gold Circlet	Helmet	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	7305.5	-54.95	5863.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	Crown of Eyes	Vermeil Circlet	Helmet	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	6553.2	-59.59	5251.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	Crown of Thorns	Twig Circlet	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6758.2	-58.32	5497.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	The Devouring Diadem	Wicker Tiara	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6804.5	-58.04	5472.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Forbidden Gaze	Chain Tiara	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7733.0	-52.31	5430.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Indigon	Magus Tiara	Helmet	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	6873.8	-57.61	5547.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	Mask of the Stitched Demon	Feathered Tiara	Helmet	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	6583.0	-59.40	5217.0	Int,totalEhp,maxHitPhys,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	Sandstorm Visage	Chain Tiara	Helmet	Eviscerate	true	1011824.5	1017368.2	0.55	16215.1	6884.7	-57.54	5500.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Scold's Bridle	Jade Tiara	Helmet	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	6869.3	-57.64	5544.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	Visage of Ayah	Beaded Circlet	Helmet	Eviscerate	true	1011824.5	1072530.9	6.00	16215.1	6921.8	-57.31	5217.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Assailum	Closed Helm	Helmet	Eviscerate	true	1011824.5	1109033.1	9.61	16215.1	7037.8	-56.60	5404.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	The Bringer of Rain	Decorated Helm	Helmet	Eviscerate	true	1011824.5	1254847.4	24.02	16215.1	6367.0	-60.73	4634.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Decree of Acuity	Ancient Visor	Helmet	Eviscerate	true	1011824.5	1017368.2	0.55	16215.1	7233.9	-55.39	5452.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Erian's Cobble	Guarded Helm	Helmet	Eviscerate	true	1011824.5	1048326.3	3.61	16215.1	7216.1	-55.50	5551.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Greymake	Brimmed Helm	Helmet	Eviscerate	false	1011824.5	922000.3	-8.88	16215.1	6397.3	-60.55	5130.0	Dex,Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	Ironride	Visored Helm	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7143.8	-55.94	5412.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	The Honoured Dead	Closed Helm	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7232.5	-55.40	5594.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	The Smiling Knight	Cowled Helm	Helmet	Eviscerate	true	1011824.5	1060428.6	4.80	16215.1	6850.5	-57.75	5370.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	The Vile Knight	Shielded Helm	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6839.2	-57.82	5361.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+helmet	Bronzebeard	Horned Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6903.2	-57.43	5536.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Cornathaum	Heavy Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6704.7	-58.65	5384.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Crown of the Pale King	Cultist Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6833.7	-57.86	5482.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Crown of the Victor	Iron Crown	Helmet	Eviscerate	true	1011824.5	1102800.0	8.99	16215.1	6681.1	-58.80	5353.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	The Deepest Tower	Spiritbone Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6939.1	-57.21	5594.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Keeper of the Arc	Spiritbone Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6885.3	-57.54	5575.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+helmet	The Hallowed Monarch	Lavish Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8109.5	-49.99	6019.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Vestige of Darkness	Tenebrous Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7066.4	-56.42	5653.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Veil of the Night	Martyr Crown	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7540.8	-53.49	6789.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+helmet	Atsak's Sight	Veiled Mask	Helmet	Eviscerate	true	1011824.5	1096930.7	8.41	16215.1	6852.2	-57.74	5402.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Fidelio	Shaded Mask	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6950.0	-57.14	5435.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Glimpse of Chaos	Tribal Mask	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6346.6	-60.86	5527.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes,chaosRes	PERDA
+helmet	The Hollow Mask	Hewn Mask	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6256.2	-61.42	5619.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Leer Cast	Hooded Mask	Helmet	Eviscerate	true	1011824.5	982381.6	-2.91	16215.1	6758.9	-58.32	5419.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Mask of the Sanguimancer	Face Mask	Helmet	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	6283.6	-61.25	5014.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	Mind of the Council	Death Mask	Helmet	Eviscerate	false	1011824.5	1048538.6	3.63	16215.1	7716.2	-52.41	5480.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+helmet	The Three Dragons	Solid Mask	Helmet	Eviscerate	true	1011824.5	1011626.4	-0.02	16215.1	8263.9	-49.04	5897.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+helmet	The Vertex	Tribal Mask	Helmet	Eviscerate	true	1011824.5	1072530.9	6.00	16215.1	6857.5	-57.71	5410.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+helmet	Solus Ipse	Grand Visage	Helmet	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	7007.9	-56.78	5489.0	Dex,Int,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+body	Atziri's Splendour	Sacrificial Regalia	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	13435.9	-17.14	5176.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Blackbraid	Fur Plate	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	15408.8	-4.97	4963.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Bramblejack	Rusted Cuirass	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	10832.3	-33.20	5027.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Brass Dome	Champion Cuirass	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11681.3	-27.96	5466.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+body	Edyrn's Tusks	Iron Cuirass	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11262.7	-30.54	4966.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Geofri's Sanctuary	Revered Vestments	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	15356.7	-5.29	6115.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Greed's Embrace	Vaal Cuirass	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	13237.3	-18.36	5047.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Leviathan	Chieftain Cuirass	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	14772.1	-8.90	5403.0	totalEhp,maxHitPhys,lifeRegen,lightRes	PERDA
+body	The Road Warrior	Raider Plate	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12930.3	-20.26	4978.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Kaom's Heart	Conqueror Plate	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	16511.3	1.83	7001.0	maxHitPhys,lifeRegen,fireRes	GANHO_EHP
+body	The Biting Gale	Full Plate	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12616.6	-22.19	5108.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Titanrot Cataphract	Maraketh Cuirass	Body Armour	Eviscerate	false	1011824.5	993824.2	-1.78	16215.1	12346.2	-23.86	5353.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Wandering Reliquary	Steel Plate	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11499.5	-29.08	5036.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Ashrend	Pathfinder Coat	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	13158.0	-18.85	5025.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Auspex	Exquisite Vest	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	13068.4	-19.41	5037.0	Dex,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Briskwrap	Rhoahide Coat	Body Armour	Eviscerate	true	1011824.5	1017368.2	0.55	16215.1	11537.7	-28.85	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	GANHO_DPS
+body	Bristleboar	Leather Vest	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11246.3	-30.64	4976.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Dustbloom	Studded Vest	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11572.9	-28.63	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Foxshade	Quilted Vest	Body Armour	Eviscerate	true	1011824.5	1017368.2	0.55	16215.1	11320.7	-30.18	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	GANHO_DPS
+body	Hyrri's Ire	Adorned Coat	Body Armour	Eviscerate	true	1011824.5	1026389.6	1.44	16215.1	14075.1	-13.20	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	GANHO_DPS
+body	Quatl's Molt	Serpentscale Coat	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12010.2	-25.93	5003.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Queen of the Forest	Smuggler Coat	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11865.1	-26.83	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Rat Cage	Scout's Vest	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	10393.7	-35.90	5317.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Sands of Silk	Shrouded Vest	Body Armour	Eviscerate	true	1011824.5	1012387.0	0.06	16215.1	12181.3	-24.88	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	GANHO_DPS
+body	The Wanderer	Leather Vest	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11079.1	-31.67	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Yriel's Fostering	Strider Vest	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12477.9	-23.05	5044.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Bitterbloom	Feathered Robe	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11154.8	-31.21	4970.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Black Doubt	Hexer's Robe	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11179.6	-31.05	4990.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Cloak of Defiance	Havoc Raiment	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	11955.1	-26.27	5362.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Cloak of Flame	Silk Robe	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	15506.0	-4.37	7817.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	The Covenant	Altar Robe	Body Armour	Eviscerate	false	1011824.5	1093226.5	8.05	16215.1	11788.1	-27.30	5295.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Ghostwrithe	Tattered Robe	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	10148.8	-37.41	4629.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Gloamgown	Elementalist Robe	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	11399.5	-29.70	5137.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Necromantle	Bone Raiment	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11313.3	-30.23	5031.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Prayers for Rain	Keth Raiment	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11244.1	-30.66	5042.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Silks of Veneration	Arcane Raiment	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	12059.8	-25.63	5291.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Temporalis	Silk Robe	Body Armour	Eviscerate	true	1011824.5	1012401.5	0.06	16215.1	12317.8	-24.04	5099.0	totalEhp,maxHitPhys,lifeRegen,fireRes	GANHO_DPS
+body	Tetzlapokal's Desire	Votive Raiment	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11491.9	-29.13	5170.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Vis Mortis	Scholar's Raiment	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	11414.4	-29.61	5143.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Daresso's Defiance	Gladiator Armour	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12284.6	-24.24	5074.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Barrow Dweller	Rogue Armour	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	10459.6	-35.49	4932.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Belly of the Beast	Explorer Armour	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12144.2	-25.11	5150.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Coat of Red	Chain Mail	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11443.4	-29.43	5041.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Coming Calamity	Heroic Armour	Body Armour	Eviscerate	false	1011824.5	1014485.5	0.26	16215.1	13183.6	-18.70	4962.0	spirit/ward,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Doryani's Prototype	Scale Mail	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	9910.5	-38.88	5064.0	totalEhp,maxHitPhys,lifeRegen,fireRes,lightRes	PERDA
+body	The Fallen Formation	Lamellar Mail	Body Armour	Eviscerate	true	1011824.5	1012269.7	0.04	16215.1	12012.0	-25.92	5052.0	totalEhp,maxHitPhys,lifeRegen,fireRes	GANHO_DPS
+body	Irongrasp	{version:1,2}Vagabond Armour	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	8880.9	-45.23	3852.0	Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Lightning Coil	Ancestral Mail	Body Armour	Eviscerate	true	1011824.5	1017368.2	0.55	16215.1	10557.4	-34.89	5983.0	totalEhp,maxHitPhys,lifeRegen,fireRes,lightRes	GANHO_DPS
+body	Pariah's Embrace	Cloaked Mail	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11606.4	-28.42	4989.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Perfidy	Knight Armour	Body Armour	Eviscerate	true	1011824.5	1113007.0	10.00	16215.1	17996.1	10.98	5664.0	maxHitPhys,lifeRegen,fireRes	GANHO_DPS_EHP
+body	Pragmatism	{version:1}Explorer Armour	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	14016.6	-13.56	5113.0	Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	The Sunken Vessel	Knight Armour	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	16270.7	0.34	4599.0	maxHitPhys,lifeRegen,fireRes	GANHO_EHP
+body	Widow's Reign	Knight Armour	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12348.0	-23.85	5171.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Couture of Crimson	Gilded Vestments	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	12906.6	-20.40	5651.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Decree of Loyalty	Ancient Mail	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	3243.5	-80.00	2073.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Enfolding Dawn	Pilgrim Vestments	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12172.3	-24.93	4946.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Reverie	Shaman Mantle	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	10839.8	-33.15	5062.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Icetomb	Mail Vestments	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11537.3	-28.85	5096.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Mutable Star	Cleric Vestments	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12764.0	-21.28	5580.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Sacrosanctum	Corvus Mantle	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11834.3	-27.02	5249.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Soul Mantle	Sacrificial Mantle	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11524.3	-28.93	5103.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	The Unleashed	Revered Vestments	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	12002.0	-25.98	5330.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Voll's Protector	{variant:1,2}Ironclad Vestments	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	11714.2	-27.76	5225.0	Int,Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Waveshaper	Tideseer Mantle	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	13319.2	-17.86	5198.0	Int,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+body	Apron of Emiran	Hermit Garb	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11309.9	-30.25	5020.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Cospri's Will	Assassin Garb	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	12351.5	-23.83	5149.0	spirit/ward,Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Sorrowshroud	Ascetic Garb	Body Armour	Eviscerate	false	1011824.5	1017368.2	0.55	16215.1	12095.0	-25.41	5105.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Vow of Naoma	Wayfarer Jacket	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	14487.8	-10.65	6174.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Forgotten Warden	Primal Markings	Body Armour	Eviscerate	false	1011824.5	1017368.2	0.55	16215.1	12316.7	-24.04	5136.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Gloomform	Waxed Jacket	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12539.4	-22.67	4965.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Redflare Conduit	Anchorite Garb	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11431.0	-29.50	4996.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Sierran Inheritance	Marabout Garb	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	10412.5	-35.79	4959.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes	PERDA
+body	Zerphi's Serape	{version:1}Scalper's Jacket	Body Armour	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	12367.6	-23.73	5155.0	Int,Body Armour,totalEhp,maxHitPhys,lifeRegen,fireRes	ERRO_REQ
+body	Morior Invictus	Grand Regalia	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	12947.3	-20.15	5305.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+body	Skin of the Loyal	Garment	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	14009.3	-13.60	5082.0	totalEhp,maxHitPhys,lifeRegen	PERDA
+body	Tabula Rasa	Garment	Body Armour	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	11079.1	-31.67	4908.0	totalEhp,maxHitPhys,lifeRegen,fireRes	PERDA
+gloves	Atziri's Acuity	Moulded Mitts	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14972.0	-7.67	7582.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Caged Mammoth	Titan Mitts	Gloves	Eviscerate	true	1011824.5	771053.5	-23.80	16215.1	14423.7	-11.05	7307.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Dreadfist	Bolstered Mitts	Gloves	Eviscerate	true	1011824.5	779900.0	-22.92	16215.1	14316.0	-11.71	7279.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Facebreaker	Stocky Mitts	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14478.1	-10.71	7334.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Hateforge	Moulded Mitts	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14478.1	-10.71	7334.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Lochtonial Caress	Tempered Mitts	Gloves	Eviscerate	true	1011824.5	816407.3	-19.31	16215.1	14556.8	-10.23	7378.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Empire's Grasp	Titan Mitts	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14684.9	-9.44	7451.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	The Celestial Brace	Destroyer Mitts	Gloves	Eviscerate	true	1011824.5	777669.6	-23.14	16215.1	14478.1	-10.71	7337.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Treefingers	Riveted Mitts	Gloves	Eviscerate	false	1011824.5	751787.4	-25.70	16215.1	12567.7	-22.49	6453.0	Dex,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Grip of Winter	Firm Bracers	Gloves	Eviscerate	true	1011824.5	763800.3	-24.51	16215.1	14262.8	-12.04	7250.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Horror's Flight	Engraved Bracers	Gloves	Eviscerate	true	1011824.5	826456.7	-18.32	16215.1	15066.3	-7.08	7250.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Idle Hands	Sectioned Bracers	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14485.3	-10.67	7313.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Maligaro's Virtuosity	Fine Bracers	Gloves	Eviscerate	true	1011824.5	828848.8	-18.08	16215.1	14573.9	-10.12	7250.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Northpaw	Suede Bracers	Gloves	Eviscerate	true	1011824.5	691615.9	-31.65	16215.1	14262.8	-12.04	7250.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Snakebite	Spined Bracers	Gloves	Eviscerate	true	1011824.5	893570.8	-11.69	16215.1	14416.7	-11.09	7250.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Candlemaker	Sombre Gloves	Gloves	Eviscerate	true	1011824.5	762012.9	-24.69	16215.1	12870.0	-20.63	7290.0	combinedDps,totalEhp,maxHitPhys,lifeRegen,coldRes	PERDA
+gloves	Demon Stitcher	Intricate Gloves	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14873.3	-8.27	7596.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Doedre's Tenure	Stitched Gloves	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14335.8	-11.59	7319.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Essentia Sanguis	Furtive Wraps	Gloves	Eviscerate	true	1011824.5	770898.4	-23.81	16215.1	14475.0	-10.73	7304.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Kitoko's Current	Jewelled Gloves	Gloves	Eviscerate	true	1011824.5	711783.8	-29.65	16215.1	14317.1	-11.70	7301.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Leopold's Applause	Embroidered Gloves	Gloves	Eviscerate	false	1011824.5	762223.1	-24.67	16215.1	14381.7	-11.31	7361.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Nightscale	Pauascale Gloves	Gloves	Eviscerate	true	1011824.5	825920.5	-18.37	16215.1	14366.4	-11.40	7346.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Painter's Servant	Torn Gloves	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14278.1	-11.95	7264.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Pledge of Absolution	Burnished Gauntlets	Gloves	Eviscerate	true	1011824.5	807287.9	-20.21	16215.1	14470.5	-10.76	7282.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Aurseize	Layered Gauntlets	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14262.8	-12.04	7260.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Death Articulated	Ornate Gauntlets	Gloves	Eviscerate	true	1011824.5	798192.6	-21.11	16215.1	14683.0	-9.45	7292.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Deathblow	Doubled Gauntlets	Gloves	Eviscerate	true	1011824.5	840202.7	-16.96	16215.1	14470.5	-10.76	7273.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Jarngreipr	Ringmail Gauntlets	Gloves	Eviscerate	true	1011824.5	792725.9	-21.65	16215.1	14454.7	-10.86	7345.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Valako's Vice	Plate Gauntlets	Gloves	Eviscerate	true	1011824.5	802739.7	-20.66	16215.1	14732.6	-9.14	7396.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Blueflame Bracers	Goldcast Cuffs	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14377.4	-11.33	7332.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Gravebind	Rope Cuffs	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14278.1	-11.95	7268.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	The Master's Reach	Tethering Bands	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	15077.5	-7.02	7696.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	The Prisoner's Manacles	Kalguuran Cuffs	Gloves	Eviscerate	false	1011824.5	761809.7	-24.71	16215.1	14967.6	-7.69	7627.0	Int,combinedDps,totalEhp,maxHitPhys	ERRO_REQ
+gloves	Shackles of the Wretched	Aged Cuffs	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14286.6	-11.89	7282.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Blessed Bonds	Linen Wraps	Gloves	Eviscerate	true	1011824.5	761809.7	-24.71	16215.1	14502.5	-10.56	7329.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Dreamer's Benediction	Spiral Wraps	Gloves	Eviscerate	false	1011824.5	761809.7	-24.71	16215.1	14511.1	-10.51	7337.0	Int,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Hand of Wisdom and Action	Variant: Pre 0.2.0	Gloves	Eviscerate	false	1011824.5	800989.7	-20.84	16215.1	14288.3	-11.88	7274.0	Gloves,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Killjoy	{version:1,2}Linen Wraps	Gloves	Eviscerate	false	1011824.5	779900.0	-22.92	16215.1	14838.6	-8.49	7473.0	Gloves,combinedDps,totalEhp,maxHitPhys,lifeRegen	ERRO_REQ
+gloves	Plaguefinger	Gauze Wraps	Gloves	Eviscerate	true	1011824.5	881218.7	-12.91	16215.1	14276.4	-11.96	7263.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Thunderfist	Utility Wraps	Gloves	Eviscerate	true	1011824.5	789095.5	-22.01	16215.1	14480.2	-10.70	7309.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+gloves	Sine Aequo	Grand Manchettes	Gloves	Eviscerate	true	1011824.5	816407.3	-19.31	16215.1	14765.2	-8.94	7359.0	combinedDps,totalEhp,maxHitPhys,lifeRegen	PERDA
+boots	Atziri's Step	Cinched Boots	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8004.4	-50.64	6172.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Birth of Fury	Stone Greaves	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8813.0	-45.65	7358.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Corpsewade	Iron Greaves	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7422.2	-54.23	6064.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Kaom's Roots	Monument Greaves	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8049.9	-50.36	6555.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+boots	The Infinite Pursuit	Bronze Greaves	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7608.7	-53.08	6212.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Legionstride	Rough Greaves	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8207.7	-49.38	6035.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Torchoak Step	Reefsteel Greaves	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8352.6	-48.49	6970.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Trampletoe	Trimmed Greaves	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7393.6	-54.40	6054.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Briarpatch	Laced Boots	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7566.1	-53.34	6109.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Bushwhack	Lizardscale Boots	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7527.0	-53.58	6017.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Gamblesprint	Embossed Boots	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8039.1	-50.42	6017.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Seven-League Step	Featherweight Boots	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7366.3	-54.57	6017.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Thunderstep	Studded Boots	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8830.4	-45.54	6017.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Bones of Ullr	Lattice Sandals	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7472.3	-53.92	6126.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Luminous Pace	Straw Sandals	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7399.2	-54.37	6069.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Wanderlust	Wrapped Sandals	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7397.5	-54.38	6064.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Windscream	Feathered Sandals	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7427.0	-54.20	6111.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Wondertrap	Silk Slippers	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7505.5	-53.71	6173.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Darkray Vectors	Braced Sabatons	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8219.2	-49.31	6031.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Duskblight	Bold Sabatons	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7761.7	-52.13	6071.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	The Knight-errant	Mail Sabatons	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7459.6	-54.00	6029.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Obern's Bastion	Stacked Sabatons	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7554.9	-53.41	6053.0	totalEhp,maxHitPhys,fireRes,coldRes,lightRes	PERDA
+boots	Shankgonne	Covered Sabatons	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	8672.7	-46.51	6946.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Decree of Flight	Ancient Leggings	Boots	Eviscerate	false	1011824.5	1011824.5	0.00	16215.1	7516.4	-53.65	6214.0	Int,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+boots	Wake of Destruction	Secured Leggings	Boots	Eviscerate	true	1011824.5	1023905.0	1.19	16215.1	7398.5	-54.37	6056.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	GANHO_DPS
+boots	Beetlebite	{version:1}Velour Shoes	Boots	Eviscerate	false	1011824.5	1020896.7	0.90	16215.1	7470.5	-53.93	6054.0	Boots,totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	ERRO_REQ
+boots	Ghostmarch	Threaded Shoes	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7474.8	-53.90	6062.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Nightwalker	Frayed Shoes	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7391.6	-54.42	6057.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Powertread	Hunting Shoes	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7477.3	-53.89	6064.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+boots	Ab Aeterno	Grand Cuisses	Boots	Eviscerate	true	1011824.5	1011824.5	0.00	16215.1	7723.2	-52.37	6175.0	totalEhp,maxHitPhys,lifeRegen,fireRes,coldRes,lightRes	PERDA
+mace	Brutus' Lead Sprinkler	Morning Star	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16431.5	1.33	8242.0	combinedDps	GANHO_EHP
+mace	Brynhand's Mark	Wooden Club	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16371.8	0.97	8214.0	combinedDps	GANHO_EHP
+mace	Frostbreath	Slim Mace	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Marohi Erqi	Totemic Greatclub	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Mjölner	Torment Club	Weapon 1	Eviscerate	false	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	Int,combinedDps	ERRO_REQ
+mace	Nebuloch	Execratus Hammer	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Olrovasara	Torment Club	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Sadist's Mercy	Flanged Mace	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Sculpted Suffering	Warpick	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Seeing Stars	{version:1,2}Plated Mace	Weapon 1	Eviscerate	false	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	Weapon 1,combinedDps	ERRO_REQ
+mace	Trenchtimbre	Spiked Club	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Wylund's Stake	Smithing Hammer	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16371.8	0.97	8214.0	combinedDps	GANHO_EHP
+mace	Brain Rattler	Studded Greatclub	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Chober Chaber	Leaden Greathammer	Weapon 1	Eviscerate	false	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	Int,combinedDps	ERRO_REQ
+mace	The Empty Roar	Cultist Greathammer	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	The Hammer of Faith	Giant Maul	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Hoghunt	Felled Greatclub	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16323.3	0.67	8191.0	combinedDps	GANHO_EHP
+mace	Hrimnor's Hymn	Oak Greathammer	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16353.1	0.85	8204.0	combinedDps	GANHO_EHP
+mace	Quecholli	Crumbling Maul	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16353.1	0.85	8204.0	combinedDps	GANHO_EHP
+mace	Serle's Grit	Kalguuran Forgehammer	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	18311.1	12.93	9112.0	combinedDps	GANHO_EHP
+mace	Tidebreaker	Pointed Maul	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Twisted Empyrean	Aberrant Sledge	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	17613.7	8.63	8783.0	combinedDps	GANHO_EHP
+mace	Trephina	Forge Maul	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA
+mace	Shyaba	Temple Maul	Weapon 1	Eviscerate	true	1011824.5	0.0	-100.00	16215.1	16215.1	0.00	8143.0	combinedDps	PERDA

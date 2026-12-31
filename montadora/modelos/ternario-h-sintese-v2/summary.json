@@ -1,0 +1,43 @@
+{
+  "dim": 9575,
+  "h1": 256,
+  "h2": 128,
+  "thresh": 0.7,
+  "epochs": 1000,
+  "trainLocal": 4541,
+  "extraAdded": 2979,
+  "replay": 10864,
+  "holdout": 415,
+  "pairs": 25000,
+  "seconds": 1615.3730475902557,
+  "trnFile": "trabalho\\ternario_h_sintese_v2\\modelo.trn",
+  "trnBytes": 3121544,
+  "sizeMb": 2.9769363403320312,
+  "sparsityPct": 62.504869732639605,
+  "histDps": 12.076684794660409,
+  "histEhp": 5.392210694278932,
+  "holdDps": 8.443520920129332,
+  "holdEhp": 7.436410303695884,
+  "avgSpearman": 0.9881205188330714,
+  "minAuc": 0.988795518207283,
+  "skills": {
+    "Arc": {
+      "n": 136,
+      "spearman": 0.9871006913163809,
+      "aucAll": 0.9996693121693122,
+      "aucDps": 0.9990985576923077
+    },
+    "IceShot": {
+      "n": 149,
+      "spearman": 0.9854298269184713,
+      "aucAll": 0.9902912621359223,
+      "aucDps": 0.988795518207283
+    },
+    "Eviscerate": {
+      "n": 130,
+      "spearman": 0.9918310382643617,
+      "aucAll": 0.9947943779281624,
+      "aucDps": 0.9899519440803844
+    }
+  }
+}

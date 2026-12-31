@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="100" targetVersion="0_1" className="Ranger" ascendClassName="Pathfinder" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="2" ascendClassId="2" nodes="16,40,97,336,1140,2408,4313,4806,4844,5704,5802,6789,6792,8092,8456,8573,9275,9798,10267,10909,11504,11526,11825,11826,12078,12253,12611,12890,13081,13799,13828,14254,14508,15438,15507,16489,17726,18049,18548,18882,18969,19337,21112,21280,21788,22049,22795,25055,25700,26068,26107,26432,27500,28050,28061,28268,28556,28992,29074,29941,30047,30839,31055,31172,31433,31683,32155,32183,33053,33245,33463,33729,34015,34612,35234,35660,35671,35696,35878,35901,35987,36576,36634,37389,37644,38215,38779,38993,39292,41096,41210,41580,41619,41877,42118,42781,42794,43578,44141,44204,44605,45712,46874,47374,48116,48401,49503,49996,50795,50884,52361,52442,53771,54984,55429,56651,58013,58593,59028,59881,59915,60735,60764,61104,61312,61921,62166,63888,25586,21495" masteryEffects="">
+			<Sockets>
+				<Socket nodeId="15438" itemId="11"/>
+				<Socket nodeId="31683" itemId="12"/>
+				<Socket nodeId="60735" itemId="13"/>
+			<Socket nodeId="36634" itemId="14"/>
+			</Sockets>
+		<Overrides><AttributeOverride strNodes="10909,16489,28556,59881,54984,34015,48116,32183,33463,35696,35901,41877,42118,48401,49996,61312,63888" dexNodes="1140,2408,11825,12253,12890,15507,18882,21280,26432,27500,28050,30047" intNodes=""/></Overrides></Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemIceShot" skillId="IceShotPlayer" nameSpec="Ice Shot" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemAddedColdDamageSupport" skillId="SupportAddedColdDamagePlayer" nameSpec="Cold Attunement" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemRapidAttacksSupportTwo" skillId="SupportRapidAttacksPlayerTwo" nameSpec="Rapid Attacks II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalArmamentSupportTwo" skillId="SupportElementalArmamentPlayerTwo" nameSpec="Elemental Armament II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemProjectileDecelerationSupportTwo" skillId="SupportProjectileDecelerationPlayerTwo" nameSpec="Heavy Projectiles II" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFreezingMark" skillId="FreezingMarkPlayer" nameSpec="Freezing Mark" level="7" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemBarrage" skillId="BarragePlayer" nameSpec="Barrage" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="7" quality="20" enabled="true" count="1"/>
+			</Skill>
+		<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFrostBomb" skillId="FrostBombPlayer" nameSpec="Frost Bomb" level="7" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Zero Weapon 1
+Warmonger Bow
+Item Level: 82
+Quality: 20
+Sockets: S S
+Rune: Farrul&apos;s Rune of the Hunt
+Rune: Saqawal&apos;s Rune of the Sky
+Implicits: 2
+{enchant}{rune}50% increased Attack Damage against Rare or Unique Enemies
+{enchant}{rune}Gain 5% of Damage as Extra Damage of all Elements
++4 to Level of all Projectile Skills
+79% increased Physical Damage
++200 to Accuracy Rating
+Adds 39 to 66 Physical Damage
+179% increased Physical Damage
+19% increased Attack Speed
+66% increased Critical Hit Chance
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Zero Helmet
+Freebooter Cap
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Legacy of Greymake
+Implicits: 1
+{enchant}{rune}+50 to all Attributes
++45% to Lightning Resistance
++45% to Cold Resistance
++45% to Fire Resistance
++179 to maximum Life
+42% increased Evasion Rating
++49 to maximum Life
++550 to Accuracy Rating
+		</Item>
+		<Item id="3">
+Rarity: UNIQUE
+Cloak of Flame
+Silk Robe
+Variant: Pre 0.4.0
+Variant: Current
+Sockets: S S
+Rune: Tecrod&apos;s Gaze
+Rune: Soul Core of Jiquani
+Implicits: 2
+{enchant}{rune}5% increased maximum Life
+{enchant}{rune}Regenerate 1.5% of maximum Life per second
+{variant:2}{tags:defences,energy_shield}+(30-50) to maximum Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(30-50)% to Fire Resistance
+{tags:elemental,fire,ailment}(30-50)% reduced Ignite Duration on you
+{variant:1}40% of Physical Damage taken as Fire Damage
+{variant:2}50% of Physical Damage taken as Fire Damage
+{tags:elemental_damage,damage,elemental,fire}25 to 35 Fire Thorns damage
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Zero Gloves
+Polished Bracers
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Idol of Sirrius
+Implicits: 1
+{enchant}{rune}8% increased Attack Speed
++159 to maximum Life
+Adds 19 to 32 Physical Damage to Attacks
+16% increased Attack Speed
+Adds 24 to 37 Cold damage to Attacks
++36 to Dexterity
+34% increased Critical Hit Chance
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Zero Boots
+Drakeskin Boots
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Perfect Body Rune
+Implicits: 1
+{enchant}{rune}+90 to maximum Life
++45% to Lightning Resistance
++45% to Fire Resistance
++45% to Cold Resistance
++159 to maximum Life
++176 to Evasion Rating
+100% increased Evasion Rating
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Zero Ring 1
+Amethyst Ring
+Item Level: 82
+Implicits: 1
++13% to Chaos Resistance
+Adds 19 to 32 Physical Damage to Attacks
++139 to maximum Life
+Adds 24 to 37 Cold damage to Attacks
++13 to all Attributes
++33 to Dexterity
++16% to all Elemental Resistances
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Zero Ring 2
+Amethyst Ring
+Item Level: 82
+Implicits: 1
++13% to Chaos Resistance
+40% increased Cold Damage
++27% to Chaos Resistance
+Adds 19 to 32 Physical Damage to Attacks
+Adds 24 to 37 Cold damage to Attacks
++13 to all Attributes
++33 to Dexterity
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Zero Amulet
+Amber Amulet
+Item Level: 82
+Implicits: 2
+Allocates Wild Storm
++15 to Strength
++3 to Level of all Projectile Skills
++159 to maximum Life
++27% to Chaos Resistance
+8% increased maximum Life
++24 to all Attributes
++450 to Accuracy Rating
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Zero Belt
+Heavy Belt
+Item Level: 82
+Implicits: 2
+Has 3 Charm Slot
+30% increased Stun Threshold
++45% to Lightning Resistance
++45% to Fire Resistance
++45% to Cold Resistance
++179 to maximum Life
++351 to Armour
+		</Item>
+		<Item id="10">
+Rarity: RARE
+Zero Weapon 2
+Visceral Quiver
+Item Level: 82
+Implicits: 1
+30% increased Critical Hit Chance for Attacks
++1 to Level of all Projectile Skills
+Adds 19 to 32 Physical Damage to Attacks
+16% increased Attack Speed
+39% increased Critical Damage Bonus for Attack Damage
+Adds 20 to 31 Cold damage to Attacks
+40% increased Projectile Speed
+		</Item>
+		<Item id="11">
+Rarity: UNIQUE
+Against the Darkness
+Time-Lost Diamond
+Limited to: 1
+Radius: Small
+Implicits: 0
+Notable Passive Skills in Radius also grant Gain 4% of Damage as Extra Chaos Damage
+Notable Passive Skills in Radius also grant Gain 4% of Damage as Extra Cold Damage
+		</Item>
+		<Item id="12">
+Rarity: UNIQUE
+Prism of Belief
+Diamond
+Limited to: 1
+Implicits: 0
++3 to Level of all Ice Shot Skills
+Corrupted
+		</Item>
+		<Item id="13">
+Rarity: RARE
+Zero Jewel 60735
+Emerald
+Item Level: 82
+Implicits: 0
+12% increased Projectile Damage
+18% increased Evasion Rating
+18% increased Critical Damage Bonus
+4% increased Attack Speed
+		</Item>
+		<Item id="14">
+Rarity: UNIQUE
+Megalomaniac
+Diamond
+Limited to: 1
+Implicits: 3
+{enchant}Allocates Master Fletching
+{enchant}Allocates Wrapped Quiver
+{enchant}Allocates Endless Blizzard
+Corrupted
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Jewel 36634" itemId="14"/>
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="4"/>
+			<Slot name="Boots" itemId="5"/>
+			<Slot name="Ring 1" itemId="6"/>
+			<Slot name="Ring 2" itemId="7"/>
+			<Slot name="Amulet" itemId="8"/>
+			<Slot name="Belt" itemId="9"/>
+			<Slot name="Weapon 2" itemId="10"/>
+			<Slot name="Jewel 15438" itemId="11"/>
+			<Slot name="Jewel 31683" itemId="12"/>
+			<Slot name="Jewel 60735" itemId="13"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1"><Input name="enemyIsBoss" string="Pinnacle"/><Input name="resistancePenalty" number="-60"/></ConfigSet></Config>
+</PathOfBuilding2>

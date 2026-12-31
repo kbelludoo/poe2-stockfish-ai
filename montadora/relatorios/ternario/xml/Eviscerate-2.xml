@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="100" targetVersion="0_1" className="Warrior" ascendClassName="Titan" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="6" ascendClassId="1" nodes="2408,3463,3936,4059,4328,4456,4552,5710,6490,7604,8560,8569,8831,9908,10382,11504,11672,12000,12253,13987,14082,14654,14658,15443,15484,16090,16705,16725,16861,17215,17372,17468,17668,18465,18818,19011,19424,19426,20820,20916,21017,21314,21746,22558,22613,22616,24165,24647,24807,25557,25851,26092,26598,26969,27303,27373,27418,27910,29306,29323,29517,30115,30123,30839,31172,31273,31928,31950,32194,32399,32701,33556,34058,34210,34308,35671,35696,35985,36478,36931,38676,38856,39037,39540,40166,41029,41645,41665,42379,43014,43164,43691,44628,45363,46034,46325,46358,46782,47177,48531,49357,49461,50302,50423,50562,50574,51052,51690,52392,52695,53405,53698,53938,55473,55789,55933,56045,56761,57230,57710,58329,58528,59376,60138,60634,61196,63470,64284,64939,6923" masteryEffects="">
+			<Sockets>
+				<Socket nodeId="15484" itemId="10"/>
+			<Socket nodeId="22613" itemId="11"/>
+			</Sockets>
+		<Overrides><AttributeOverride strNodes="4059,4456,10382,11672,16725,21746,22558,24647,27373,31950,32194,34058,39037,41029,46034,46358,49357,50423,53405,56045,58329,59376,61196,26598,14658,12253,35696,2408,24165,4328,3463,42379,16705,14654,43691,47177,51052,55933,57710" dexNodes="8569,17468,22616,25557,29517,32701,38856" intNodes=""/></Overrides></Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSwordEviscerate" skillId="EvisceratePlayer" nameSpec="Eviscerate" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemBrutalitySupportTwo" skillId="SupportBrutalityPlayerTwo" nameSpec="Brutality II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMeleePhysicalDamageSupport" skillId="SupportMeleePhysicalDamagePlayer" nameSpec="Heavy Swing" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemCloseCombatSupportTwo" skillId="SupportCloseCombatPlayerTwo" nameSpec="Close Combat II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemHeftSupport" skillId="SupportHeftPlayer" nameSpec="Heft" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemAtaluiBloodlettingSupport" skillId="SupportAtaluiBloodlettingPlayer" nameSpec="Atalui&apos;s Bloodletting" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemInfernallCry" skillId="InfernalCryPlayer" nameSpec="Infernal Cry" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemVulnerability" skillId="VulnerabilityPlayer" nameSpec="Vulnerability" level="7" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Zero Weapon 1
+Greatsword
+Item Level: 82
+Quality: 20
+Sockets: S S
+Rune: Farrul&apos;s Rune of the Hunt
+Rune: Perfect Iron Rune
+Implicits: 3
+{enchant}{rune}50% increased Attack Damage against Rare or Unique Enemies
+{enchant}{rune}20% increased Physical Damage
+25% increased Melee Strike Range with this weapon
++5 to Level of all Melee Skills
+79% increased Physical Damage
++200 to Accuracy Rating
+179% increased Physical Damage
+Adds 51 to 86 Physical Damage
+28% increased Attack Speed
+66% increased Critical Hit Chance
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Zero Helmet
+Imperial Greathelm
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Perfect Desert Rune
+Implicits: 1
+{enchant}{rune}+22% to Fire Resistance
++45% to Fire Resistance
++45% to Lightning Resistance
++45% to Cold Resistance
++179 to maximum Life
+100% increased Armour
++221 to Armour
+		</Item>
+		<Item id="3">
+Rarity: UNIQUE
+Cloak of Flame
+Silk Robe
+Variant: Pre 0.4.0
+Variant: Current
+Sockets: S S
+Rune: Tecrod&apos;s Gaze
+Rune: Soul Core of Jiquani
+Implicits: 2
+{enchant}{rune}5% increased maximum Life
+{enchant}{rune}Regenerate 1.5% of maximum Life per second
+{variant:2}{tags:defences,energy_shield}+(30-50) to maximum Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(30-50)% to Fire Resistance
+{tags:elemental,fire,ailment}(30-50)% reduced Ignite Duration on you
+{variant:1}40% of Physical Damage taken as Fire Damage
+{variant:2}50% of Physical Damage taken as Fire Damage
+{tags:elemental_damage,damage,elemental,fire}25 to 35 Fire Thorns damage
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Zero Gloves
+Massive Mitts
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Perfect Body Rune
+Implicits: 1
+{enchant}{rune}+90 to maximum Life
++2 to Level of all Melee Skills
++159 to maximum Life
+Adds 19 to 32 Physical Damage to Attacks
+16% increased Attack Speed
+42% increased Armour
++49 to maximum Life
++33 to Strength
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Zero Boots
+Tasalian Greaves
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Perfect Body Rune
+Implicits: 1
+{enchant}{rune}+90 to maximum Life
++45% to Lightning Resistance
++45% to Fire Resistance
++45% to Cold Resistance
++159 to maximum Life
++190 to Armour
+100% increased Armour
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Zero Ring 1
+Amethyst Ring
+Item Level: 82
+Implicits: 1
++13% to Chaos Resistance
++139 to maximum Life
++27% to Chaos Resistance
+Adds 19 to 32 Physical Damage to Attacks
++233 to Evasion Rating
++13 to all Attributes
++45% to Cold Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Zero Ring 2
+Amethyst Ring
+Item Level: 82
+Implicits: 1
++13% to Chaos Resistance
++139 to maximum Life
++27% to Chaos Resistance
+Adds 19 to 32 Physical Damage to Attacks
++233 to Evasion Rating
++45% to Lightning Resistance
++33 to Strength
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Zero Amulet
+Amber Amulet
+Item Level: 82
+Implicits: 2
+Allocates Grace of the Ancestors
++15 to Strength
++3 to Level of all Melee Skills
++159 to maximum Life
++27% to Chaos Resistance
+8% increased maximum Life
+50% increased Armour
++24 to all Attributes
+		</Item>
+		<Item id="9">
+Rarity: UNIQUE
+Ryslatha&apos;s Coil
+Ornate Belt
+Version: Pre 1.0.0
+Version: Current
+Implicits: 3
+{version:1}Has (1-3) Charm Slot
+{version:2}{tags:charm}Has (1-2) Charm Slot
+{tags:charm}(10-15)% reduced Charm Charges used
+{tags:resource,life}+(80-100) to maximum Life
+{tags:flask,resource,life}(30-50)% increased Flask Life Recovery rate
+{tags:physical_damage,damage,physical,attack}(30-40)% more maximum Physical Attack Damage
+{version:1}{tags:physical_damage,damage,physical,attack}(30-40)% less minimum Physical Attack Damage
+{version:2}{tags:physical_damage,damage,physical,attack}30% less minimum Physical Attack Damage
+		</Item>
+		<Item id="10">
+Rarity: UNIQUE
+Prism of Belief
+Diamond
+Limited to: 1
+Implicits: 0
++3 to Level of all Eviscerate Skills
+Corrupted
+		</Item>
+		<Item id="11">
+Rarity: UNIQUE
+Megalomaniac
+Diamond
+Limited to: 1
+Implicits: 3
+{enchant}Allocates Dangerous Blossom
+{enchant}Allocates Material Solidification
+{enchant}Allocates Battle Fever
+Corrupted
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Jewel 22613" itemId="11"/>
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="4"/>
+			<Slot name="Boots" itemId="5"/>
+			<Slot name="Ring 1" itemId="6"/>
+			<Slot name="Ring 2" itemId="7"/>
+			<Slot name="Amulet" itemId="8"/>
+			<Slot name="Belt" itemId="9"/>
+			<Slot name="Jewel 15484" itemId="10"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1"><Input name="enemyIsBoss" string="Pinnacle"/><Input name="resistancePenalty" number="-60"/></ConfigSet></Config>
+</PathOfBuilding2>

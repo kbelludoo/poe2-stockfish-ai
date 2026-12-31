@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="100" targetVersion="0_1" className="Sorceress" ascendClassName="Stormweaver" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="7" ascendClassId="1" nodes="270,558,1433,1755,1878,2254,2335,3251,3443,3472,3823,4140,4739,5314,7246,8382,8616,8821,8867,9642,10131,10192,10320,10382,10452,11366,11679,11736,12882,13359,14294,14543,14548,14666,15304,15358,15408,15618,15885,16466,17820,18407,18651,18845,19715,19955,21560,22152,23091,23382,23450,25618,25729,25829,26135,26682,26905,27785,27980,28544,28975,29009,29502,31238,31943,32763,33292,33631,33722,35564,36293,36302,37876,38578,39130,39204,39228,39515,39886,40783,41669,41965,41972,43303,43893,44372,44405,44495,45319,45885,46554,46819,47168,47307,47555,48530,48552,48736,48821,49512,50104,51184,52764,54521,55041,55101,55180,55250,55708,56219,56640,56649,56935,57710,57791,57928,58016,59093,59362,60230,60515,61419,61863,62603,62677,63021,63863,64789,65413,22314" masteryEffects="">
+			<Sockets>
+				<Socket nodeId="17820" itemId="10"/>
+				<Socket nodeId="28544" itemId="11"/>
+				<Socket nodeId="33631" itemId="12"/>
+				<Socket nodeId="61419" itemId="13"/>
+			<Socket nodeId="32763" itemId="14"/>
+			</Sockets>
+		<Overrides><AttributeOverride strNodes="46554,10131,3251,48736,10382,49512,15885,11679,31238,33722,39886,40783,44495,45885,46819,47168,59362,62677" dexNodes="47555,48552,50104,54521,56935,57710,59093" intNodes="1433,4140,5314,8616,14543,18407,23382,29009"/></Overrides></Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemArc" skillId="ArcPlayer" nameSpec="Arc" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemConsideredCastingSupport" skillId="SupportConsideredCastingPlayer" nameSpec="Considered Casting" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemRapidCastingSupportTwo" skillId="SupportRapidCastingPlayerTwo" nameSpec="Rapid Casting II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemLightningMasterySupport" skillId="SupportLightningMasteryPlayer" nameSpec="Lightning Mastery" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemChainSupportThree" skillId="SupportChainPlayerThree" nameSpec="Chain III" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+		<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFrostBomb" skillId="FrostBombPlayer" nameSpec="Frost Bomb" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSigilOfPower" skillId="SigilOfPowerPlayer" nameSpec="Sigil of Power" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemManaTempest" skillId="ManaTempestPlayer" nameSpec="Mana Tempest" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Aux">
+				<Gem gemId="Metadata/Items/Gems/SkillGemVoltaicMark" skillId="VoltaicMarkPlayer" nameSpec="Voltaic Mark" level="7" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Zero Weapon 1
+Voltaic Staff
+Item Level: 82
+Quality: 20
+Sockets: S S
+Rune: Hedgewitch Assandra&apos;s Rune of Wisdom
+Rune: Hedgewitch Assandra&apos;s Rune of Wisdom
+Implicits: 3
+{enchant}{rune}+1 to Level of all Spell Skills
+{enchant}{rune}+1 to Level of all Spell Skills
+Grants Skill: Level 20 Lightning Bolt
++4 to Level of all Spell Skills
++5 to Level of all Lightning Spell Skills
+59% increased Critical Spell Damage Bonus
+99% more Spell Damage
+48% increased Cast Speed
+109% increased Critical Hit Chance for Spells
+		</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Crown of the Victor
+Iron Crown
+Variant: Pre 0.2.0
+Variant: Current
+Sockets: S
+Rune: Legacy of Greymake
+Implicits: 1
+{enchant}{rune}+50 to all Attributes
+{variant:1}{tags:drop}(10-20)% increased Rarity of Items found
+{variant:2}{tags:drop}(10-15)% increased Rarity of Items found
+{tags:gem}+1 to Level of all Skills
+{tags:resource,life}Gain 10 Life per enemy killed
+{tags:resource,mana}Gain 10 Mana per enemy killed
+		</Item>
+		<Item id="3">
+Rarity: UNIQUE
+Cloak of Flame
+Silk Robe
+Variant: Pre 0.4.0
+Variant: Current
+Sockets: S S
+Rune: Tecrod&apos;s Gaze
+Rune: Soul Core of Jiquani
+Implicits: 2
+{enchant}{rune}5% increased maximum Life
+{enchant}{rune}Regenerate 1.5% of maximum Life per second
+{variant:2}{tags:defences,energy_shield}+(30-50) to maximum Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(30-50)% to Fire Resistance
+{tags:elemental,fire,ailment}(30-50)% reduced Ignite Duration on you
+{variant:1}40% of Physical Damage taken as Fire Damage
+{variant:2}50% of Physical Damage taken as Fire Damage
+{tags:elemental_damage,damage,elemental,fire}25 to 35 Fire Thorns damage
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Zero Gloves
+Sirenscale Gloves
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Perfect Body Rune
+Implicits: 1
+{enchant}{rune}Regenerate 1.5% of maximum Life per second
++159 to maximum Life
+100% increased Energy Shield
++60 to maximum Energy Shield
++27% to Chaos Resistance
+34% increased Critical Hit Chance
++33 to Intelligence
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Zero Boots
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Sockets: S
+Rune: Perfect Body Rune
+Implicits: 1
+{enchant}{rune}+90 to maximum Life
++45% to Lightning Resistance
++45% to Cold Resistance
++45% to Fire Resistance
++159 to maximum Life
+100% increased Energy Shield
++60 to maximum Energy Shield
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Zero Ring 1
+Amethyst Ring
+Item Level: 82
+Implicits: 1
++13% to Chaos Resistance
++139 to maximum Life
++27% to Chaos Resistance
+20% increased Cast Speed
++233 to Evasion Rating
+40% increased Lightning Damage
++45% to Cold Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Zero Ring 2
+Amethyst Ring
+Item Level: 82
+Implicits: 1
++13% to Chaos Resistance
++139 to maximum Life
++27% to Chaos Resistance
+20% increased Cast Speed
++233 to Evasion Rating
++45% to Lightning Resistance
+40% increased Lightning Damage
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Zero Amulet
+Amber Amulet
+Item Level: 82
+Implicits: 2
+Allocates Overzealous
++15 to Strength
++3 to Level of all Spell Skills
++159 to maximum Life
++27% to Chaos Resistance
+8% increased maximum Life
+24% increased Cast Speed
+45% increased Spell Damage
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Zero Belt
+Heavy Belt
+Item Level: 82
+Implicits: 2
+Has 3 Charm Slot
+30% increased Stun Threshold
++45% to Fire Resistance
++45% to Cold Resistance
++45% to Lightning Resistance
++179 to maximum Life
++351 to Armour
+		</Item>
+		<Item id="10">
+Rarity: UNIQUE
+Prism of Belief
+Diamond
+Limited to: 1
+Implicits: 0
++3 to Level of all Arc Skills
+Corrupted
+		</Item>
+		<Item id="11">
+Rarity: UNIQUE
+Megalomaniac
+Diamond
+Limited to: 1
+Implicits: 3
+{enchant}Allocates Spiral into Mania
+{enchant}Allocates Spell Haste
+{enchant}Allocates Patient Barrier
+Corrupted
+		</Item>
+		<Item id="12">
+Rarity: RARE
+Zero Jewel 33631
+Sapphire
+Item Level: 82
+Implicits: 0
+12% increased Spell Damage
+18% increased maximum Energy Shield
+18% increased Critical Damage Bonus
+4% increased Cast Speed
+		</Item>
+		<Item id="13">
+Rarity: RARE
+Zero Jewel 61419
+Sapphire
+Item Level: 82
+Implicits: 0
+12% increased Spell Damage
+18% increased maximum Energy Shield
+18% increased Critical Damage Bonus
+4% increased Cast Speed
+		</Item>
+		<Item id="14">
+Rarity: UNIQUE
+Against the Darkness
+Time-Lost Diamond
+Limited to: 1
+Radius: Small
+Implicits: 0
+Notable Passive Skills in Radius also grant Gain 4% of Damage as Extra Fire Damage
+Notable Passive Skills in Radius also grant Gain 4% of Damage as Extra Lightning Damage
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Jewel 32763" itemId="14"/>
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="4"/>
+			<Slot name="Boots" itemId="5"/>
+			<Slot name="Ring 1" itemId="6"/>
+			<Slot name="Ring 2" itemId="7"/>
+			<Slot name="Amulet" itemId="8"/>
+			<Slot name="Belt" itemId="9"/>
+			<Slot name="Jewel 17820" itemId="10"/>
+			<Slot name="Jewel 28544" itemId="11"/>
+			<Slot name="Jewel 33631" itemId="12"/>
+			<Slot name="Jewel 61419" itemId="13"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1"><Input name="enemyIsBoss" string="Pinnacle"/><Input name="resistancePenalty" number="-60"/></ConfigSet></Config>
+</PathOfBuilding2>
