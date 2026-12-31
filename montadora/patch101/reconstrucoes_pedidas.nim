@@ -23,10 +23,10 @@ type
 const sementes* = [
   SementeReconstrucao(
     nome: "autobomber Chayula Elemental Discharge",
-    classe: "Monk", ascendencia: "Chayula",
+    classe: "Monk", ascendencia: "Acolyte of Chayula",
     skillPrincipal: "Elemental Discharge",
-    pecas: @["Blueflame Bracers", "Blackflame Covenant",
-             "Original Sin", "trigger"],
+    pecas: @["Radiant Grief", "Blueflame Bracers",
+             "Blackflame Covenant", "Original Sin", "trigger"],
     ideia: "conversao para caos com disparo automatico",
     estado: "pendente: montar e conferir no PoB2"),
   SementeReconstrucao(
@@ -82,7 +82,7 @@ const sementes* = [
     estado: "pendente: montar e conferir no PoB2"),
   SementeReconstrucao(
     nome: "Rakin Despair+Doedre's Undoing Witchtoads",
-    classe: "", ascendencia: "",
+    classe: "Witch", ascendencia: "Lich",
     skillPrincipal: "Despair",
     pecas: @["Doedre's Undoing", "Witchtoads", "Cursed Ground",
              "Windscream", "Chaos Inoculation"],

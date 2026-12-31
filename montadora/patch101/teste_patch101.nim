@@ -85,5 +85,5 @@ suite "reconstrucoes pedidas":
   test "10 sementes declaradas, todas pendentes de PoB2":
     check sementes.len == 10
     check pendentes().len == 10
-    check sementes[0].ascendencia == "Chayula"
+    check sementes[0].ascendencia == "Acolyte of Chayula"
     check "Original Sin" in sementes[0].pecas
