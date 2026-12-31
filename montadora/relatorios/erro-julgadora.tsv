@@ -1,0 +1,255 @@
+origem	id	ascendencia	dps_real	pred_antigo	erro_antigo_pct	pred_novo	erro_novo_pct	bairro_fraco
+distancia	-zasbQAOwuvq	Titan	578059	210740	63.5	455144	21.3	nao
+distancia	0tdNirLOI5ll	Lich	320	716	123.8	1416	342.7	nao
+distancia	0xY0JOUcxiQ7	Gemling Legionnaire	23362	37102	58.8	24386	4.4	nao
+distancia	6ptZVK6KOCxH	Gemling Legionnaire	383283	110782	71.1	96862	74.7	nao
+distancia	BnfRYrC5wjwL	Gemling Legionnaire	258270	127039	50.8	186418	27.8	nao
+distancia	CZfC5voLQXWp	Pathfinder	282713	85320	69.8	145027	48.7	nao
+distancia	Ch2_ghh2KgBD	Blood Mage	339065	55717	83.6	54786	83.8	nao
+distancia	EgDnnLgKCd1m	None	341374	56452	83.5	27335	92.0	nao
+distancia	Igv-YtdqJ4qk	Invoker	310851	117131	62.3	329047	5.9	nao
+distancia	OZ6T0fihX8tt	Acolyte of Chayula	468096	23531	95.0	502980	7.5	sim
+distancia	PdGT6atrbhsy	Pathfinder	66489	25911	61.0	11992	82.0	nao
+distancia	S6AEF5Q7kcOr	Shaman	335926	126650	62.3	169480	49.5	sim
+distancia	Th9QxsMSDuLw	Amazon	44813	42613	4.9	40994	8.5	nao
+distancia	VmoLNcYh04kO	None	593	4330	630.3	3863	551.5	nao
+distancia	XpbN6JBXe_U1	Smith of Kitava	48928	123184	151.8	25975	46.9	nao
+distancia	Z-Y5RgB2CDO0	Ritualist	24287	79055	225.5	21402	11.9	nao
+distancia	ZUR8q-fk8_eX	Gemling Legionnaire	24	2991	12366.0	34529	143773.9	nao
+distancia	_K-QijbRq92h	Blood Mage	68441	16271	76.2	36647	46.5	nao
+distancia	c8HYI9CH5Lzi	Chronomancer	11967	13116	9.6	15582	30.2	sim
+distancia	gjk0Q6BdY1kr	Invoker	345931	72837	78.9	342734	0.9	nao
+distancia	oDrEWUd7dmD7	Infernalist	155165	93331	39.9	41064	73.5	nao
+distancia	ruAPuhKJHU0H	Pathfinder	57792	93798	62.3	35585	38.4	nao
+distancia	vz2Mm_5dvyH7	Disciple of Varashta	32896	42626	29.6	32644	0.8	nao
+distancia	plasma-blast	Blood Mage	1517132	1695953	11.8	1624272	7.1	nao
+evolucao-sementes	perfect-g3-033	Blood Mage	20666108	149053	99.3	13922049	32.6	nao
+evolucao-sementes	perfect-g2-022	Blood Mage	20287060	159698	99.2	17323138	14.6	nao
+evolucao-sementes	perfect-g3-046	Blood Mage	18617619	158766	99.1	13751656	26.1	nao
+evolucao-sementes	perfect-g1-038	Blood Mage	18384096	153755	99.2	11791972	35.9	nao
+evolucao-sementes	perfect-g3-058	Blood Mage	16436700	175139	98.9	11046609	32.8	nao
+evolucao-sementes	perfect-g2-028	Blood Mage	14321242	135851	99.1	11121179	22.3	nao
+evolucao-sementes	perfect-g3-025	Blood Mage	13588514	134146	99.0	15606749	14.9	nao
+evolucao-sementes	perfect-g3-042	Blood Mage	13390187	193963	98.6	11163850	16.6	nao
+evolucao-sementes	perfect-g4-038	Blood Mage	13390187	201859	98.5	12169348	9.1	nao
+evolucao-sementes	perfect-g2-030	Blood Mage	12643613	163352	98.7	10688322	15.5	nao
+evolucao-sementes	perfect-g4-046	Blood Mage	12643613	161441	98.7	11736777	7.2	nao
+evolucao-sementes	perfect-g3-026	Blood Mage	12643613	170772	98.6	12867870	1.8	nao
+evolucao-sementes	perfect-g4-026	Blood Mage	12643613	164977	98.7	11175037	11.6	nao
+evolucao-sementes	perfect-g4-033	Blood Mage	12643613	156622	98.8	4488185	64.5	nao
+evolucao-sementes	perfect-g2-044	Blood Mage	12484575	148981	98.8	8684845	30.4	nao
+evolucao-sementes	perfect-g1-020	Blood Mage	10801313	158972	98.5	11452712	6.0	nao
+evolucao-sementes	perfect-g1-031	Blood Mage	10801313	153486	98.6	9412871	12.9	nao
+evolucao-sementes	perfect-g1-022	Blood Mage	10702307	156848	98.5	15050666	40.6	nao
+evolucao-sementes	dark-g3-038	Acolyte of Chayula	10188143	62837	99.4	9586154	5.9	sim
+evolucao-sementes	dark-g2-032	Acolyte of Chayula	10188143	85617	99.2	10189725	0.0	sim
+evolucao-sementes	dark-g2-020	Acolyte of Chayula	10188143	83081	99.2	10267002	0.8	sim
+evolucao-sementes	dark-g3-013	Acolyte of Chayula	10188143	61768	99.4	9501554	6.7	sim
+evolucao-sementes	dark-g2-029	Acolyte of Chayula	10188143	66600	99.3	8568454	15.9	sim
+evolucao-sementes	dark-g2-019	Acolyte of Chayula	10188143	82836	99.2	9702148	4.8	sim
+evolucao-sementes	dark-g1-016	Acolyte of Chayula	10188143	82963	99.2	7606028	25.3	sim
+evolucao-sementes	dark-g1-010	Acolyte of Chayula	10017183	90687	99.1	8022994	19.9	sim
+evolucao-sementes	dark-g1-020	Acolyte of Chayula	9882735	87231	99.1	6171589	37.6	sim
+evolucao-sementes	dark-g2-047	Acolyte of Chayula	9771085	88048	99.1	9311676	4.7	sim
+evolucao-sementes	dark-g1-009	Acolyte of Chayula	9428743	91125	99.0	8757956	7.1	sim
+evolucao-sementes	dark-g1-004	Acolyte of Chayula	9428743	95161	99.0	7026371	25.5	sim
+evolucao-sementes	perfect-g1-010	Blood Mage	8546738	156216	98.2	5036594	41.1	nao
+evolucao-sementes	dark-g3-046	Acolyte of Chayula	8140187	63934	99.2	6745841	17.1	sim
+evolucao-sementes	dark-g3-025	Acolyte of Chayula	7667564	70131	99.1	7250162	5.4	sim
+evolucao-sementes	perfect-g1-023	Blood Mage	7307493	146907	98.0	7550021	3.3	nao
+evolucao-sementes	dark-g1-035	Acolyte of Chayula	6792095	82212	98.8	8075045	18.9	sim
+evolucao-sementes	perfect-g2-035	Blood Mage	5714849	148001	97.4	6660669	16.6	nao
+evolucao-sementes	dark-g2-021	Acolyte of Chayula	4614082	89420	98.1	6967143	51.0	sim
+evolucao-sementes	dark-g1-002	Acolyte of Chayula	4526932	86820	98.1	5090702	12.5	sim
+evolucao-sementes	perfect-g3-013	Blood Mage	4371211	227711	94.8	6572322	50.4	nao
+evolucao-sementes	perfect-g3-029	Blood Mage	2815647	134137	95.2	3313326	17.7	nao
+evolucao-sementes	perfect-g4-049	Blood Mage	2322949	186930	92.0	4927697	112.1	nao
+evolucao-sementes	perfect-g2-046	Blood Mage	1903804	135776	92.9	3912049	105.5	nao
+evolucao-sementes	perfect-g4-024	Blood Mage	1903330	150057	92.1	4012729	110.8	nao
+evolucao-sementes	dark-g2-034	Acolyte of Chayula	1492612	34828	97.7	1689919	13.2	sim
+evolucao-sementes	dark-g3-047	Acolyte of Chayula	1485841	90674	93.9	6819337	359.0	sim
+evolucao-sementes	perfect-g2-021	Blood Mage	1467511	135683	90.8	5845951	298.4	nao
+evolucao-sementes	dark-g1-033	Acolyte of Chayula	1346772	84251	93.7	3193550	137.1	sim
+evolucao-sementes	perfect-g3-024	Blood Mage	1286314	134238	89.6	3366574	161.7	nao
+evolucao-sementes	perfect-g3-036	Blood Mage	1286314	128201	90.0	1913824	48.8	nao
+evolucao-sementes	perfect-g3-043	Blood Mage	1268884	154096	87.9	4888653	285.3	nao
+evolucao-sementes	perfect-g3-010	Blood Mage	145198	249720	72.0	136765	5.8	nao
+evolucao-sementes	perfect-g4-010	Blood Mage	69848	247222	253.9	105635	51.2	nao
+evolucao-sementes	perfect-g4-005	Blood Mage	34104	309950	808.8	90897	166.5	nao
+evolucao-sementes	perfect-g3-012	Blood Mage	33080	244899	640.3	35947	8.7	nao
+evolucao-sementes	perfect-g3-011	Blood Mage	32775	241375	636.5	73505	124.3	nao
+evolucao-sementes	perfect-g4-014	Blood Mage	22036	240056	989.4	51364	133.1	nao
+reevolucao	perfect2-g5-048	Blood Mage	20750712	163067	99.2	17650196	14.9	nao
+reevolucao	perfect2-g4-014	Blood Mage	20527405	161276	99.2	14371738	30.0	nao
+reevolucao	perfect2-g3-023	Blood Mage	20287060	171878	99.2	21025746	3.6	nao
+reevolucao	perfect2-g3-028	Blood Mage	18883750	159187	99.2	14825418	21.5	nao
+reevolucao	perfect2-g5-033	Blood Mage	16686203	185139	98.9	17342657	3.9	nao
+reevolucao	perfect2-g5-047	Blood Mage	16603346	184551	98.9	17923250	7.9	nao
+reevolucao	perfect2-g2-037	Blood Mage	16332773	151612	99.1	14003895	14.3	nao
+reevolucao	perfect2-g2-042	Blood Mage	15775058	134788	99.1	12969937	17.8	nao
+reevolucao	perfect2-g3-038	Blood Mage	15775058	145250	99.1	15353053	2.7	nao
+reevolucao	perfect2-g3-039	Blood Mage	14950965	151532	99.0	11022492	26.3	nao
+reevolucao	perfect2-g3-045	Blood Mage	14950965	168473	98.9	15556897	4.1	nao
+reevolucao	perfect2-g4-039	Blood Mage	14950965	167347	98.9	12600469	15.7	nao
+reevolucao	perfect2-g5-045	Blood Mage	14950965	171584	98.9	12877837	13.9	nao
+reevolucao	perfect2-g3-035	Blood Mage	14672537	132775	99.1	15403668	5.0	nao
+reevolucao	perfect2-g2-048	Blood Mage	14378043	144358	99.0	12269747	14.7	nao
+reevolucao	perfect2-g4-027	Blood Mage	14093500	164468	98.8	14927475	5.9	nao
+reevolucao	perfect2-g5-044	Blood Mage	10942274	162019	98.5	13089585	19.6	nao
+reevolucao	perfect2-g2-026	Blood Mage	10665806	132450	98.8	6572625	38.4	nao
+reevolucao	perfect2-g1-039	Blood Mage	10603138	184881	98.3	9977838	5.9	nao
+reevolucao	perfect2-g1-023	Blood Mage	9056945	167438	98.2	9402819	3.8	nao
+reevolucao	perfect2-g5-030	Blood Mage	8189302	158711	98.1	9231958	12.7	nao
+reevolucao	perfect2-g1-033	Blood Mage	6968995	133642	98.1	7786636	11.7	nao
+reevolucao	perfect2-g1-019	Blood Mage	5445709	191060	96.5	6579849	20.8	nao
+reevolucao	perfect2-g3-046	Blood Mage	3547874	164371	95.4	13021058	267.0	nao
+reevolucao	perfect2-g1-046	Blood Mage	3027180	157956	94.8	12121113	300.4	nao
+reevolucao	perfect2-g4-036	Blood Mage	2808242	168440	94.0	9902942	252.6	nao
+reevolucao	perfect2-g2-041	Blood Mage	2249009	164065	92.7	5755876	155.9	nao
+reevolucao	perfect2-g1-031	Blood Mage	2235308	110063	95.1	2181031	2.4	nao
+reevolucao	perfect2-g2-044	Blood Mage	2031976	154319	92.4	10229384	403.4	nao
+reevolucao	perfect2-g3-033	Blood Mage	1599344	126493	92.1	9684998	505.6	nao
+reevolucao	perfect2-g2-031	Blood Mage	1515612	136756	91.0	5278633	248.3	nao
+reevolucao	perfect2-g2-003	Blood Mage	159119	263303	65.5	184349	15.9	nao
+reevolucao	perfect2-g3-001	Blood Mage	159119	314669	97.8	201377	26.6	nao
+reevolucao	perfect2-g3-002	Blood Mage	159119	313362	96.9	184152	15.7	nao
+reevolucao	perfect2-g4-003	Blood Mage	150368	336087	123.5	115355	23.3	nao
+reevolucao	perfect2-g5-002	Blood Mage	119631	334675	179.8	114260	4.5	nao
+reevolucao	perfect2-g2-035	Blood Mage	115312	130653	13.3	467687	305.6	nao
+reevolucao	perfect2-g1-001	Blood Mage	95942	400990	318.0	101635	5.9	nao
+reevolucao	perfect2-g3-003	Blood Mage	93886	334524	256.3	129573	38.0	nao
+reevolucao	perfect2-g5-009	Blood Mage	80701	258674	220.5	118951	47.4	nao
+reevolucao	perfect2-g4-009	Blood Mage	76724	254520	231.7	126153	64.4	nao
+reevolucao	perfect2-g5-010	Blood Mage	26259	274132	944.0	33204	26.4	nao
+mapa-ascendencia	acolyte-of-chayula-g2-009	Acolyte of Chayula	10188143	64883	99.4	9976849	2.1	sim
+mapa-ascendencia	acolyte-of-chayula-g2-010	Acolyte of Chayula	8714709	53157	99.4	8735212	0.2	sim
+mapa-ascendencia	acolyte-of-chayula-g2-008	Acolyte of Chayula	8445372	50772	99.4	6710590	20.5	sim
+mapa-ascendencia	acolyte-of-chayula-g2-011	Acolyte of Chayula	6205302	66220	98.9	4368239	29.6	sim
+mapa-ascendencia	acolyte-of-chayula-g2-007	Acolyte of Chayula	3095515	62395	98.0	5761191	86.1	sim
+mapa-ascendencia	amazon-g2-006	Amazon	44813	42667	4.8	48033	7.2	nao
+mapa-ascendencia	amazon-g1-008	Amazon	41640	42177	1.3	41454	0.4	nao
+mapa-ascendencia	amazon-g1-010	Amazon	28193	39163	38.9	28202	0.0	nao
+mapa-ascendencia	chronomancer-g1-012	Chronomancer	326948	19709	94.0	201889	38.3	sim
+mapa-ascendencia	chronomancer-g2-013	Chronomancer	326948	20068	93.9	199546	39.0	sim
+mapa-ascendencia	chronomancer-g1-015	Chronomancer	326948	19120	94.2	249490	23.7	sim
+mapa-ascendencia	chronomancer-g1-013	Chronomancer	326948	18998	94.2	240433	26.5	sim
+mapa-ascendencia	chronomancer-g2-010	Chronomancer	326948	19063	94.2	245746	24.8	sim
+mapa-ascendencia	chronomancer-g2-014	Chronomancer	326948	19116	94.2	251176	23.2	sim
+mapa-ascendencia	chronomancer-g1-010	Chronomancer	326948	19416	94.1	245551	24.9	sim
+mapa-ascendencia	chronomancer-g1-001	Chronomancer	47257	29598	37.4	55894	18.3	sim
+mapa-ascendencia	chronomancer-g1-004	Chronomancer	47257	23908	49.4	141673	199.8	sim
+mapa-ascendencia	deadeye-g2-011	Deadeye	50622	40201	20.6	40319	20.4	nao
+mapa-ascendencia	deadeye-g1-009	Deadeye	46274	22148	52.1	41672	9.9	nao
+mapa-ascendencia	deadeye-g1-006	Deadeye	46274	23828	48.5	42301	8.6	nao
+mapa-ascendencia	deadeye-g1-007	Deadeye	46274	22628	51.1	46152	0.3	nao
+mapa-ascendencia	deadeye-g2-009	Deadeye	42414	20875	50.8	51963	22.5	nao
+mapa-ascendencia	deadeye-g2-008	Deadeye	39024	30620	21.5	15164	61.1	nao
+mapa-ascendencia	deadeye-g2-002	Deadeye	9	56028	622438.6	105	1067.8	nao
+mapa-ascendencia	disciple-of-varashta-g2-016	Disciple of Varashta	32896	42248	28.4	34231	4.1	nao
+mapa-ascendencia	disciple-of-varashta-g2-010	Disciple of Varashta	32896	40832	24.1	36710	11.6	nao
+mapa-ascendencia	disciple-of-varashta-g2-003	Disciple of Varashta	22468	59193	163.5	28133	25.2	nao
+mapa-ascendencia	disciple-of-varashta-g2-001	Disciple of Varashta	18153	64478	255.2	19162	5.6	nao
+mapa-ascendencia	disciple-of-varashta-g1-002	Disciple of Varashta	5629	65004	1054.8	15172	169.5	nao
+mapa-ascendencia	gemling-legionnaire-g1-016	Gemling Legionnaire	1196698	256411	78.6	886324	25.9	nao
+mapa-ascendencia	gemling-legionnaire-g2-015	Gemling Legionnaire	1196698	243175	79.7	929198	22.4	nao
+mapa-ascendencia	gemling-legionnaire-g2-016	Gemling Legionnaire	275697	235281	14.7	200408	27.3	nao
+mapa-ascendencia	gemling-legionnaire-g1-002	Gemling Legionnaire	219927	352961	60.5	40847	81.4	nao
+mapa-ascendencia	gemling-legionnaire-g1-007	Gemling Legionnaire	133471	257287	92.8	581774	335.9	nao
+mapa-ascendencia	gemling-legionnaire-g2-001	Gemling Legionnaire	39426	344091	772.8	88107	123.5	nao
+mapa-ascendencia	gemling-legionnaire-g2-003	Gemling Legionnaire	12286	327862	2568.6	33603	173.5	nao
+mapa-ascendencia	infernalist-g1-016	Infernalist	355879	95751	73.1	324418	8.8	nao
+mapa-ascendencia	infernalist-g2-013	Infernalist	332795	95084	71.4	296580	10.9	nao
+mapa-ascendencia	infernalist-g1-005	Infernalist	270144	109040	59.6	279937	3.6	nao
+mapa-ascendencia	infiltrator-g1-016	Infiltrator	1505300	46351	96.9	1419136	5.7	nao
+mapa-ascendencia	infiltrator-g1-005	Infiltrator	1477173	47099	96.8	1375618	6.9	nao
+mapa-ascendencia	infiltrator-g1-009	Infiltrator	1181737	48054	95.9	1374100	16.3	nao
+mapa-ascendencia	infiltrator-g2-005	Infiltrator	312490	146608	53.1	279399	10.6	nao
+mapa-ascendencia	infiltrator-g1-002	Infiltrator	311470	149360	52.0	320519	2.9	nao
+mapa-ascendencia	infiltrator-g2-008	Infiltrator	282541	160621	43.2	323106	14.4	nao
+mapa-ascendencia	invoker-g1-008	Invoker	266100	72837	72.6	342734	28.8	nao
+mapa-ascendencia	invoker-g2-001	Invoker	75907	106752	40.6	67105	11.6	nao
+mapa-ascendencia	invoker-g1-003	Invoker	75907	101252	33.4	66978	11.8	nao
+mapa-ascendencia	invoker-g1-002	Invoker	75907	102565	35.1	71395	5.9	nao
+mapa-ascendencia	knight-g1-015	Knight	1119	11522	929.7	1310	17.2	nao
+mapa-ascendencia	knight-g2-015	Knight	1119	16565	1380.3	1369	22.4	nao
+mapa-ascendencia	knight-g1-009	Knight	1039	10288	890.3	1308	26.0	nao
+mapa-ascendencia	knight-g1-002	Knight	1039	18018	1634.2	1342	29.2	nao
+mapa-ascendencia	lich-g1-016	Lich	37916	17286	54.4	30812	18.7	nao
+mapa-ascendencia	lich-g2-010	Lich	33587	12944	61.5	29711	11.5	nao
+mapa-ascendencia	lich-g1-008	Lich	33587	14406	57.1	30844	8.2	nao
+mapa-ascendencia	lich-g1-014	Lich	31317	14397	54.0	31161	0.5	nao
+mapa-ascendencia	lich-g2-009	Lich	29057	14523	50.0	30871	6.2	nao
+mapa-ascendencia	lich-g2-001	Lich	26406	30139	14.1	28572	8.2	nao
+mapa-ascendencia	lich-g2-005	Lich	25031	15987	36.1	30933	23.6	nao
+mapa-ascendencia	lich-g2-014	Lich	24808	14800	40.3	32557	31.2	nao
+mapa-ascendencia	martial-artist-g1-014	Martial Artist	10916	49803	356.2	10595	2.9	nao
+mapa-ascendencia	martial-artist-g2-010	Martial Artist	8881	49535	457.8	9936	11.9	nao
+mapa-ascendencia	martial-artist-g1-011	Martial Artist	6839	56797	730.5	10680	56.2	nao
+mapa-ascendencia	martial-artist-g2-013	Martial Artist	4151	37204	796.3	7786	87.6	nao
+mapa-ascendencia	martial-artist-g2-009	Martial Artist	2967	38727	1205.3	8222	177.1	nao
+mapa-ascendencia	master-at-arms-g2-002	Master at Arms	25452	38400	50.9	28197	10.8	nao
+mapa-ascendencia	master-at-arms-g2-014	Master at Arms	22624	21055	6.9	20661	8.7	nao
+mapa-ascendencia	master-at-arms-g1-005	Master at Arms	21922	19353	11.7	19361	11.7	nao
+mapa-ascendencia	master-at-arms-g1-016	Master at Arms	21674	19462	10.2	19661	9.3	nao
+mapa-ascendencia	master-at-arms-g2-015	Master at Arms	21587	24149	11.9	23428	8.5	nao
+mapa-ascendencia	oracle-g1-014	Oracle	1033	8766	748.6	1838	77.9	nao
+mapa-ascendencia	oracle-g1-003	Oracle	767	18403	2299.4	1510	96.9	nao
+mapa-ascendencia	oracle-g1-008	Oracle	742	10021	1250.6	1408	89.9	nao
+mapa-ascendencia	oracle-g1-011	Oracle	576	8235	1329.8	1393	141.9	nao
+mapa-ascendencia	pathfinder-g1-014	Pathfinder	408126	102433	74.9	312592	23.4	nao
+mapa-ascendencia	pathfinder-g2-010	Pathfinder	359802	91716	74.5	319426	11.2	nao
+mapa-ascendencia	pathfinder-g2-007	Pathfinder	357220	197792	44.6	325097	9.0	nao
+mapa-ascendencia	pathfinder-g1-003	Pathfinder	295762	256895	13.1	394283	33.3	nao
+mapa-ascendencia	pathfinder-g2-012	Pathfinder	253946	83063	67.3	185216	27.1	nao
+mapa-ascendencia	pathfinder-g2-009	Pathfinder	124051	148978	20.1	115717	6.7	nao
+mapa-ascendencia	ritualist-g2-014	Ritualist	32642	83041	154.4	23919	26.7	nao
+mapa-ascendencia	ritualist-g2-010	Ritualist	24287	82872	241.2	19796	18.5	nao
+mapa-ascendencia	ritualist-g1-013	Ritualist	24287	78194	222.0	20754	14.5	nao
+mapa-ascendencia	ritualist-g2-013	Ritualist	21733	75595	247.8	20596	5.2	nao
+mapa-ascendencia	ritualist-g1-010	Ritualist	19848	82852	317.4	21295	7.3	nao
+mapa-ascendencia	shaman-g2-015	Shaman	335926	95875	71.5	201477	40.0	sim
+mapa-ascendencia	shaman-g1-012	Shaman	201622	133002	34.0	84789	57.9	sim
+mapa-ascendencia	shaman-g2-014	Shaman	175530	105724	39.8	322606	83.8	sim
+mapa-ascendencia	shaman-g1-007	Shaman	86675	129254	49.1	109666	26.5	sim
+mapa-ascendencia	shaman-g1-011	Shaman	44822	112822	151.7	82041	83.0	sim
+mapa-ascendencia	shaman-g1-004	Shaman	43654	180337	313.1	38442	11.9	sim
+mapa-ascendencia	shaman-g2-004	Shaman	37449	171275	357.4	26059	30.4	sim
+mapa-ascendencia	shaman-g1-013	Shaman	36075	110839	207.2	58084	61.0	sim
+mapa-ascendencia	smith-of-kitava-g1-002	Smith of Kitava	58465	184160	215.0	61930	5.9	nao
+mapa-ascendencia	smith-of-kitava-g2-008	Smith of Kitava	58465	180164	208.2	60473	3.4	nao
+mapa-ascendencia	smith-of-kitava-g2-010	Smith of Kitava	53150	146988	176.6	42845	19.4	nao
+mapa-ascendencia	smith-of-kitava-g1-015	Smith of Kitava	16293	141612	769.2	21204	30.1	nao
+mapa-ascendencia	spirit-walker-g2-006	Spirit Walker	101974	33439	67.2	97022	4.9	sim
+mapa-ascendencia	spirit-walker-g1-009	Spirit Walker	101974	32857	67.8	100130	1.8	sim
+mapa-ascendencia	spirit-walker-g1-010	Spirit Walker	80018	32133	59.8	91400	14.2	sim
+mapa-ascendencia	spirit-walker-g2-011	Spirit Walker	75403	32510	56.9	99953	32.6	sim
+mapa-ascendencia	spirit-walker-g2-004	Spirit Walker	70091	55317	21.1	69407	1.0	sim
+mapa-ascendencia	stormweaver-g1-016	Stormweaver	336831	74235	78.0	247114	26.6	nao
+mapa-ascendencia	stormweaver-g2-003	Stormweaver	336831	102909	69.4	237864	29.4	nao
+mapa-ascendencia	stormweaver-g2-008	Stormweaver	284306	69478	75.6	174528	38.6	nao
+mapa-ascendencia	stormweaver-g1-013	Stormweaver	236428	74235	68.6	247114	4.5	nao
+mapa-ascendencia	stormweaver-g1-006	Stormweaver	92039	73553	20.1	222114	141.3	nao
+mapa-ascendencia	titan-g1-005	Titan	578059	216692	62.5	448839	22.4	nao
+mapa-ascendencia	titan-g2-006	Titan	578059	207450	64.1	488951	15.4	nao
+mapa-ascendencia	titan-g2-012	Titan	578059	195692	66.1	466864	19.2	nao
+mapa-ascendencia	titan-g2-011	Titan	522373	204337	60.9	373288	28.5	nao
+mapa-ascendencia	titan-g1-008	Titan	509789	212953	58.2	457030	10.3	nao
+mapa-ascendencia	titan-g2-001	Titan	154147	320276	107.8	121787	21.0	nao
+mapa-ascendencia	titan-g2-013	Titan	76068	205892	170.7	212087	178.8	nao
+mapa-ascendencia	titan-g1-015	Titan	28582	163697	472.7	58728	105.5	nao
+mapa-ascendencia	warbringer-g2-010	Warbringer	308850	30668	90.1	297652	3.6	nao
+mapa-ascendencia	warbringer-g1-013	Warbringer	295197	29556	90.0	292921	0.8	nao
+mapa-ascendencia	warbringer-g1-009	Warbringer	295197	29664	90.0	302050	2.3	nao
+mapa-ascendencia	warbringer-g2-016	Warbringer	295197	26267	91.1	305826	3.6	nao
+mapa-ascendencia	warbringer-g1-014	Warbringer	282039	31844	88.7	297661	5.5	nao
+mapa-ascendencia	warbringer-g2-007	Warbringer	200780	26868	86.6	285852	42.4	nao
+mapa-ascendencia	warbringer-g2-002	Warbringer	195180	54036	72.3	173994	10.9	nao
+mapa-ascendencia	warbringer-g1-001	Warbringer	195180	55048	71.8	173811	10.9	nao
+mapa-ascendencia	warbringer-g2-013	Warbringer	177294	28607	83.9	233727	31.8	nao
+mapa-ascendencia	warbringer-g1-010	Warbringer	162840	25889	84.1	283180	73.9	nao
+mapa-ascendencia	witchhunter-g2-001	Witchhunter	486401	98040	79.8	157026	67.7	nao
+mapa-ascendencia	witchhunter-g1-004	Witchhunter	279023	73796	73.6	258548	7.3	nao
+mapa-ascendencia	witchhunter-g2-004	Witchhunter	279023	89830	67.8	275223	1.4	nao
+mapa-ascendencia	witchhunter-g1-014	Witchhunter	279023	43950	84.2	288706	3.5	nao
+mapa-ascendencia	witchhunter-g1-016	Witchhunter	279023	43828	84.3	286674	2.7	nao
+mapa-ascendencia	witchhunter-g2-012	Witchhunter	276450	76194	72.4	256351	7.3	nao
