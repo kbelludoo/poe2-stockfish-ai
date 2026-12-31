@@ -1,0 +1,17 @@
+combo	classe	ascendencia	skill	dps_pad	ehp_pad	rotulo	motivo
+Megalomaniac+auxiliar:celula-ranger-deadeye-dps-faixa1.xml	Ranger	Deadeye	Snipe	2034205.7	15766.4	sucesso	ok
+Megalomaniac+auxiliar:celula-ranger-deadeye-facil-faixa2.xml	Ranger	Deadeye	Snipe	2720737.3	21835.1	sucesso	ok
+Megalomaniac+auxiliar:celula-witch-blood-mage-dps-faixa3.xml	Witch	Blood Mage	Plasma Blast	1517131.6	118905.5	sucesso	ok
+Megalomaniac+auxiliar:celula-huntress-ritualist-dps-faixa1.xml	Huntress	Ritualist	Primal Strikes	94331.8	5885.8	fracasso	DPS sem sustentacao de mana/vida
+Megalomaniac+auxiliar:celula-huntress-ritualist-facil-faixa2.xml	Huntress	Ritualist	Primal Strikes	83776.6	12078.1	fracasso	DPS abaixo do piso
+Megalomaniac+auxiliar:celula-huntress-ritualist-tank-faixa3.xml	Huntress	Ritualist	Primal Strikes	52628.4	15895.0	fracasso	DPS abaixo do piso
+Megalomaniac+auxiliar:celula-mercenary-gemling-legionnaire-dps-faixa1.xml	Mercenary	Gemling Legionnaire	Glacial Bolt	1041198.2	8165.9	sucesso	ok
+Megalomaniac+auxiliar:celula-mercenary-gemling-legionnaire-facil-faixa1.xml	Mercenary	Gemling Legionnaire	Glacial Bolt	1202330.8	16467.0	sucesso	ok
+Megalomaniac+auxiliar:celula-mercenary-gemling-legionnaire-tank-faixa0.xml	Mercenary	Gemling Legionnaire	Glacial Bolt	784608.6	7491.0	fracasso	DPS sem sustentacao de mana/vida
+Megalomaniac+auxiliar:celula-mercenary-tactician-dps-faixa1.xml	Mercenary	Tactician	Fragmentation Rounds	200223.9	17051.8	sucesso	ok
+Megalomaniac+auxiliar:celula-mercenary-tactician-facil-faixa0.xml	Mercenary	Tactician	Fragmentation Rounds	166623.9	13205.5	sucesso	ok
+Megalomaniac+auxiliar:celula-mercenary-tactician-tank-faixa2.xml	Mercenary	Tactician	Fragmentation Rounds	110797.9	24140.6	sucesso	ok
+Megalomaniac+auxiliar:celula-monk-invoker-dps-faixa0.xml	Monk	Invoker	Comet	93782.8	29804.8	fracasso	DPS abaixo do piso
+Megalomaniac+auxiliar:celula-monk-invoker-tank-faixa0.xml	Monk	Invoker	Comet	93782.8	27796.6	fracasso	DPS abaixo do piso
+Megalomaniac+auxiliar:celula-ranger-deadeye-tank-faixa2.xml	Ranger	Deadeye	Snipe	918461.4	14612.7	sucesso	ok
+Megalomaniac+auxiliar:celula-witch-blood-mage-tank-faixa0.xml	Witch	Blood Mage	Plasma Blast	1180289.8	3761.3	fracasso	DPS sem sustentacao de mana/vida

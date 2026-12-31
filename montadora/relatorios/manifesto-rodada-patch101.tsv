@@ -1,0 +1,54 @@
+grupo	arquivo	estado	origem	nota
+campea-etapa22	celula-ranger-deadeye-facil-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-facil-faixa2.xml	Ranger/Deadeye facil Snipe dps_pad_registrado=2720737.3
+campea-etapa22	celula-ranger-deadeye-dps-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-dps-faixa1.xml	Ranger/Deadeye dps Snipe dps_pad_registrado=2034205.7
+campea-etapa22	celula-ranger-deadeye-facil-faixa0.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-facil-faixa0.xml	Ranger/Deadeye facil Snipe dps_pad_registrado=1568237.5
+campea-etapa22	celula-witch-blood-mage-dps-faixa3.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-witch-blood-mage-dps-faixa3.xml	Witch/Blood Mage dps Plasma Blast dps_pad_registrado=1517131.6
+campea-etapa22	celula-druid-oracle-dps-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-druid-oracle-dps-faixa1.xml	Druid/Oracle dps Grim Pillars dps_pad_registrado=1460982.1
+campea-etapa22	celula-ranger-deadeye-dps-faixa3.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-dps-faixa3.xml	Ranger/Deadeye dps Snipe dps_pad_registrado=1395806.3
+campea-etapa22	celula-ranger-deadeye-facil-faixa3.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-facil-faixa3.xml	Ranger/Deadeye facil Snipe dps_pad_registrado=1308545.1
+campea-etapa22	celula-druid-oracle-facil-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-druid-oracle-facil-faixa2.xml	Druid/Oracle facil Grim Pillars dps_pad_registrado=1305448.6
+campea-etapa22	celula-druid-oracle-dps-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-druid-oracle-dps-faixa2.xml	Druid/Oracle dps Grim Pillars dps_pad_registrado=1303643.5
+campea-etapa22	celula-witch-blood-mage-dps-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-witch-blood-mage-dps-faixa1.xml	Witch/Blood Mage dps Plasma Blast dps_pad_registrado=1268370.9
+campea-etapa22	celula-witch-blood-mage-facil-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-witch-blood-mage-facil-faixa1.xml	Witch/Blood Mage facil Plasma Blast dps_pad_registrado=1268370.9
+campea-etapa22	celula-ranger-deadeye-dps-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-dps-faixa2.xml	Ranger/Deadeye dps Snipe dps_pad_registrado=1263699.4
+reconstrucao	autobomber-chayula.xml	ok	colab/reconstrucoes/xmls/autobomber-chayula.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	minions-gelo-dps.xml	ok	colab/reconstrucoes/xmls/minions-gelo-dps.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	minions-gelo-facil.xml	ok	colab/reconstrucoes/xmls/minions-gelo-facil.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	minions-gelo-tank.xml	ok	colab/reconstrucoes/xmls/minions-gelo-tank.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	zyraan-behemoth-sunder-earthshatter.xml	ok	colab/reconstrucoes/xmls/zyraan-behemoth-sunder-earthshatter.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	zyraan-eviscerate-vida.xml	ok	colab/reconstrucoes/xmls/zyraan-eviscerate-vida.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	zyraan-oil-grenade.xml	ok	colab/reconstrucoes/xmls/zyraan-oil-grenade.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	zyraan-skeletal-reavers.xml	ok	colab/reconstrucoes/xmls/zyraan-skeletal-reavers.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	zyraan-spiral-volley.xml	ok	colab/reconstrucoes/xmls/zyraan-spiral-volley.xml	montada em reconstrucoes/ (doadora declarada)
+reconstrucao	zyraan-thunderous-impact.xml	ok	colab/reconstrucoes/xmls/zyraan-thunderous-impact.xml	montada em reconstrucoes/ (doadora declarada)
+foco101	foco-fragmentation-rounds.xml	ok	colab/etapa16/builds-externas/pobb/pobb-edzQ2aFsYSBS.xml	Mercenary/Tactician Fragmentation Rounds dps_rotulo=94556
+foco101	Galvanic Rounds	SEM_DOADORA		skill do patch sem doadora rotulada no v24
+foco101	Rapid Shot	SEM_DOADORA		skill do patch sem doadora rotulada no v24
+foco101	Ice Shards	SEM_DOADORA		skill do patch sem doadora rotulada no v24
+foco101	Shockburst Shards	SEM_DOADORA		skill do patch sem doadora rotulada no v24
+foco101	Armour Piercing Rounds	SEM_DOADORA		skill do patch sem doadora rotulada no v24
+foco101	Fire Trap	SEM_DOADORA		skill do patch sem doadora rotulada no v24
+foco101	Poison Trap	SEM_DOADORA		skill do patch sem doadora rotulada no v24
+foco101	foco-cyclone.xml	ok	colab/etapa18/reconstrucoes-video2/xmls/gemling-cyclone.xml	Mercenary/Gemling Legionnaire Cyclone dps_rotulo=1112103
+foco101	foco-explosive-grenade.xml	ok	colab/etapa8-item1/principal/xml/c02021__monk-acolyte-of-chayula__explosive-grenade.xml	Monk/Acolyte of Chayula Explosive Grenade dps_rotulo=17755
+foco101	foco-infernalist.xml	ok	colab/montadora-etapa18-mapelites/rodada-final/xmls/celula-witch-infernalist-facil-faixa1.xml	Witch/Infernalist Unearth dps_rotulo=330482
+reconstrucao	rakin-despair-doedre.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-witch-lich-tank-faixa3.xml	Witch/Lich Despair+Doedre's Undoing grupo 3 + Cursed Ground + Windscream; no CI 56349 alocado (declarado; pode estar desconectado)
+reconstrucao	zyraan-squire.xml	ok	colab/montadora-etapa20-mapelites/rodada-final/xmls/celula-duelist-knight-facil-faixa1.xml	Duelist/Knight + Summon Squire (gema local); item Squire ausente do catalogo
+megalomaniac	celula-ranger-deadeye-facil-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-facil-faixa2.xml	Megalomaniac+auxiliar Ranger/Deadeye facil Snipe
+megalomaniac	celula-ranger-deadeye-dps-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-dps-faixa1.xml	Megalomaniac+auxiliar Ranger/Deadeye dps Snipe
+megalomaniac	celula-witch-blood-mage-dps-faixa3.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-witch-blood-mage-dps-faixa3.xml	Megalomaniac+auxiliar Witch/Blood Mage dps Plasma Blast
+megalomaniac	celula-witch-blood-mage-facil-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-witch-blood-mage-facil-faixa1.xml	Megalomaniac+auxiliar Witch/Blood Mage facil Plasma Blast
+megalomaniac	celula-mercenary-gemling-legionnaire-facil-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-mercenary-gemling-legionnaire-facil-faixa1.xml	Megalomaniac+auxiliar Mercenary/Gemling Legionnaire facil Glacial Bolt
+megalomaniac	celula-witch-blood-mage-tank-faixa0.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-witch-blood-mage-tank-faixa0.xml	Megalomaniac+auxiliar Witch/Blood Mage tank Plasma Blast
+megalomaniac	celula-mercenary-gemling-legionnaire-dps-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-mercenary-gemling-legionnaire-dps-faixa1.xml	Megalomaniac+auxiliar Mercenary/Gemling Legionnaire dps Glacial Bolt
+megalomaniac	celula-ranger-deadeye-tank-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-ranger-deadeye-tank-faixa2.xml	Megalomaniac+auxiliar Ranger/Deadeye tank Snipe
+megalomaniac	celula-mercenary-gemling-legionnaire-tank-faixa0.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-mercenary-gemling-legionnaire-tank-faixa0.xml	Megalomaniac+auxiliar Mercenary/Gemling Legionnaire tank Glacial Bolt
+megalomaniac	celula-mercenary-tactician-dps-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-mercenary-tactician-dps-faixa1.xml	Megalomaniac+auxiliar Mercenary/Tactician dps Fragmentation Rounds
+megalomaniac	celula-mercenary-tactician-facil-faixa0.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-mercenary-tactician-facil-faixa0.xml	Megalomaniac+auxiliar Mercenary/Tactician facil Fragmentation Rounds
+megalomaniac	celula-mercenary-tactician-tank-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-mercenary-tactician-tank-faixa2.xml	Megalomaniac+auxiliar Mercenary/Tactician tank Fragmentation Rounds
+megalomaniac	celula-huntress-ritualist-dps-faixa1.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-huntress-ritualist-dps-faixa1.xml	Megalomaniac+auxiliar Huntress/Ritualist dps Primal Strikes
+megalomaniac	celula-monk-invoker-dps-faixa0.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-monk-invoker-dps-faixa0.xml	Megalomaniac+auxiliar Monk/Invoker dps Comet
+megalomaniac	celula-monk-invoker-tank-faixa0.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-monk-invoker-tank-faixa0.xml	Megalomaniac+auxiliar Monk/Invoker tank Comet
+megalomaniac	celula-monk-invoker-facil-faixa0.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-monk-invoker-facil-faixa0.xml	Megalomaniac+auxiliar Monk/Invoker facil Comet
+megalomaniac	celula-huntress-ritualist-facil-faixa2.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-huntress-ritualist-facil-faixa2.xml	Megalomaniac+auxiliar Huntress/Ritualist facil Primal Strikes
+megalomaniac	celula-huntress-ritualist-tank-faixa3.xml	ok	colab/montadora-etapa22-mapelites/rodada-final/xmls/celula-huntress-ritualist-tank-faixa3.xml	Megalomaniac+auxiliar Huntress/Ritualist tank Primal Strikes

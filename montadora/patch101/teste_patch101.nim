@@ -82,8 +82,8 @@ suite "etapa Megalomaniac+auxiliares":
     check classificar(r, 1.0, 1.0).rotulo == "fracasso"
 
 suite "reconstrucoes pedidas":
-  test "10 sementes declaradas, todas pendentes de PoB2":
+  test "10 sementes declaradas e conferidas no PoB2":
     check sementes.len == 10
-    check pendentes().len == 10
+    check pendentes().len == 0
     check sementes[0].ascendencia == "Acolyte of Chayula"
     check "Original Sin" in sementes[0].pecas

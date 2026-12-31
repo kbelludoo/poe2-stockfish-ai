@@ -1,0 +1,41 @@
+grupo	origem	arquivo	classe	ascendencia	nivel	skill	ok_orig	dps_orig	ehp_orig	ok_pad	dps_pad	ehp_pad	erro_orig	erro_pad
+campea	mont101	celula-druid-oracle-dps-faixa1.xml	Druid	Oracle	93	Grim Pillars	true	1487552.1	10970.5	true	1460982.1	10970.5		
+campea	mont101	celula-druid-oracle-dps-faixa2.xml	Druid	Oracle	93	Grim Pillars	true	1324181.3	11303.8	true	1303643.5	11303.8		
+campea	mont101	celula-druid-oracle-facil-faixa2.xml	Druid	Oracle	93	Grim Pillars	true	1329185.3	16740.5	true	1305448.6	16740.5		
+campea	mont101	celula-ranger-deadeye-dps-faixa1.xml	Ranger	Deadeye	95	Snipe	true	22367289.0	32038.4	true	2034205.7	15766.4		
+campea	mont101	celula-ranger-deadeye-dps-faixa2.xml	Ranger	Deadeye	95	Snipe	true	10236150.1	31262.7	true	1263699.4	13517.2		
+campea	mont101	celula-ranger-deadeye-dps-faixa3.xml	Ranger	Deadeye	95	Snipe	true	15959703.7	45277.1	true	1395806.3	20534.8		
+campea	mont101	celula-ranger-deadeye-facil-faixa0.xml	Ranger	Deadeye	95	Snipe	true	15565842.2	26852.0	true	1568237.5	15771.2		
+campea	mont101	celula-ranger-deadeye-facil-faixa2.xml	Ranger	Deadeye	95	Snipe	true	30227328.4	66635.3	true	2720737.3	21835.1		
+campea	mont101	celula-ranger-deadeye-facil-faixa3.xml	Ranger	Deadeye	95	Snipe	true	16720598.4	49186.4	true	1308545.1	22209.4		
+campea	mont101	celula-witch-blood-mage-dps-faixa1.xml	Witch	Blood Mage	93	Plasma Blast	true	2794115.4	4396.7	true	1268370.9	4396.7		
+campea	mont101	celula-witch-blood-mage-dps-faixa3.xml	Witch	Blood Mage	93	Plasma Blast	true	3323397.0	127398.8	true	1517131.6	118905.5		
+campea	mont101	autobomber-chayula.xml	Monk	Acolyte of Chayula	90	Elemental Discharge	true	6293.5	6846.4	true	6293.5	6846.4		
+campea	mont101	minions-gelo-dps.xml	Mercenary	Gemling Legionnaire	90	Skeletal Frost Mage Minion	true	1061.6	9407.8	true	1061.6	9407.8		
+campea	mont101	minions-gelo-facil.xml	Shadow	Infiltrator	100	Skeletal Frost Mage Minion	true	742.8	4078.2	true	742.8	4078.2		
+campea	mont101	minions-gelo-tank.xml	Monk	Invoker	99	Skeletal Frost Mage Minion	true	695.4	11807.0	true	695.4	11807.0		
+campea	mont101	rakin-despair-doedre.xml	Witch	Lich	97	Dark Consequences	true	0.0	35465.4	true	0.0	33724.3		
+campea	mont101	zyraan-behemoth-sunder-earthshatter.xml	Warrior	Titan	95	Sunder	true	212239.6	7870.5	true	169632.8	7870.5		
+campea	mont101	zyraan-eviscerate-vida.xml	Warrior	Smith of Kitava	95	Eviscerate	true	75352.5	59864.3	true	8639.1	41958.2		
+campea	mont101	zyraan-oil-grenade.xml	Mercenary	Tactician	94	Berserk	true	0.0	11189.6	true	0.0	11189.6		
+campea	mont101	zyraan-skeletal-reavers.xml	Sorceress	Disciple of Varashta	85	Ruzhan, the Blazing Sword	true	24768.4	13038.8	true	24768.4	13038.8		
+campea	mont101	zyraan-spiral-volley.xml	Monk	Martial Artist	95	Spiral Volley	true	2503.1	13141.9	true	860.4	13640.7		
+campea	mont101	zyraan-squire.xml	Duelist	Knight	96	Summon Squire	true	0.0	8562.2	true	0.0	8562.2		
+campea	mont101	zyraan-thunderous-impact.xml	Monk	Acolyte of Chayula	86	Thunderous Impact	true	394173.7	6462.5	true	81483.8	6216.7		
+campea	mont101	foco-cyclone.xml	Mercenary	Gemling Legionnaire	100	Shield Wall	true	1112103.3	819225.4	true	670942.8	469783.9		
+campea	mont101	foco-explosive-grenade.xml	Monk	Acolyte of Chayula	88	Explosive Grenade	true	17755.8	7984.7	true	17755.8	7984.7		
+campea	mont101	foco-fragmentation-rounds.xml	Mercenary	Tactician	66	Fragmentation Rounds	true	94556.1	2383.4	true	57016.7	2189.4		
+campea	mont101	foco-infernalist.xml	Witch	Infernalist	90	Unearth	true	330482.4	4987.1	true	330482.4	4987.1		
+campea	mont101	celula-huntress-ritualist-dps-faixa1.xml	Huntress	Ritualist	92	Primal Strikes	true	733471.9	6958.5	true	94331.8	5885.8		
+campea	mont101	celula-huntress-ritualist-facil-faixa2.xml	Huntress	Ritualist	92	Primal Strikes	true	844638.2	13902.0	true	83776.6	12078.1		
+campea	mont101	celula-huntress-ritualist-tank-faixa3.xml	Huntress	Ritualist	92	Primal Strikes	true	443358.6	18446.5	true	52628.4	15895.0		
+campea	mont101	celula-mercenary-gemling-legionnaire-dps-faixa1.xml	Mercenary	Gemling Legionnaire	97	Glacial Bolt	true	2903006.7	10510.4	true	1041198.2	8165.9		
+campea	mont101	celula-mercenary-gemling-legionnaire-facil-faixa1.xml	Mercenary	Gemling Legionnaire	97	Glacial Bolt	true	3776611.0	20239.2	true	1202330.8	16467.0		
+campea	mont101	celula-mercenary-gemling-legionnaire-tank-faixa0.xml	Mercenary	Gemling Legionnaire	97	Glacial Bolt	true	2439826.2	10389.7	true	784608.6	7491.0		
+campea	mont101	celula-mercenary-tactician-dps-faixa1.xml	Mercenary	Tactician	94	Fragmentation Rounds	true	840973.6	17051.8	true	200223.9	17051.8		
+campea	mont101	celula-mercenary-tactician-facil-faixa0.xml	Mercenary	Tactician	94	Fragmentation Rounds	true	715733.5	13205.5	true	166623.9	13205.5		
+campea	mont101	celula-mercenary-tactician-tank-faixa2.xml	Mercenary	Tactician	94	Fragmentation Rounds	true	475356.0	24140.6	true	110797.9	24140.6		
+campea	mont101	celula-monk-invoker-dps-faixa0.xml	Monk	Invoker	93	Comet	true	383956.5	33033.1	true	93782.8	29804.8		
+campea	mont101	celula-monk-invoker-tank-faixa0.xml	Monk	Invoker	93	Comet	true	383956.5	30564.6	true	93782.8	27796.6		
+campea	mont101	celula-ranger-deadeye-tank-faixa2.xml	Ranger	Deadeye	95	Snipe	true	11459569.8	31486.3	true	918461.4	14612.7		
+campea	mont101	celula-witch-blood-mage-tank-faixa0.xml	Witch	Blood Mage	93	Plasma Blast	true	2595318.5	3761.3	true	1180289.8	3761.3		
