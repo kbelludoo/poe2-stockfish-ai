@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Mercenary" ascendClassName="Gemling Legionnaire" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="9" ascendClassId="3" nodes="372,1221,2455,2511,3436,4377,17118,6626,6689,7628,8092,8600,10271,10305,11257,11311,11916,13081,14205,14394,14655,14926,61318,16784,17294,18419,19330,19802,22556,24009,24748,25711,25753,25990,27439,27501,27638,28370,28693,28722,31650,31903,32354,32562,32932,34061,34090,38814,34433,35011,35028,35265,9535,36170,38010,38057,38779,38876,40097,41210,41646,21755,43507,43578,44605,44707,44836,45075,45488,46475,47150,48588,48670,49280,49657,35743,50273,50609,51299,51735,53853,54254,54923,56910,58038,58109,59028,59281,59779,59915,61490,62237,63267,64870,65424" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Main">
+				
+				<Gem gemId="Metadata/Items/Gems/SkillGemSkeletalFrostMage" skillId="SummonSkeletalFrostMagesPlayer" nameSpec="Skeletal Frost Mage" level="20" quality="16" enabled="true" count="1"/>
+			<Gem gemId="Metadata/Items/Gems/SkillGemCrazedMinionsSupport" skillId="SupportCrazedMinionsPlayer" nameSpec="Crazed Minions" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemHulkingMinionsSupport" skillId="SupportHulkingMinionsPlayer" nameSpec="Hulking Minions" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" skillId="SupportFeedingFrenzyPlayerTwo" nameSpec="Feeding Frenzy II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionInstabilitySupport" skillId="SupportMinionInstabilityPlayer" nameSpec="Minion Instability" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMasterySupport" skillId="SupportMinionMasteryPlayer" nameSpec="Minion Mastery" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Curse">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Mark">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFrostBomb" skillId="FrostBombPlayer" nameSpec="Frost Bomb" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Herald">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFreezingMark" skillId="FreezingMarkPlayer" nameSpec="Freezing Mark" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Ref Sceptre
+Hallowed Sceptre
+Item Level: 82
+Quality: 20
+Implicits: 0
++58 to Spirit
++4 to Level of all Minion Skills
+Allies in your Presence deal 76% increased Damage
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Stockfish Crown
+Freebooter Cap
+Item Level: 82
+Quality: 20
+Implicits: 0
++122 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
++34 to Strength
++30% to Chaos Resistance
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Stockfish Plate
+Slipstrike Vest
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
++72 to maximum Life
++32 to Spirit
++31% to Fire Resistance
++31% to Lightning Resistance
+59% increased Evasion Rating
+{rune}+7% to Chaos Resistance
+{rune}+25 to maximum Life
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Stockfish Grips
+Sirenscale Gloves
+Item Level: 82
+Quality: 20
+Implicits: 0
++135 to maximum Energy Shield
+85% increased Energy Shield
++42% to Cold Resistance
++42% to Lightning Resistance
+14% increased Cast Speed
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Stockfish Striders
+Sekhema Sandals
+Item Level: 82
+Quality: 20
+Implicits: 0
+30% increased Movement Speed
++122 to maximum Life
++42% to Fire Resistance
++42% to Cold Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Stockfish Talisman
+Enriched Crimson Amulet
+Item Level: 82
+Quality: 20
+Implicits: 1
+Allocates Last Stand
++72 to maximum Life
++32 to Spirit
++18 to all Attributes
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Stockfish Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++72 to maximum Life
++31% to Fire Resistance
++31% to Lightning Resistance
++18 to Intelligence
++15% to Chaos Resistance
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Stockfish Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++72 to maximum Life
++31% to Cold Resistance
++31% to Lightning Resistance
++18 to Strength
++15% to Chaos Resistance
+		</Item>
+		<Item id="9">
+Rarity: RARE
+Stockfish Cord
+Fine Belt
+Item Level: 82
+Quality: 20
+Implicits: 0
++72 to maximum Life
++31% to Fire Resistance
++31% to Cold Resistance
++31% to Lightning Resistance
++15% to Chaos Resistance
+		</Item>
+		<Item id="10" rarity="UNIQUE">
+Rarity: UNIQUE
+Blood of the Warrior
+Gargantuan Life Flask
+--------
+League: Rise of the Abyssal
+{tags:flask,resource,life}90% less Life Recovered
+{tags:flask,resource,life}Effect is not removed when Unreserved Life is Filled
+(15-30)% of Damage taken during effect Recouped as Life
+Gain (3-5) Rage when Hit by an Enemy during effect
+No Inherent loss of Rage during effect
+{tags:flask}(25-50)% increased Duration
+</Item>
+		<Item id="11">
+Rarity: MAGIC
+Ample Ultimate Mana Flask
+Ultimate Mana Flask
+Quality: 20
+Implicits: 0
+40% increased Charges
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Thawing Charm
+Thawing Charm
+Implicits: 0
+Used when you become Frozen
+		</Item>
+		<Item id="13">
+Rarity: MAGIC
+Staunching Charm
+Staunching Charm
+Implicits: 0
+Used when you start Bleeding
+		</Item>
+		<Item id="14">
+Rarity: RARE
+Ref Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Energy Shield
++40% to Fire Resistance
++40% to Cold Resistance
++58 to Spirit
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="4"/>
+			<Slot name="Boots" itemId="5"/>
+			<Slot name="Amulet" itemId="6"/>
+			<Slot name="Ring 1" itemId="7"/>
+			<Slot name="Ring 2" itemId="8"/>
+			<Slot name="Belt" itemId="9"/>
+			<Slot name="Flask 1" itemId="10"/>
+			<Slot name="Flask 2" itemId="11"/>
+			<Slot name="Charm 1" itemId="12"/>
+			<Slot name="Charm 2" itemId="13"/>
+					<Slot name="Weapon 2" itemId="14"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

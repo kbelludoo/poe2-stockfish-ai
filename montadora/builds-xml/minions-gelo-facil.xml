@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="100" targetVersion="0_1" className="Shadow" ascendClassName="Infiltrator" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="4" ascendClassId="2" nodes="1226,1894,4157,5702,11938,12249,12398,12761,13890,15829,15975,17366,17367,18970,19156,20024,21336,21746,24647,27091,27955,29361,30634,31288,32683,34168,39964,42857,43691,44223,44683,45406,46146,48198,49220,52980,53149,53941,55088,55270,56045,60083,60377,62841,62984,63064,63365,65437" masteryEffects="">
+			<Sockets/>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" mainActiveSkill="1" label="Main">
+				
+				<Gem gemId="Metadata/Items/Gems/SkillGemSkeletalFrostMage" skillId="SummonSkeletalFrostMagesPlayer" nameSpec="Skeletal Frost Mage" level="20" quality="10" enabled="true" count="1"/>
+			<Gem gemId="Metadata/Items/Gems/SkillGemElementalFocusSupport" skillId="SupportElementalFocusPlayer" nameSpec="Elemental Focus" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemHulkingMinionsSupport" skillId="SupportHulkingMinionsPlayer" nameSpec="Hulking Minions" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemEmbitterSupport" skillId="SupportEmbitterPlayer" nameSpec="Embitter" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionMeleeSplashSupportTwo" skillId="SupportMinionMeleeSplashPlayerTwo" nameSpec="Minion Splash II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemEmbitterSupport" skillId="SupportEmbitterPlayer" nameSpec="Embitter" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Boss">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFrostBomb" skillId="FrostBombPlayer" nameSpec="Frost Bomb" level="10" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Boss">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="10" quality="0" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Boss">
+				<Gem gemId="Metadata/Items/Gems/SkillGemFreezingMark" skillId="FreezingMarkPlayer" nameSpec="Freezing Mark" level="10" quality="0" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Ref Sceptre
+Hallowed Sceptre
+Item Level: 82
+Quality: 20
+Implicits: 0
++58 to Spirit
++4 to Level of all Minion Skills
+Allies in your Presence deal 76% increased Damage
+		</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Ezomyte Peak
+Soldier Greathelm
+Implicits: 0
+(50-100)% increased Armour
++(50-80) to maximum Life
+(3-6) Life Regeneration per second
++(100-160) to Stun Threshold
+(15-25)% increased Area of Effect
+Unwavering Stance
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Ref Grips
+Massive Mitts
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Life
++40% to Cold Resistance
++40% to Lightning Resistance
++32 to Dexterity
+		</Item>
+		<Item id="4">
+Rarity: UNIQUE
+Seven-League Step
+Featherweight Boots
+Implicits: 0
+League: Conquerors of Wraeclast
+40% increased Movement Speed
+		</Item>
+		<Item id="5">
+Rarity: RARE
+Amuleto Twink
+Amber Amulet
+Item Level: 40
+Quality: 0
+Implicits: 1
+Allocates Waters of Life
++72 to maximum Life
++30% to Fire Resistance
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Stockfish Band I
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++122 to maximum Life
++42% to Fire Resistance
++42% to Lightning Resistance
++34 to Intelligence
++30% to Chaos Resistance
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Ref Band II
+Biostatic Ring
+Item Level: 82
+Quality: 20
+Implicits: 0
++92 to maximum Life
++34% to Cold Resistance
++34% to Lightning Resistance
++26 to Strength
++18% to Chaos Resistance
+		</Item>
+		<Item id="8">
+Rarity: RARE
+Gloomswarm Cord
+Plate Belt
+Item Level: 82
+Implicits: 2
++160 to Armour
+Has 3 Charm Slots
+Flasks gain 0.32 charges per Second
++170 to maximum Life
++88 to maximum Mana
+21% reduced Charm Charges used
+20.5 Life Regeneration per second
++33% to Lightning Resistance
+		</Item>
+		<Item id="9">
+Rarity: MAGIC
+Seething Ultimate Life Flask of Recovery
+Ultimate Life Flask
+Quality: 20
+Implicits: 0
+50% increased Amount Recovered
+Instant Recovery
+		</Item>
+		<Item id="10">
+Rarity: MAGIC
+Ample Ultimate Mana Flask
+Ultimate Mana Flask
+Quality: 20
+Implicits: 0
+40% increased Charges
+		</Item>
+		<Item id="11">
+Rarity: RARE
+Ref Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++112 to maximum Energy Shield
++40% to Fire Resistance
++40% to Cold Resistance
++58 to Spirit
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Helmet" itemId="2"/>
+			<Slot name="Gloves" itemId="3"/>
+			<Slot name="Boots" itemId="4"/>
+			<Slot name="Amulet" itemId="5"/>
+			<Slot name="Ring 1" itemId="6"/>
+			<Slot name="Ring 2" itemId="7"/>
+			<Slot name="Belt" itemId="8"/>
+			<Slot name="Flask 1" itemId="9"/>
+			<Slot name="Flask 2" itemId="10"/>
+					<Slot name="Weapon 2" itemId="11"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>

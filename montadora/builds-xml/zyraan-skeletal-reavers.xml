@@ -1,0 +1,982 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="85" targetVersion="0_1" characterLevelAutoMode="true" className="Sorceress" ascendClassName="Disciple of Varashta" mainSocketGroup="34" viewMode="IMPORT">
+		<PlayerStat value="0" stat="ActiveMinionLimit"/>
+		<PlayerStat value="0" stat="AverageHit"/>
+		<PlayerStat value="0" stat="AverageBurstDamage"/>
+		<PlayerStat value="0" stat="Speed"/>
+		<PlayerStat value="2" stat="CritMultiplier"/>
+		<PlayerStat value="100" stat="HitChance"/>
+		<PlayerStat value="0" stat="TotalDPS"/>
+		<PlayerStat value="0" stat="TotalDot"/>
+		<PlayerStat value="0" stat="WithBleedDPS"/>
+		<PlayerStat value="0" stat="WithIgniteDPS"/>
+		<PlayerStat value="0" stat="WithPoisonDPS"/>
+		<PlayerStat value="0" stat="TotalDotDPS"/>
+		<PlayerStat value="0" stat="CullingDPS"/>
+		<PlayerStat value="0" stat="ReservationDPS"/>
+		<PlayerStat value="0" stat="CombinedDPS"/>
+		<PlayerStat value="0" stat="ManaCost"/>
+		<PlayerStat value="0" stat="ManaPercentCost"/>
+		<PlayerStat value="0" stat="ManaPerSecondCost"/>
+		<PlayerStat value="0" stat="ManaPercentPerSecondCost"/>
+		<PlayerStat value="0" stat="LifeCost"/>
+		<PlayerStat value="0" stat="LifePercentCost"/>
+		<PlayerStat value="0" stat="LifePerSecondCost"/>
+		<PlayerStat value="0" stat="LifePercentPerSecondCost"/>
+		<PlayerStat value="0" stat="ESCost"/>
+		<PlayerStat value="0" stat="ESPerSecondCost"/>
+		<PlayerStat value="0" stat="ESPercentPerSecondCost"/>
+		<PlayerStat value="0" stat="RageCost"/>
+		<PlayerStat value="0" stat="SoulCost"/>
+		<PlayerStat value="37" stat="Str"/>
+		<PlayerStat value="41" stat="ReqStr"/>
+		<PlayerStat value="7" stat="Dex"/>
+		<PlayerStat value="30" stat="ReqDex"/>
+		<PlayerStat value="117" stat="Int"/>
+		<PlayerStat value="157" stat="ReqInt"/>
+		<PlayerStat value="0" stat="Devotion"/>
+		<PlayerStat value="0" stat="Tribute"/>
+		<PlayerStat value="12632.000394859" stat="TotalEHP"/>
+		<PlayerStat value="5487" stat="PhysicalMaximumHitTaken"/>
+		<PlayerStat value="19561" stat="LightningMaximumHitTaken"/>
+		<PlayerStat value="19561" stat="FireMaximumHitTaken"/>
+		<PlayerStat value="19561" stat="ColdMaximumHitTaken"/>
+		<PlayerStat value="4057" stat="ChaosMaximumHitTaken"/>
+		<PlayerStat value="0" stat="Darkness"/>
+		<PlayerStat value="0" stat="ReservedDarkness"/>
+		<PlayerStat value="1582" stat="Life"/>
+		<PlayerStat value="5" stat="Spec:LifeInc"/>
+		<PlayerStat value="1582" stat="LifeUnreserved"/>
+		<PlayerStat value="1582" stat="LifeRecoverable"/>
+		<PlayerStat value="100" stat="LifeUnreservedPercent"/>
+		<PlayerStat value="0" stat="LifeRegenRecovery"/>
+		<PlayerStat value="0" stat="LifeLeechGainRate"/>
+		<PlayerStat value="574" stat="Mana"/>
+		<PlayerStat value="-10" stat="Spec:ManaInc"/>
+		<PlayerStat value="574" stat="ManaUnreserved"/>
+		<PlayerStat value="100" stat="ManaUnreservedPercent"/>
+		<PlayerStat value="28.5" stat="ManaRegenRecovery"/>
+		<PlayerStat value="0" stat="ManaLeechGainRate"/>
+		<PlayerStat value="292" stat="Spirit"/>
+		<PlayerStat value="50" stat="SpiritUnreserved"/>
+		<PlayerStat value="17.123287671233" stat="SpiritUnreservedPercent"/>
+		<PlayerStat value="3895" stat="EnergyShield"/>
+		<PlayerStat value="3895" stat="EnergyShieldRecoveryCap"/>
+		<PlayerStat value="316" stat="Spec:EnergyShieldInc"/>
+		<PlayerStat value="0" stat="EnergyShieldRegenRecovery"/>
+		<PlayerStat value="0" stat="EnergyShieldLeechGainRate"/>
+		<PlayerStat value="0" stat="RageRegenRecovery"/>
+		<PlayerStat value="7" stat="Evasion"/>
+		<PlayerStat value="0" stat="Spec:EvasionInc"/>
+		<PlayerStat value="0" stat="EvadeChance"/>
+		<PlayerStat value="0" stat="MeleeEvadeChance"/>
+		<PlayerStat value="0" stat="ProjectileEvadeChance"/>
+		<PlayerStat value="0" stat="SpellEvadeChance"/>
+		<PlayerStat value="0" stat="SpellProjectileEvadeChance"/>
+		<PlayerStat value="0" stat="DeflectionRating"/>
+		<PlayerStat value="0" stat="DeflectChance"/>
+		<PlayerStat value="109" stat="Armour"/>
+		<PlayerStat value="0" stat="Spec:ArmourInc"/>
+		<PlayerStat value="1" stat="PhysicalDamageReduction"/>
+		<PlayerStat value="30" stat="EffectiveBlockChance"/>
+		<PlayerStat value="0" stat="EffectiveSpellBlockChance"/>
+		<PlayerStat value="0" stat="AttackDodgeChance"/>
+		<PlayerStat value="0" stat="SpellDodgeChance"/>
+		<PlayerStat value="0" stat="EffectiveSpellSuppressionChance"/>
+		<PlayerStat value="75" stat="FireResist"/>
+		<PlayerStat value="23" stat="FireResistOverCap"/>
+		<PlayerStat value="75" stat="ColdResist"/>
+		<PlayerStat value="5" stat="ColdResistOverCap"/>
+		<PlayerStat value="75" stat="LightningResist"/>
+		<PlayerStat value="22" stat="LightningResistOverCap"/>
+		<PlayerStat value="13" stat="ChaosResist"/>
+		<PlayerStat value="0" stat="ChaosResistOverCap"/>
+		<PlayerStat value="1.242" stat="EffectiveMovementSpeedMod"/>
+		<PlayerStat value="4" stat="PresenceRadiusMetres"/>
+		<PlayerStat value="34842.904931541" stat="FullDPS"/>
+		<PlayerStat value="240.47330391621" stat="FullDotDPS"/>
+		<FullDPSSkill source="" stat="Ruzhan, the Blazing Sword" value="17733.169888" skillPart="Ruzhan, the Blazing Sword: Ruzhan&apos;s Brand"/>
+		<FullDPSSkill source="" stat="Kelari, the Tainted Sands" value="16869.261739625" skillPart="Kelari, the Tainted Sands: Kelari&apos;s Deception"/>
+		<FullDPSSkill source="Ruzhan, the Blazing Sword" stat="Best Ignite DPS" value="240.47330391621" skillPart=""/>
+		<PlayerStat value="0" stat="PowerCharges"/>
+		<PlayerStat value="3" stat="PowerChargesMax"/>
+		<PlayerStat value="0" stat="FrenzyCharges"/>
+		<PlayerStat value="3" stat="FrenzyChargesMax"/>
+		<PlayerStat value="0" stat="EnduranceCharges"/>
+		<PlayerStat value="3" stat="EnduranceChargesMax"/>
+		<PlayerStat value="0" stat="ActiveMinionLimit"/>
+		<MinionStat value="0" stat="AverageDamage"/>
+		<MinionStat value="1.29" stat="Speed"/>
+		<MinionStat value="1.29" stat="Speed"/>
+		<MinionStat value="0" stat="TotalDPS"/>
+		<MinionStat value="0" stat="TotalDot"/>
+		<MinionStat value="0" stat="WithBleedDPS"/>
+		<MinionStat value="0" stat="WithIgniteDPS"/>
+		<MinionStat value="0" stat="WithPoisonDPS"/>
+		<MinionStat value="0" stat="TotalDotDPS"/>
+		<MinionStat value="0" stat="CullingDPS"/>
+		<MinionStat value="0" stat="ReservationDPS"/>
+		<MinionStat value="0" stat="CombinedDPS"/>
+		<MinionStat value="2678" stat="Life"/>
+		<MinionStat value="0" stat="LifeRegenRecovery"/>
+		<MinionStat value="0" stat="LifeLeechGainRate"/>
+		<MinionStat value="440" stat="EnergyShield"/>
+		<MinionStat value="0" stat="EnergyShieldRegenRecovery"/>
+		<MinionStat value="0" stat="EnergyShieldLeechGainRate"/>
+		<Buffs buffList="ArmourBreak, Discipline" curseList="" combatList=""/>
+		<TimelessData searchListFallback="" devotionVariant1="1" devotionVariant2="1" searchList=""/>
+	</Build>
+	<Party destination="All" append="false" ShowAdvanceTools="false"/>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1">
+			<Placeholder number="82" name="enemyLevel"/>
+			<Placeholder number="965" name="enemyColdDamage"/>
+			<Placeholder number="386" name="enemyChaosDamage"/>
+			<Placeholder number="20" name="enemyDistance"/>
+			<Placeholder number="1175" name="enemyEvasion"/>
+			<Placeholder number="1" name="sigilOfPowerStages"/>
+			<Placeholder number="1" name="ShockStacks"/>
+			<Placeholder number="50" name="enemyFireResist"/>
+			<Placeholder number="50" name="enemyLightningResist"/>
+			<Placeholder number="3" name="enemyColdPen"/>
+			<Placeholder number="700" name="enemySpeed"/>
+			<Placeholder number="50" name="enemyColdResist"/>
+			<Placeholder number="3" name="enemyFirePen"/>
+			<Placeholder number="1" name="ScorchStacks"/>
+			<Placeholder number="5" name="enemyCritChance"/>
+			<Placeholder number="965" name="enemyLightningDamage"/>
+			<Placeholder number="1" name="ChillStacks"/>
+			<Placeholder number="10" name="demonFormStacks"/>
+			<Placeholder number="100" name="multiplierCurrentEnergyShield"/>
+			<Placeholder number="15" name="multiplierWitheredStackCountSelf"/>
+			<Placeholder number="1" name="multiplierDifferentAmmoFired"/>
+			<Placeholder number="0" name="enemyChaosResist"/>
+			<Placeholder number="1" name="multiplierWarcryUsedRecently"/>
+			<Placeholder number="70" name="enemyDamageRollRange"/>
+			<Placeholder number="1" name="multiplierStunnedRecently"/>
+			<Placeholder number="20" name="enemyCriticalWeaknessStacks"/>
+			<Placeholder number="965" name="enemyFireDamage"/>
+			<Placeholder number="1" name="multiplierDifferentGrenadeFired"/>
+			<Placeholder number="10" name="conditionCorruptingCryStages"/>
+			<Placeholder number="965" name="enemyPhysicalDamage"/>
+			<Placeholder number="30" name="enemyCritDamage"/>
+			<Placeholder number="3" name="enemyLightningPen"/>
+			<Placeholder number="8063" name="enemyArmour"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+	<TreeView showStatDifferences="true" zoomX="-13.442604730045" zoomY="477.23998889638" searchStr="" zoomLevel="8"/>
+	<Import useGeneratedItemText="true" exportParty="false"/>
+	<Skills sortGemsByDPSField="CombinedDPS" showLegacyGems="false" activeSkillSet="6" defaultGemQuality="0" sortGemsByDPS="true" defaultGemLevel="normalMaximum" showSupportGemTypes="NORMAL">
+		<SkillSet title="1-5" id="2">
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSpark" corrupted="false" count="1" skillId="SparkPlayer" level="20" enabled="true" nameSpec="Spark" variantId="Spark" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemFrostBomb" corrupted="false" count="1" skillId="FrostBombPlayer" level="20" enabled="true" nameSpec="Frost Bomb" variantId="FrostBomb" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemContagion" corrupted="false" count="1" skillId="ContagionPlayer" level="20" enabled="true" nameSpec="Contagion" variantId="Contagion" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="Firebolt - Weapon provided">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemFirebolt" corrupted="false" count="1" skillId="FireboltPlayer" level="20" enabled="true" nameSpec="Firebolt" variantId="Firebolt" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 1" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:1:New Item, Stoic Sceptre" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gems/SkillGemDiscipline" corrupted="nil" count="nil" skillId="DisciplinePlayer" level="11" enabled="true" nameSpec="Discipline" variantId="Discipline" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 2" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:2:New Item, Stoic Crest Shield" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemShieldBlock" corrupted="nil" count="nil" skillId="ShieldBlockPlayer" level="1" enabled="true" nameSpec="Raise Shield" variantId="ShieldBlock" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet title="6-14" id="1">
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="nil" includeInFullDPS="nil" label="Weapon Provided - Chaos Bolt">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemChaosbolt" corrupted="false" count="1" skillId="WeaponGrantedChaosboltPlayer" level="20" enabled="true" nameSpec="Chaos Bolt" variantId="Chaosbolt" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemContagion" corrupted="false" count="1" skillId="ContagionPlayer" level="20" enabled="true" nameSpec="Contagion" variantId="Contagion" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemUnleash" corrupted="false" count="1" skillId="SupportUnleashPlayer" level="1" enabled="true" nameSpec="Unleash" variantId="UnleashSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemEssenceDrain" corrupted="false" count="1" skillId="EssenceDrainPlayer" level="20" enabled="true" nameSpec="Essence Drain" variantId="EssenceDrain" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemZenith" corrupted="false" count="1" skillId="SupportZenithPlayer" level="1" enabled="true" nameSpec="Zenith I" variantId="ZenithSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemChain" corrupted="false" count="1" skillId="SupportChainPlayer" level="1" enabled="true" nameSpec="Chain I" variantId="ChainSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemArcticArmour" corrupted="false" count="1" skillId="ArcticArmourPlayer" level="20" enabled="true" nameSpec="Arctic Armour" variantId="ArcticArmour" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem skillMinion="WolfMinion" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemWolfPounce" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="WolfPouncePlayer" level="1" enabled="true" nameSpec="Pounce" variantId="WolfPounce" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 1" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:1:New Item, Stoic Sceptre" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gems/SkillGemDiscipline" corrupted="nil" count="nil" skillId="DisciplinePlayer" level="11" enabled="true" nameSpec="Discipline" variantId="Discipline" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 2" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:2:New Item, Stoic Crest Shield" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemShieldBlock" corrupted="nil" count="nil" skillId="ShieldBlockPlayer" level="1" enabled="true" nameSpec="Raise Shield" variantId="ShieldBlock" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet title="15-22" id="3">
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="false" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemEmberFusillade" corrupted="false" count="1" skillId="EmberFusilladePlayer" level="20" enabled="true" nameSpec="Ember Fusillade" variantId="EmberFusillade" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemControlledDestruction" corrupted="false" count="1" skillId="SupportControlledDestructionPlayer" level="1" enabled="true" nameSpec="Controlled Destruction" variantId="ControlledDestructionSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemZenith" corrupted="false" count="1" skillId="SupportZenithPlayer" level="1" enabled="true" nameSpec="Zenith I" variantId="ZenithSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemOrbOfStorms" corrupted="false" count="1" skillId="OrbOfStormsPlayer" level="20" enabled="true" nameSpec="Orb of Storms" variantId="OrbOfStorms" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="false" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemContagion" corrupted="false" count="1" skillId="ContagionPlayer" level="20" enabled="true" nameSpec="Contagion" variantId="Contagion" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemUnleash" corrupted="false" count="1" skillId="SupportUnleashPlayer" level="1" enabled="true" nameSpec="Unleash" variantId="UnleashSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemEssenceDrain" corrupted="false" count="1" skillId="EssenceDrainPlayer" level="20" enabled="true" nameSpec="Essence Drain" variantId="EssenceDrain" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemZenith" corrupted="false" count="1" skillId="SupportZenithPlayer" level="1" enabled="true" nameSpec="Zenith I" variantId="ZenithSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemChain" corrupted="false" count="1" skillId="SupportChainPlayer" level="1" enabled="true" nameSpec="Chain I" variantId="ChainSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemArcticArmour" corrupted="false" count="1" skillId="ArcticArmourPlayer" level="20" enabled="true" nameSpec="Arctic Armour" variantId="ArcticArmour" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="WolfMinion" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemWolfPounce" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="WolfPouncePlayer" level="1" enabled="true" nameSpec="Pounce" variantId="WolfPounce" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 1" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:1:New Item, Stoic Sceptre" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gems/SkillGemDiscipline" corrupted="nil" count="nil" skillId="DisciplinePlayer" level="11" enabled="true" nameSpec="Discipline" variantId="Discipline" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 2" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:2:New Item, Stoic Crest Shield" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemShieldBlock" corrupted="nil" count="nil" skillId="ShieldBlockPlayer" level="1" enabled="true" nameSpec="Raise Shield" variantId="ShieldBlock" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Tree:13289" includeInFullDPS="nil" label="">
+				<Gem skillMinion="SandDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonSandDjinnPlayer" level="1" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet title="22 - Varashta Swap" id="4">
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem skillMinion="WolfMinion" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemWolfPounce" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="WolfPouncePlayer" level="1" enabled="true" nameSpec="Pounce" variantId="WolfPounce" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemSingleOut" corrupted="false" count="1" skillId="SupportMarkForDeathPlayer" level="1" enabled="true" nameSpec="Mark for Death" variantId="MarkForDeathSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" corrupted="false" count="1" skillId="ProlongedDurationSupportPlayerTwo" level="1" enabled="true" nameSpec="Prolonged Duration II" variantId="ProlongedDurationSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemThunderstorm" corrupted="false" count="1" skillId="ThunderstormPlayer" level="1" enabled="true" nameSpec="Thunderstorm" variantId="Thunderstorm" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem skillMinion="LivingLightning" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemLivingLightning" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SupportLivingLightningPlayer" level="1" enabled="true" nameSpec="Living Lightning" variantId="LivingLightningSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 1" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:1:New Item, Stoic Sceptre" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gems/SkillGemDiscipline" corrupted="nil" count="nil" skillId="DisciplinePlayer" level="11" enabled="true" nameSpec="Discipline" variantId="Discipline" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 2" mainActiveSkillCalcs="1" mainActiveSkill="nil" source="Item:2:New Item, Stoic Crest Shield" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemShieldBlock" corrupted="nil" count="nil" skillId="ShieldBlockPlayer" level="1" enabled="true" nameSpec="Raise Shield" variantId="ShieldBlock" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" source="Tree:13289" includeInFullDPS="nil" label="">
+				<Gem skillMinion="SandDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonSandDjinnPlayer" level="1" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet title="23-67" id="5">
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="false" label="">
+				<Gem skillMinion="SandDjinn" skillMinionCalcs="SandDjinn" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="2" count="1" skillId="SummonSandDjinnPlayer" level="20" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" corrupted="false" count="1" skillId="SupportMagnifiedAreaPlayerTwo" level="1" enabled="true" nameSpec="Magnified Area II" variantId="MagnifiedAreaSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemBiddingTwo" corrupted="false" count="1" skillId="SupportBiddingPlayerTwo" level="1" enabled="true" nameSpec="Bidding II" variantId="BiddingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem skillMinion="FireDjinn" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonFireDjinnPlayer" level="20" enabled="true" nameSpec="Ruzhan, the Blazing Sword" variantId="AscendancySummonFireDjinn" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemBiddingTwo" corrupted="false" count="1" skillId="SupportBiddingPlayerTwo" level="1" enabled="true" nameSpec="Bidding II" variantId="BiddingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonSniper" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalSniper" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalSnipersPlayer" level="20" enabled="true" nameSpec="Skeletal Sniper" variantId="SkeletalSniper" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonArsonist" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalArsonistsPlayer" level="20" enabled="true" nameSpec="Skeletal Arsonist" variantId="SkeletalArsonist" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonCleric" skillMinionCalcs="RaisedSkeletonCleric" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalCleric" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalClericsPlayer" level="20" enabled="true" nameSpec="Skeletal Cleric" variantId="SkeletalCleric" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" corrupted="false" count="1" skillId="SupportRapidCastingPlayerTwo" level="1" enabled="true" nameSpec="Rapid Casting II" variantId="RapidCastingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemMinionMastery" corrupted="false" count="1" skillId="SupportMinionMasteryPlayer" level="1" enabled="true" nameSpec="Minion Mastery" variantId="MinionMasterySupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="Summon Spectre - Powered Zealot (Spark)">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" corrupted="false" count="1" skillId="SummonSpectrePlayer" level="20" enabled="true" nameSpec="Summon Spectre" variantId="SummonSpectre" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemPierceThree" corrupted="false" count="1" skillId="SupportPiercePlayerThree" level="1" enabled="true" nameSpec="Pierce III" variantId="PierceSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				
+				<Gem skillMinion="RaisedSkeletonReaver" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalReaver" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalReaversPlayer" level="20" enabled="true" nameSpec="Skeletal Reaver" variantId="SkeletalReaver" enableGlobal1="true" enableGlobal2="true"/>
+			<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonFrostMage" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalFrostMage" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalFrostMagesPlayer" level="20" enabled="true" nameSpec="Skeletal Frost Mage" variantId="SkeletalFrostMage" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" corrupted="false" count="1" skillId="SupportRapidCastingPlayerTwo" level="1" enabled="true" nameSpec="Rapid Casting II" variantId="RapidCastingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonWarriors" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalWarriorsPlayer" level="20" enabled="true" nameSpec="Skeletal Warrior" variantId="SkeletalWarrior" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemSplinterThree" corrupted="false" count="1" skillId="SupportArmourBreakPlayerThree" level="1" enabled="true" nameSpec="Armour Break III" variantId="ArmourBreakSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemThunderstorm" corrupted="false" count="1" skillId="ThunderstormPlayer" level="1" enabled="true" nameSpec="Thunderstorm" variantId="Thunderstorm" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem skillMinion="LivingLightning" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemLivingLightning" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SupportLivingLightningPlayer" level="1" enabled="true" nameSpec="Living Lightning" variantId="LivingLightningSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem skillMinion="WolfMinion" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemWolfPounce" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="WolfPouncePlayer" level="1" enabled="true" nameSpec="Pounce" variantId="WolfPounce" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemSingleOut" corrupted="false" count="1" skillId="SupportMarkForDeathPlayer" level="1" enabled="true" nameSpec="Mark for Death" variantId="MarkForDeathSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" corrupted="false" count="1" skillId="ProlongedDurationSupportPlayerTwo" level="1" enabled="true" nameSpec="Prolonged Duration II" variantId="ProlongedDurationSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 1" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:1:New Item, Stoic Sceptre" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gems/SkillGemDiscipline" corrupted="nil" count="nil" skillId="DisciplinePlayer" level="11" enabled="true" nameSpec="Discipline" variantId="Discipline" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 2" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:2:New Item, Stoic Crest Shield" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemShieldBlock" corrupted="nil" count="nil" skillId="ShieldBlockPlayer" level="1" enabled="true" nameSpec="Raise Shield" variantId="ShieldBlock" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Tree:13289" includeInFullDPS="nil" label="">
+				<Gem skillMinion="SandDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonSandDjinnPlayer" level="1" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Tree:34207" includeInFullDPS="nil" label="">
+				<Gem skillMinion="FireDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonFireDjinnPlayer" level="1" enabled="true" nameSpec="Ruzhan, the Blazing Sword" variantId="AscendancySummonFireDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet title="68-85" id="7">
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="true" label="">
+				<Gem skillMinion="SandDjinn" skillMinionCalcs="SandDjinn" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="false" skillMinionSkillCalcs="2" skillMinionSkill="2" count="1" skillId="SummonSandDjinnPlayer" level="20" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" corrupted="false" count="1" skillId="SupportMagnifiedAreaPlayerTwo" level="1" enabled="true" nameSpec="Magnified Area II" variantId="MagnifiedAreaSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemBiddingTwo" corrupted="false" count="1" skillId="SupportBiddingPlayerTwo" level="1" enabled="true" nameSpec="Bidding II" variantId="BiddingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="true" label="">
+				<Gem skillMinion="FireDjinn" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonFireDjinnPlayer" level="20" enabled="true" nameSpec="Ruzhan, the Blazing Sword" variantId="AscendancySummonFireDjinn" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemBiddingThree" corrupted="false" count="1" skillId="SupportBiddingPlayerThree" level="1" enabled="true" nameSpec="Bidding III" variantId="BiddingSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" corrupted="false" count="1" skillId="SupportMagnifiedAreaPlayerTwo" level="1" enabled="true" nameSpec="Magnified Area II" variantId="MagnifiedAreaSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonSniper" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalSniper" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalSnipersPlayer" level="20" enabled="true" nameSpec="Skeletal Sniper" variantId="SkeletalSniper" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemScattershotTwo" corrupted="false" count="1" skillId="SupportMultishotPlayerTwo" level="1" enabled="true" nameSpec="Multishot II" variantId="MultishotSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="true" label="">
+				<Gem skillMinion="RaisedSkeletonArsonist" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalArsonistsPlayer" level="20" enabled="true" nameSpec="Skeletal Arsonist" variantId="SkeletalArsonist" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFireInfusion" corrupted="false" count="1" skillId="SupportAddedFireDamagePlayer" level="1" enabled="true" nameSpec="Fire Attunement" variantId="AddedFireDamageSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonCleric" skillMinionCalcs="RaisedSkeletonCleric" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalCleric" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalClericsPlayer" level="20" enabled="true" nameSpec="Skeletal Cleric" variantId="SkeletalCleric" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" corrupted="false" count="1" skillId="SupportRapidCastingPlayerTwo" level="1" enabled="true" nameSpec="Rapid Casting II" variantId="RapidCastingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemMinionMastery" corrupted="false" count="1" skillId="SupportMinionMasteryPlayer" level="1" enabled="true" nameSpec="Minion Mastery" variantId="MinionMasterySupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemBrutusBrain" corrupted="false" count="1" skillId="SupportBrutusBrainPlayer" level="1" enabled="true" nameSpec="Brutus&apos; Brain" variantId="BrutusBrainSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="Summon Spectre - Powered Zealot (Spark)">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" corrupted="false" count="1" skillId="SummonSpectrePlayer" level="20" enabled="true" nameSpec="Summon Spectre" variantId="SummonSpectre" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemPierceThree" corrupted="false" count="1" skillId="SupportPiercePlayerThree" level="1" enabled="true" nameSpec="Pierce III" variantId="PierceSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemWildshardsTwo" corrupted="false" count="1" skillId="SupportWildshardsPlayerTwo" level="1" enabled="true" nameSpec="Wildshards II" variantId="WildshardsSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonReaver" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalReaver" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalReaversPlayer" level="20" enabled="true" nameSpec="Skeletal Reaver" variantId="SkeletalReaver" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemSplinterThree" corrupted="false" count="1" skillId="SupportArmourBreakPlayerThree" level="1" enabled="true" nameSpec="Armour Break III" variantId="ArmourBreakSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonFrostMage" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalFrostMage" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalFrostMagesPlayer" level="20" enabled="true" nameSpec="Skeletal Frost Mage" variantId="SkeletalFrostMage" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" corrupted="false" count="1" skillId="SupportRapidCastingPlayerTwo" level="1" enabled="true" nameSpec="Rapid Casting II" variantId="RapidCastingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemScattershotTwo" corrupted="false" count="1" skillId="SupportMultishotPlayerTwo" level="1" enabled="true" nameSpec="Multishot II" variantId="MultishotSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="nil" label="">
+				<Gem skillMinion="RaisedSkeletonWarriors" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalWarriorsPlayer" level="20" enabled="true" nameSpec="Skeletal Warrior" variantId="SkeletalWarrior" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemSplinterThree" corrupted="false" count="1" skillId="SupportArmourBreakPlayerThree" level="1" enabled="true" nameSpec="Armour Break III" variantId="ArmourBreakSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemCullingStrikeTwo" corrupted="false" count="1" skillId="SupportCullingStrikePlayerTwo" level="1" enabled="true" nameSpec="Culling Strike II" variantId="CullingStrikeSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 1" mainActiveSkillCalcs="1" mainActiveSkill="nil" source="Item:1:New Item, Stoic Sceptre" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gems/SkillGemDiscipline" corrupted="nil" count="nil" skillId="DisciplinePlayer" level="11" enabled="true" nameSpec="Discipline" variantId="Discipline" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 2" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:2:New Item, Stoic Crest Shield" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemShieldBlock" corrupted="nil" count="nil" skillId="ShieldBlockPlayer" level="1" enabled="true" nameSpec="Raise Shield" variantId="ShieldBlock" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="2" source="Tree:13289" includeInFullDPS="nil" label="">
+				<Gem skillMinion="SandDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonSandDjinnPlayer" level="1" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" source="Tree:34207" includeInFullDPS="nil" label="">
+				<Gem skillMinion="FireDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonFireDjinnPlayer" level="1" enabled="true" nameSpec="Ruzhan, the Blazing Sword" variantId="AscendancySummonFireDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet title="CI Swap" id="6">
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="true" label="">
+				<Gem skillMinion="SandDjinn" skillMinionCalcs="SandDjinn" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="2" count="1" skillId="SummonSandDjinnPlayer" level="20" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemBiddingTwo" corrupted="false" count="1" skillId="SupportBiddingPlayerTwo" level="1" enabled="true" nameSpec="Bidding II" variantId="BiddingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemEnormity" corrupted="false" count="1" skillId="SupportHulkingMinionsPlayer" level="1" enabled="true" nameSpec="Hulking Minions" variantId="HulkingMinionsSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemVoranasSiege" corrupted="false" count="1" skillId="SupportVoranasSiege" level="1" enabled="true" nameSpec="Vorana&apos;s Siege" variantId="VoranasSiegeSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemKurgalsLeash" corrupted="false" count="1" skillId="SupportKurgalsLeashPlayer" level="1" enabled="true" nameSpec="Kurgal&apos;s Leash" variantId="KurgalsLeashSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="true" label="">
+				<Gem skillMinion="FireDjinn" quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonFireDjinnPlayer" level="20" enabled="true" nameSpec="Ruzhan, the Blazing Sword" variantId="AscendancySummonFireDjinn" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemBiddingThree" corrupted="false" count="1" skillId="SupportBiddingPlayerThree" level="1" enabled="true" nameSpec="Bidding III" variantId="BiddingSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" corrupted="false" count="1" skillId="SupportMagnifiedAreaPlayerTwo" level="1" enabled="true" nameSpec="Magnified Area II" variantId="MagnifiedAreaSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFirePenetrationTwo" corrupted="false" count="1" skillId="SupportFirePenetrationPlayerTwo" level="1" enabled="true" nameSpec="Fire Penetration II" variantId="FirePenetrationSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemEnormity" corrupted="false" count="1" skillId="SupportHulkingMinionsPlayer" level="1" enabled="true" nameSpec="Hulking Minions" variantId="HulkingMinionsSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="false" label="">
+				<Gem skillMinion="RaisedSkeletonSniper" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalSniper" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalSnipersPlayer" level="20" enabled="true" nameSpec="Skeletal Sniper" variantId="SkeletalSniper" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemScattershotTwo" corrupted="false" count="1" skillId="SupportMultishotPlayerTwo" level="1" enabled="true" nameSpec="Multishot II" variantId="MultishotSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemSplinterThree" corrupted="false" count="1" skillId="SupportArmourBreakPlayerThree" level="1" enabled="true" nameSpec="Armour Break III" variantId="ArmourBreakSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="false" label="">
+				<Gem skillMinion="RaisedSkeletonArsonist" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalArsonistsPlayer" level="20" enabled="true" nameSpec="Skeletal Arsonist" variantId="SkeletalArsonist" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFireInfusion" corrupted="false" count="1" skillId="SupportAddedFireDamagePlayer" level="1" enabled="true" nameSpec="Fire Attunement" variantId="AddedFireDamageSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemScattershotTwo" corrupted="false" count="1" skillId="SupportMultishotPlayerTwo" level="1" enabled="true" nameSpec="Multishot II" variantId="MultishotSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="1" mainActiveSkill="1" includeInFullDPS="false" label="">
+				<Gem skillMinion="RaisedSkeletonCleric" skillMinionCalcs="RaisedSkeletonCleric" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalCleric" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalClericsPlayer" level="20" enabled="true" nameSpec="Skeletal Cleric" variantId="SkeletalCleric" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" corrupted="false" count="1" skillId="SupportRapidCastingPlayerTwo" level="1" enabled="true" nameSpec="Rapid Casting II" variantId="RapidCastingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemMinionMastery" corrupted="false" count="1" skillId="SupportMinionMasteryPlayer" level="1" enabled="true" nameSpec="Minion Mastery" variantId="MinionMasterySupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemBrutusBrain" corrupted="false" count="1" skillId="SupportBrutusBrainPlayer" level="1" enabled="true" nameSpec="Brutus&apos; Brain" variantId="BrutusBrainSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="false" label="Summon Spectre - Powered Zealot (Spark)">
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" corrupted="false" count="1" skillId="SummonSpectrePlayer" level="20" enabled="true" nameSpec="Summon Spectre" variantId="SummonSpectre" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemPierceThree" corrupted="false" count="1" skillId="SupportPiercePlayerThree" level="1" enabled="true" nameSpec="Pierce III" variantId="PierceSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemWildshardsTwo" corrupted="false" count="1" skillId="SupportWildshardsPlayerTwo" level="1" enabled="true" nameSpec="Wildshards II" variantId="WildshardsSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemAcceleration" corrupted="false" count="1" skillId="SupportProjectileAccelerationPlayer" level="1" enabled="true" nameSpec="Projectile Acceleration I" variantId="ProjectileAccelerationSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="1" includeInFullDPS="false" label="">
+				<Gem skillMinion="RaisedSkeletonReaver" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalReaver" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalReaversPlayer" level="20" enabled="true" nameSpec="Skeletal Reaver" variantId="SkeletalReaver" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" corrupted="false" count="1" skillId="SupportFeedingFrenzyPlayerTwo" level="1" enabled="true" nameSpec="Feeding Frenzy II" variantId="FeedingFrenzySupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemSplinterThree" corrupted="false" count="1" skillId="SupportArmourBreakPlayerThree" level="1" enabled="true" nameSpec="Armour Break III" variantId="ArmourBreakSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemEnormity" corrupted="false" count="1" skillId="SupportHulkingMinionsPlayer" level="1" enabled="true" nameSpec="Hulking Minions" variantId="HulkingMinionsSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="false" label="">
+				<Gem skillMinion="RaisedSkeletonFrostMage" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalFrostMage" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalFrostMagesPlayer" level="20" enabled="true" nameSpec="Skeletal Frost Mage" variantId="SkeletalFrostMage" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" corrupted="false" count="1" skillId="SupportRapidCastingPlayerTwo" level="1" enabled="true" nameSpec="Rapid Casting II" variantId="RapidCastingSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemScattershotTwo" corrupted="false" count="1" skillId="SupportMultishotPlayerTwo" level="1" enabled="true" nameSpec="Multishot II" variantId="MultishotSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemColdInfusion" corrupted="false" count="1" skillId="SupportAddedColdDamagePlayer" level="1" enabled="true" nameSpec="Cold Attunement" variantId="AddedColdDamageSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" includeInFullDPS="false" label="">
+				<Gem skillMinion="RaisedSkeletonWarriors" quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" corrupted="false" skillMinionSkillCalcs="1" skillMinionSkill="1" count="1" skillId="SummonSkeletalWarriorsPlayer" level="20" enabled="true" nameSpec="Skeletal Warrior" variantId="SkeletalWarrior" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemMuster" corrupted="false" count="1" skillId="SupportMusterPlayer" level="1" enabled="true" nameSpec="Muster" variantId="MusterSupport" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gems/SupportGemSplinterThree" corrupted="false" count="1" skillId="SupportArmourBreakPlayerThree" level="1" enabled="true" nameSpec="Armour Break III" variantId="ArmourBreakSupportThree" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemCullingStrikeTwo" corrupted="false" count="1" skillId="SupportCullingStrikePlayerTwo" level="1" enabled="true" nameSpec="Culling Strike II" variantId="CullingStrikeSupportTwo" enableGlobal1="true" enableGlobal2="true"/>
+				<Gem quality="0" corruptLevel="0" gemId="Metadata/Items/Gem/SupportGemEnormity" corrupted="false" count="1" skillId="SupportHulkingMinionsPlayer" level="1" enabled="true" nameSpec="Hulking Minions" variantId="HulkingMinionsSupport" enableGlobal1="true" enableGlobal2="true"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 1" mainActiveSkillCalcs="1" mainActiveSkill="nil" source="Item:1:New Item, Stoic Sceptre" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gems/SkillGemDiscipline" corrupted="nil" count="nil" skillId="DisciplinePlayer" level="11" enabled="true" nameSpec="Discipline" variantId="Discipline" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" slot="Weapon 2" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Item:2:New Item, Stoic Crest Shield" includeInFullDPS="nil" label="">
+				<Gem quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemShieldBlock" corrupted="nil" count="nil" skillId="ShieldBlockPlayer" level="1" enabled="true" nameSpec="Raise Shield" variantId="ShieldBlock" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Tree:13289" includeInFullDPS="nil" label="">
+				<Gem skillMinion="SandDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonSandDjinnPlayer" level="1" enabled="true" nameSpec="Kelari, the Tainted Sands" variantId="AscendancySummonSandDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+			<Skill enabled="true" mainActiveSkillCalcs="nil" mainActiveSkill="nil" source="Tree:34207" includeInFullDPS="nil" label="">
+				<Gem skillMinion="FireDjinn" quality="0" corruptLevel="nil" gemId="Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn" corrupted="nil" skillMinionSkillCalcs="1" skillMinionSkill="1" count="nil" skillId="SummonFireDjinnPlayer" level="1" enabled="true" nameSpec="Ruzhan, the Blazing Sword" variantId="AscendancySummonFireDjinn" enableGlobal1="true" enableGlobal2="nil"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1" showStatDifferences="true" useSecondWeaponSet="nil">
+		<Item id="1">
+			Rarity: RARE
+New Item
+Stoic Sceptre
+Spirit: 146
+Crafted: true
+Prefix: {range:1}NearbyAlliesAllDamage4
+Prefix: {range:0.282}LocalIncreasedSpiritPercent5
+Prefix: None
+Suffix: {range:1}NearbyAlliesCriticalStrikeChance3
+Suffix: {range:0.592}GlobalMinionSpellSkillGemLevelWeapon2
+Suffix: None
+Quality: 20
+Sockets: S S S
+Rune: None
+Rune: None
+Rune: None
+LevelReq: 36
+Implicits: 1
+{range:0.5}Grants Skill: Level (1-20) Discipline
+46% increased Spirit
+Allies in your Presence deal 64% increased Damage
+Allies in your Presence have 24% increased Critical Hit Chance
++2 to Level of all Minion Skills
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+		</Item>
+		<Item id="2">
+			Rarity: RARE
+New Item
+Stoic Crest Shield
+Armour: 109
+Energy Shield: 31
+Crafted: true
+Prefix: None
+Prefix: {range:0.5}LocalBlockChance2
+Prefix: {range:0.5}IncreasedLife6
+Suffix: None
+Suffix: {range:1}FireResist4
+Suffix: {range:1}ColdResist4
+Quality: 20
+Sockets: S S S
+Rune: None
+Rune: None
+Rune: None
+LevelReq: 52
+Implicits: 1
+Grants Skill: Raise Shield
+22% increased Block chance
++77 to maximum Life
++25% to Fire Resistance
++25% to Cold Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+		</Item>
+		<Item id="3">
+			Rarity: RARE
+New Item
+Jungle Tiara
+Energy Shield: 231
+Crafted: true
+Prefix: None
+Prefix: {range:1}LocalIncreasedEnergyShield4
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent4
+Suffix: None
+Suffix: {range:0.465}GlobalMinionSpellSkillGemLevel2
+Suffix: {range:1}LightningResist4
+Quality: 20
+Sockets: S S S
+Rune: None
+Rune: None
+Rune: None
+LevelReq: 59
+Implicits: 0
++35 to maximum Energy Shield
+62% increased Energy Shield
++2 to Level of all Minion Skills
++25% to Lightning Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="4">
+			Rarity: RARE
+New Item
+Havoc Raiment
+Energy Shield: 305
+Crafted: true
+Prefix: {range:0.352}LocalIncreasedEnergyShieldPercent6
+Prefix: {range:0.606}IncreasedSpirit2
+Prefix: {range:0.5}IncreasedLife7
+Suffix: {range:1}LightningResist4
+Suffix: None
+Suffix: None
+Quality: 20
+Sockets: S S S S
+Rune: None
+Rune: None
+Rune: None
+Rune: None
+LevelReq: 65
+Implicits: 0
+84% increased Energy Shield
++92 to maximum Life
++36 to Spirit
++25% to Lightning Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="5">
+			Rarity: RARE
+New Item
+Gold Gloves
+Energy Shield: 82
+Crafted: true
+Prefix: None
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent4
+Prefix: {range:0.5}IncreasedLife5
+Suffix: None
+Suffix: {range:1}ColdResist4
+Suffix: {range:1}FireResist4
+Quality: 20
+Sockets: S S S
+Rune: None
+Rune: None
+Rune: None
+LevelReq: 59
+Implicits: 0
+62% increased Energy Shield
++65 to maximum Life
++25% to Fire Resistance
++25% to Cold Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="6">
+			Rarity: RARE
+New Item
+Elegant Slippers
+Energy Shield: 120
+Crafted: true
+Prefix: None
+Prefix: {range:0.585}MovementVelocity5
+Prefix: {range:0.387}LocalIncreasedEnergyShieldPercent5
+Suffix: None
+Suffix: {range:1}LightningResist4
+Suffix: {range:1}FireResist4
+Quality: 20
+Sockets: S S S
+Rune: None
+Rune: None
+Rune: None
+LevelReq: 54
+Implicits: 0
+30% increased Movement Speed
+72% increased Energy Shield
++25% to Fire Resistance
++25% to Lightning Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="7">
+			Rarity: RARE
+New Item
+Mail Belt
+Charm Slots: 2
+Crafted: true
+Prefix: {range:1}IncreasedLife5
+Prefix: None
+Prefix: None
+Suffix: None
+Suffix: {range:0.437}ColdResist6
+Suffix: {range:0.493}FireResist6
+LevelReq: 48
+Implicits: 2
+{tags:flask}{range:0.5}(10-15)% reduced Flask Charges used
+{tags:charm}{range:0.5}Has (1-3) Charm Slot
++69 to maximum Life
++33% to Fire Resistance
++33% to Cold Resistance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+		</Item>
+		<Item id="8">
+			Rarity: RARE
+New Item
+Solar Amulet
+Crafted: true
+Prefix: {range:0.535}IncreasedLife3
+Prefix: None
+Prefix: None
+Suffix: {range:0.581}GlobalMinionSpellSkillGemLevel1
+Suffix: {range:0.197}LightningResist7
+Suffix: None
+LevelReq: 56
+Implicits: 1
+{range:0}+(10-15) to Spirit
++35 to maximum Life
++1 to Level of all Minion Skills
++37% to Lightning Resistance
+			<ModRange range="0" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="9">
+			Rarity: RARE
+New Item
+Ruby Ring
+Crafted: true
+Prefix: {range:1}IncreasedLife4
+Prefix: None
+Prefix: None
+Suffix: {range:0.5}AllResistances3
+Suffix: {range:0.254}ColdResist7
+Suffix: None
+LevelReq: 56
+Implicits: 1
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{range:1}+(20-30)% to Fire Resistance
++59 to maximum Life
++10% to all Elemental Resistances
++37% to Cold Resistance
+			<ModRange range="1" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="10">
+			Rarity: RARE
+New Item
+Amethyst Ring
+Crafted: true
+Prefix: None
+Prefix: {range:1}IncreasedLife4
+Prefix: None
+Suffix: None
+Suffix: {range:1}LightningResist4
+Suffix: None
+LevelReq: 29
+Implicits: 1
+{tags:chaos_resistance,chaos,resistance}{range:1}+(7-13)% to Chaos Resistance
++59 to maximum Life
++25% to Lightning Resistance
+			<ModRange range="1" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+		</Item>
+		<Item id="11">
+			Rarity: RARE
+New Item
+Sapphire
+Crafted: true
+Prefix: {range:0.738}JewelEnergyShield
+Prefix: None
+Suffix: {range:0.5}JewelMinionCriticalChance
+Suffix: None
+LevelReq: 0
+Implicits: 0
+17% increased maximum Energy Shield
+Minions have 15% increased Critical Hit Chance
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+		</Item>
+		<Item id="12">
+			Rarity: RARE
+New Item
+Tasalian Focus
+Energy Shield: 377
+Crafted: true
+Prefix: {range:0.451}LocalIncreasedEnergyShield9
+Prefix: {range:0.62}LocalIncreasedEnergyShieldPercent6
+Prefix: None
+Suffix: None
+Suffix: {range:0.986}FireResist5
+Suffix: {range:0.986}ColdResist5
+Quality: 20
+Sockets: S S S
+Rune: None
+Rune: None
+Rune: None
+LevelReq: 80
+Implicits: 0
++77 to maximum Energy Shield
+87% increased Energy Shield
++30% to Fire Resistance
++30% to Cold Resistance
+{tags:unveiled_mod,amanamu_mod,minion,gem}{desecrated}{custom}{range:0.866}+(1-2) to Level of all Minion Skills
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.866" id="5"/>
+		</Item>
+		<ItemSet id="1" useSecondWeaponSet="nil" title="Default">
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
+			<Slot itemId="7" itemPbURL="" name="Belt"/>
+			<SocketIdURL nodeId="61419" itemPbURL="" name="Jewel 61419"/>
+			<SocketIdURL nodeId="7960" itemPbURL="" name="Jewel 7960"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="10" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="3" itemPbURL="" name="Helmet"/>
+			<Slot itemId="1" itemPbURL="" name="Weapon 1"/>
+			<Slot itemId="8" itemPbURL="" name="Amulet"/>
+			<Slot itemId="2" itemPbURL="" name="Weapon 2"/>
+			<Slot itemId="4" itemPbURL="" name="Body Armour"/>
+			<Slot itemId="5" itemPbURL="" name="Gloves"/>
+			<Slot itemId="6" itemPbURL="" name="Boots"/>
+			<Slot itemId="9" itemPbURL="" name="Ring 1"/>
+			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
+		</ItemSet>
+	</Items>
+	<Tree activeSpec="6">
+		<Spec ascendancyInternalId="" classId="7" classInternalId="7" masteryEffects="" ascendClassId="0" title="1-14" nodes="53975,54447,33254,51184,41965,55104,3823,60230,22821,18845,4739,19125,56935,10192,57710,22314,47555,1755" treeVersion="0_5" secondaryAscendClassId="nil">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgcAEdLXgebH8KPt10AO7-tGWSVJnRKDSrXeZyfQ4W5XKrnDBtsAAA==
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride intNodes="57710,56935" dexNodes="" strNodes="47555"/>
+			</Overrides>
+		</Spec>
+		<Spec ascendancyInternalId="" classId="7" classInternalId="7" masteryEffects="" ascendClassId="0" title="15-22" nodes="53975,14033,54447,33254,51184,30979,47555,3823,60230,1433,36286,22821,18845,4739,44733,41965,34058,56935,22314,55104,46358,59376,10192,19125,57710,1755" treeVersion="0_5" secondaryAscendClassId="nil">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgcAGdLXNtGB5sfweQO5ww7v60YFmY2-WSVJnRKDrr2j7YUK3mdXKtdAtRbn8CfQSrXhbgbbAAA=
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride intNodes="44733,34058,57710,30979,59376,46358,1433,56935" dexNodes="" strNodes="47555"/>
+			</Overrides>
+		</Spec>
+		<Spec ascendancyInternalId="Sorceress3" classId="7" classInternalId="7" masteryEffects="" ascendClassId="3" title="22 - Varashta Swap" nodes="6077,14033,44733,54447,25927,35645,8737,59376,56935,47555,23265,1433,36286,10742,35560,30979,4739,95,22419,34058,32847,34553,13289,46358,8305,39886,8357,18407,41511" treeVersion="0_5" secondaryAscendClassId="nil">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgcDGxe9NtGuvWVHiz0iIefw3me5w1rhBZmNvin2iuh5AxKDAF9Xk4UKgE-G-TPptRabziClR-eiJwAA
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride intNodes="44733,34058,18407,30979,46358,59376,39886,56935,1433,22419" dexNodes="" strNodes="47555"/>
+			</Overrides>
+		</Spec>
+		<Spec ascendancyInternalId="Sorceress3" classId="7" classInternalId="7" masteryEffects="" ascendClassId="3" title="23-44" nodes="8983,6077,14033,54447,35645,8737,30979,56935,23265,29148,36286,10742,54453,4739,95,34207,64591,34553,38972,13289,31238,32847,39886,35560,14945,41511,44733,7960,53795,8357,22419,229,37594,25927,46365,34840,59376,50104,34058,14686,1433,18407,11679,19006,47555,33240,61842,40200,33612,1447,62210,28458,22393,8305,46358,48552,39461,61042" treeVersion="0_5" secondaryAscendClassId="nil">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgcDOCMXF7020Ys9IiF5A95nWuFx3I2-KfbUtRKDAF-Fn_xPhvmYPDPpegaAT5vOiug6YaInrr0fGNIjIKVXkwDlktplR7UdiBjn8MO4hQo5XgWZR-ctn0o-ucOB2PGSnQiDTAWn8wJvKld5tRa9qJol7nIAAA==
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride intNodes="50104,30979,48552,1433,18407,44733,31238,34058,61042,34840,29148,46358,11679,39886,56935,59376,22419" dexNodes="" strNodes="47555"/>
+			</Overrides>
+		</Spec>
+		<Spec ascendancyInternalId="Sorceress3" classId="7" classInternalId="7" masteryEffects="" ascendClassId="3" title="45-67" nodes="6077,46091,14033,26945,6006,54447,49593,35645,8737,56935,34006,29148,18160,54453,95,34553,13289,54521,54036,65328,8357,14945,41511,28458,517,4725,37594,46365,50837,30265,62210,50720,13537,32847,11679,30346,30720,229,4345,22783,4140,14598,8983,2254,43979,47168,15408,26926,11376,50104,30979,59362,15809,23265,36286,10742,9642,61842,44733,33612,23382,59093,34493,31238,31175,48565,15885,19318,38105,34207,39037,61042,39461,44871,48552,25927,46358,57710,59376,8305,45885,14666,1433,19006,44299,49455,40200,33240,34058,1447,34840,14686,22393,53795,7960,35560,64591,38972" treeVersion="0_5" secondaryAscendClassId="nil">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgcDYBe9tAs20WlBF3bBuYs9IiHeZ4TWcdxG8NS1AF-G-TPp1PnTFP8wIKU6YaInbyoCBRJ1ktq1HcaVdjnzAsYgNOGATy2fdop4AADlEPlY_xAsOQYjFwjOq8u4QDwwaS4scMO4eQPn4j3BWuGNvin2Jarxkq69g0xbVubVhr16BnnHvbU-DUt2lNmFn5h97nKaJa9HvahlR7UW4W7n8LM9OUoFmUo-rQvBL50IgdiFCgWniBg5Xld50iMfGIro_E-YPAAA
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride intNodes="50104,47168,29148,34840,54521,30979,56935,45885,48552,59362,39037,44733,34058,59376,11679,1433,46358,31238,61042" dexNodes="" strNodes="59093,57710,4140,23382,15885"/>
+			</Overrides>
+		</Spec>
+		<Spec ascendancyInternalId="Sorceress3" classId="7" classInternalId="7" masteryEffects="" ascendClassId="3" title="68-85" nodes="11672,6077,6715,19006,26945,6006,54447,49593,35645,8737,4345,34006,1823,18160,13537,95,13289,54521,54036,65328,8357,14945,34493,45333,28458,517,4725,30265,37594,46091,46365,15885,61042,43557,41511,46819,59070,59362,61419,50837,8305,17973,2254,14258,59093,32847,62210,26926,30720,30346,11376,22783,4140,54733,50104,8616,7424,47168,15408,44299,39037,49512,53795,64591,35560,41372,23265,22691,14598,10742,34199,9642,61842,44733,7960,14686,48565,48552,229,31238,41991,31175,5314,19318,61026,38105,34207,39461,40200,29009,44871,33240,25927,43979,57710,15809,116,45885,14666,1433,8983,7104,49455,3215,11679,50720,33612,1447,54453,23382,22393,62436,5695,48030,32309,38972" treeVersion="0_5" secondaryAscendClassId="nil">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgcDci2YF70aO0o-aUEXdsG5iz0iIRD5hNYHH0bwNOEAXzPp1PnTFP8wIKU6YYa9sRVvKgIFEnV2OZLatAu1HT4N7nKqJaIntuPmvufi7-vGlUY1CM43subVgE_zAmkueAB2iixwWP8QLNXNw7ghqB0AuEA8MK0LmH3BaNIj_E-K6KGcWuFYozkGKfaFlyWq8ZKuvR8YOV69tb2oAOV6BqQHeccUwkt27mKU2YWfmiWdCHFRr0eB2GVHq8vhbj3BAHSzPTlKBZkjFxvAwS8Mjy2fxiCDTAWn1LVbVld58-QWP7uefjWYPAAA
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride intNodes="11672,50104,47168,29009,5314,46819,45885,48552,59362,39037,31238,44733,1433,11679,54521,8616,61042" dexNodes="" strNodes="59093,57710,49512,15885,23382,4140"/>
+			</Overrides>
+		</Spec>
+		<Spec ascendancyInternalId="Sorceress3" classId="7" classInternalId="7" masteryEffects="" ascendClassId="3" title="CI Swap" nodes="38732,46091,6006,54447,35645,4345,21984,1823,18160,61403,13537,64591,56844,13289,54521,35560,14945,517,63926,33225,61419,50837,45343,30346,30720,22783,64223,8983,2254,7424,47168,58363,15809,11376,59362,14598,10742,34199,36639,31238,19318,61026,21748,34207,44871,4271,25927,57710,14666,42290,3251,36814,30265,41394,40929,48030,11672,6077,6715,26945,32309,55938,8737,34006,62677,95,52254,8357,15885,45333,28458,49512,37594,61768,43557,46819,48552,40313,54725,16499,36994,29432,62887,57021,32847,11679,25557,54036,43633,8616,50483,54733,39037,22331,48611,8957,15408,14686,4061,17973,5695,62436,24165,41372,23265,3025,22393,50720,62210,9642,61842,44733,22691,41511,33240,21208,4059,7104,41991,31175,5314,1433,7960,46554,43979,1447,29009,38105,40200,8305,10382,116,45885,56349,40345,56857,26926,44299,49455,3215,56336,32009,33612,50104,10131,4328,53795,59070,37991,14258,38972" treeVersion="0_5" secondaryAscendClassId="nil">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgcDlZdMtAsXdos9EPlV4AcfRvDv2zTh_E_eDDPp1PmK6DphAgX5toHJ7-vGlbEfdop4AFj_-t8jFwjOHQC4QOP7PcEscOfiOQYp9oWXjx96Bkt27mJU9IWfr0cQr2VH4W45SqUyDLOPznY5obKf4bueLZgXvRo7aUF-NdqCIiGE1vTVAF_MHiClPg2xFW8qwWiS2vFIqiW2472onXnVxUBzkIJy-PWn3r2ATy2fY9XTFKpxIajFM9XNmH1XO73jIv08MDleD91GNRY_8-ReZaGcWuEL0Vd5xiDzAiWq8ZKuvVijoieB2FLYD9sbwKQHeccUwgWZHxi12qvLBadxUZTZnQgojgB0sz3cHZ2Z3hlpLq0LwS8Mj9wQfQmDTMO4J5MQ6NIj5r6UZzeymDwAAA==
+			</URL>
+			<WeaponSet1 nodes="4345,35560,50837,45343,14598,19318,25927,45333,57021,32847,50483,22331,8957,14686,62210,41511,43979,26926,53795"/>
+			<WeaponSet2 nodes="38732,36639,21748,42290,36814,52254,54725,16499,25557,24165,3025,21208,4059,10382,40345,56336,32009,4328,37991"/>
+			<Sockets>
+				<Socket itemId="11" nodeId="21984"/>
+				<Socket itemId="11" nodeId="7960"/>
+				<Socket itemId="11" nodeId="61419"/>
+			</Sockets>
+			<Overrides>
+				<AttributeOverride intNodes="11672,50104,47168,4059,10131,48552,59362,62677,61403,44733,10382,31238,5314,46554,45885,46819,1433,3251,24165,3025,38732,29009,11679,25557,4328,54521,39037,8616" dexNodes="" strNodes="15885,49512,57710"/>
+			</Overrides>
+		</Spec>
+	</Tree>
+	<Notes>
+		^xE05030DO NOT LEVEL UP THE FOLLOWING GEMS^7 (They provide no benefit for doing so)
+
+ - Pounce
+ - Thunderstorm
+
+You get new sockets for the Djinn&apos;s at levels 40, 65 &amp; 90.
+
+
+^xAF6025^xFFFF77^xD02090Item Filter:^7^7^7
+
+https://www.pathofexile.com/account/view-profile/Jedeye-4137/item-filters
+
+Varashta Day 1 - Should highlight all items required by the build all the way to End Game.
+
+
+
+^x8888FFAct 1 Vendor Regex:^7
+&quot;\d+% i.+mov|ell.*ge$|^\+.*ion skills$|^\+.*all sp.*ls$&quot;
+
+This matches any movement speed, + minion skills, and + all spell skills.
+
+^xFFFF77Act 2 - Rest of Game Regex:^7
+&quot;\d+% i.+mov|ell.*ge$|^\+.*ion skills$&quot;
+
+As above, but without + all spells.
+
+
+Summon Spectre - Powered Zealot (spark version) - Etched Ravine in the Interludes
+	</Notes>
+	<Calcs>
+		<Input number="1" name="skill_number"/>
+		<Input string="EFFECTIVE" name="misc_buffMode"/>
+		<Section subsection="ViewSkillDetails" id="SkillSelect" collapsed="false"/>
+		<Section subsection="SkillHitDamage" id="HitDamage" collapsed="false"/>
+		<Section subsection="EmpoweredStats" id="Warcries" collapsed="false"/>
+		<Section subsection="SkillDamageoverTime" id="Dot" collapsed="false"/>
+		<Section subsection="AttackCastRate" id="Speed" collapsed="false"/>
+		<Section subsection="Crits" id="Crit" collapsed="false"/>
+		<Section subsection="Impale" id="Impale" collapsed="false"/>
+		<Section subsection="SkilltypespecificStats" id="SkillTypeStats" collapsed="false"/>
+		<Section subsection="Accuracy" id="HitChance" collapsed="false"/>
+		<Section subsection="Bleed" id="Bleed" collapsed="false"/>
+		<Section subsection="Poison" id="Poison" collapsed="false"/>
+		<Section subsection="Ignite" id="Ignite" collapsed="false"/>
+		<Section subsection="Decay" id="Decay" collapsed="false"/>
+		<Section subsection="LeechGainonHit" id="LeechGain" collapsed="false"/>
+		<Section subsection="NonDamagingAilments" id="EleAilments" collapsed="false"/>
+		<Section subsection="OtherEffects" id="MiscEffects" collapsed="false"/>
+		<Section subsection="Attributes" id="Attributes" collapsed="false"/>
+		<Section subsection="Life" id="Life" collapsed="false"/>
+		<Section subsection="Mana" id="Mana" collapsed="false"/>
+		<Section subsection="Spirit" id="Spirit" collapsed="false"/>
+		<Section subsection="EnergyShield" id="EnergyShield" collapsed="false"/>
+		<Section subsection="Resists" id="Resist" collapsed="false"/>
+		<Section subsection="Armour" id="Armour" collapsed="false"/>
+		<Section subsection="Evasion" id="Evasion" collapsed="false"/>
+		<Section subsection="DamageAvoidance" id="DamageAvoidance" collapsed="false"/>
+		<Section subsection="Block" id="DamageAvoidance" collapsed="false"/>
+		<Section subsection="Dodge" id="DamageAvoidance" collapsed="false"/>
+		<Section subsection="Deflection" id="DamageAvoidance" collapsed="false"/>
+		<Section subsection="Flasks" id="Flasks" collapsed="false"/>
+		<Section subsection="UtilityFlasks" id="Flasks" collapsed="true"/>
+		<Section subsection="LifeFlasks" id="Flasks" collapsed="true"/>
+		<Section subsection="ManaFlasks" id="Flasks" collapsed="true"/>
+		<Section subsection="Charms" id="Flasks" collapsed="true"/>
+		<Section subsection="Rage" id="Rage" collapsed="true"/>
+		<Section subsection="Charges" id="Charges" collapsed="true"/>
+		<Section subsection="Endurance" id="Charges" collapsed="true"/>
+		<Section subsection="Frenzy" id="Charges" collapsed="true"/>
+		<Section subsection="Power" id="Charges" collapsed="true"/>
+		<Section subsection="OtherDefences" id="MiscDefences" collapsed="false"/>
+		<Section subsection="StunDuration" id="MiscDefences" collapsed="false"/>
+		<Section subsection="OtherAvoidance" id="MiscDefences" collapsed="true"/>
+		<Section subsection="OtherAilmentDefences" id="MiscDefences" collapsed="true"/>
+		<Section subsection="DamageTaken" id="DamageTaken" collapsed="false"/>
+		<Section subsection="DamagingHits" id="DamageTaken" collapsed="false"/>
+		<Section subsection="EffectiveHealthPool" id="DamageTaken" collapsed="false"/>
+		<Section subsection="MaximumHitTaken" id="DamageTaken" collapsed="false"/>
+		<Section subsection="RecoupandHitTakenOverTime" id="DamageTaken" collapsed="true"/>
+		<Section subsection="DotsandBuildDegens" id="DamageTaken" collapsed="false"/>
+		<Section subsection="EnemyDegens" id="DamageTaken" collapsed="true"/>
+	</Calcs>
+</PathOfBuilding2>

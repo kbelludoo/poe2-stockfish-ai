@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="90" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" viewMode="TREE"/>
+	<Tree activeSpec="1">
+		<Spec title="Stockfish" treeVersion="1_0" classId="1" ascendClassId="1" nodes="95,517,752,761,1218,1433,1447,2254,3443,4456,4681,5777,7793,8737,8982,8983,9018,9065,9642,10320,10742,11672,13174,13294,14033,14548,14666,14945,15358,15580,17378,17394,17754,18348,20718,22133,22393,22558,23364,23382,23880,25058,25927,26228,28002,28458,28573,29695,30346,30979,31238,32194,32847,33612,33781,34058,34553,35408,35560,35918,36286,37594,38596,38856,38972,39037,40200,40783,40894,41130,41511,41991,43736,44255,44495,44733,44871,44951,46358,47155,47420,48552,48614,48828,49153,49357,49938,50104,50423,51052,55180,55933,56284,57710,58651,59376,59541,61026,61471,61842,61977,63545,65493,22691,13769,54447,8854,58115,56216,42825,28544,17973,34840,49088,39990,35896" masteryEffects="">
+			<WeaponSet1 nodes="1447,1928,8983,22393,25927,28458,32847,33612,37594,38972,40200,44951,50104,56284,61842,64653"/>
+			<WeaponSet2 nodes="8483,8982,9018,13294,20718,23364,31925,33781,35408,35918,36474,38596,39990,43854,48614,65493"/>
+			<Sockets>
+				<Socket nodeId="28544" itemId="11"/>
+			</Sockets>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" showLegacyGems="false" sortGemsByDPS="true">
+		<SkillSet id="1" title="Main">
+			<Skill enabled="true" set1="true" set2="false" mainActiveSkill="1" label="Stockfish Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemUnearth" skillId="UnearthPlayer" nameSpec="Unearth" level="20" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" skillId="SupportFeedingFrenzyPlayerTwo" nameSpec="Feeding Frenzy II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemHeftSupport" skillId="SupportHeftPlayer" nameSpec="Heft" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemControlledDestructionSupport" skillId="SupportControlledDestructionPlayer" nameSpec="Controlled Destruction" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemMinionPactSupportTwo" skillId="SupportMinionPactPlayerTwo" nameSpec="Minion Pact II" level="1" quality="20" enabled="true" count="1"/>
+				<Gem gemId="Metadata/Items/Gems/SkillGemAddedColdDamageSupport" skillId="SupportAddedColdDamagePlayer" nameSpec="Cold Attunement" level="1" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Offering">
+				<Gem gemId="Metadata/Items/Gems/SkillGemPainOffering" skillId="PainOfferingPlayer" nameSpec="Pain Offering" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="false" set2="true" mainActiveSkill="1" label="Curse">
+				<Gem gemId="Metadata/Items/Gems/SkillGemElementalWeakness" skillId="ElementalWeaknessPlayer" nameSpec="Elemental Weakness" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemGrimFeast" skillId="GrimFeastPlayer" nameSpec="Grim Feast" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemOverwhelmingPresence" skillId="OverwhelmingPresencePlayer" nameSpec="Overwhelming Presence" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+			<Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" label="Spirit Aura">
+				<Gem gemId="Metadata/Items/Gems/SkillGemSacrifice" skillId="SacrificePlayer" nameSpec="Sacrifice" level="20" quality="20" enabled="true" count="1"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Stockfish Wand
+Dueling Wand
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
++62 to Spirit
++4 to Level of all Minion Skills
+Allies in your Presence deal 82% increased Damage
+{rune}Gain 5% of Damage as Extra Lightning Damage
+{rune}Gain 5% of Damage as Extra Cold Damage
+		</Item>
+		<Item id="2">
+Rarity: RARE
+Stockfish Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++122 to maximum Energy Shield
++42% to Fire Resistance
++42% to Cold Resistance
++43 to Spirit
+105.5% increased Energy Shield
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Stockfish Crown
+Ancestral Tiara
+Item Level: 82
+Quality: 20
+Implicits: 0
++167.4 to maximum Life
++57.6% to Fire Resistance
++57.6% to Cold Resistance
++46.7 to Strength
++2.7 to Level of all Minion Skills
++41.2% to Chaos Resistance
+		</Item>
+		<Item id="4">
+Rarity: NORMAL
+Abyssal Cuirass
+Item Level: 82
+Quality: 20
+Sockets: S S
+Implicits: 0
+{rune}+7% to Chaos Resistance
+{rune}+25 to maximum Life
+		</Item>
+		<Item id="5" rarity="UNIQUE">
+Rarity: UNIQUE
+Hateforge
+Moulded Mitts
+--------
+Source: Drops from unique{Trialmaster} in normal{The Trial of Chaos}
+Variant: Pre 0.4.0
+Variant: Current
+Requires Level 60
+{variant:1}{tags:defences,armour}(50-80)% increased Armour
+{variant:2}{tags:defences,armour}(300-400)% increased Armour
+{variant:2}Gain (3-6) Rage on Hit
+Gain a random Charge on reaching Maximum Rage, no more than once every (3-6) seconds
+Lose all Rage on reaching Maximum Rage
++(-10-10) to Maximum Rage
+</Item>
+		<Item id="6">
+			Rarity: UNIQUE
+Atziri&apos;s Step
+Cinched Boots
+Evasion: 541
+Unique ID: 399f34c41d0f588a6d0cca487ec3665121277217073146ed6d553cb94ad9ba80
+Item Level: 81
+Quality: 20
+Sockets: S
+Rune: Greater Body Rune
+LevelReq: 65
+Implicits: 3
+{enchant}{rune}+60 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Life
+{enchant}{rune}Bonded: +20 to maximum Mana
+30% increased Movement Speed
+103% increased Evasion Rating
++93 to maximum Life
+Gain Deflection Rating equal to 51% of Evasion Rating
+-8% to amount of Damage Prevented by Deflection
+Cannot be Light Stunned by Deflected Hits
+Corrupted
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+		</Item>
+		<Item id="7">
+Rarity: RARE
+Stockfish Talisman
+Enriched Bloodstone Amulet
+Item Level: 82
+Quality: 20
+Implicits: 1
+{corrupted}+1 to Level of all Skills
+Allocates Vile Mending
++122 to maximum Life
++62 to Spirit
++34 to all Attributes
++3 to Level of all Minion Skills
++28% to Chaos Resistance
+Corrupted
+		</Item>
+		<Item id="8">
+			Rarity: RARE
+Maelstrom Loop
+Unset Ring
+Unique ID: 49bf62c2006e6bee7ec6a6a53061082ae1d46ba69ddd0dfa71040cd5c87e1a69
+Item Level: 80
+LevelReq: 44
+Implicits: 1
+Grants 1 additional Skill Slot
+Adds 9 to 16 Cold damage to Attacks
+29% increased Fire Damage
++119 to maximum Life
++39% to Cold Resistance
+Leech 7.83% of Physical Attack Damage as Life
+{crafted}+32% to Fire Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="9">
+			Rarity: UNIQUE
+Grip of Kulemak
+Abyssal Signet
+Unique ID: f6f99faceeaa8f70c9c112e7ba90eccd89004e08e4fbe1a28f2e7e3aa8a520f5
+Item Level: 79
+LevelReq: 0
+Implicits: 1
+Inflict Abyssal Wasting on Hit
+Gain 13% of Damage as Extra Fire Damage
+27% reduced Presence Area of Effect
+22% reduced Light Radius
+36% increased Ignite Magnitude
+8% increased Spirit Reservation Efficiency of Skills
+You and Allies in your Presence have 12% increased Cooldown Recovery Rate
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="6"/>
+			<ModRange range="0.5" id="7"/>
+		</Item>
+		<Item id="10">
+			Rarity: UNIQUE
+Darkness Enthroned
+Fine Belt
+Charm Slots: 2
+Unique ID: 6615a7690a71d08d5deb0e9c29265f28955389df3b848033ca4e4a4e8da3364b
+Item Level: 86
+LevelReq: 62
+Implicits: 8
+{enchant}{rune}+93 to Spirit
+{enchant}{rune}55% increased Energy Shield Recharge Rate
+{enchant}{rune}-1 to Spirit per 2 Levels
+{enchant}{rune}Bonded: Gain additional Ailment Threshold equal to 93% of maximum Energy Shield
+{enchant}{rune}Bonded: 9% increased Spirit Reservation Efficiency of Skills
+{enchant}{rune}Bonded: Gain additional Stun Threshold equal to 93% of maximum Energy Shield
+Has 2 Charm Slots
+Flasks gain 0.17 charges per Second
+86% increased effect of Socketed Augment Items
+This item gains bonuses from Socketed Items as though it was a Body Armour
+Corrupted
+			<ModRange range="0.5" id="1"/>
+			<ModRange range="0.5" id="2"/>
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="5"/>
+			<ModRange range="0.5" id="7"/>
+			<ModRange range="0.5" id="8"/>
+			<ModRange range="0.5" id="9"/>
+		</Item>
+		<Item id="11">
+Rarity: RARE
+Stockfish Jewel 1
+Sapphire
+Item Level: 82
+Implicits: 0
+14% increased Minion Damage
+8% increased Minion Attack and Cast Speed
+12% increased maximum Energy Shield
++12% to Minion Elemental Resistances
+		</Item>
+		<Item id="12">
+Rarity: MAGIC
+Greater Life Flask
+Ultimate Life Flask
+Quality: 20
+Implicits: 0
+30% increased Amount Recovered
+		</Item>
+		<Item id="13">
+Rarity: MAGIC
+Ample Ultimate Mana Flask
+Ultimate Mana Flask
+Quality: 20
+Implicits: 0
+40% increased Charges
+		</Item>
+		<Item id="14">
+Rarity: MAGIC
+Thawing Charm
+Thawing Charm
+Implicits: 0
+Used when you become Frozen
+		</Item>
+		<Item id="15">
+			Rarity: MAGIC
+Clinician&apos;s Stone Charm of the Bottomless
+Unique ID: 3ba85b66b2f9c68d3aabaaf569d89f15aabe5662e22110a4e99fdcad362f082e
+Item Level: 69
+Quality: 0
+LevelReq: 8
+Implicits: 1
+Used when you become Stunned
+32% increased Duration
+54% increased Charges gained
+			<ModRange range="0.5" id="3"/>
+			<ModRange range="0.5" id="4"/>
+		</Item>
+		<Item id="16">
+Rarity: MAGIC
+Amethyst Charm
+Amethyst Charm
+Implicits: 0
+Used when you take Chaos Damage
++25% to Chaos Resistance
+		</Item>
+		<Item id="17">
+Rarity: RARE
+Stockfish Swap Wand
+Dueling Wand
+Item Level: 82
+Quality: 20
+Implicits: 0
++4 to Level of all Spell Skills
+24% increased Cast Speed
+34% increased Skill Effect Duration
+		</Item>
+		<Item id="18">
+Rarity: RARE
+Stockfish Swap Focus
+Tasalian Focus
+Item Level: 82
+Quality: 20
+Implicits: 0
++60 to maximum Energy Shield
+20% increased Area of Effect
+34% increased Skill Effect Duration
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Weapon 1" itemId="1"/>
+			<Slot name="Weapon 2" itemId="2"/>
+			<Slot name="Helmet" itemId="3"/>
+			<Slot name="Body Armour" itemId="4"/>
+			<Slot name="Gloves" itemId="5"/>
+			<Slot name="Boots" itemId="6"/>
+			<Slot name="Amulet" itemId="7"/>
+			<Slot name="Ring 1" itemId="8"/>
+			<Slot name="Ring 2" itemId="9"/>
+			<Slot name="Belt" itemId="10"/>
+			<Slot name="Jewel 28544" itemId="11"/>
+			<Slot name="Flask 1" itemId="12"/>
+			<Slot name="Flask 2" itemId="13"/>
+			<Slot name="Charm 1" itemId="14"/>
+			<Slot name="Charm 2" itemId="15"/>
+			<Slot name="Charm 3" itemId="16"/>
+			<Slot name="Weapon 1 Swap" itemId="17"/>
+			<Slot name="Weapon 2 Swap" itemId="18"/>
+		</ItemSet>
+	</Items>
+	<Config activeConfigSet="1"><ConfigSet id="1" title="Default"/></Config>
+</PathOfBuilding2>
