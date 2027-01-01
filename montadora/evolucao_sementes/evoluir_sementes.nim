@@ -28,6 +28,15 @@
 ##   geracao, operadores e quantidade de mudancas acumuladas
 ##   contra a semente (nos, grupos, suportes, itens).
 ##
+## Rodada Spirit Walker jogavel (2026-12-31): opcoes novas
+## --defesa-obrigatoria=1 (grupo com Ghost Dance, Convalescence
+## ou Pain Offering nunca e desligado por mutacao; filho sem
+## camada defensiva e descartado e contado; vies de nos para
+## defesa) e --selecao=defesa (baldes por peso w do EHP previsto:
+## score = ln(DPS previsto pessimista) + w*ln(EHP previsto),
+## w em 0/0,5/1/1,5/2/3, teto por pai e por operador em cada
+## balde). Previsao continua filtro; quem decide e o PoB2.
+##
 ## Uso:
 ##   evoluir_sementes teste
 ##   evoluir_sementes gerar --semente-nome=<nome> \
@@ -383,17 +392,39 @@ proc carregarArvore(path: string): Arvore =
         result.adj.mgetOrPut(id, @[]).add outro
         result.adj.mgetOrPut(outro, @[]).add id
 
+const pecasDefensivas = ["Ghost Dance", "Convalescence",
+                         "Pain Offering"]
+var defesaObrigatoria = false
+var pesoNoCache = initTable[int, float]()
+
+proc temCamadaDefensiva(xml: string): bool =
+  for p in pecasDefensivas:
+    if "nameSpec=\"" & p & "\"" in xml: return true
+
 proc pesoNo(arv: Arvore, id: int): float =
   ## Vies declarado: no com stat de dano/defesa/sustentacao vale
   ## mais na escolha de fronteira; folha com peso baixo sai antes.
+  ## Com --defesa-obrigatoria, defesa pesa mais que dano.
+  ## Cache: o comparador de ordenacao chama pesoNo muitas vezes
+  ## por mutacao; sem cache a geracao fica lenta sob disputa.
+  if id in pesoNoCache: return pesoNoCache[id]
   let st = arv.stats.getOrDefault(id)
-  for (termo, peso) in [("damage", 3.0), ("critical", 2.0),
-                        ("spirit", 3.0), ("life", 1.5),
-                        ("energy shield", 1.5), ("mana", 1.0),
-                        ("attack speed", 1.5), ("cast speed", 1.5),
-                        ("resistance", 1.0), ("armour", 0.5),
-                        ("evasion", 0.5), ("attributes", 0.5)]:
+  let termos = if defesaObrigatoria:
+      @[("damage", 1.0), ("critical", 0.5), ("spirit", 3.0),
+       ("life", 4.0), ("energy shield", 4.0), ("mana", 1.0),
+       ("attack speed", 0.5), ("cast speed", 0.5),
+       ("resistance", 3.0), ("armour", 3.0), ("evasion", 3.0),
+       ("block", 2.0), ("deflect", 2.0), ("attributes", 1.0),
+       ("minion", 1.0)]
+    else:
+      @[("damage", 3.0), ("critical", 2.0), ("spirit", 3.0),
+       ("life", 1.5), ("energy shield", 1.5), ("mana", 1.0),
+       ("attack speed", 1.5), ("cast speed", 1.5),
+       ("resistance", 1.0), ("armour", 0.5), ("evasion", 0.5),
+       ("attributes", 0.5)]
+  for (termo, peso) in termos:
     if termo in st: result += peso
+  pesoNoCache[id] = result
 
 proc nosDoXml(xml: string): seq[int] =
   let ni = xml.find("nodes=\"")
@@ -490,7 +521,13 @@ proc mutarGrupo(rng: var Rand, xml: string): Mutacao =
   except ValueError: principal = 0
   var candidatos: seq[int]
   for i in 0 ..< grupos.len:
-    if i != principal: candidatos.add i
+    if i == principal: continue
+    if defesaObrigatoria:
+      # camada defensiva obrigatoria: grupo com peca defensiva
+      # ligada nunca e desligado por mutacao
+      let blocoI = xml[grupos[i].ini ..< grupos[i].fim]
+      if temCamadaDefensiva(blocoI): continue
+    candidatos.add i
   if candidatos.len == 0: return
   let gi = candidatos[rng.rand(candidatos.len - 1)]
   let (ini, fim) = grupos[gi]
@@ -661,6 +698,8 @@ proc lerDirXmls(dir: string): seq[tuple[nome, xml: string]] =
     result.add (path.extractFilename(), readFile(path))
 
 proc gerar(args: Table[string, string]) =
+  defesaObrigatoria =
+    args.getOrDefault("defesa-obrigatoria", "0") == "1"
   let sementeNome = args["semente-nome"]
   let pais = lerDirXmls(args["pais"])
   doAssert pais.len > 0, "sem pais em " & args["pais"]
@@ -682,13 +721,15 @@ proc gerar(args: Table[string, string]) =
   let itens = coletarItens(pool & pais)
   echo "pais=", pais.len, " pool=", pool.len,
        " suportes=", suportes.len, " itens=", itens.len,
-       " julgadora=", redes.len, " redes dim=", vocab.dim
+       " julgadora=", redes.len, " redes dim=", vocab.dim,
+       " defesaObrigatoria=", defesaObrigatoria
   type Cand = object
     pai, operadores: string
     mudancas: int
     xml: string
     predDps, predEhp, desvio, fitness: float
   var cands: seq[Cand]
+  var descartadasSemCamada = 0
   let porPai = max(1, n div pais.len)
   for (paiNome, paiXml) in pais:
     let tetoNos = nosDoXml(paiXml).len + 2
@@ -702,6 +743,9 @@ proc gerar(args: Table[string, string]) =
       let m = mutar(rng, arv, paiXml, tetoNos, suportes, itens,
                     opsMax)
       if m.mudancas == 0: continue
+      if defesaObrigatoria and not temCamadaDefensiva(m.xml):
+        inc descartadasSemCamada
+        continue
       let d = parseDoador(m.xml, paiNome)
       let (predD, predE, desvio) = julgar(redes, codificar(vocab, d))
       let fitness = predD * exp(-0.5 * desvio)
@@ -710,10 +754,52 @@ proc gerar(args: Table[string, string]) =
                      mudancas: m.mudancas, xml: m.xml,
                      predDps: predD, predEhp: predE,
                      desvio: desvio, fitness: fitness)
-  echo "julgadas=", cands.len
+  echo "julgadas=", cands.len,
+       " descartadasSemCamada=", descartadasSemCamada
   cands.sort(proc(a, b: Cand): int = cmp(b.fitness, a.fitness))
   var selecionados: seq[Cand]
-  if args.getOrDefault("selecao", "fitness") == "diversa":
+  if args.getOrDefault("selecao", "fitness") == "defesa":
+    # Baldes por peso do EHP previsto (fronteira dano x defesa):
+    # score = ln(DPS previsto pessimista) + w*ln(EHP previsto).
+    # Teto por pai e por operador principal dentro de cada balde
+    # para nao validar 48 copias do mesmo transplante.
+    let pesos = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]
+    var escolhidos = initHashSet[int]()
+    proc score(c: Cand, w: float): float =
+      ln(max(1.0, c.fitness)) + w * ln(max(1.0, c.predEhp))
+    for bi, w in pesos:
+      var quota = top div pesos.len
+      if bi == 3: quota += top mod pesos.len
+      var ordem = toSeq(0 ..< cands.len)
+      ordem.sort(proc(a, b: int): int =
+        cmp(score(cands[b], w), score(cands[a], w)))
+      var porPaiB = initTable[string, int]()
+      var porOpB = initTable[string, int]()
+      let tetoPai = max(2, quota div 2)
+      var noBalde = 0
+      for idx in ordem:
+        if noBalde >= quota: break
+        if idx in escolhidos: continue
+        let c = cands[idx]
+        let op = c.operadores.split('+')[0].split(':')[0]
+        if porPaiB.getOrDefault(c.pai) >= tetoPai: continue
+        if porOpB.getOrDefault(op) >= tetoPai: continue
+        porPaiB[c.pai] = porPaiB.getOrDefault(c.pai) + 1
+        porOpB[op] = porOpB.getOrDefault(op) + 1
+        escolhidos.incl idx
+        selecionados.add c
+        inc noBalde
+      echo "balde w=", w, " selecionadas=", noBalde
+    if selecionados.len < top:
+      var ordem = toSeq(0 ..< cands.len)
+      ordem.sort(proc(a, b: int): int =
+        cmp(score(cands[b], 1.5), score(cands[a], 1.5)))
+      for idx in ordem:
+        if selecionados.len >= top: break
+        if idx notin escolhidos:
+          escolhidos.incl idx
+          selecionados.add cands[idx]
+  elif args.getOrDefault("selecao", "fitness") == "diversa":
     # Julgadora cega no bairro das sementes (predicao ~1% do
     # DPS real medido): fitness so nao escolhe. Selecao diversa:
     # 1/4 topo fitness + resto estratificado por operador,
@@ -893,6 +979,28 @@ proc teste() =
   ok(fl.len == 2 and 1 in fl and 3 in fl, "folhas")
   ok(fronteira(arv, @[1, 2, 3].toHashSet()) == @[4], "fronteira")
   ok(arv.pesoNo(4) > 0, "pesoNo dano")
+  # camada defensiva obrigatoria
+  ok(temCamadaDefensiva(
+    "<Gem nameSpec=\"Ghost Dance\" enabled=\"true\"/>"),
+    "temCamadaDefensiva Ghost Dance")
+  ok(not temCamadaDefensiva(xml), "sem camada no xml de teste")
+  let xmlDef = xml.replace(
+    "<Gem nameSpec=\"Herald of Blood\" skillId=\"Herald\" " &
+    "enabled=\"true\"/>",
+    "<Gem nameSpec=\"Ghost Dance\" skillId=\"GhostDancePlayer\" " &
+    "enabled=\"true\"/>")
+  defesaObrigatoria = true
+  var rngDef = initRand(11)
+  var desligouDefesa = false
+  for _ in 0 ..< 50:
+    let md = mutarGrupo(rngDef, xmlDef)
+    if md.mudancas > 0: desligouDefesa = true
+  ok(not desligouDefesa,
+     "mutarGrupo nunca desliga grupo defensivo obrigatorio")
+  arv.stats[5] = "10% increased maximum life;"
+  ok(arv.pesoNo(5) > arv.pesoNo(4),
+     "pesoNo defesa maior que dano com defesa obrigatoria")
+  defesaObrigatoria = false
   echo "teste evoluir_sementes: ", n, "/", n, " ok"
 
 when isMainModule:
