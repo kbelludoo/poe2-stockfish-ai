@@ -57,3 +57,25 @@ para `examples/`, PoB2 Community headless para validar/medir.
 
 Datasets, pesos e XMLs de campeãs ficam fora do GitHub
 (binário/grande); relatórios em `relatorios/`.
+
+### Observação da mini IA na montadora etapa16
+
+O executável de `examples/montadora_etapa16.nim` grava cada lote
+concluído em `--out/mini_ia.observations.jsonl` (schema 1, até 16 MiB).
+Inclui números de conjuntos e esqueletos realmente julgados, tempo
+monotônico da rodada, células/substituições antes/depois, DPS previsto
+(não medido) e regime sugerido. O orçamento não é modificado. Arquivo
+avançar/estagnar não é recompensa de um regime não aplicado, portanto
+`action_applied=false` e `reward=null`. As linhas antigas de aprendizado
+não são lidas nem modificadas no loop. Não há IDs, XMLs, caminhos,
+texto de builds ou dados pessoais no log. O limite preserva histórico;
+um processo por arquivo. Não é evidência de melhoria ou DPS real no PoB.
+
+Teste do adaptador: `nim c -r tests/test_mini_ia_loop.nim` na raiz.
+O fixture de processo em `tests/fixture_montadora.py` fabrica entradas
+locais sintéticas (rede constante, doador e âncora fictícios), permitindo
+rodar o binário real com 7 conjuntos e verificar 3 observações sem PoB.
+Execute `python tests/test_montadora_observation.py ./montadora` após
+compilar a etapa16 com TorchNim disponível. Não representa uma build válida
+nem uma rede treinada. As versões externas
+dos binários das etapas posteriores precisam ser recompiladas e verificadas.
