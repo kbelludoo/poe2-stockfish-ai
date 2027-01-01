@@ -119,7 +119,7 @@
 ## esqueleto). Lote pequeno: maquina fraca, memoria curta.
 import std/[os, strutils, tables, algorithm, json, math, random, times, sequtils, sets]
 import torchnim
-import ../../src/mini_ia_loop  # mini IA: observa/aprende por lote
+import ../../src/mini_ia_loop  # mini IA: observações técnicas por lote
 
 var manifesto, vocabPath, pesosPath, outDir = ""
 var seed = 1; var ehpMin = 8000.0
@@ -1425,18 +1425,19 @@ for n in 0 ..< inicial:
 log.add "inicial julgados=" & $julgados &
         " celulas=" & $celulasPreenchidas & "/" & $arquivo.len & "\n"
 echo log
-# mini IA no loop: aprende por lote (arquivo avancou = bom,
-# estagnou = ruim) e grava mini_ia.log; nao muda a busca.
-var miniIaEstado = novoEstadoLoopBusca(celulasPreenchidas, substituicoes)
-var tLoteMiniIa = cpuTime()
+# Mini IA no loop: observa a rodada real, sem alterar orçamento nem pesos.
+var miniIaEstado = novoEstadoLoopBusca(celulasPreenchidas, substituicoes,
+  outDir / LogObservacoesBusca)
 # lotes de filhos: pais do arquivo inteiro
 while julgados < totalConjuntos:
   let nesteLote = min(lote, totalConjuntos - julgados)
   var recordeDpsPred = 0.0
   for c in arquivo:
     if c.preenchida: recordeDpsPred = max(recordeDpsPred, c.dpsPred)
+  let julgadosAntes = julgados
+  let esqueletosAntes = julgamentosEsqueleto
   discard miniIaEstado.iniciarRodada(recordeDpsPred,
-    cpuTime() - tLoteMiniIa, celulasPreenchidas)
+    miniIaEstado.segundosUltimaRodada, celulasPreenchidas)
   for _ in 0 ..< nesteLote:
     var filho: Individuo
     if rng.rand(1.0) < 0.05:
@@ -1469,8 +1470,8 @@ while julgados < totalConjuntos:
       if rng.rand(1.0) < 0.7:
         mutarGenes(filho, giPaiA, 1 + rng.rand(2), 0.4)
     avaliarEInserir(filho)
-  discard miniIaEstado.concluirRodada(celulasPreenchidas, substituicoes)
-  tLoteMiniIa = cpuTime()
+  discard miniIaEstado.concluirRodada(celulasPreenchidas, substituicoes,
+    julgados - julgadosAntes, julgamentosEsqueleto - esqueletosAntes)
   if julgados mod 5000 < lote or julgados >= totalConjuntos:
     let linha = "julgados=" & $julgados &
       " celulas=" & $celulasPreenchidas & "/" & $arquivo.len &

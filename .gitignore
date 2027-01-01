@@ -16,3 +16,5 @@ Thumbs.db
 
 # Log local da mini IA (aprendizado da maquina, nao versionar)
 mini_ia.log
+
+mini_ia.observations.jsonl
