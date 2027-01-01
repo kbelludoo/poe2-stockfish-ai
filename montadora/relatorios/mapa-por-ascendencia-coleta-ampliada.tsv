@@ -1,0 +1,28 @@
+classe	ascendencia	ref_id	ref_skill	ref_dps	ref_ehp	ref_spirit_corrigido	ref_nova	nossa_id	nossa_skill	nossa_dps	nossa_ehp	nossa_spirit_corrigido	distancia_pct	faixa	nossa_arquivo	estado	amostra_anterior_ranking_jogavel	amostra_nova_medida
+Ranger	Deadeye	mhihYwzotL77	Ice Shot	105149	11705	18	sim	deadeye-g1-012	Bonestorm	53558	5136	2	-49.1	abaixo	deadeye-g1-012.xml	comparavel	1	3
+Ranger	Pathfinder	2BnEondhbMyR	Shattering Concoction	446343	5629	143	nao	pathfinder-g2-014	Shattering Concoction	852991	5629	143	91.1	acima	pathfinder-g2-014.xml	comparavel	8	2
+Huntress	Amazon	Th9QxsMSDuLw	Ice Strike	44813	2591	43	nao	amazon-g2-013	Ice Strike	46190	2591	43	3.1	acima	amazon-g2-013.xml	comparavel	1	1
+Huntress	Spirit Walker	QjGswnB0uMw3	Companion: Starlit Harvester	101974	5731	83	nao	spirit-walker-jogavel-campeao	Companion: Starlit Harvester	245418	16230	11	140.7	acima	jogavel-spirit-walker-campeao.xml	comparavel	4	0
+Huntress	Ritualist	nmHe-fy6W68S	Spark	36337802	37255	0	sim	ritualist-g1-016	Ice Shot	32642	23658	17	-99.9	abaixo	ritualist-g1-016.xml	comparavel	1	2
+Warrior	Titan	-zasbQAOwuvq	His Scattering Calamity	578059	10531	10	nao	titan-g1-004	His Scattering Calamity	778056	9061	10	34.6	acima	titan-g1-004.xml	comparavel	6	6
+Warrior	Warbringer	Q-I7zDUt-5XA	Ice Fragments	295197	12646	0	nao	warbringer-g2-009	Ice Fragments	327625	12646	45	11.0	acima	warbringer-g2-009.xml	comparavel	5	0
+Warrior	Smith of Kitava	5APcGhn-zstF	Infernal Step	174644	17331	4	sim	smith-of-kitava-g2-009	Bone Cage	84408	12558	138	-51.7	abaixo	smith-of-kitava-g2-009.xml	comparavel	6	2
+Duelist	Master at Arms	f-ykYh6exuKd	Hammer of the Gods	214121	42625	0	sim	master-at-arms-g2-004	Eviscerate	27444	14060	0	-87.2	abaixo	master-at-arms-g2-004.xml	comparavel	1	3
+Duelist	Knight	3zhP-J7itOUF	Parry	967	18257	1	sim	knight-g2-006	Shield Wall	1367	31828	3	41.4	acima	knight-g2-006.xml	comparavel	0	2
+Mercenary	Tactician	ukiRp0VYw_u2	Glacial Lance	71104	12151	5	sim									sem_campea_nossa	1	2
+Mercenary	Witchhunter	2_w0lCGKSNgF	Galvanic Rounds	279023	11973	40	nao	witchhunter-g2-001	Galvanic Rounds	486401	11973	40	74.3	acima	witchhunter-g2-001.xml	comparavel	3	0
+Mercenary	Gemling Legionnaire	8Fs8mNj7whEB	Flameblast	1413236	21044	2	sim	gemling-legionnaire-g1-012	Arc	1298820	11344	59	-8.1	abaixo	gemling-legionnaire-g1-012.xml	comparavel	11	5
+Druid	Oracle	hzKQsR2Y5Ht2	Thrashing Vines	1062	699	101	nao	oracle-g2-007	Thrashing Vines	1933	1131	101	82.0	acima	oracle-g2-007.xml	comparavel	1	0
+Druid	Shaman	S6AEF5Q7kcOr	Spark	335926	15387	41	nao	shaman-g1-014	Spark	437196	511	41	30.1	acima	fracas-shaman.xml	comparavel	2	4
+Witch	Infernalist	-CEukw3t_g2n	Elemental Discharge	1608607	16445	6	sim	infernalist-g2-008	Arohongui's Bloodmoon	409042	9452	9	-74.6	abaixo	infernalist-g2-008.xml	comparavel	4	2
+Witch	Blood Mage	G-_QWnF5ZzEV	Perfect Strike	14321242	10212	8	nao	perfect2-g4-015	Perfect Strike	20750712	119901	15	44.9	acima	perfect2-g4-015.xml	comparavel	9	1
+Witch	Lich	YzgmeE8cGZtg	Spiral Volley	31317	20504	5	nao	lich-g2-007	Spiral Volley	43478	17236	5	38.8	acima	lich-g2-007.xml	comparavel	3	0
+Witch	Abyssal Lich															sem_referencia_e_nao_entregue	0	0
+Sorceress	Stormweaver	c2oP9ShIWk2A	Comet	236428	17417	5	nao	stormweaver-g2-005	Comet	336831	17417	5	42.5	acima	stormweaver-g2-005.xml	comparavel	5	8
+Sorceress	Chronomancer	s8sXEAuw2z9C	Flameblast	326948	11201	25	nao	chronomancer-g2-014	Flameblast	418778	13306	47	28.1	acima	fracas-chronomancer.xml	comparavel	4	0
+Sorceress	Disciple of Varashta	vz2Mm_5dvyH7	Navira, the Last Mirage	32896	19408	37	nao	disciple-of-varashta-g2-008	Navira, the Last Mirage	33782	18822	73	2.7	acima	disciple-of-varashta-g2-008.xml	comparavel	1	0
+Shadow	Assassin	GIYsvM08qgtN	Gas Arrow	779252	27888	7	sim									sem_campea_nossa	0	2
+Shadow	Infiltrator							infiltrator-g2-004	Gas Arrow	394360	11938	174			infiltrator-g2-004.xml	sem_referencia	0	0
+Monk	Martial Artist	_f7tT-Q58NvD	Storm Wave	280604	14833	10	sim	martial-artist-g2-004	Whirling Assault	11260	22812	0	-96.0	abaixo	martial-artist-g2-004.xml	comparavel	3	4
+Monk	Invoker	gjk0Q6BdY1kr	Comet	345931	14220	3	nao	invoker-g1-014	Comet	367287	17174	29	6.2	acima	invoker-g1-014.xml	comparavel	3	4
+Monk	Acolyte of Chayula	IeTbp2miZFm5	Dark Consequences	10188143	18792	3	nao	acolyte-of-chayula-g1-002	Dark Consequences	10188143	18792	30	0.0	empate	fracas-acolyte-of-chayula.xml	comparavel	6	4

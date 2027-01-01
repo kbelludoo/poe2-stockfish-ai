@@ -1,0 +1,92 @@
+origem	id	ascendencia	dps_real	pred_antigo	erro_antigo_pct	pred_novo	erro_novo_pct	bairro_fraco
+coleta-ampliada	DIqV5dsU1QVz	Shaman	2160	18938	776.8	3098	43.5	sim
+coleta-ampliada	N-CGiIdRDFvS	Acolyte of Chayula	72732	77940	7.2	68030	6.5	sim
+coleta-ampliada	_f7tT-Q58NvD	Martial Artist	280604	47944	82.9	46375	83.5	nao
+coleta-ampliada	dEyY_M9tM3Nf	Invoker	93655	57137	39.0	56009	40.2	nao
+coleta-ampliada	f-ykYh6exuKd	Master at Arms	214121	10410	95.1	13036	93.9	nao
+coleta-ampliada	ukiRp0VYw_u2	Tactician	71104	30246	57.5	44804	37.0	nao
+coleta-ampliada	yPGBOOI8g8k6	None	8987	2979	66.8	3224	64.1	nao
+coleta-ampliada	z8jK5SGP1tCA	Deadeye	236666	167940	29.0	159211	32.7	nao
+coleta-ampliada	E1sw9arxP9ea	None	2	6163	308078.6	7100	354939.2	nao
+coleta-ampliada	XXxgZW61qy82	None	2	8735	436666.0	8418	420809.7	nao
+coleta-ampliada	zhDvpgPkTh9u	Stormweaver	45602	60514	32.7	134172	194.2	nao
+ascendencias-fracas	spirit-walker-g3-008	Spirit Walker	243142	215110	11.5	228146	6.2	sim
+ascendencias-fracas	spirit-walker-g3-022	Spirit Walker	243142	217992	10.3	224502	7.7	sim
+ascendencias-fracas	spirit-walker-g3-006	Spirit Walker	243142	243769	0.3	237081	2.5	sim
+ascendencias-fracas	spirit-walker-g3-012	Spirit Walker	238112	204476	14.1	228429	4.1	sim
+ascendencias-fracas	spirit-walker-g3-023	Spirit Walker	237489	196611	17.2	245621	3.4	sim
+ascendencias-fracas	spirit-walker-g3-004	Spirit Walker	237469	247745	4.3	251755	6.0	sim
+ascendencias-fracas	spirit-walker-g3-011	Spirit Walker	154041	212317	37.8	216986	40.9	sim
+ascendencias-fracas	spirit-walker-g1-005	Spirit Walker	101974	124195	21.8	103573	1.6	sim
+ascendencias-fracas	spirit-walker-g1-003	Spirit Walker	101974	128353	25.9	110568	8.4	sim
+ascendencias-fracas	spirit-walker-g1-004	Spirit Walker	101974	125329	22.9	102544	0.6	sim
+ascendencias-fracas	spirit-walker-g2-008	Spirit Walker	99921	99776	0.1	98518	1.4	sim
+ascendencias-fracas	spirit-walker-g1-019	Spirit Walker	87181	68598	21.3	78545	9.9	sim
+ascendencias-fracas	spirit-walker-g1-014	Spirit Walker	86762	99376	14.5	72111	16.9	sim
+ascendencias-fracas	spirit-walker-g2-013	Spirit Walker	77223	99730	29.1	88635	14.8	sim
+ascendencias-fracas	spirit-walker-g2-015	Spirit Walker	67894	99516	46.6	99405	46.4	sim
+ascendencias-fracas	shaman-g2-016	Shaman	437196	152794	65.1	290488	33.6	sim
+ascendencias-fracas	shaman-g3-006	Shaman	393820	350490	11.0	291461	26.0	sim
+ascendencias-fracas	shaman-g3-020	Shaman	385917	163232	57.7	268813	30.3	sim
+ascendencias-fracas	shaman-g3-014	Shaman	377367	85041	77.5	311909	17.3	sim
+ascendencias-fracas	shaman-g2-009	Shaman	347249	77737	77.6	332812	4.2	sim
+ascendencias-fracas	shaman-g2-018	Shaman	347249	96868	72.1	246783	28.9	sim
+ascendencias-fracas	shaman-g3-008	Shaman	347249	75622	78.2	228259	34.3	sim
+ascendencias-fracas	shaman-g2-007	Shaman	335926	232684	30.7	260847	22.3	sim
+ascendencias-fracas	shaman-g2-004	Shaman	314392	477813	52.0	334011	6.2	sim
+ascendencias-fracas	shaman-g1-005	Shaman	138115	813429	489.0	160454	16.2	sim
+ascendencias-fracas	shaman-g3-001	Shaman	85865	676685	688.1	221392	157.8	sim
+ascendencias-fracas	shaman-g1-015	Shaman	36075	185010	412.8	115369	219.8	sim
+ascendencias-fracas	chronomancer-g2-004	Chronomancer	515483	271716	47.3	252588	51.0	sim
+ascendencias-fracas	chronomancer-g3-018	Chronomancer	418778	209255	50.0	328721	21.5	sim
+ascendencias-fracas	chronomancer-g3-023	Chronomancer	418778	209726	49.9	313808	25.1	sim
+ascendencias-fracas	chronomancer-g3-010	Chronomancer	380707	248268	34.8	258341	32.1	sim
+ascendencias-fracas	chronomancer-g3-022	Chronomancer	380707	243885	35.9	287313	24.5	sim
+ascendencias-fracas	chronomancer-g1-017	Chronomancer	326948	261731	19.9	267240	18.3	sim
+ascendencias-fracas	chronomancer-g2-013	Chronomancer	326948	261731	19.9	267240	18.3	sim
+ascendencias-fracas	chronomancer-g2-003	Chronomancer	326948	271734	16.9	239387	26.8	sim
+ascendencias-fracas	chronomancer-g2-010	Chronomancer	326948	258457	20.9	262563	19.7	sim
+ascendencias-fracas	chronomancer-g3-013	Chronomancer	326948	248329	24.0	267524	18.2	sim
+ascendencias-fracas	chronomancer-g1-010	Chronomancer	326948	198359	39.3	295975	9.5	sim
+ascendencias-fracas	chronomancer-g1-006	Chronomancer	290207	268294	7.6	271400	6.5	sim
+ascendencias-fracas	chronomancer-g2-008	Chronomancer	265811	255134	4.0	254802	4.1	sim
+ascendencias-fracas	acolyte-of-chayula-g1-013	Acolyte of Chayula	10188143	10364746	1.7	9109752	10.6	sim
+ascendencias-fracas	acolyte-of-chayula-g1-005	Acolyte of Chayula	10188143	14019492	37.6	11033484	8.3	sim
+ascendencias-fracas	acolyte-of-chayula-g1-004	Acolyte of Chayula	10188143	14005418	37.5	10776919	5.8	sim
+ascendencias-fracas	acolyte-of-chayula-g3-017	Acolyte of Chayula	8969983	9738678	8.6	8957548	0.1	sim
+ascendencias-fracas	acolyte-of-chayula-g1-006	Acolyte of Chayula	8547405	14044098	64.3	8963283	4.9	sim
+ascendencias-fracas	acolyte-of-chayula-g2-014	Acolyte of Chayula	7894308	7140043	9.6	7552333	4.3	sim
+ascendencias-fracas	acolyte-of-chayula-g2-024	Acolyte of Chayula	7667564	9551320	24.6	7785965	1.5	sim
+ascendencias-fracas	acolyte-of-chayula-g3-016	Acolyte of Chayula	6792095	7259348	6.9	6642057	2.2	sim
+ascendencias-fracas	acolyte-of-chayula-g2-013	Acolyte of Chayula	6792095	11406430	67.9	9614146	41.5	sim
+ascendencias-fracas	acolyte-of-chayula-g2-011	Acolyte of Chayula	6792095	9962100	46.7	8909011	31.2	sim
+ascendencias-fracas	acolyte-of-chayula-g2-007	Acolyte of Chayula	3685253	8565676	132.4	5441646	47.7	sim
+ascendencias-fracas	acolyte-of-chayula-g3-001	Acolyte of Chayula	1337825	22641888	1592.4	1853085	38.5	sim
+ascendencias-fracas	acolyte-of-chayula-g1-001	Acolyte of Chayula	1337825	19412366	1351.0	1339801	0.1	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-034	Spirit Walker	102557	229578	123.9	121633	18.6	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-032	Spirit Walker	185544	233221	25.7	209013	12.6	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-047	Spirit Walker	230378	214038	7.1	223872	2.8	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-024	Spirit Walker	245418	262544	7.0	252052	2.7	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-028	Spirit Walker	112033	225973	101.7	114493	2.2	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-026	Spirit Walker	112033	225346	101.1	113407	1.2	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-048	Spirit Walker	141664	205046	44.7	137035	3.3	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-001	Spirit Walker	151902	294270	93.7	211399	39.2	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g2-014	Spirit Walker	245418	247656	0.9	212476	13.4	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-005	Spirit Walker	214108	275428	28.6	216876	1.3	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g2-036	Spirit Walker	110136	223699	103.1	112566	2.2	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g2-042	Spirit Walker	110136	232502	111.1	115497	4.9	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-022	Spirit Walker	276601	263118	4.9	318251	15.1	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g2-011	Spirit Walker	113359	241390	112.9	127351	12.3	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-031	Spirit Walker	259039	202104	22.0	206091	20.4	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-023	Spirit Walker	215905	209129	3.1	228657	5.9	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-040	Spirit Walker	353964	207053	41.5	281564	20.5	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g2-029	Spirit Walker	308056	230457	25.2	289452	6.0	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-039	Spirit Walker	187694	206447	10.0	180574	3.8	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-046	Spirit Walker	144037	198986	38.1	163382	13.4	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g3-013	Spirit Walker	338903	294785	13.0	315201	7.0	sim
+spirit-walker-jogavel	sw-gd-po	Spirit Walker	331631	197443	40.5	262907	20.7	sim
+spirit-walker-jogavel	sw-pain-offering	Spirit Walker	331631	198213	40.2	258383	22.1	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-019	Spirit Walker	331631	226624	31.7	279784	15.6	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-028	Spirit Walker	243142	218082	10.3	245242	0.9	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-016	Spirit Walker	237489	217456	8.4	231440	2.5	sim
+spirit-walker-jogavel	spirit-walker-jogavel-g1-003	Spirit Walker	204425	235707	15.3	264107	29.2	sim
